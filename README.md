@@ -29,7 +29,7 @@ For networking, secrets, storage, cache, and permission behavior, see
 From the repository root:
 
 ```sh
-bun run build:plugins
+mise run build:plugins
 ```
 
 This recreates `dist/index.json` and content-addressed

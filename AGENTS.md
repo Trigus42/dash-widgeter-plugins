@@ -7,9 +7,9 @@ compatibility rules specific to plugins under `src/plugins`.
 
 1. Edit the plugin source and tests.
 2. Bump the plugin manifest version for a behavior or contract change.
-3. Use the root scripts for checks: `bun run typecheck`, `bun run lint`, and a
-   focused Vitest invocation such as `bunx vitest run src/plugins/<plugin>`.
-4. Run `bun run build:plugins` when distributable plugin bytes change. It
+3. Use repository tasks for checks: `mise run typecheck:app`, `mise run lint`, and a
+   focused Vitest invocation such as `mise run test src/plugins/<plugin>`.
+4. Run `mise run build:plugins` when distributable plugin bytes change. It
    recreates `dist/index.json` and content-addressed
    `dist/<id>-<sha256>.js` bundles for every first-party plugin.
 5. Commit source, manifest, tests, and regenerated `dist/` together in this
