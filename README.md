@@ -22,7 +22,7 @@ Each plugin exports a static `PluginManifest` from `manifest.ts` and a
 null-origin sandbox iframe; the manifest declares its authority.
 
 For networking, secrets, storage, cache, and permission behavior, see
-[`../../docs/PLUGIN_AUTHORITY.md`](../../docs/PLUGIN_AUTHORITY.md).
+[`../../docs/developer/architecture/plugin-authority.md`](../../docs/developer/architecture/plugin-authority.md).
 
 ## Building
 

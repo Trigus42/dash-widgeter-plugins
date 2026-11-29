@@ -36,7 +36,7 @@ execution, so mismatched generated files are rejected.
 - Settings fields belong in the manifest and are rendered by the host.
 
 The authoritative authority and storage contract is
-[`../../docs/PLUGIN_AUTHORITY.md`](../../docs/PLUGIN_AUTHORITY.md).
+[`../../docs/developer/architecture/plugin-authority.md`](../../docs/developer/architecture/plugin-authority.md).
 
 The following authoring guardrails remain mandatory in addition to that
 authoritative contract:
