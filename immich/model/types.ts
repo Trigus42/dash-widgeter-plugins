@@ -7,6 +7,8 @@ export interface ImmichExifInfo {
   country?: string | null;
   exifImageWidth?: number | null;
   exifImageHeight?: number | null;
+  rating?: number | null;
+  fileSizeInByte?: number | null;
 }
 
 export interface ImmichPerson {
@@ -36,6 +38,22 @@ export interface ImmichAsset {
   albumName?: string;
   /** Injected by the memories pool: "X years ago". */
   memoryTitle?: string;
+  checksum?: string;
+  updatedAt?: string;
+  fileModifiedAt?: string;
+  isEdited?: boolean;
+  isFavorite?: boolean;
+  isTrashed?: boolean;
+  originalMimeType?: string;
+  visibility?: string;
+}
+
+/** Complete, named catalogs plus album membership from successful full scans. */
+export interface MirrorCatalog {
+  albums: SelectOption[];
+  people: SelectOption[];
+  tags: SelectOption[];
+  memberships: Record<string, string[]>;
 }
 
 /** A face bounding box (fractions 0..1) used to bias Ken Burns zoom origin. */

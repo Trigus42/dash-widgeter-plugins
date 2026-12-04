@@ -1,0 +1,36 @@
+import { readImmichConfig } from '../model/config';
+import type { ImmichConfig } from '../model/types';
+
+export type MirrorLimitMode = 'all' | 'count' | 'percent' | 'bytes';
+export interface MirrorConfig {
+  enabled: boolean;
+  quality: 'preview' | 'original';
+  mode: MirrorLimitMode;
+  limit: number;
+  download: ImmichConfig;
+}
+
+/** Base namespace only; durable owner metadata resolves the account namespace. */
+export function mirrorSource(raw: Record<string, unknown>): string {
+  const server = typeof raw.serverUrl === 'string' ? raw.serverUrl.trim() : '';
+  if (!server) return '';
+  let url: URL;
+  try { url = new URL(server); } catch { return ''; }
+  if ((url.protocol !== 'https:' && url.protocol !== 'http:') || url.username || url.password
+    || url.search || url.hash) return '';
+  return url.toString().replace(/\/+$/, '');
+}
+
+export function readMirrorConfig(raw: Record<string, unknown>): MirrorConfig {
+  const mode: MirrorLimitMode = raw.mirrorLimitMode === 'all' || raw.mirrorLimitMode === 'percent'
+    || raw.mirrorLimitMode === 'bytes' ? raw.mirrorLimitMode : 'count';
+  const value = typeof raw.mirrorLimitValue === 'number' && Number.isFinite(raw.mirrorLimitValue)
+    ? Math.max(0, raw.mirrorLimitValue) : 1000;
+  return { enabled: raw.mirrorEnabled === true, quality: raw.mirrorQuality === 'original' ? 'original' : 'preview',
+    mode, limit: mode === 'bytes' ? Math.floor(value * 1024 ** 2)
+      : mode === 'percent' ? Math.min(100, value) : Math.floor(value),
+    download: readImmichConfig({ serverUrl: raw.serverUrl, apiKey: raw.apiKey,
+      poolMode: raw.mirrorPoolMode, albums: raw.mirrorAlbums, people: raw.mirrorPeople,
+      tags: raw.mirrorTags, rating: raw.mirrorRating, showVideos: raw.mirrorShowVideos,
+      onlyWithPersons: raw.mirrorOnlyWithPersons }) };
+}

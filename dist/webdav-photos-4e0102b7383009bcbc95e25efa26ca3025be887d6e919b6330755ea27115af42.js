@@ -4,8 +4,19 @@ var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __typeError = (msg) => {
+  throw TypeError(msg);
+};
+var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __esm = (fn, res) => function __init() {
+  return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+};
 var __commonJS = (cb, mod) => function __require() {
   return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+};
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
 };
 var __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
@@ -23,10 +34,24 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
   mod
 ));
+var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
+var __accessCheck = (obj, member, msg) => member.has(obj) || __typeError("Cannot " + msg);
+var __privateGet = (obj, member, getter) => (__accessCheck(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));
+var __privateAdd = (obj, member, value) => member.has(obj) ? __typeError("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
+var __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
+var __privateMethod = (obj, member, method) => (__accessCheck(obj, member, "access private method"), method);
+var __privateWrapper = (obj, member, setter, getter) => ({
+  set _(value) {
+    __privateSet(obj, member, value, setter);
+  },
+  get _() {
+    return __privateGet(obj, member, getter);
+  }
+});
 
-// node_modules/react/cjs/react.development.js
+// src/node_modules/react/cjs/react.development.js
 var require_react_development = __commonJS({
-  "node_modules/react/cjs/react.development.js"(exports, module) {
+  "src/node_modules/react/cjs/react.development.js"(exports, module) {
     "use strict";
     (function() {
       function defineDeprecationWarning(methodName, info) {
@@ -69,7 +94,7 @@ var require_react_development = __commonJS({
         this.refs = emptyObject;
         this.updater = updater || ReactNoopUpdateQueue;
       }
-      function noop() {
+      function noop2() {
       }
       function testStringCoercion(value) {
         return "" + value;
@@ -129,7 +154,7 @@ var require_react_development = __commonJS({
               type = type.displayName;
               type || (type = innerType.displayName || innerType.name || "", type = "" !== type ? "ForwardRef(" + type + ")" : "ForwardRef");
               return type;
-            case REACT_MEMO_TYPE:
+            case REACT_MEMO_TYPE2:
               return innerType = type.displayName || null, null !== innerType ? innerType : getComponentNameFromType(type.type) || "Memo";
             case REACT_LAZY_TYPE:
               innerType = type._payload;
@@ -241,9 +266,9 @@ var require_react_development = __commonJS({
         return newKey;
       }
       function validateChildKeys(node) {
-        isValidElement(node) ? node._store && (node._store.validated = 1) : "object" === typeof node && null !== node && node.$$typeof === REACT_LAZY_TYPE && ("fulfilled" === node._payload.status ? isValidElement(node._payload.value) && node._payload.value._store && (node._payload.value._store.validated = 1) : node._store && (node._store.validated = 1));
+        isValidElement2(node) ? node._store && (node._store.validated = 1) : "object" === typeof node && null !== node && node.$$typeof === REACT_LAZY_TYPE && ("fulfilled" === node._payload.status ? isValidElement2(node._payload.value) && node._payload.value._store && (node._payload.value._store.validated = 1) : node._store && (node._store.validated = 1));
       }
-      function isValidElement(object) {
+      function isValidElement2(object) {
         return "object" === typeof object && null !== object && object.$$typeof === REACT_ELEMENT_TYPE;
       }
       function escape(key) {
@@ -262,7 +287,7 @@ var require_react_development = __commonJS({
           case "rejected":
             throw thenable.reason;
           default:
-            switch ("string" === typeof thenable.status ? thenable.then(noop, noop) : (thenable.status = "pending", thenable.then(
+            switch ("string" === typeof thenable.status ? thenable.then(noop2, noop2) : (thenable.status = "pending", thenable.then(
               function(fulfilledValue) {
                 "pending" === thenable.status && (thenable.status = "fulfilled", thenable.value = fulfilledValue);
               },
@@ -310,15 +335,15 @@ var require_react_development = __commonJS({
           invokeCallback = children;
           callback = callback(invokeCallback);
           var childKey = "" === nameSoFar ? "." + getElementKey(invokeCallback, 0) : nameSoFar;
-          isArrayImpl(callback) ? (escapedPrefix = "", null != childKey && (escapedPrefix = childKey.replace(userProvidedKeyEscapeRegex, "$&/") + "/"), mapIntoArray(callback, array, escapedPrefix, "", function(c) {
-            return c;
-          })) : null != callback && (isValidElement(callback) && (null != callback.key && (invokeCallback && invokeCallback.key === callback.key || checkKeyStringCoercion(callback.key)), escapedPrefix = cloneAndReplaceKey(
+          isArrayImpl(callback) ? (escapedPrefix = "", null != childKey && (escapedPrefix = childKey.replace(userProvidedKeyEscapeRegex, "$&/") + "/"), mapIntoArray(callback, array, escapedPrefix, "", function(c24) {
+            return c24;
+          })) : null != callback && (isValidElement2(callback) && (null != callback.key && (invokeCallback && invokeCallback.key === callback.key || checkKeyStringCoercion(callback.key)), escapedPrefix = cloneAndReplaceKey(
             callback,
             escapedPrefix + (null == callback.key || invokeCallback && invokeCallback.key === callback.key ? "" : ("" + callback.key).replace(
               userProvidedKeyEscapeRegex,
               "$&/"
             ) + "/") + childKey
-          ), "" !== nameSoFar && null != invokeCallback && isValidElement(invokeCallback) && null == invokeCallback.key && invokeCallback._store && !invokeCallback._store.validated && (escapedPrefix._store.validated = 2), callback = escapedPrefix), array.push(callback));
+          ), "" !== nameSoFar && null != invokeCallback && isValidElement2(invokeCallback) && null == invokeCallback.key && invokeCallback._store && !invokeCallback._store.validated && (escapedPrefix._store.validated = 2), callback = escapedPrefix), array.push(callback));
           return 1;
         }
         invokeCallback = 0;
@@ -397,7 +422,7 @@ var require_react_development = __commonJS({
                 payload._status = 2;
                 payload._result = error;
                 var _ioInfo2 = payload._ioInfo;
-                null != _ioInfo2 && (_ioInfo2.end = performance.now(), _ioInfo2.value.then(noop, noop), rejectDebugValue(error), _ioInfo2.value.status = "rejected", _ioInfo2.value.reason = error);
+                null != _ioInfo2 && (_ioInfo2.end = performance.now(), _ioInfo2.value.then(noop2, noop2), rejectDebugValue(error), _ioInfo2.value.status = "rejected", _ioInfo2.value.reason = error);
                 void 0 === thenable.status && (thenable.status = "rejected", thenable.reason = error);
               }
             }
@@ -437,7 +462,7 @@ var require_react_development = __commonJS({
         try {
           var returnValue = scope(), onStartTransitionFinish = ReactSharedInternals.S;
           null !== onStartTransitionFinish && onStartTransitionFinish(currentTransition, returnValue);
-          "object" === typeof returnValue && null !== returnValue && "function" === typeof returnValue.then && (ReactSharedInternals.asyncTransitions++, returnValue.then(releaseAsyncTransition, releaseAsyncTransition), returnValue.then(noop, reportGlobalError));
+          "object" === typeof returnValue && null !== returnValue && "function" === typeof returnValue.then && (ReactSharedInternals.asyncTransitions++, returnValue.then(releaseAsyncTransition, releaseAsyncTransition), returnValue.then(noop2, reportGlobalError));
         } catch (error) {
           reportGlobalError(error);
         } finally {
@@ -532,7 +557,7 @@ var require_react_development = __commonJS({
         }
       }
       "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-      var REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE = Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = Symbol.for("react.activity"), REACT_VIEW_TRANSITION_TYPE = Symbol.for("react.view_transition"), MAYBE_ITERATOR_SYMBOL = Symbol.iterator, didWarnStateUpdateForUnmountedComponent = {}, ReactNoopUpdateQueue = {
+      var REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE2 = Symbol.for("react.memo"), REACT_LAZY_TYPE = Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = Symbol.for("react.activity"), REACT_VIEW_TRANSITION_TYPE = Symbol.for("react.view_transition"), MAYBE_ITERATOR_SYMBOL = Symbol.iterator, didWarnStateUpdateForUnmountedComponent = {}, ReactNoopUpdateQueue = {
         isMounted: function() {
           return false;
         },
@@ -652,7 +677,7 @@ var require_react_development = __commonJS({
           }) || [];
         },
         only: function(children) {
-          if (!isValidElement(children))
+          if (!isValidElement2(children))
             throw Error(
               "React.Children.only expected to receive a single React element child."
             );
@@ -863,7 +888,7 @@ var require_react_development = __commonJS({
         return refObject;
       };
       exports.forwardRef = function(render) {
-        null != render && render.$$typeof === REACT_MEMO_TYPE ? console.error(
+        null != render && render.$$typeof === REACT_MEMO_TYPE2 ? console.error(
           "forwardRef requires a render function but received a `memo` component. Instead of forwardRef(memo(...)), use memo(forwardRef(...))."
         ) : "function" !== typeof render ? console.error(
           "forwardRef requires a render function but was given %s.",
@@ -889,7 +914,7 @@ var require_react_development = __commonJS({
         });
         return elementType;
       };
-      exports.isValidElement = isValidElement;
+      exports.isValidElement = isValidElement2;
       exports.lazy = function(ctor) {
         ctor = { _status: -1, _result: ctor };
         var lazyType = {
@@ -915,7 +940,7 @@ var require_react_development = __commonJS({
           null === type ? "null" : typeof type
         );
         compare = {
-          $$typeof: REACT_MEMO_TYPE,
+          $$typeof: REACT_MEMO_TYPE2,
           type,
           compare: void 0 === compare ? null : compare
         };
@@ -1021,9 +1046,9 @@ var require_react_development = __commonJS({
   }
 });
 
-// node_modules/react/index.js
+// src/node_modules/react/index.js
 var require_react = __commonJS({
-  "node_modules/react/index.js"(exports, module) {
+  "src/node_modules/react/index.js"(exports, module) {
     "use strict";
     if (false) {
       module.exports = null;
@@ -1033,9 +1058,9 @@ var require_react = __commonJS({
   }
 });
 
-// node_modules/scheduler/cjs/scheduler.development.js
+// src/node_modules/scheduler/cjs/scheduler.development.js
 var require_scheduler_development = __commonJS({
-  "node_modules/scheduler/cjs/scheduler.development.js"(exports) {
+  "src/node_modules/scheduler/cjs/scheduler.development.js"(exports) {
     "use strict";
     (function() {
       function performWorkUntilDeadline() {
@@ -1292,9 +1317,9 @@ var require_scheduler_development = __commonJS({
   }
 });
 
-// node_modules/scheduler/index.js
+// src/node_modules/scheduler/index.js
 var require_scheduler = __commonJS({
-  "node_modules/scheduler/index.js"(exports, module) {
+  "src/node_modules/scheduler/index.js"(exports, module) {
     "use strict";
     if (false) {
       module.exports = null;
@@ -1304,12 +1329,12 @@ var require_scheduler = __commonJS({
   }
 });
 
-// node_modules/react-dom/cjs/react-dom.development.js
+// src/node_modules/react-dom/cjs/react-dom.development.js
 var require_react_dom_development = __commonJS({
-  "node_modules/react-dom/cjs/react-dom.development.js"(exports) {
+  "src/node_modules/react-dom/cjs/react-dom.development.js"(exports) {
     "use strict";
     (function() {
-      function noop() {
+      function noop2() {
       }
       function testStringCoercion(value) {
         return "" + value;
@@ -1360,19 +1385,19 @@ var require_react_dom_development = __commonJS({
       "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
       var React = require_react(), Internals = {
         d: {
-          f: noop,
+          f: noop2,
           r: function() {
             throw Error(
               "Invalid form element. requestFormReset must be passed a form that was rendered by React."
             );
           },
-          D: noop,
-          C: noop,
-          L: noop,
-          m: noop,
-          X: noop,
-          S: noop,
-          M: noop
+          D: noop2,
+          C: noop2,
+          L: noop2,
+          m: noop2,
+          X: noop2,
+          S: noop2,
+          M: noop2
         },
         p: 0,
         findDOMNode: null
@@ -1559,9 +1584,9 @@ var require_react_dom_development = __commonJS({
   }
 });
 
-// node_modules/react-dom/index.js
+// src/node_modules/react-dom/index.js
 var require_react_dom = __commonJS({
-  "node_modules/react-dom/index.js"(exports, module) {
+  "src/node_modules/react-dom/index.js"(exports, module) {
     "use strict";
     if (false) {
       checkDCE();
@@ -1572,9 +1597,9 @@ var require_react_dom = __commonJS({
   }
 });
 
-// node_modules/react-dom/cjs/react-dom-client.development.js
+// src/node_modules/react-dom/cjs/react-dom-client.development.js
 var require_react_dom_client_development = __commonJS({
-  "node_modules/react-dom/cjs/react-dom-client.development.js"(exports) {
+  "src/node_modules/react-dom/cjs/react-dom-client.development.js"(exports) {
     "use strict";
     (function() {
       function findHook(fiber, id) {
@@ -1635,7 +1660,7 @@ var require_react_dom_client_development = __commonJS({
           "Context can only be read while React is rendering. In classes, you can read it in the render method or getDerivedStateFromProps. In function components, you can read it directly in the function body, but not inside Hooks like useReducer() or useMemo()."
         );
       }
-      function noop() {
+      function noop2() {
       }
       function warnForMissingKey() {
       }
@@ -1783,25 +1808,25 @@ var require_react_dom_client_development = __commonJS({
         }
         return null;
       }
-      function traverseFragmentInstancesAndTextInstances(fragmentFiber, fn, a, b, c) {
+      function traverseFragmentInstancesAndTextInstances(fragmentFiber, fn, a, b, c24) {
         traverseVisibleInstancesAndTextInstances(
           fragmentFiber.child,
           false,
           fn,
           a,
           b,
-          c
+          c24
         );
       }
-      function traverseVisibleInstancesAndTextInstances(child, searchWithinHosts, fn, a, b, c) {
+      function traverseVisibleInstancesAndTextInstances(child, searchWithinHosts, fn, a, b, c24) {
         for (; null !== child; ) {
-          if ((5 === child.tag || 27 === child.tag || 6 === child.tag) && fn(child, a, b, c) || (22 !== child.tag || null === child.memoizedState) && (searchWithinHosts || 5 !== child.tag && 27 !== child.tag) && traverseVisibleInstancesAndTextInstances(
+          if ((5 === child.tag || 27 === child.tag || 6 === child.tag) && fn(child, a, b, c24) || (22 !== child.tag || null === child.memoizedState) && (searchWithinHosts || 5 !== child.tag && 27 !== child.tag) && traverseVisibleInstancesAndTextInstances(
             child.child,
             searchWithinHosts,
             fn,
             a,
             b,
-            c
+            c24
           ))
             return true;
           child = child.sibling;
@@ -1935,7 +1960,7 @@ var require_react_dom_client_development = __commonJS({
               type = type.displayName;
               type || (type = innerType.displayName || innerType.name || "", type = "" !== type ? "ForwardRef(" + type + ")" : "ForwardRef");
               return type;
-            case REACT_MEMO_TYPE:
+            case REACT_MEMO_TYPE2:
               return innerType = type.displayName || null, null !== innerType ? innerType : getComponentNameFromType(type.type) || "Memo";
             case REACT_LAZY_TYPE:
               innerType = type._payload;
@@ -2028,11 +2053,11 @@ var require_react_dom_client_development = __commonJS({
         fiberStack[index$jscomp$0] = fiber;
         cursor.current = value;
       }
-      function requiredContext(c) {
-        null === c && console.error(
+      function requiredContext(c24) {
+        null === c24 && console.error(
           "Expected host context to exist. This error is likely caused by a bug in React. Please file an issue."
         );
-        return c;
+        return c24;
       }
       function pushHostContainer(fiber, nextRootInstance) {
         push(rootInstanceStackCursor, nextRootInstance, fiber);
@@ -2160,15 +2185,15 @@ var require_react_dom_client_development = __commonJS({
         return error;
       }
       function describeBuiltInComponentFrame(name) {
-        if (void 0 === prefix)
+        if (void 0 === prefix9)
           try {
             throw Error();
           } catch (x) {
             var match = x.stack.trim().match(/\n( *(at )?)/);
-            prefix = match && match[1] || "";
+            prefix9 = match && match[1] || "";
             suffix = -1 < x.stack.indexOf("\n    at") ? " (<anonymous>)" : -1 < x.stack.indexOf("@") ? "@unknown:0:0" : "";
           }
-        return "\n" + prefix + name + suffix;
+        return "\n" + prefix9 + name + suffix;
       }
       function describeNativeComponentFrame(fn, construct) {
         if (!fn || reentry) return "";
@@ -2889,8 +2914,8 @@ var require_react_dom_client_development = __commonJS({
                 node.removeAttribute(name);
                 return;
               case "boolean":
-                var prefix2 = name.toLowerCase().slice(0, 5);
-                if ("data-" !== prefix2 && "aria-" !== prefix2) {
+                var prefix10 = name.toLowerCase().slice(0, 5);
+                if ("data-" !== prefix10 && "aria-" !== prefix10) {
                   node.removeAttribute(name);
                   return;
                 }
@@ -4101,11 +4126,11 @@ var require_react_dom_client_development = __commonJS({
       }
       function getData() {
         if (fallbackText) return fallbackText;
-        var start, startValue = startText, startLength = startValue.length, end, endValue = "value" in root ? root.value : root.textContent, endLength = endValue.length;
-        for (start = 0; start < startLength && startValue[start] === endValue[start]; start++) ;
-        var minEnd = startLength - start;
+        var start2, startValue = startText, startLength = startValue.length, end, endValue = "value" in root ? root.value : root.textContent, endLength = endValue.length;
+        for (start2 = 0; start2 < startLength && startValue[start2] === endValue[start2]; start2++) ;
+        var minEnd = startLength - start2;
         for (end = 1; end <= minEnd && startValue[startLength - end] === endValue[endLength - end]; end++) ;
-        return fallbackText = endValue.slice(start, 1 < end ? 1 - end : void 0);
+        return fallbackText = endValue.slice(start2, 1 < end ? 1 - end : void 0);
       }
       function getEventCharCode(nativeEvent) {
         var keyCode = nativeEvent.keyCode;
@@ -4272,7 +4297,7 @@ var require_react_dom_client_development = __commonJS({
       function is(x, y) {
         return x === y && (0 !== x || 1 / x === 1 / y) || x !== x && y !== y;
       }
-      function shallowEqual(objA, objB) {
+      function shallowEqual2(objA, objB) {
         if (objectIs(objA, objB)) return true;
         if ("object" !== typeof objA || null === objA || "object" !== typeof objB || null === objB)
           return false;
@@ -4349,7 +4374,7 @@ var require_react_dom_client_development = __commonJS({
           anchorOffset: doc.anchorOffset,
           focusNode: doc.focusNode,
           focusOffset: doc.focusOffset
-        }), lastSelection && shallowEqual(lastSelection, doc) || (lastSelection = doc, doc = accumulateTwoPhaseListeners(activeElementInst, "onSelect"), 0 < doc.length && (nativeEvent = new SyntheticEvent(
+        }), lastSelection && shallowEqual2(lastSelection, doc) || (lastSelection = doc, doc = accumulateTwoPhaseListeners(activeElementInst, "onSelect"), 0 < doc.length && (nativeEvent = new SyntheticEvent(
           "onSelect",
           "select",
           null,
@@ -4421,13 +4446,13 @@ var require_react_dom_client_development = __commonJS({
         }
         return kind;
       }
-      function addObjectToProperties(object, properties, indent, prefix2) {
+      function addObjectToProperties(object, properties, indent, prefix10) {
         if (!ArrayBuffer.isView(object)) {
           var addedProperties = 0, key;
           for (key in object)
-            if (hasOwnProperty.call(object, key) && "_" !== key[0] && (addedProperties++, addValueToProperties(key, object[key], properties, indent, prefix2), addedProperties >= OBJECT_WIDTH_LIMIT)) {
+            if (hasOwnProperty.call(object, key) && "_" !== key[0] && (addedProperties++, addValueToProperties(key, object[key], properties, indent, prefix10), addedProperties >= OBJECT_WIDTH_LIMIT)) {
               properties.push([
-                prefix2 + "\xA0\xA0".repeat(indent) + "Only " + OBJECT_WIDTH_LIMIT + " properties are shown. React will not log more properties of this object.",
+                prefix10 + "\xA0\xA0".repeat(indent) + "Only " + OBJECT_WIDTH_LIMIT + " properties are shown. React will not log more properties of this object.",
                 ""
               ]);
               break;
@@ -4437,7 +4462,7 @@ var require_react_dom_client_development = __commonJS({
       function readReactElementTypeof(value) {
         return "$$typeof" in value && hasOwnProperty.call(value, "$$typeof") ? value.$$typeof : void 0;
       }
-      function addValueToProperties(propertyName, value, properties, indent, prefix2) {
+      function addValueToProperties(propertyName, value, properties, indent, prefix10) {
         switch (typeof value) {
           case "object":
             if (null === value) {
@@ -4457,7 +4482,7 @@ var require_react_dom_client_development = __commonJS({
                   break;
                 }
                 properties.push([
-                  prefix2 + "\xA0\xA0".repeat(indent) + propertyName,
+                  prefix10 + "\xA0\xA0".repeat(indent) + propertyName,
                   "<" + typeName2
                 ]);
                 null !== key && addValueToProperties(
@@ -4465,7 +4490,7 @@ var require_react_dom_client_development = __commonJS({
                   key,
                   properties,
                   indent + 1,
-                  prefix2
+                  prefix10
                 );
                 propertyName = false;
                 key = 0;
@@ -4475,7 +4500,7 @@ var require_react_dom_client_development = __commonJS({
                     value[propKey],
                     properties,
                     indent + 1,
-                    prefix2
+                    prefix10
                   ), key >= OBJECT_WIDTH_LIMIT)
                     break;
                 properties.push([
@@ -4499,7 +4524,7 @@ var require_react_dom_client_development = __commonJS({
                   break;
                 } else if (key === ENTRIES_ARRAY) {
                   properties.push([
-                    prefix2 + "\xA0\xA0".repeat(indent) + propertyName,
+                    prefix10 + "\xA0\xA0".repeat(indent) + propertyName,
                     ""
                   ]);
                   for (propertyName = 0; propertyName < value.length && propertyName < OBJECT_WIDTH_LIMIT; propertyName++)
@@ -4508,14 +4533,14 @@ var require_react_dom_client_development = __commonJS({
                       typeName2[1],
                       properties,
                       indent + 1,
-                      prefix2
+                      prefix10
                     );
                   propKey && addValueToProperties(
                     OBJECT_WIDTH_LIMIT.toString(),
                     "\u2026",
                     properties,
                     indent + 1,
-                    prefix2
+                    prefix10
                   );
                   return;
                 }
@@ -4527,7 +4552,7 @@ var require_react_dom_client_development = __commonJS({
                     value.value,
                     properties,
                     indent,
-                    prefix2
+                    prefix10
                   ), properties.length > typeName2) {
                     properties = properties[typeName2];
                     properties[1] = "Promise<" + (properties[1] || "Object") + ">";
@@ -4538,7 +4563,7 @@ var require_react_dom_client_development = __commonJS({
                   value.reason,
                   properties,
                   indent,
-                  prefix2
+                  prefix10
                 ), properties.length > typeName2)) {
                   properties = properties[typeName2];
                   properties[1] = "Rejected Promise<" + properties[1] + ">";
@@ -4552,10 +4577,10 @@ var require_react_dom_client_development = __commonJS({
               }
               "Object" === typeName2 && (propKey = Object.getPrototypeOf(value)) && "function" === typeof propKey.constructor && (typeName2 = propKey.constructor.name);
               properties.push([
-                prefix2 + "\xA0\xA0".repeat(indent) + propertyName,
+                prefix10 + "\xA0\xA0".repeat(indent) + propertyName,
                 "Object" === typeName2 ? 3 > indent ? "" : "\u2026" : typeName2
               ]);
-              3 > indent && addObjectToProperties(value, properties, indent + 1, prefix2);
+              3 > indent && addObjectToProperties(value, properties, indent + 1, prefix10);
               return;
             }
           case "function":
@@ -4577,7 +4602,7 @@ var require_react_dom_client_development = __commonJS({
             value = String(value);
         }
         properties.push([
-          prefix2 + "\xA0\xA0".repeat(indent) + propertyName,
+          prefix10 + "\xA0\xA0".repeat(indent) + propertyName,
           value
         ]);
       }
@@ -5064,7 +5089,7 @@ var require_react_dom_client_development = __commonJS({
             break;
           case 14:
           case 15:
-            $$typeofNextType === REACT_MEMO_TYPE ? needsCompareFamilies = true : $$typeofNextType === REACT_LAZY_TYPE && (needsCompareFamilies = true);
+            $$typeofNextType === REACT_MEMO_TYPE2 ? needsCompareFamilies = true : $$typeofNextType === REACT_LAZY_TYPE && (needsCompareFamilies = true);
             break;
           default:
             return false;
@@ -5238,7 +5263,7 @@ var require_react_dom_client_development = __commonJS({
                   case REACT_FORWARD_REF_TYPE:
                     fiberTag = 11;
                     break a;
-                  case REACT_MEMO_TYPE:
+                  case REACT_MEMO_TYPE2:
                     fiberTag = 14;
                     break a;
                   case REACT_LAZY_TYPE:
@@ -5773,28 +5798,28 @@ var require_react_dom_client_development = __commonJS({
           refCount: 0
         };
       }
-      function retainCache(cache) {
-        cache.controller.signal.aborted && console.warn(
+      function retainCache(cache2) {
+        cache2.controller.signal.aborted && console.warn(
           "A cache instance was retained after it was already freed. This likely indicates a bug in React."
         );
-        cache.refCount++;
+        cache2.refCount++;
       }
-      function releaseCache(cache) {
-        cache.refCount--;
-        0 > cache.refCount && console.warn(
+      function releaseCache(cache2) {
+        cache2.refCount--;
+        0 > cache2.refCount && console.warn(
           "A cache instance was released after it was already freed. This likely indicates a bug in React."
         );
-        0 === cache.refCount && scheduleCallback$2(NormalPriority, function() {
-          cache.controller.abort();
+        0 === cache2.refCount && scheduleCallback$2(NormalPriority, function() {
+          cache2.controller.abort();
         });
       }
       function queueTransitionTypes(root2, transitionTypes) {
         if (0 !== (root2.pendingLanes & 4194048)) {
-          var queued = root2.transitionTypes;
-          null === queued && (queued = root2.transitionTypes = []);
+          var queued2 = root2.transitionTypes;
+          null === queued2 && (queued2 = root2.transitionTypes = []);
           for (root2 = 0; root2 < transitionTypes.length; root2++) {
             var transitionType = transitionTypes[root2];
-            -1 === queued.indexOf(transitionType) && queued.push(transitionType);
+            -1 === queued2.indexOf(transitionType) && queued2.push(transitionType);
           }
         }
       }
@@ -8225,7 +8250,7 @@ var require_react_dom_client_development = __commonJS({
           queue,
           pendingState,
           NotPendingTransition,
-          null === action ? noop : function() {
+          null === action ? noop2 : function() {
             requestFormReset$1(formFiber);
             return action(formData);
           }
@@ -8292,17 +8317,17 @@ var require_react_dom_client_development = __commonJS({
         return [false, stateHook];
       }
       function updateTransition() {
-        var booleanOrThenable = updateReducer(basicStateReducer)[0], start = updateWorkInProgressHook().memoizedState;
+        var booleanOrThenable = updateReducer(basicStateReducer)[0], start2 = updateWorkInProgressHook().memoizedState;
         return [
           "boolean" === typeof booleanOrThenable ? booleanOrThenable : useThenable(booleanOrThenable),
-          start
+          start2
         ];
       }
       function rerenderTransition() {
-        var booleanOrThenable = rerenderReducer(basicStateReducer)[0], start = updateWorkInProgressHook().memoizedState;
+        var booleanOrThenable = rerenderReducer(basicStateReducer)[0], start2 = updateWorkInProgressHook().memoizedState;
         return [
           "boolean" === typeof booleanOrThenable ? booleanOrThenable : useThenable(booleanOrThenable),
-          start
+          start2
         ];
       }
       function useHostTransitionStatus() {
@@ -8500,7 +8525,7 @@ var require_react_dom_client_development = __commonJS({
           );
           return oldProps;
         }
-        return ctor.prototype && ctor.prototype.isPureReactComponent ? !shallowEqual(oldProps, newProps) || !shallowEqual(oldState, newState) : true;
+        return ctor.prototype && ctor.prototype.isPureReactComponent ? !shallowEqual2(oldProps, newProps) || !shallowEqual2(oldState, newState) : true;
       }
       function callComponentWillReceiveProps(workInProgress2, instance, newProps, nextContext) {
         var oldState = instance.state;
@@ -8817,7 +8842,7 @@ var require_react_dom_client_development = __commonJS({
         if (!checkScheduledUpdateOrContext(current2, renderLanes2)) {
           var prevProps = type.memoizedProps;
           Component = Component.compare;
-          Component = null !== Component ? Component : shallowEqual;
+          Component = null !== Component ? Component : shallowEqual2;
           if (Component(prevProps, nextProps) && current2.ref === workInProgress2.ref)
             return bailoutOnAlreadyFinishedWork(
               current2,
@@ -8834,7 +8859,7 @@ var require_react_dom_client_development = __commonJS({
       function updateSimpleMemoComponent(current2, workInProgress2, Component, nextProps, renderLanes2) {
         if (null !== current2) {
           var prevProps = current2.memoizedProps;
-          if (shallowEqual(prevProps, nextProps) && current2.ref === workInProgress2.ref && workInProgress2.type === current2.type)
+          if (shallowEqual2(prevProps, nextProps) && current2.ref === workInProgress2.ref && workInProgress2.type === current2.type)
             if (didReceiveUpdate = false, workInProgress2.pendingProps = nextProps = prevProps, checkScheduledUpdateOrContext(current2, renderLanes2))
               0 !== (current2.flags & 131072) && (didReceiveUpdate = true);
             else
@@ -10103,7 +10128,7 @@ var require_react_dom_client_development = __commonJS({
                     renderLanes2
                   );
                   break a;
-                } else if (prevSibling === REACT_MEMO_TYPE) {
+                } else if (prevSibling === REACT_MEMO_TYPE2) {
                   workInProgress2.tag = 14;
                   workInProgress2 = updateMemoComponent(
                     null,
@@ -11841,10 +11866,10 @@ var require_react_dom_client_development = __commonJS({
                   JSCompiler_temp = null;
                   break a;
                 }
-                var length = 0, start = -1, end = -1, indexWithinAnchor = 0, indexWithinFocus = 0, node = root2, parentNode = null;
+                var length = 0, start2 = -1, end = -1, indexWithinAnchor = 0, indexWithinFocus = 0, node = root2, parentNode = null;
                 b: for (; ; ) {
                   for (var next; ; ) {
-                    node !== JSCompiler_temp || 0 !== anchorOffset && 3 !== node.nodeType || (start = length + anchorOffset);
+                    node !== JSCompiler_temp || 0 !== anchorOffset && 3 !== node.nodeType || (start2 = length + anchorOffset);
                     node !== focusNode || 0 !== selection && 3 !== node.nodeType || (end = length + selection);
                     3 === node.nodeType && (length += node.nodeValue.length);
                     if (null === (next = node.firstChild)) break;
@@ -11853,7 +11878,7 @@ var require_react_dom_client_development = __commonJS({
                   }
                   for (; ; ) {
                     if (node === root2) break b;
-                    parentNode === JSCompiler_temp && ++indexWithinAnchor === anchorOffset && (start = length);
+                    parentNode === JSCompiler_temp && ++indexWithinAnchor === anchorOffset && (start2 = length);
                     parentNode === focusNode && ++indexWithinFocus === selection && (end = length);
                     if (null !== (next = node.nextSibling)) break;
                     node = parentNode;
@@ -11861,7 +11886,7 @@ var require_react_dom_client_development = __commonJS({
                   }
                   node = next;
                 }
-                JSCompiler_temp = -1 === start || -1 === end ? null : { start, end };
+                JSCompiler_temp = -1 === start2 || -1 === end ? null : { start: start2, end };
               } else JSCompiler_temp = null;
             }
           JSCompiler_temp = JSCompiler_temp || { start: 0, end: 0 };
@@ -15260,10 +15285,10 @@ var require_react_dom_client_development = __commonJS({
                 priorFocusedElem
               )) {
                 if (null !== priorSelectionRange && hasSelectionCapabilities(priorFocusedElem)) {
-                  var start = priorSelectionRange.start, end = priorSelectionRange.end;
-                  void 0 === end && (end = start);
+                  var start2 = priorSelectionRange.start, end = priorSelectionRange.end;
+                  void 0 === end && (end = start2);
                   if ("selectionStart" in priorFocusedElem)
-                    priorFocusedElem.selectionStart = start, priorFocusedElem.selectionEnd = Math.min(
+                    priorFocusedElem.selectionStart = start2, priorFocusedElem.selectionEnd = Math.min(
                       end,
                       priorFocusedElem.value.length
                     );
@@ -18736,22 +18761,22 @@ var require_react_dom_client_development = __commonJS({
         child = getInstanceFromHostFiber(child);
         return child === activeElement2 || child.contains(activeElement2) ? (activeElement2.blur(), true) : false;
       }
-      function observeChild(child, observer) {
+      function observeChild(child, observer2) {
         if (6 === child.tag) return false;
         child = getInstanceFromHostFiber(child);
-        observer.observe(child);
+        observer2.observe(child);
         return false;
       }
-      function unobserveChild(child, observer) {
+      function unobserveChild(child, observer2) {
         if (6 === child.tag) return false;
         child = getInstanceFromHostFiber(child);
-        observer.unobserve(child);
+        observer2.unobserve(child);
         return false;
       }
-      function schedulePendingIntersectionUnobserve(fragmentInstance, observer, instance) {
+      function schedulePendingIntersectionUnobserve(fragmentInstance, observer2, instance) {
         pendingIntersectionUnobserves.push({
           fragmentInstance,
-          observer,
+          observer: observer2,
           instance
         });
         intersectionUnobserveScheduled || (intersectionUnobserveScheduled = true, requestPostPaintCallback(function() {
@@ -18857,14 +18882,14 @@ var require_react_dom_client_development = __commonJS({
               getAttachOptions(_eventListeners$i2.optionsOrUseCapture)
             );
           }
-        3 !== childInstance.nodeType && (eventListeners = fragmentInstance._observers, null !== eventListeners && eventListeners.forEach(function(observer) {
+        3 !== childInstance.nodeType && (eventListeners = fragmentInstance._observers, null !== eventListeners && eventListeners.forEach(function(observer2) {
           for (var writeIdx = 0, i = 0; i < pendingIntersectionUnobserves.length; i++) {
             var pending = pendingIntersectionUnobserves[i];
-            if (pending.fragmentInstance !== fragmentInstance || pending.observer !== observer || pending.instance !== childInstance)
+            if (pending.fragmentInstance !== fragmentInstance || pending.observer !== observer2 || pending.instance !== childInstance)
               pendingIntersectionUnobserves[writeIdx++] = pending;
           }
           pendingIntersectionUnobserves.length = writeIdx;
-          observer.observe(childInstance);
+          observer2.observe(childInstance);
         }), addFragmentHandleToInstance(childInstance, fragmentInstance));
       }
       function deleteChildFromFragmentInstance(childInstance, fragmentInstance) {
@@ -18878,12 +18903,12 @@ var require_react_dom_client_development = __commonJS({
               getAttachOptions(_eventListeners$i3.optionsOrUseCapture)
             );
           }
-        3 !== childInstance.nodeType && (eventListeners = fragmentInstance._observers, null !== eventListeners && eventListeners.forEach(function(observer) {
-          "string" === typeof observer.rootMargin ? schedulePendingIntersectionUnobserve(
+        3 !== childInstance.nodeType && (eventListeners = fragmentInstance._observers, null !== eventListeners && eventListeners.forEach(function(observer2) {
+          "string" === typeof observer2.rootMargin ? schedulePendingIntersectionUnobserve(
             fragmentInstance,
-            observer,
+            observer2,
             childInstance
-          ) : observer.unobserve(childInstance);
+          ) : observer2.unobserve(childInstance);
         }), null != childInstance.reactFragments && childInstance.reactFragments.delete(fragmentInstance));
       }
       function clearContainerSparingly(container) {
@@ -19364,24 +19389,24 @@ var require_react_dom_client_development = __commonJS({
       }
       function getHydratableHoistableCache(type, keyAttribute, ownerDocument) {
         if (null === tagCaches) {
-          var cache = /* @__PURE__ */ new Map();
+          var cache2 = /* @__PURE__ */ new Map();
           var caches = tagCaches = /* @__PURE__ */ new Map();
-          caches.set(ownerDocument, cache);
+          caches.set(ownerDocument, cache2);
         } else
-          caches = tagCaches, cache = caches.get(ownerDocument), cache || (cache = /* @__PURE__ */ new Map(), caches.set(ownerDocument, cache));
-        if (cache.has(type)) return cache;
-        cache.set(type, null);
+          caches = tagCaches, cache2 = caches.get(ownerDocument), cache2 || (cache2 = /* @__PURE__ */ new Map(), caches.set(ownerDocument, cache2));
+        if (cache2.has(type)) return cache2;
+        cache2.set(type, null);
         ownerDocument = ownerDocument.getElementsByTagName(type);
         for (caches = 0; caches < ownerDocument.length; caches++) {
           var node = ownerDocument[caches];
           if (!(node[internalHoistableMarker] || node[internalInstanceKey] || "link" === type && "stylesheet" === node.getAttribute("rel")) && node.namespaceURI !== SVG_NAMESPACE) {
             var nodeKey = node.getAttribute(keyAttribute) || "";
             nodeKey = type + nodeKey;
-            var existing = cache.get(nodeKey);
-            existing ? existing.push(node) : cache.set(nodeKey, [node]);
+            var existing = cache2.get(nodeKey);
+            existing ? existing.push(node) : cache2.set(nodeKey, [node]);
           }
         }
-        return cache;
+        return cache2;
       }
       function mountHoistable(hoistableRoot, type, instance) {
         hoistableRoot = hoistableRoot.ownerDocument || hoistableRoot;
@@ -20210,7 +20235,7 @@ var require_react_dom_client_development = __commonJS({
         ));
       }
       "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-      var Scheduler = require_scheduler(), React = require_react(), ReactDOM = require_react_dom(), searchTarget = null, searchBoundary = null, assign = Object.assign, REACT_LEGACY_ELEMENT_TYPE = Symbol.for("react.element"), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE = Symbol.for("react.lazy");
+      var Scheduler = require_scheduler(), React = require_react(), ReactDOM = require_react_dom(), searchTarget = null, searchBoundary = null, assign = Object.assign, REACT_LEGACY_ELEMENT_TYPE = Symbol.for("react.element"), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE2 = Symbol.for("react.memo"), REACT_LAZY_TYPE = Symbol.for("react.lazy");
       Symbol.for("react.scope");
       var REACT_ACTIVITY_TYPE = Symbol.for("react.activity"), REACT_LEGACY_HIDDEN_TYPE = Symbol.for("react.legacy_hidden");
       Symbol.for("react.tracing_marker");
@@ -20223,7 +20248,7 @@ var require_react_dom_client_development = __commonJS({
       var fiberStack = [];
       var index$jscomp$0 = -1, contextStackCursor = createCursor(null), contextFiberStackCursor = createCursor(null), rootInstanceStackCursor = createCursor(null), hostTransitionProviderCursor = createCursor(null), disabledDepth = 0, prevLog, prevInfo, prevWarn, prevError, prevGroup, prevGroupCollapsed, prevGroupEnd;
       disabledLog.__reactDisabledLog = true;
-      var prefix, suffix, reentry = false;
+      var prefix9, suffix, reentry = false;
       var componentFrameCache = new ("function" === typeof WeakMap ? WeakMap : Map)();
       var current = null, isRendering = false, hasOwnProperty = Object.prototype.hasOwnProperty, scheduleCallback$3 = Scheduler.unstable_scheduleCallback, cancelCallback$1 = Scheduler.unstable_cancelCallback, shouldYield = Scheduler.unstable_shouldYield, requestPaint = Scheduler.unstable_requestPaint, now$1 = Scheduler.unstable_now, getCurrentPriorityLevel = Scheduler.unstable_getCurrentPriorityLevel, ImmediatePriority = Scheduler.unstable_ImmediatePriority, UserBlockingPriority = Scheduler.unstable_UserBlockingPriority, NormalPriority$1 = Scheduler.unstable_NormalPriority, LowPriority = Scheduler.unstable_LowPriority, IdlePriority = Scheduler.unstable_IdlePriority, log$1 = Scheduler.log, unstable_setDisableYieldValue = Scheduler.unstable_setDisableYieldValue, rendererID = null, injectedHook = null, hasLoggedError = false, isDevToolsPresent = "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__, clz32 = Math.clz32 ? Math.clz32 : clz32Fallback, log = Math.log, LN2 = Math.LN2, nextTransitionUpdateLane = 256, nextTransitionDeferredLane = 262144, nextRetryLane = 4194304, DiscreteEventPriority = 2, ContinuousEventPriority = 8, DefaultEventPriority = 32, IdleEventPriority = 268435456, randomKey = Math.random().toString(36).slice(2), internalInstanceKey = "__reactFiber$" + randomKey, internalPropsKey = "__reactProps$" + randomKey, internalContainerInstanceKey = "__reactContainer$" + randomKey, internalEventHandlersKey = "__reactEvents$" + randomKey, internalEventHandlerListenersKey = "__reactListeners$" + randomKey, internalEventHandlesSetKey = "__reactHandles$" + randomKey, internalRootNodeResourcesKey = "__reactResources$" + randomKey, internalHoistableMarker = "__reactMarker$" + randomKey, internalLoadPendingKey = "__reactLoad$" + randomKey, allNativeEvents = /* @__PURE__ */ new Set(), registrationNameDependencies = {}, possibleRegistrationNames = {}, hasReadOnlyValue = {
         button: true,
@@ -22750,8 +22775,8 @@ var require_react_dom_client_development = __commonJS({
       didWarnAboutUndefinedSnapshotBeforeUpdate = /* @__PURE__ */ new Set();
       var shouldStartViewTransition = false, appearingViewTransitions = null, viewTransitionCancelableChildren = null, viewTransitionHostInstanceIdx = 0, mountedNamedViewTransitions = /* @__PURE__ */ new Map(), didWarnAboutName = {}, NoLayoutEffectTraversalFlags = 0, IncludeWorkInProgressEffects = 1, IncludeHostSingletons = 2, offscreenSubtreeIsHidden = false, offscreenSubtreeWasHidden = false, offscreenDirectParentIsHidden = false, needsFormReset = false, PossiblyWeakSet = "function" === typeof WeakSet ? WeakSet : Set, nextEffect = null, inProgressLanes = null, inProgressRoot = null, viewTransitionContextChanged = false, inUpdateViewTransition = false, rootViewTransitionAffected = false, rootViewTransitionNameCanceled = false, hostParent = null, hostParentIsContainer = false, currentHoistableRoot = null, inHydratedSubtree = false, suspenseyCommitFlag = 8192, DefaultAsyncDispatcher = {
         getCacheForType: function(resourceType) {
-          var cache = readContext(CacheContext), cacheForType = cache.data.get(resourceType);
-          void 0 === cacheForType && (cacheForType = resourceType(), cache.data.set(resourceType, cacheForType));
+          var cache2 = readContext(CacheContext), cacheForType = cache2.data.get(resourceType);
+          void 0 === cacheForType && (cacheForType = resourceType(), cache2.data.set(resourceType, cacheForType));
           return cacheForType;
         },
         cacheSignal: function() {
@@ -22980,7 +23005,7 @@ var require_react_dom_client_development = __commonJS({
           parentHostFiber
         ));
       };
-      FragmentInstance.prototype.observeUsing = function(observer) {
+      FragmentInstance.prototype.observeUsing = function(observer2) {
         var hasText = false, hasElement = false;
         traverseFragmentInstancesAndTextInstances(
           this._fragmentFiber,
@@ -22994,25 +23019,25 @@ var require_react_dom_client_development = __commonJS({
           "observeUsing() was called on a FragmentInstance with only text children. Observers do not work on text nodes."
         );
         null === this._observers && (this._observers = /* @__PURE__ */ new Set());
-        this._observers.add(observer);
+        this._observers.add(observer2);
         traverseFragmentInstancesAndTextInstances(
           this._fragmentFiber,
           observeChild,
-          observer
+          observer2
         );
       };
-      FragmentInstance.prototype.unobserveUsing = function(observer) {
+      FragmentInstance.prototype.unobserveUsing = function(observer2) {
         var observers = this._observers;
-        if (null !== observers && observers.has(observer)) {
-          observers.delete(observer);
+        if (null !== observers && observers.has(observer2)) {
+          observers.delete(observer2);
           traverseFragmentInstancesAndTextInstances(
             this._fragmentFiber,
             unobserveChild,
-            observer
+            observer2
           );
           for (var i = observers = 0; i < pendingIntersectionUnobserves.length; i++) {
             var pending = pendingIntersectionUnobserves[i];
-            pending.fragmentInstance === this && pending.observer === observer ? observer.unobserve(pending.instance) : pendingIntersectionUnobserves[observers++] = pending;
+            pending.fragmentInstance === this && pending.observer === observer2 ? observer2.unobserve(pending.instance) : pendingIntersectionUnobserves[observers++] = pending;
           }
           pendingIntersectionUnobserves.length = observers;
         } else
@@ -23533,9 +23558,9 @@ var require_react_dom_client_development = __commonJS({
   }
 });
 
-// node_modules/react-dom/client.js
+// src/node_modules/react-dom/client.js
 var require_client = __commonJS({
-  "node_modules/react-dom/client.js"(exports, module) {
+  "src/node_modules/react-dom/client.js"(exports, module) {
     "use strict";
     if (false) {
       checkDCE();
@@ -23546,9 +23571,9 @@ var require_client = __commonJS({
   }
 });
 
-// node_modules/pulltorefreshjs/dist/index.umd.js
+// src/node_modules/pulltorefreshjs/dist/index.umd.js
 var require_index_umd = __commonJS({
-  "node_modules/pulltorefreshjs/dist/index.umd.js"(exports, module) {
+  "src/node_modules/pulltorefreshjs/dist/index.umd.js"(exports, module) {
     "use strict";
     (function(global, factory) {
       typeof exports === "object" && typeof module !== "undefined" ? module.exports = factory() : typeof define === "function" && define.amd ? define(factory) : (global = global || self, global.PullToRefresh = factory());
@@ -23880,9 +23905,9 @@ var require_index_umd = __commonJS({
   }
 });
 
-// node_modules/react/cjs/react-jsx-runtime.development.js
+// src/node_modules/react/cjs/react-jsx-runtime.development.js
 var require_react_jsx_runtime_development = __commonJS({
-  "node_modules/react/cjs/react-jsx-runtime.development.js"(exports) {
+  "src/node_modules/react/cjs/react-jsx-runtime.development.js"(exports) {
     "use strict";
     (function() {
       function getComponentNameFromType(type) {
@@ -23921,7 +23946,7 @@ var require_react_jsx_runtime_development = __commonJS({
               type = type.displayName;
               type || (type = innerType.displayName || innerType.name || "", type = "" !== type ? "ForwardRef(" + type + ")" : "ForwardRef");
               return type;
-            case REACT_MEMO_TYPE:
+            case REACT_MEMO_TYPE2:
               return innerType = type.displayName || null, null !== innerType ? innerType : getComponentNameFromType(type.type) || "Memo";
             case REACT_LAZY_TYPE:
               innerType = type._payload;
@@ -24091,12 +24116,12 @@ var require_react_jsx_runtime_development = __commonJS({
         );
       }
       function validateChildKeys(node) {
-        isValidElement(node) ? node._store && (node._store.validated = 1) : "object" === typeof node && null !== node && node.$$typeof === REACT_LAZY_TYPE && ("fulfilled" === node._payload.status ? isValidElement(node._payload.value) && node._payload.value._store && (node._payload.value._store.validated = 1) : node._store && (node._store.validated = 1));
+        isValidElement2(node) ? node._store && (node._store.validated = 1) : "object" === typeof node && null !== node && node.$$typeof === REACT_LAZY_TYPE && ("fulfilled" === node._payload.status ? isValidElement2(node._payload.value) && node._payload.value._store && (node._payload.value._store.validated = 1) : node._store && (node._store.validated = 1));
       }
-      function isValidElement(object) {
+      function isValidElement2(object) {
         return "object" === typeof object && null !== object && object.$$typeof === REACT_ELEMENT_TYPE;
       }
-      var React = require_react(), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE = Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = Symbol.for("react.activity"), REACT_VIEW_TRANSITION_TYPE = Symbol.for("react.view_transition"), REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), ReactSharedInternals = React.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, hasOwnProperty = Object.prototype.hasOwnProperty, isArrayImpl = Array.isArray, createTask = console.createTask ? console.createTask : function() {
+      var React = require_react(), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE2 = Symbol.for("react.memo"), REACT_LAZY_TYPE = Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = Symbol.for("react.activity"), REACT_VIEW_TRANSITION_TYPE = Symbol.for("react.view_transition"), REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), ReactSharedInternals = React.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, hasOwnProperty = Object.prototype.hasOwnProperty, isArrayImpl = Array.isArray, createTask = console.createTask ? console.createTask : function() {
         return null;
       };
       React = {
@@ -24151,9 +24176,9 @@ var require_react_jsx_runtime_development = __commonJS({
   }
 });
 
-// node_modules/react/jsx-runtime.js
+// src/node_modules/react/jsx-runtime.js
 var require_jsx_runtime = __commonJS({
-  "node_modules/react/jsx-runtime.js"(exports, module) {
+  "src/node_modules/react/jsx-runtime.js"(exports, module) {
     "use strict";
     if (false) {
       module.exports = null;
@@ -24163,7 +24188,6209 @@ var require_jsx_runtime = __commonJS({
   }
 });
 
-// src/sandbox/photoframe/config/frame-config.ts
+// src/node_modules/react-compiler-runtime/dist/index.js
+var require_dist = __commonJS({
+  "src/node_modules/react-compiler-runtime/dist/index.js"(exports, module) {
+    "use strict";
+    "use no memo";
+    var __create2 = Object.create;
+    var __defProp3 = Object.defineProperty;
+    var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
+    var __getOwnPropNames2 = Object.getOwnPropertyNames;
+    var __getProtoOf2 = Object.getPrototypeOf;
+    var __hasOwnProp2 = Object.prototype.hasOwnProperty;
+    var __export2 = (target, all) => {
+      for (var name in all)
+        __defProp3(target, name, { get: all[name], enumerable: true });
+    };
+    var __copyProps2 = (to, from, except, desc) => {
+      if (from && typeof from === "object" || typeof from === "function") {
+        for (let key of __getOwnPropNames2(from))
+          if (!__hasOwnProp2.call(to, key) && key !== except)
+            __defProp3(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc2(from, key)) || desc.enumerable });
+      }
+      return to;
+    };
+    var __toESM2 = (mod, isNodeMode, target) => (target = mod != null ? __create2(__getProtoOf2(mod)) : {}, __copyProps2(
+      // If the importer is in node compatibility mode or this is not an ESM
+      // file that has been converted to a CommonJS file using a Babel-
+      // compatible transform (i.e. "__esModule" has not been set), then set
+      // "default" to the CommonJS "module.exports" for node compatibility.
+      isNodeMode || !mod || !mod.__esModule ? __defProp3(target, "default", { value: mod, enumerable: true }) : target,
+      mod
+    ));
+    var __toCommonJS = (mod) => __copyProps2(__defProp3({}, "__esModule", { value: true }), mod);
+    var index_exports = {};
+    __export2(index_exports, {
+      $dispatcherGuard: () => $dispatcherGuard,
+      $makeReadOnly: () => $makeReadOnly,
+      $reset: () => $reset,
+      $structuralCheck: () => $structuralCheck,
+      c: () => c24,
+      clearRenderCounterRegistry: () => clearRenderCounterRegistry,
+      renderCounterRegistry: () => renderCounterRegistry,
+      useRenderCounter: () => useRenderCounter
+    });
+    module.exports = __toCommonJS(index_exports);
+    var React = __toESM2(require_react());
+    var { useRef: useRef20, useEffect: useEffect24, isValidElement: isValidElement2 } = React;
+    var _a22;
+    var ReactSecretInternals = (
+      //@ts-ignore
+      (_a22 = React.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE) != null ? _a22 : React.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED
+    );
+    var $empty = Symbol.for("react.memo_cache_sentinel");
+    var _a23;
+    var c24 = (
+      // @ts-expect-error
+      typeof ((_a23 = React.__COMPILER_RUNTIME) == null ? void 0 : _a23.c) === "function" ? (
+        // @ts-expect-error
+        React.__COMPILER_RUNTIME.c
+      ) : function c25(size) {
+        return React.useMemo(() => {
+          const $ = new Array(size);
+          for (let ii = 0; ii < size; ii++) {
+            $[ii] = $empty;
+          }
+          $[$empty] = true;
+          return $;
+        }, []);
+      }
+    );
+    var LazyGuardDispatcher = {};
+    [
+      "readContext",
+      "useCallback",
+      "useContext",
+      "useEffect",
+      "useImperativeHandle",
+      "useInsertionEffect",
+      "useLayoutEffect",
+      "useMemo",
+      "useReducer",
+      "useRef",
+      "useState",
+      "useDebugValue",
+      "useDeferredValue",
+      "useTransition",
+      "useMutableSource",
+      "useSyncExternalStore",
+      "useId",
+      "unstable_isNewReconciler",
+      "getCacheSignal",
+      "getCacheForType",
+      "useCacheRefresh"
+    ].forEach((name) => {
+      LazyGuardDispatcher[name] = () => {
+        throw new Error(
+          `[React] Unexpected React hook call (${name}) from a React compiled function. Check that all hooks are called directly and named according to convention ('use[A-Z]') `
+        );
+      };
+    });
+    var originalDispatcher = null;
+    LazyGuardDispatcher["useMemoCache"] = (count) => {
+      if (originalDispatcher == null) {
+        throw new Error(
+          "React Compiler internal invariant violation: unexpected null dispatcher"
+        );
+      } else {
+        return originalDispatcher.useMemoCache(count);
+      }
+    };
+    function setCurrent(newDispatcher) {
+      ReactSecretInternals.ReactCurrentDispatcher.current = newDispatcher;
+      return ReactSecretInternals.ReactCurrentDispatcher.current;
+    }
+    var guardFrames = [];
+    function $dispatcherGuard(kind) {
+      const curr = ReactSecretInternals.ReactCurrentDispatcher.current;
+      if (kind === 0) {
+        guardFrames.push(curr);
+        if (guardFrames.length === 1) {
+          originalDispatcher = curr;
+        }
+        if (curr === LazyGuardDispatcher) {
+          throw new Error(
+            `[React] Unexpected call to custom hook or component from a React compiled function. Check that (1) all hooks are called directly and named according to convention ('use[A-Z]') and (2) components are returned as JSX instead of being directly invoked.`
+          );
+        }
+        setCurrent(LazyGuardDispatcher);
+      } else if (kind === 1) {
+        const lastFrame = guardFrames.pop();
+        if (lastFrame == null) {
+          throw new Error(
+            "React Compiler internal error: unexpected null in guard stack"
+          );
+        }
+        if (guardFrames.length === 0) {
+          originalDispatcher = null;
+        }
+        setCurrent(lastFrame);
+      } else if (kind === 2) {
+        guardFrames.push(curr);
+        setCurrent(originalDispatcher);
+      } else if (kind === 3) {
+        const lastFrame = guardFrames.pop();
+        if (lastFrame == null) {
+          throw new Error(
+            "React Compiler internal error: unexpected null in guard stack"
+          );
+        }
+        setCurrent(lastFrame);
+      } else {
+        throw new Error("React Compiler internal error: unreachable block" + kind);
+      }
+    }
+    function $reset($) {
+      for (let ii = 0; ii < $.length; ii++) {
+        $[ii] = $empty;
+      }
+    }
+    function $makeReadOnly() {
+      throw new Error("TODO: implement $makeReadOnly in react-compiler-runtime");
+    }
+    var renderCounterRegistry = /* @__PURE__ */ new Map();
+    function clearRenderCounterRegistry() {
+      for (const counters of renderCounterRegistry.values()) {
+        counters.forEach((counter) => {
+          counter.count = 0;
+        });
+      }
+    }
+    function registerRenderCounter(name, val) {
+      let counters = renderCounterRegistry.get(name);
+      if (counters == null) {
+        counters = /* @__PURE__ */ new Set();
+        renderCounterRegistry.set(name, counters);
+      }
+      counters.add(val);
+    }
+    function removeRenderCounter(name, val) {
+      const counters = renderCounterRegistry.get(name);
+      if (counters == null) {
+        return;
+      }
+      counters.delete(val);
+    }
+    function useRenderCounter(name) {
+      const val = useRef20(null);
+      if (val.current != null) {
+        val.current.count += 1;
+      }
+      useEffect24(() => {
+        if (val.current == null) {
+          const counter = { count: 0 };
+          registerRenderCounter(name, counter);
+          val.current = counter;
+        }
+        return () => {
+          if (val.current !== null) {
+            removeRenderCounter(name, val.current);
+          }
+        };
+      });
+    }
+    var seenErrors = /* @__PURE__ */ new Set();
+    function $structuralCheck(oldValue, newValue, variableName, fnName, kind, loc) {
+      function error(l, r, path, depth) {
+        const str2 = `${fnName}:${loc} [${kind}] ${variableName}${path} changed from ${l} to ${r} at depth ${depth}`;
+        if (seenErrors.has(str2)) {
+          return;
+        }
+        seenErrors.add(str2);
+        console.error(str2);
+      }
+      const depthLimit = 2;
+      function recur(oldValue2, newValue2, path, depth) {
+        if (depth > depthLimit) {
+          return;
+        } else if (oldValue2 === newValue2) {
+          return;
+        } else if (typeof oldValue2 !== typeof newValue2) {
+          error(`type ${typeof oldValue2}`, `type ${typeof newValue2}`, path, depth);
+        } else if (typeof oldValue2 === "object") {
+          const oldArray = Array.isArray(oldValue2);
+          const newArray = Array.isArray(newValue2);
+          if (oldValue2 === null && newValue2 !== null) {
+            error("null", `type ${typeof newValue2}`, path, depth);
+          } else if (newValue2 === null) {
+            error(`type ${typeof oldValue2}`, "null", path, depth);
+          } else if (oldValue2 instanceof Map) {
+            if (!(newValue2 instanceof Map)) {
+              error(`Map instance`, `other value`, path, depth);
+            } else if (oldValue2.size !== newValue2.size) {
+              error(
+                `Map instance with size ${oldValue2.size}`,
+                `Map instance with size ${newValue2.size}`,
+                path,
+                depth
+              );
+            } else {
+              for (const [k, v] of oldValue2) {
+                if (!newValue2.has(k)) {
+                  error(
+                    `Map instance with key ${k}`,
+                    `Map instance without key ${k}`,
+                    path,
+                    depth
+                  );
+                } else {
+                  recur(v, newValue2.get(k), `${path}.get(${k})`, depth + 1);
+                }
+              }
+            }
+          } else if (newValue2 instanceof Map) {
+            error("other value", `Map instance`, path, depth);
+          } else if (oldValue2 instanceof Set) {
+            if (!(newValue2 instanceof Set)) {
+              error(`Set instance`, `other value`, path, depth);
+            } else if (oldValue2.size !== newValue2.size) {
+              error(
+                `Set instance with size ${oldValue2.size}`,
+                `Set instance with size ${newValue2.size}`,
+                path,
+                depth
+              );
+            } else {
+              for (const v of newValue2) {
+                if (!oldValue2.has(v)) {
+                  error(
+                    `Set instance without element ${v}`,
+                    `Set instance with element ${v}`,
+                    path,
+                    depth
+                  );
+                }
+              }
+            }
+          } else if (newValue2 instanceof Set) {
+            error("other value", `Set instance`, path, depth);
+          } else if (oldArray || newArray) {
+            if (oldArray !== newArray) {
+              error(
+                `type ${oldArray ? "array" : "object"}`,
+                `type ${newArray ? "array" : "object"}`,
+                path,
+                depth
+              );
+            } else if (oldValue2.length !== newValue2.length) {
+              error(
+                `array with length ${oldValue2.length}`,
+                `array with length ${newValue2.length}`,
+                path,
+                depth
+              );
+            } else {
+              for (let ii = 0; ii < oldValue2.length; ii++) {
+                recur(oldValue2[ii], newValue2[ii], `${path}[${ii}]`, depth + 1);
+              }
+            }
+          } else if (isValidElement2(oldValue2) || isValidElement2(newValue2)) {
+            if (isValidElement2(oldValue2) !== isValidElement2(newValue2)) {
+              error(
+                `type ${isValidElement2(oldValue2) ? "React element" : "object"}`,
+                `type ${isValidElement2(newValue2) ? "React element" : "object"}`,
+                path,
+                depth
+              );
+            } else if (oldValue2.type !== newValue2.type) {
+              error(
+                `React element of type ${oldValue2.type}`,
+                `React element of type ${newValue2.type}`,
+                path,
+                depth
+              );
+            } else {
+              recur(
+                oldValue2.props,
+                newValue2.props,
+                `[props of ${path}]`,
+                depth + 1
+              );
+            }
+          } else {
+            for (const key in newValue2) {
+              if (!(key in oldValue2)) {
+                error(
+                  `object without key ${key}`,
+                  `object with key ${key}`,
+                  path,
+                  depth
+                );
+              }
+            }
+            for (const key in oldValue2) {
+              if (!(key in newValue2)) {
+                error(
+                  `object with key ${key}`,
+                  `object without key ${key}`,
+                  path,
+                  depth
+                );
+              } else {
+                recur(oldValue2[key], newValue2[key], `${path}.${key}`, depth + 1);
+              }
+            }
+          }
+        } else if (typeof oldValue2 === "function") {
+          return;
+        } else if (isNaN(oldValue2) || isNaN(newValue2)) {
+          if (isNaN(oldValue2) !== isNaN(newValue2)) {
+            error(
+              `${isNaN(oldValue2) ? "NaN" : "non-NaN value"}`,
+              `${isNaN(newValue2) ? "NaN" : "non-NaN value"}`,
+              path,
+              depth
+            );
+          }
+        } else if (oldValue2 !== newValue2) {
+          error(oldValue2, newValue2, path, depth);
+        }
+      }
+      recur(oldValue, newValue, "", 0);
+    }
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/ar.js
+var ar_exports = {};
+__export(ar_exports, {
+  default: () => ar_default
+});
+var ar_default;
+var init_ar = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/ar.js"() {
+    "use strict";
+    ar_default = {
+      buttons: {
+        play: "\u062A\u0634\u063A\u064A\u0644",
+        pause: "\u0625\u064A\u0642\u0627\u0641 \u0645\u0624\u0642\u062A",
+        replay: "\u0625\u0639\u0627\u062F\u0629 \u0627\u0644\u062A\u0634\u063A\u064A\u0644",
+        mute: "\u0643\u062A\u0645 \u0627\u0644\u0635\u0648\u062A",
+        unmute: "\u0625\u0644\u063A\u0627\u0621 \u0643\u062A\u0645 \u0627\u0644\u0635\u0648\u062A"
+      },
+      seek: {
+        forward: "\u0627\u0644\u062A\u0642\u062F\u064A\u0645 \u0628\u0645\u0642\u062F\u0627\u0631 {seconds} \u062B\u0627\u0646\u064A\u0629",
+        backward: "\u0627\u0644\u062A\u0631\u062C\u064A\u0639 \u0628\u0645\u0642\u062F\u0627\u0631 {seconds} \u062B\u0627\u0646\u064A\u0629"
+      },
+      fullscreen: {
+        enter: "\u0645\u0644\u0621 \u0627\u0644\u0634\u0627\u0634\u0629",
+        exit: "\u0627\u0644\u062E\u0631\u0648\u062C \u0645\u0646 \u0645\u0644\u0621 \u0627\u0644\u0634\u0627\u0634\u0629"
+      },
+      captions: {
+        enable: "\u062A\u0641\u0639\u064A\u0644 \u0627\u0644\u062A\u0631\u062C\u0645\u0629 \u0648\u0627\u0644\u0634\u0631\u062D",
+        disable: "\u0625\u064A\u0642\u0627\u0641 \u0627\u0644\u062A\u0631\u062C\u0645\u0629 \u0648\u0627\u0644\u0634\u0631\u062D"
+      },
+      pip: {
+        enter: "\u0635\u0648\u0631\u0629 \u062F\u0627\u062E\u0644 \u0635\u0648\u0631\u0629",
+        exit: "\u0627\u0644\u062E\u0631\u0648\u062C \u0645\u0646 \u0648\u0636\u0639 \u0635\u0648\u0631\u0629 \u062F\u0627\u062E\u0644 \u0635\u0648\u0631\u0629"
+      },
+      live: {
+        playing: "\u0628\u062B \u0645\u0628\u0627\u0634\u0631",
+        seekToEdge: "\u0627\u0644\u0627\u0646\u062A\u0642\u0627\u0644 \u0625\u0644\u0649 \u0627\u0644\u0628\u062B \u0627\u0644\u0645\u0628\u0627\u0634\u0631",
+        badge: "\u0645\u0628\u0627\u0634\u0631"
+      },
+      cast: {
+        start: "\u0628\u062F\u0621 \u0627\u0644\u0625\u0631\u0633\u0627\u0644",
+        stop: "\u0625\u064A\u0642\u0627\u0641 \u0627\u0644\u0625\u0631\u0633\u0627\u0644",
+        connecting: "\u062C\u0627\u0631\u064D \u0627\u0644\u0627\u062A\u0635\u0627\u0644"
+      },
+      airplay: {
+        start: "\u0628\u062F\u0621 AirPlay",
+        stop: "\u0625\u064A\u0642\u0627\u0641 AirPlay"
+      },
+      slider: { seek: "\u0627\u0644\u062A\u0642\u062F\u064A\u0645 \u0648\u0627\u0644\u062A\u0631\u062C\u064A\u0639" },
+      time: {
+        current: "\u0627\u0644\u0648\u0642\u062A \u0627\u0644\u062D\u0627\u0644\u064A",
+        duration: "\u0627\u0644\u0645\u062F\u0629",
+        remaining: "\u0627\u0644\u0648\u0642\u062A \u0627\u0644\u0645\u062A\u0628\u0642\u064A",
+        elapsedSuffix: "{duration} \u0645\u0646 \u0627\u0644\u0648\u0642\u062A \u0627\u0644\u0645\u0646\u0642\u0636\u064A",
+        durationSuffix: "\u0627\u0644\u0645\u062F\u0629 {duration}",
+        remainingSuffix: "\u0645\u062A\u0628\u0642\u064D {duration}",
+        showElapsed: "\u0639\u0631\u0636 \u0627\u0644\u0648\u0642\u062A \u0627\u0644\u0645\u0646\u0642\u0636\u064A\u060C {duration}.",
+        showDuration: "\u0639\u0631\u0636 \u0627\u0644\u0645\u062F\u0629\u060C {duration}.",
+        showRemaining: "\u0639\u0631\u0636 \u0627\u0644\u0648\u0642\u062A \u0627\u0644\u0645\u062A\u0628\u0642\u064A\u060C {duration}.",
+        toggleElapsed: "\u0627\u0644\u062A\u0628\u062F\u064A\u0644 \u0628\u064A\u0646 \u0627\u0644\u0648\u0642\u062A \u0627\u0644\u0645\u0646\u0642\u0636\u064A \u0648\u0627\u0644\u0648\u0642\u062A \u0627\u0644\u0645\u062A\u0628\u0642\u064A.",
+        toggleDuration: "\u0627\u0644\u062A\u0628\u062F\u064A\u0644 \u0628\u064A\u0646 \u0627\u0644\u0645\u062F\u0629 \u0648\u0627\u0644\u0648\u0642\u062A \u0627\u0644\u0645\u062A\u0628\u0642\u064A.",
+        position: "{current} \u0645\u0646 {duration}",
+        unknown: "\u0627\u0644\u0648\u0633\u0627\u0626\u0637 \u063A\u064A\u0631 \u0645\u062D\u0645\u0644\u0629\u060C \u0627\u0644\u0648\u0642\u062A \u063A\u064A\u0631 \u0645\u0639\u0644\u0648\u0645."
+      },
+      playback: { rate: "\u0633\u0631\u0639\u0629 \u0627\u0644\u062A\u0634\u063A\u064A\u0644\u060C {rate}" },
+      volume: {
+        mutedValue: "{percent}\u060C \u0645\u0643\u062A\u0648\u0645",
+        muted: "\u0645\u0643\u062A\u0648\u0645",
+        label: "\u0645\u0633\u062A\u0648\u0649 \u0627\u0644\u0635\u0648\u062A",
+        value: "\u0645\u0633\u062A\u0648\u0649 \u0627\u0644\u0635\u0648\u062A {value}"
+      },
+      status: {
+        captionsOn: "\u062A\u0645 \u062A\u0641\u0639\u064A\u0644 \u0627\u0644\u062A\u0631\u062C\u0645\u0629 \u0648\u0627\u0644\u0634\u0631\u062D",
+        captionsOff: "\u062A\u0645 \u0625\u064A\u0642\u0627\u0641 \u0627\u0644\u062A\u0631\u062C\u0645\u0629 \u0648\u0627\u0644\u0634\u0631\u062D",
+        paused: "\u0645\u062A\u0648\u0642\u0641 \u0645\u0624\u0642\u062A\u0627\u064B",
+        playing: "\u0642\u064A\u062F \u0627\u0644\u062A\u0634\u063A\u064A\u0644",
+        fullscreen: "\u0645\u0644\u0621 \u0627\u0644\u0634\u0627\u0634\u0629",
+        pip: "\u0635\u0648\u0631\u0629 \u062F\u0627\u062E\u0644 \u0635\u0648\u0631\u0629",
+        exitPip: "\u0627\u0644\u062E\u0631\u0648\u062C \u0645\u0646 \u0635\u0648\u0631\u0629 \u062F\u0627\u062E\u0644 \u0635\u0648\u0631\u0629",
+        seekedTo: "\u062A\u0645 \u0627\u0644\u0627\u0646\u062A\u0642\u0627\u0644 \u0625\u0644\u0649 {time}"
+      },
+      container: { label: "\u0645\u0634\u063A\u0644 \u0627\u0644\u0648\u0633\u0627\u0626\u0637" },
+      errors: {
+        aborted: "\u0644\u0642\u062F \u0623\u0648\u0642\u0641\u062A \u062A\u0634\u063A\u064A\u0644 \u0627\u0644\u0648\u0633\u0627\u0626\u0637 \u0642\u0628\u0644 \u0627\u0646\u062A\u0647\u0627\u0626\u0647\u0627.",
+        network: "\u062A\u0639\u0630\u0651\u0631 \u062A\u062D\u0645\u064A\u0644 \u0647\u0630\u0647 \u0627\u0644\u0648\u0633\u0627\u0626\u0637 \u0628\u0633\u0628\u0628 \u0645\u0634\u0643\u0644\u0629 \u0641\u064A \u0627\u0644\u0634\u0628\u0643\u0629 \u0623\u0648 \u0627\u0644\u062E\u0627\u062F\u0645.",
+        decode: "\u062A\u0639\u0630\u0651\u0631 \u062A\u0634\u063A\u064A\u0644 \u0647\u0630\u0647 \u0627\u0644\u0648\u0633\u0627\u0626\u0637. \u0642\u062F \u062A\u0643\u0648\u0646 \u062A\u0627\u0644\u0641\u0629 \u0623\u0648 \u0642\u062F \u0644\u0627 \u064A\u062F\u0639\u0645 \u0645\u062A\u0635\u0641\u062D\u0643 \u062A\u0646\u0633\u064A\u0642\u0647\u0627.",
+        source: "\u062A\u0639\u0630\u0651\u0631 \u062A\u062D\u0645\u064A\u0644 \u0647\u0630\u0647 \u0627\u0644\u0648\u0633\u0627\u0626\u0637. \u0642\u062F \u062A\u0643\u0648\u0646 \u063A\u064A\u0631 \u0645\u062A\u0627\u062D\u0629 \u0623\u0648 \u0642\u062F \u0644\u0627 \u064A\u062F\u0639\u0645 \u0645\u062A\u0635\u0641\u062D\u0643 \u062A\u0646\u0633\u064A\u0642\u0647\u0627.",
+        encrypted: "\u062A\u0639\u0630\u0651\u0631 \u062A\u0634\u063A\u064A\u0644 \u0647\u0630\u0647 \u0627\u0644\u0648\u0633\u0627\u0626\u0637 \u0644\u0623\u0646\u0651\u0647 \u062A\u0639\u0630\u0651\u0631 \u0641\u0643 \u062A\u0634\u0641\u064A\u0631\u0647\u0627.",
+        unplayable: "\u0647\u0630\u0647 \u0627\u0644\u0648\u0633\u0627\u0626\u0637 \u063A\u064A\u0631 \u0645\u062F\u0639\u0648\u0645\u0629 \u0645\u0646 \u0642\u0650\u0628\u0644 \u0627\u0644\u0645\u0634\u063A\u0651\u0644.",
+        title: "\u062D\u062F\u062B \u062E\u0637\u0623 \u0645\u0627.",
+        unexpected: "\u062D\u062F\u062B \u062E\u0637\u0623 \u063A\u064A\u0631 \u0645\u062A\u0648\u0642\u0651\u0639."
+      },
+      common: {
+        empty: "",
+        ok: "\u0623\u063A\u0644\u0642"
+      },
+      menu: {
+        settings: "\u0627\u0644\u0625\u0639\u062F\u0627\u062F\u0627\u062A",
+        quality: "\u0627\u0644\u062C\u0648\u062F\u0629",
+        audio: "\u0627\u0644\u0635\u0648\u062A",
+        default: "\u0627\u0641\u062A\u0631\u0627\u0636\u064A",
+        speed: "\u0627\u0644\u0633\u0631\u0639\u0629",
+        captions: "\u0627\u0644\u062A\u0631\u062C\u0645\u0629 \u0648\u0627\u0644\u0634\u0631\u062D",
+        playbackRate: "\u0633\u0631\u0639\u0629 \u0627\u0644\u062A\u0634\u063A\u064A\u0644",
+        customRate: "\u0645\u062E\u0635\u0651\u0635\u0629\u060C {rate}",
+        back: "\u0631\u062C\u0648\u0639",
+        off: "\u0625\u064A\u0642\u0627\u0641",
+        auto: "\u062A\u0644\u0642\u0627\u0626\u064A",
+        autoWithLabel: "\u062A\u0644\u0642\u0627\u0626\u064A ({label})",
+        subtitles: "\u0627\u0644\u062A\u0631\u062C\u0645\u0629"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/az.js
+var az_exports = {};
+__export(az_exports, {
+  default: () => az_default
+});
+var az_default;
+var init_az = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/az.js"() {
+    "use strict";
+    az_default = {
+      buttons: {
+        play: "Oynat",
+        pause: "Fasil\u0259",
+        replay: "Yenid\u0259n oynat",
+        mute: "S\u0259ssiz et",
+        unmute: "S\u0259si a\xE7"
+      },
+      seek: {
+        forward: "{seconds} saniy\u0259 ir\u0259liy\u0259",
+        backward: "{seconds} saniy\u0259 geriy\u0259"
+      },
+      fullscreen: {
+        enter: "Tam ekran",
+        exit: "Tam ekrandan \xE7\u0131x"
+      },
+      captions: {
+        enable: "Altyaz\u0131lar\u0131 aktiv et",
+        disable: "Altyaz\u0131lar\u0131 deaktiv et"
+      },
+      pip: {
+        enter: "\u015E\u0259kild\u0259 \u015F\u0259kil rejimi",
+        exit: "\u015E\u0259kild\u0259 \u015F\u0259kil rejimind\u0259n \xE7\u0131x"
+      },
+      live: {
+        playing: "Canl\u0131 yay\u0131mda",
+        seekToEdge: "Canl\u0131 yay\u0131ma ke\xE7",
+        badge: "Canl\u0131"
+      },
+      cast: {
+        start: "Yay\u0131m\u0131 ba\u015Flat",
+        stop: "Yay\u0131m\u0131 durdur",
+        connecting: "Qo\u015Fulur"
+      },
+      airplay: {
+        start: "AirPlay-i ba\u015Flat",
+        stop: "AirPlay-i dayand\u0131r"
+      },
+      slider: { seek: "S\xFCr\xFC\u015Fd\xFCr" },
+      time: {
+        current: "Cari vaxt",
+        duration: "M\xFCdd\u0259t",
+        remaining: "Qalan vaxt",
+        elapsedSuffix: "{duration} ke\xE7\u0259n vaxt",
+        durationSuffix: "{duration} m\xFCdd\u0259t",
+        remainingSuffix: "Qalan {duration}",
+        showElapsed: "Ke\xE7\u0259n vaxt\u0131 g\xF6st\u0259r, {duration}.",
+        showDuration: "M\xFCdd\u0259ti g\xF6st\u0259r, {duration}.",
+        showRemaining: "Qalan vaxt\u0131 g\xF6st\u0259r, {duration}.",
+        toggleElapsed: "Ke\xE7\u0259n vaxt v\u0259 qalan vaxt aras\u0131nda ke\xE7id edin.",
+        toggleDuration: "M\xFCdd\u0259t v\u0259 qalan vaxt aras\u0131nda ke\xE7id edin.",
+        position: "{current} / {duration}",
+        unknown: "Media y\xFCkl\u0259nm\u0259yib, vaxt m\u0259lum deyil."
+      },
+      playback: { rate: "Oynatma s\xFCr\u0259ti, {rate}" },
+      volume: {
+        mutedValue: "{percent}, s\u0259ssiz",
+        muted: "S\u0259ssiz",
+        label: "S\u0259s",
+        value: "S\u0259s {value}"
+      },
+      status: {
+        captionsOn: "Altyaz\u0131lar aktivdir",
+        captionsOff: "Altyaz\u0131lar deaktivdir",
+        paused: "Dayand\u0131r\u0131l\u0131b",
+        playing: "Oynad\u0131l\u0131r",
+        fullscreen: "Tam ekran",
+        pip: "\u015E\u0259kild\u0259 \u015F\u0259kil",
+        exitPip: "\u015E\u0259kild\u0259 \u015F\u0259kil rejimind\u0259n \xE7\u0131x",
+        seekedTo: "{time} vaxt\u0131na ke\xE7ildi"
+      },
+      container: { label: "Media pleyeri" },
+      errors: {
+        aborted: "Siz median\u0131n oxudulmas\u0131n\u0131 ba\u015Fa \xE7atmam\u0131\u015F dayand\u0131rd\u0131n\u0131z.",
+        network: "\u015E\u0259b\u0259k\u0259 v\u0259 ya server problemi s\u0259b\u0259bind\u0259n bu media y\xFCkl\u0259n\u0259 bilm\u0259di.",
+        decode: "Bu media oxudula bilm\u0259di. Media korlanm\u0131\u015F ola bil\u0259r v\u0259 ya brauzeriniz onun format\u0131n\u0131 d\u0259st\u0259kl\u0259m\u0259y\u0259 bil\u0259r.",
+        source: "Bu media y\xFCkl\u0259n\u0259 bilm\u0259di. O, \u0259l\xE7atan olmaya bil\u0259r v\u0259 ya brauzeriniz onun format\u0131n\u0131 d\u0259st\u0259kl\u0259m\u0259y\u0259 bil\u0259r.",
+        encrypted: "\u015Eifr\u0259si a\xE7\u0131la bilm\u0259diyi \xFC\xE7\xFCn bu media oxudula bilm\u0259di.",
+        unplayable: "Bu media pleyer t\u0259r\u0259find\u0259n d\u0259st\u0259kl\u0259nmir.",
+        title: "X\u0259ta oldu.",
+        unexpected: "G\xF6zl\u0259nilm\u0259z x\u0259ta ba\u015F verdi."
+      },
+      common: {
+        empty: "",
+        ok: "Ba\u011Fla"
+      },
+      menu: {
+        settings: "Parametrl\u0259r",
+        quality: "Keyfiyy\u0259t",
+        audio: "S\u0259s",
+        default: "Defolt",
+        speed: "S\xFCr\u0259t",
+        captions: "Qapal\u0131 altyaz\u0131lar",
+        playbackRate: "Oynatma s\xFCr\u0259ti",
+        customRate: "F\u0259rdi, {rate}",
+        back: "Geri",
+        off: "S\xF6nd\xFCr\xFClm\xFC\u015F",
+        auto: "Avtomatik",
+        autoWithLabel: "Avtomatik ({label})",
+        subtitles: "Altyaz\u0131lar"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/bs.js
+var bs_exports = {};
+__export(bs_exports, {
+  default: () => bs_default
+});
+var bs_default;
+var init_bs = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/bs.js"() {
+    "use strict";
+    bs_default = {
+      buttons: {
+        play: "Pusti",
+        pause: "Pauziraj",
+        replay: "Ponovi",
+        mute: "Isklju\u010Di zvuk",
+        unmute: "Uklju\u010Di zvuk"
+      },
+      seek: {
+        forward: "Premotaj naprijed {seconds} sek.",
+        backward: "Premotaj nazad {seconds} sek."
+      },
+      fullscreen: {
+        enter: "Puni ekran",
+        exit: "Izlaz iz punog ekrana"
+      },
+      captions: {
+        enable: "Uklju\u010Di titlove",
+        disable: "Isklju\u010Di titlove"
+      },
+      pip: {
+        enter: "Slika u slici",
+        exit: "Izlaz iz slike u slici"
+      },
+      live: {
+        playing: "Reprodukcija u\u017Eivo",
+        seekToEdge: "Idi na prijenos u\u017Eivo",
+        badge: "U\u017Eivo"
+      },
+      cast: {
+        start: "Pokreni emitovanje",
+        stop: "Zaustavi emitovanje",
+        connecting: "Povezivanje"
+      },
+      airplay: {
+        start: "Pokreni AirPlay",
+        stop: "Zaustavi AirPlay"
+      },
+      slider: { seek: "Premotavanje" },
+      time: {
+        current: "Trenutno vrijeme",
+        duration: "Vrijeme trajanja",
+        remaining: "Preostalo vrijeme",
+        elapsedSuffix: "{duration} proteklog vremena",
+        durationSuffix: "{duration} trajanja",
+        remainingSuffix: "Preostalo {duration}",
+        showElapsed: "Prika\u017Ei proteklo vrijeme, {duration}.",
+        showDuration: "Prika\u017Ei trajanje, {duration}.",
+        showRemaining: "Prika\u017Ei preostalo vrijeme, {duration}.",
+        toggleElapsed: "Prebacivanje izme\u0111u proteklog i preostalog vremena.",
+        toggleDuration: "Prebacivanje izme\u0111u trajanja i preostalog vremena.",
+        position: "{current} / {duration}",
+        unknown: "Medij nije u\u010Ditan, vrijeme nije poznato."
+      },
+      playback: { rate: "Brzina reprodukcije, {rate}" },
+      volume: {
+        mutedValue: "{percent}, isklju\u010Den zvuk",
+        muted: "Isklju\u010Den zvuk",
+        label: "Glasno\u0107a",
+        value: "Glasno\u0107a {value}"
+      },
+      status: {
+        captionsOn: "Titlovi uklju\u010Deni",
+        captionsOff: "Titlovi isklju\u010Deni",
+        paused: "Pauzirano",
+        playing: "Reprodukcija",
+        fullscreen: "Puni ekran",
+        pip: "Slika u slici",
+        exitPip: "Izlaz iz slike u slici",
+        seekedTo: "Premotano: {time}"
+      },
+      container: { label: "Medijski plejer" },
+      errors: {
+        aborted: "Zaustavili ste reprodukciju medija prije nego \u0161to je zavr\u0161ila.",
+        network: "Ovaj medij nije mogu\u0107e u\u010Ditati zbog problema s mre\u017Eom ili serverom.",
+        decode: "Ovaj medij nije mogu\u0107e reproducirati. Mo\u017Eda je o\u0161te\u0107en ili va\u0161 preglednik ne podr\u017Eava njegov format.",
+        source: "Ovaj medij nije mogu\u0107e u\u010Ditati. Mo\u017Eda nije dostupan ili va\u0161 preglednik ne podr\u017Eava njegov format.",
+        encrypted: "Ovaj medij nije mogu\u0107e reproducirati jer ga nije mogu\u0107e de\u0161ifrirati.",
+        unplayable: "Plejer ne podr\u017Eava ovaj medij.",
+        title: "Ne\u0161to je po\u0161lo po krivu.",
+        unexpected: "Do\u0161lo je do neo\u010Dekivane gre\u0161ke."
+      },
+      common: {
+        empty: "",
+        ok: "OK"
+      },
+      menu: {
+        settings: "Postavke",
+        quality: "Kvalitet",
+        audio: "Zvuk",
+        default: "Zadano",
+        speed: "Brzina",
+        captions: "Titlovi",
+        playbackRate: "Brzina reprodukcije",
+        customRate: "Prilago\u0111eno, {rate}",
+        back: "Nazad",
+        off: "Isklju\u010Deno",
+        auto: "Automatski",
+        autoWithLabel: "Automatski ({label})",
+        subtitles: "Titlovi"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/bg.js
+var bg_exports = {};
+__export(bg_exports, {
+  default: () => bg_default
+});
+var bg_default;
+var init_bg = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/bg.js"() {
+    "use strict";
+    bg_default = {
+      buttons: {
+        play: "\u0412\u044A\u0437\u043F\u0440\u043E\u0438\u0437\u0432\u0435\u0436\u0434\u0430\u043D\u0435",
+        pause: "\u041F\u0430\u0443\u0437\u0430",
+        replay: "\u041F\u043E\u0432\u0442\u043E\u0440\u043D\u043E \u0432\u044A\u0437\u043F\u0440\u043E\u0438\u0437\u0432\u0435\u0436\u0434\u0430\u043D\u0435",
+        mute: "\u0421\u043F\u0438\u0440\u0430\u043D\u0435 \u043D\u0430 \u0437\u0432\u0443\u043A\u0430",
+        unmute: "\u0412\u043A\u043B\u044E\u0447\u0432\u0430\u043D\u0435 \u043D\u0430 \u0437\u0432\u0443\u043A\u0430"
+      },
+      seek: {
+        forward: "\u041F\u0440\u0435\u0432\u044A\u0440\u0442\u0430\u043D\u0435 \u043D\u0430\u043F\u0440\u0435\u0434 \u0441 {seconds} \u0441\u0435\u043A\u0443\u043D\u0434\u0438",
+        backward: "\u041F\u0440\u0435\u0432\u044A\u0440\u0442\u0430\u043D\u0435 \u043D\u0430\u0437\u0430\u0434 \u0441 {seconds} \u0441\u0435\u043A\u0443\u043D\u0434\u0438"
+      },
+      fullscreen: {
+        enter: "\u0426\u044F\u043B \u0435\u043A\u0440\u0430\u043D",
+        exit: "\u0418\u0437\u0445\u043E\u0434 \u043E\u0442 \u0446\u044F\u043B \u0435\u043A\u0440\u0430\u043D"
+      },
+      captions: {
+        enable: "\u0412\u043A\u043B\u044E\u0447\u0432\u0430\u043D\u0435 \u043D\u0430 \u043D\u0430\u0434\u043F\u0438\u0441\u0438\u0442\u0435",
+        disable: "\u0418\u0437\u043A\u043B\u044E\u0447\u0432\u0430\u043D\u0435 \u043D\u0430 \u043D\u0430\u0434\u043F\u0438\u0441\u0438\u0442\u0435"
+      },
+      pip: {
+        enter: "\u041A\u0430\u0440\u0442\u0438\u043D\u0430 \u0432 \u043A\u0430\u0440\u0442\u0438\u043D\u0430",
+        exit: "\u0418\u0437\u0445\u043E\u0434 \u043E\u0442 \u043A\u0430\u0440\u0442\u0438\u043D\u0430 \u0432 \u043A\u0430\u0440\u0442\u0438\u043D\u0430"
+      },
+      live: {
+        playing: "\u041D\u0430 \u0436\u0438\u0432\u043E",
+        seekToEdge: "\u041A\u044A\u043C \u043F\u043E\u0442\u043E\u043A\u0430 \u043D\u0430 \u0436\u0438\u0432\u043E",
+        badge: "\u041D\u0430 \u0436\u0438\u0432\u043E"
+      },
+      cast: {
+        start: "\u0421\u0442\u0430\u0440\u0442\u0438\u0440\u0430\u043D\u0435 \u043D\u0430 \u043F\u0440\u0435\u0434\u0430\u0432\u0430\u043D\u0435",
+        stop: "\u0421\u043F\u0438\u0440\u0430\u043D\u0435 \u043D\u0430 \u043F\u0440\u0435\u0434\u0430\u0432\u0430\u043D\u0435\u0442\u043E",
+        connecting: "\u0421\u0432\u044A\u0440\u0437\u0432\u0430\u043D\u0435"
+      },
+      airplay: {
+        start: "\u0421\u0442\u0430\u0440\u0442\u0438\u0440\u0430\u043D\u0435 \u043D\u0430 AirPlay",
+        stop: "\u0421\u043F\u0438\u0440\u0430\u043D\u0435 \u043D\u0430 AirPlay"
+      },
+      slider: { seek: "\u041F\u0440\u0435\u0432\u044A\u0440\u0442\u0430\u043D\u0435" },
+      time: {
+        current: "\u0422\u0435\u043A\u0443\u0449\u043E \u0432\u0440\u0435\u043C\u0435",
+        duration: "\u041F\u0440\u043E\u0434\u044A\u043B\u0436\u0438\u0442\u0435\u043B\u043D\u043E\u0441\u0442",
+        remaining: "\u041E\u0441\u0442\u0430\u0432\u0430\u0449\u043E \u0432\u0440\u0435\u043C\u0435",
+        elapsedSuffix: "{duration} \u0438\u0437\u043C\u0438\u043D\u0430\u043B\u043E \u0432\u0440\u0435\u043C\u0435",
+        durationSuffix: "\u041F\u0440\u043E\u0434\u044A\u043B\u0436\u0438\u0442\u0435\u043B\u043D\u043E\u0441\u0442 {duration}",
+        remainingSuffix: "\u041E\u0441\u0442\u0430\u0432\u0430\u0442 {duration}",
+        showElapsed: "\u041F\u043E\u043A\u0430\u0437\u0432\u0430\u043D\u0435 \u043D\u0430 \u0438\u0437\u043C\u0438\u043D\u0430\u043B\u043E\u0442\u043E \u0432\u0440\u0435\u043C\u0435, {duration}.",
+        showDuration: "\u041F\u043E\u043A\u0430\u0437\u0432\u0430\u043D\u0435 \u043D\u0430 \u043F\u0440\u043E\u0434\u044A\u043B\u0436\u0438\u0442\u0435\u043B\u043D\u043E\u0441\u0442\u0442\u0430, {duration}.",
+        showRemaining: "\u041F\u043E\u043A\u0430\u0437\u0432\u0430\u043D\u0435 \u043D\u0430 \u043E\u0441\u0442\u0430\u0432\u0430\u0449\u043E\u0442\u043E \u0432\u0440\u0435\u043C\u0435, {duration}.",
+        toggleElapsed: "\u041F\u0440\u0435\u0432\u043A\u043B\u044E\u0447\u0432\u0430\u043D\u0435 \u043C\u0435\u0436\u0434\u0443 \u0438\u0437\u043C\u0438\u043D\u0430\u043B\u043E\u0442\u043E \u0438 \u043E\u0441\u0442\u0430\u0432\u0430\u0449\u043E\u0442\u043E \u0432\u0440\u0435\u043C\u0435.",
+        toggleDuration: "\u041F\u0440\u0435\u0432\u043A\u043B\u044E\u0447\u0432\u0430\u043D\u0435 \u043C\u0435\u0436\u0434\u0443 \u043F\u0440\u043E\u0434\u044A\u043B\u0436\u0438\u0442\u0435\u043B\u043D\u043E\u0441\u0442\u0442\u0430 \u0438 \u043E\u0441\u0442\u0430\u0432\u0430\u0449\u043E\u0442\u043E \u0432\u0440\u0435\u043C\u0435.",
+        position: "{current} \u043E\u0442 {duration}",
+        unknown: "\u041C\u0435\u0434\u0438\u044F\u0442\u0430 \u043D\u0435 \u0435 \u0437\u0430\u0440\u0435\u0434\u0435\u043D\u0430, \u0432\u0440\u0435\u043C\u0435\u0442\u043E \u0435 \u043D\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043D\u043E."
+      },
+      playback: { rate: "\u0421\u043A\u043E\u0440\u043E\u0441\u0442 \u043D\u0430 \u0432\u044A\u0437\u043F\u0440\u043E\u0438\u0437\u0432\u0435\u0436\u0434\u0430\u043D\u0435, {rate}" },
+      volume: {
+        mutedValue: "{percent}, \u0431\u0435\u0437 \u0437\u0432\u0443\u043A",
+        muted: "\u0411\u0435\u0437 \u0437\u0432\u0443\u043A",
+        label: "\u0421\u0438\u043B\u0430 \u043D\u0430 \u0437\u0432\u0443\u043A\u0430",
+        value: "\u0421\u0438\u043B\u0430 \u043D\u0430 \u0437\u0432\u0443\u043A\u0430 {value}"
+      },
+      status: {
+        captionsOn: "\u041D\u0430\u0434\u043F\u0438\u0441\u0438\u0442\u0435 \u0441\u0430 \u0432\u043A\u043B\u044E\u0447\u0435\u043D\u0438",
+        captionsOff: "\u041D\u0430\u0434\u043F\u0438\u0441\u0438\u0442\u0435 \u0441\u0430 \u0438\u0437\u043A\u043B\u044E\u0447\u0435\u043D\u0438",
+        paused: "\u041D\u0430 \u043F\u0430\u0443\u0437\u0430",
+        playing: "\u0412\u044A\u0437\u043F\u0440\u043E\u0438\u0437\u0432\u0435\u0436\u0434\u0430\u043D\u0435",
+        fullscreen: "\u0426\u044F\u043B \u0435\u043A\u0440\u0430\u043D",
+        pip: "\u041A\u0430\u0440\u0442\u0438\u043D\u0430 \u0432 \u043A\u0430\u0440\u0442\u0438\u043D\u0430",
+        exitPip: "\u0420\u0435\u0436\u0438\u043C\u044A\u0442 \u201E\u043A\u0430\u0440\u0442\u0438\u043D\u0430 \u0432 \u043A\u0430\u0440\u0442\u0438\u043D\u0430\u201C \u0435 \u0438\u0437\u043A\u043B\u044E\u0447\u0435\u043D",
+        seekedTo: "\u041F\u0440\u0435\u043C\u0435\u0441\u0442\u0435\u043D\u043E \u043D\u0430 {time}"
+      },
+      container: { label: "\u041C\u0435\u0434\u0438\u0435\u043D \u043F\u043B\u0435\u0439\u044A\u0440" },
+      errors: {
+        aborted: "\u0421\u043F\u0440\u044F\u0445\u0442\u0435 \u0432\u044A\u0437\u043F\u0440\u043E\u0438\u0437\u0432\u0435\u0436\u0434\u0430\u043D\u0435\u0442\u043E \u043D\u0430 \u043C\u0435\u0434\u0438\u044F\u0442\u0430, \u043F\u0440\u0435\u0434\u0438 \u0442\u043E \u0434\u0430 \u0437\u0430\u0432\u044A\u0440\u0448\u0438.",
+        network: "\u0422\u0430\u0437\u0438 \u043C\u0435\u0434\u0438\u044F \u043D\u0435 \u043C\u043E\u0436\u0430 \u0434\u0430 \u0431\u044A\u0434\u0435 \u0437\u0430\u0440\u0435\u0434\u0435\u043D\u0430 \u043F\u043E\u0440\u0430\u0434\u0438 \u043F\u0440\u043E\u0431\u043B\u0435\u043C \u0441 \u043C\u0440\u0435\u0436\u0430\u0442\u0430 \u0438\u043B\u0438 \u0441\u044A\u0440\u0432\u044A\u0440\u0430.",
+        decode: "\u0422\u0430\u0437\u0438 \u043C\u0435\u0434\u0438\u044F \u043D\u0435 \u043C\u043E\u0436\u0430 \u0434\u0430 \u0431\u044A\u0434\u0435 \u0432\u044A\u0437\u043F\u0440\u043E\u0438\u0437\u0432\u0435\u0434\u0435\u043D\u0430. \u0412\u044A\u0437\u043C\u043E\u0436\u043D\u043E \u0435 \u0434\u0430 \u0435 \u043F\u043E\u0432\u0440\u0435\u0434\u0435\u043D\u0430 \u0438\u043B\u0438 \u0431\u0440\u0430\u0443\u0437\u044A\u0440\u044A\u0442 \u0432\u0438 \u0434\u0430 \u043D\u0435 \u043F\u043E\u0434\u0434\u044A\u0440\u0436\u0430 \u0444\u043E\u0440\u043C\u0430\u0442\u0430 \u045D.",
+        source: "\u0422\u0430\u0437\u0438 \u043C\u0435\u0434\u0438\u044F \u043D\u0435 \u043C\u043E\u0436\u0430 \u0434\u0430 \u0431\u044A\u0434\u0435 \u0437\u0430\u0440\u0435\u0434\u0435\u043D\u0430. \u0412\u044A\u0437\u043C\u043E\u0436\u043D\u043E \u0435 \u0434\u0430 \u043D\u0435 \u0435 \u043D\u0430\u043B\u0438\u0447\u043D\u0430 \u0438\u043B\u0438 \u0431\u0440\u0430\u0443\u0437\u044A\u0440\u044A\u0442 \u0432\u0438 \u0434\u0430 \u043D\u0435 \u043F\u043E\u0434\u0434\u044A\u0440\u0436\u0430 \u0444\u043E\u0440\u043C\u0430\u0442\u0430 \u045D.",
+        encrypted: "\u0422\u0430\u0437\u0438 \u043C\u0435\u0434\u0438\u044F \u043D\u0435 \u043C\u043E\u0436\u0430 \u0434\u0430 \u0431\u044A\u0434\u0435 \u0432\u044A\u0437\u043F\u0440\u043E\u0438\u0437\u0432\u0435\u0434\u0435\u043D\u0430, \u0437\u0430\u0449\u043E\u0442\u043E \u043D\u0435 \u043C\u043E\u0436\u0430 \u0434\u0430 \u0431\u044A\u0434\u0435 \u0434\u0435\u0448\u0438\u0444\u0440\u0438\u0440\u0430\u043D\u0430.",
+        unplayable: "\u0422\u043E\u0437\u0438 \u043C\u0435\u0434\u0438\u0435\u043D \u0444\u0430\u0439\u043B \u043D\u0435 \u0441\u0435 \u043F\u043E\u0434\u0434\u044A\u0440\u0436\u0430 \u043E\u0442 \u043F\u043B\u0435\u0439\u044A\u0440\u0430.",
+        title: "\u041D\u0435\u0449\u043E \u0441\u0435 \u043E\u0431\u044A\u0440\u043A\u0430.",
+        unexpected: "\u0412\u044A\u0437\u043D\u0438\u043A\u043D\u0430 \u043D\u0435\u043E\u0447\u0430\u043A\u0432\u0430\u043D\u0430 \u0433\u0440\u0435\u0448\u043A\u0430."
+      },
+      common: {
+        empty: "",
+        ok: "OK"
+      },
+      menu: {
+        settings: "\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438",
+        quality: "\u041A\u0430\u0447\u0435\u0441\u0442\u0432\u043E",
+        audio: "\u0410\u0443\u0434\u0438\u043E",
+        default: "\u041F\u043E \u043F\u043E\u0434\u0440\u0430\u0437\u0431\u0438\u0440\u0430\u043D\u0435",
+        speed: "\u0421\u043A\u043E\u0440\u043E\u0441\u0442",
+        captions: "\u041D\u0430\u0434\u043F\u0438\u0441\u0438",
+        playbackRate: "\u0421\u043A\u043E\u0440\u043E\u0441\u0442 \u043D\u0430 \u0432\u044A\u0437\u043F\u0440\u043E\u0438\u0437\u0432\u0435\u0436\u0434\u0430\u043D\u0435",
+        customRate: "\u041F\u0435\u0440\u0441\u043E\u043D\u0430\u043B\u0438\u0437\u0438\u0440\u0430\u043D\u043E, {rate}",
+        back: "\u041D\u0430\u0437\u0430\u0434",
+        off: "\u0418\u0437\u043A\u043B.",
+        auto: "\u0410\u0432\u0442\u043E",
+        autoWithLabel: "\u0410\u0432\u0442\u043E ({label})",
+        subtitles: "\u0421\u0443\u0431\u0442\u0438\u0442\u0440\u0438"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/bn.js
+var bn_exports = {};
+__export(bn_exports, {
+  default: () => bn_default
+});
+var bn_default;
+var init_bn = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/bn.js"() {
+    "use strict";
+    bn_default = {
+      buttons: {
+        play: "\u09AA\u09CD\u09B2\u09C7 \u0995\u09B0\u09C1\u09A8",
+        pause: "\u09AC\u09BF\u09B0\u09A4\u09BF",
+        replay: "\u09AA\u09C1\u09A8\u09B0\u09BE\u09AF\u09BC \u099A\u09BE\u09B2\u09BE\u09A8",
+        mute: "\u09AE\u09BF\u0989\u099F",
+        unmute: "\u0986\u09A8\u09AE\u09BF\u0989\u099F"
+      },
+      seek: {
+        forward: "{seconds} \u09B8\u09C7\u0995\u09C7\u09A8\u09CD\u09A1 \u0986\u0997\u09BE\u09A8",
+        backward: "{seconds} \u09B8\u09C7\u0995\u09C7\u09A8\u09CD\u09A1 \u09AA\u09C7\u099B\u09BE\u09A8"
+      },
+      fullscreen: {
+        enter: "\u09AB\u09C1\u09B2\u09B8\u09CD\u0995\u09CD\u09B0\u09BF\u09A8",
+        exit: "\u09AB\u09C1\u09B2\u09B8\u09CD\u0995\u09CD\u09B0\u09BF\u09A8 \u09AC\u09A8\u09CD\u09A7 \u0995\u09B0\u09C1\u09A8"
+      },
+      captions: {
+        enable: "\u0995\u09CD\u09AF\u09BE\u09AA\u09B6\u09A8",
+        disable: "\u0995\u09CD\u09AF\u09BE\u09AA\u09B6\u09A8 \u09AC\u09A8\u09CD\u09A7 \u0995\u09B0\u09C1\u09A8"
+      },
+      pip: {
+        enter: "\u09AA\u09BF\u0995\u099A\u09BE\u09B0-\u0987\u09A8-\u09AA\u09BF\u0995\u099A\u09BE\u09B0",
+        exit: "\u09AA\u09BF\u0995\u099A\u09BE\u09B0-\u0987\u09A8-\u09AA\u09BF\u0995\u099A\u09BE\u09B0 \u09AC\u09A8\u09CD\u09A7 \u0995\u09B0\u09C1\u09A8"
+      },
+      live: {
+        playing: "\u09B2\u09BE\u0987\u09AD \u099A\u09B2\u099B\u09C7",
+        seekToEdge: "\u09B2\u09BE\u0987\u09AD\u09C7 \u09AF\u09BE\u09A8",
+        badge: "\u09B2\u09BE\u0987\u09AD"
+      },
+      cast: {
+        start: "\u0995\u09BE\u09B8\u09CD\u099F\u09BF\u0982 \u09B6\u09C1\u09B0\u09C1 \u0995\u09B0\u09C1\u09A8",
+        stop: "\u0995\u09BE\u09B8\u09CD\u099F\u09BF\u0982 \u09AC\u09A8\u09CD\u09A7 \u0995\u09B0\u09C1\u09A8",
+        connecting: "\u09B8\u0982\u09AF\u09C1\u0995\u09CD\u09A4 \u09B9\u099A\u09CD\u099B\u09C7"
+      },
+      airplay: {
+        start: "AirPlay \u09B6\u09C1\u09B0\u09C1 \u0995\u09B0\u09C1\u09A8",
+        stop: "AirPlay \u09AC\u09A8\u09CD\u09A7 \u0995\u09B0\u09C1\u09A8"
+      },
+      slider: { seek: "\u09AA\u099C\u09BF\u09B6\u09A8 \u09AA\u09B0\u09BF\u09AC\u09B0\u09CD\u09A4\u09A8" },
+      time: {
+        current: "\u09AC\u09B0\u09CD\u09A4\u09AE\u09BE\u09A8 \u09B8\u09AE\u09AF\u09BC",
+        duration: "\u09AE\u09CB\u099F \u09B8\u09AE\u09AF\u09BC",
+        remaining: "\u0985\u09AC\u09B6\u09BF\u09B7\u09CD\u099F \u09B8\u09AE\u09AF\u09BC",
+        elapsedSuffix: "{duration} \u0985\u09A4\u09BF\u0995\u09CD\u09B0\u09BE\u09A8\u09CD\u09A4 \u09B8\u09AE\u09AF\u09BC",
+        durationSuffix: "{duration} \u09AE\u09CB\u099F \u09B8\u09AE\u09AF\u09BC",
+        remainingSuffix: "\u09AC\u09BE\u0995\u09BF {duration}",
+        showElapsed: "\u0985\u09A4\u09BF\u0995\u09CD\u09B0\u09BE\u09A8\u09CD\u09A4 \u09B8\u09AE\u09AF\u09BC \u09A6\u09C7\u0996\u09BE\u09A8, {duration}.",
+        showDuration: "\u09AE\u09CB\u099F \u09B8\u09AE\u09AF\u09BC \u09A6\u09C7\u0996\u09BE\u09A8, {duration}.",
+        showRemaining: "\u09AC\u09BE\u0995\u09BF \u09B8\u09AE\u09AF\u09BC \u09A6\u09C7\u0996\u09BE\u09A8, {duration}.",
+        toggleElapsed: "\u0985\u09A4\u09BF\u0995\u09CD\u09B0\u09BE\u09A8\u09CD\u09A4 \u09B8\u09AE\u09AF\u09BC \u0993 \u09AC\u09BE\u0995\u09BF \u09B8\u09AE\u09AF\u09BC\u09C7\u09B0 \u09AE\u09A7\u09CD\u09AF\u09C7 \u099F\u0997\u09B2 \u0995\u09B0\u09C1\u09A8\u0964",
+        toggleDuration: "\u09AE\u09CB\u099F \u09B8\u09AE\u09AF\u09BC \u0993 \u09AC\u09BE\u0995\u09BF \u09B8\u09AE\u09AF\u09BC\u09C7\u09B0 \u09AE\u09A7\u09CD\u09AF\u09C7 \u099F\u0997\u09B2 \u0995\u09B0\u09C1\u09A8\u0964",
+        position: "{duration} \u098F\u09B0 \u09AE\u09A7\u09CD\u09AF\u09C7 {current}",
+        unknown: "\u09AE\u09BF\u09A1\u09BF\u09AF\u09BC\u09BE \u09B2\u09CB\u09A1 \u09B9\u09AF\u09BC\u09A8\u09BF, \u09B8\u09AE\u09AF\u09BC \u0985\u099C\u09BE\u09A8\u09BE\u0964"
+      },
+      playback: { rate: "\u09AA\u09CD\u09B2\u09C7\u09AC\u09CD\u09AF\u09BE\u0995 \u0997\u09A4\u09BF, {rate}" },
+      volume: {
+        mutedValue: "{percent}, \u09A8\u09BF\u0983\u09B6\u09AC\u09CD\u09A6",
+        muted: "\u09A8\u09BF\u0983\u09B6\u09AC\u09CD\u09A6",
+        label: "\u09AD\u09B2\u09BF\u0989\u09AE",
+        value: "\u09AD\u09B2\u09BF\u0989\u09AE {value}"
+      },
+      status: {
+        captionsOn: "\u0995\u09CD\u09AF\u09BE\u09AA\u09B6\u09A8 \u099A\u09BE\u09B2\u09C1",
+        captionsOff: "\u0995\u09CD\u09AF\u09BE\u09AA\u09B6\u09A8 \u09AC\u09A8\u09CD\u09A7",
+        paused: "\u09AC\u09BF\u09B0\u09A4\u09BF",
+        playing: "\u099A\u09B2\u099B\u09C7",
+        fullscreen: "\u09AB\u09C1\u09B2\u09B8\u09CD\u0995\u09CD\u09B0\u09BF\u09A8",
+        pip: "\u09AA\u09BF\u0995\u099A\u09BE\u09B0-\u0987\u09A8-\u09AA\u09BF\u0995\u099A\u09BE\u09B0",
+        exitPip: "\u09AA\u09BF\u0995\u099A\u09BE\u09B0-\u0987\u09A8-\u09AA\u09BF\u0995\u099A\u09BE\u09B0 \u09AC\u09A8\u09CD\u09A7 \u0995\u09B0\u09C1\u09A8",
+        seekedTo: "{time}-\u098F \u09AF\u09BE\u0993\u09AF\u09BC\u09BE \u09B9\u09AF\u09BC\u09C7\u099B\u09C7"
+      },
+      container: { label: "\u09AE\u09BF\u09A1\u09BF\u09AF\u09BC\u09BE \u09AA\u09CD\u09B2\u09C7\u09AF\u09BC\u09BE\u09B0" },
+      errors: {
+        aborted: "\u0986\u09AA\u09A8\u09BF \u09AE\u09BF\u09A1\u09BF\u09AF\u09BC\u09BE \u09AA\u09CD\u09B2\u09C7\u09AC\u09CD\u09AF\u09BE\u0995 \u09AC\u09BE\u09A4\u09BF\u09B2 \u0995\u09B0\u09C7\u099B\u09C7\u09A8",
+        network: "\u09A8\u09C7\u099F\u0993\u09AF\u09BC\u09BE\u09B0\u09CD\u0995 \u09A4\u09CD\u09B0\u09C1\u099F\u09BF\u09B0 \u0995\u09BE\u09B0\u09A3\u09C7 \u09AE\u09BF\u09A1\u09BF\u09AF\u09BC\u09BE \u09A1\u09BE\u0989\u09A8\u09B2\u09CB\u09A1 \u0986\u0982\u09B6\u09BF\u0995\u09AD\u09BE\u09AC\u09C7 \u09AC\u09CD\u09AF\u09B0\u09CD\u09A5 \u09B9\u09AF\u09BC\u09C7\u099B\u09C7\u0964",
+        decode: "\u0995\u09CB\u09A8\u09CB \u09B8\u09AE\u09B8\u09CD\u09AF\u09BE\u09B0 \u0995\u09BE\u09B0\u09A3\u09C7 \u0985\u09A5\u09AC\u09BE \u0986\u09AA\u09A8\u09BE\u09B0 \u09AC\u09CD\u09B0\u09BE\u0989\u099C\u09BE\u09B0 \u09B8\u09BE\u09AA\u09CB\u09B0\u09CD\u099F \u09A8\u09BE \u0995\u09B0\u09BE\u09DF \u09AE\u09BF\u09A1\u09BF\u09AF\u09BC\u09BE \u09AA\u09CD\u09B2\u09C7\u09AC\u09CD\u09AF\u09BE\u0995 \u09AC\u09BE\u09A4\u09BF\u09B2 \u0995\u09B0\u09BE \u09B9\u09AF\u09BC\u09C7\u099B\u09C7\u0964",
+        source: "\u09B8\u09BE\u09B0\u09CD\u09AD\u09BE\u09B0 \u09AC\u09BE \u09A8\u09C7\u099F\u0993\u09AF\u09BC\u09BE\u09B0\u09CD\u0995\u09C7\u09B0 \u09B8\u09AE\u09B8\u09CD\u09AF\u09BE \u0985\u09A5\u09AC\u09BE \u09AB\u09BE\u0987\u09B2 \u09AB\u09B0\u09AE\u09CD\u09AF\u09BE\u099F \u09B8\u09BE\u09AA\u09CB\u09B0\u09CD\u099F \u09A8\u09BE \u0995\u09B0\u09BE\u09DF \u09AE\u09BF\u09A1\u09BF\u09AF\u09BC\u09BE \u09B2\u09CB\u09A1 \u0995\u09B0\u09BE \u09AF\u09BE\u09DF\u09A8\u09BF\u0964",
+        encrypted: "\u09AE\u09BF\u09A1\u09BF\u09AF\u09BC\u09BE\u099F\u09BF \u098F\u09A8\u0995\u09CD\u09B0\u09BF\u09AA\u09CD\u099F \u0995\u09B0\u09BE, \u09AF\u09BE \u09A1\u09BF\u0995\u09CD\u09B0\u09BF\u09AA\u09CD\u099F \u0995\u09B0\u09BE \u09B8\u09AE\u09CD\u09AD\u09AC \u09A8\u09DF\u0964",
+        unplayable: "\u098F\u0987 \u09AE\u09BF\u09A1\u09BF\u09AF\u09BC\u09BE\u099F\u09BF \u09AA\u09CD\u09B2\u09C7\u09DF\u09BE\u09B0\u09C7 \u09B8\u09BE\u09AA\u09CB\u09B0\u09CD\u099F \u0995\u09B0\u099B\u09C7 \u09A8\u09BE\u0964",
+        title: "\u0995\u09BF\u099B\u09C1 \u098F\u0995\u099F\u09BE \u09AD\u09C1\u09B2 \u09B9\u09AF\u09BC\u09C7\u099B\u09C7\u0964",
+        unexpected: "\u098F\u0995\u099F\u09BF \u09A4\u09CD\u09B0\u09C1\u099F\u09BF \u0998\u099F\u09C7\u099B\u09C7\u0964 \u0986\u09AC\u09BE\u09B0 \u099A\u09C7\u09B7\u09CD\u099F\u09BE \u0995\u09B0\u09C1\u09A8\u0964"
+      },
+      common: {
+        empty: "",
+        ok: "\u09A0\u09BF\u0995 \u0986\u099B\u09C7"
+      },
+      menu: {
+        settings: "\u09B8\u09C7\u099F\u09BF\u0982\u09B8",
+        quality: "\u0995\u09CB\u09AF\u09BC\u09BE\u09B2\u09BF\u099F\u09BF",
+        audio: "\u0985\u09A1\u09BF\u0993",
+        default: "\u09A1\u09BF\u09AB\u09B2\u09CD\u099F",
+        speed: "\u0997\u09A4\u09BF",
+        captions: "\u0995\u09CD\u09AF\u09BE\u09AA\u09B6\u09A8",
+        playbackRate: "\u09AA\u09CD\u09B2\u09C7\u09AC\u09CD\u09AF\u09BE\u0995 \u0997\u09A4\u09BF",
+        customRate: "\u0995\u09BE\u09B8\u09CD\u099F\u09AE, {rate}",
+        back: "\u09AA\u09C7\u099B\u09A8\u09C7",
+        off: "\u09AC\u09A8\u09CD\u09A7",
+        auto: "\u09B8\u09CD\u09AC\u09AF\u09BC\u0982\u0995\u09CD\u09B0\u09BF\u09AF\u09BC",
+        autoWithLabel: "\u09B8\u09CD\u09AC\u09AF\u09BC\u0982\u0995\u09CD\u09B0\u09BF\u09AF\u09BC ({label})",
+        subtitles: "\u09B8\u09BE\u09AC\u099F\u09BE\u0987\u099F\u09C7\u09B2"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/ca.js
+var ca_exports = {};
+__export(ca_exports, {
+  default: () => ca_default
+});
+var ca_default;
+var init_ca = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/ca.js"() {
+    "use strict";
+    ca_default = {
+      buttons: {
+        play: "Reprodueix",
+        pause: "Pausa",
+        replay: "Repeteix",
+        mute: "Silencia",
+        unmute: "Activa el so"
+      },
+      seek: {
+        forward: "Salta endavant {seconds} segons",
+        backward: "Salta enrere {seconds} segons"
+      },
+      fullscreen: {
+        enter: "Pantalla completa",
+        exit: "Surt de pantalla completa"
+      },
+      captions: {
+        enable: "Activa els subt\xEDtols",
+        disable: "Desactiva els subt\xEDtols"
+      },
+      pip: {
+        enter: "Imatge en imatge",
+        exit: "Surt de la imatge en imatge"
+      },
+      live: {
+        playing: "Reproducci\xF3 en directe",
+        seekToEdge: "V\xE9s al directe",
+        badge: "En directe"
+      },
+      cast: {
+        start: "Comen\xE7a a emetre",
+        stop: "Atura l'emissi\xF3",
+        connecting: "S'est\xE0 connectant"
+      },
+      airplay: {
+        start: "Inicia AirPlay",
+        stop: "Atura AirPlay"
+      },
+      slider: { seek: "Despla\xE7ament" },
+      time: {
+        current: "Temps actual",
+        duration: "Durada",
+        remaining: "Temps restant",
+        elapsedSuffix: "{duration} de temps transcorregut",
+        durationSuffix: "{duration} de durada",
+        remainingSuffix: "Queden {duration}",
+        showElapsed: "Mostra el temps transcorregut, {duration}.",
+        showDuration: "Mostra la durada, {duration}.",
+        showRemaining: "Mostra el temps restant, {duration}.",
+        toggleElapsed: "Alterna entre el temps transcorregut i el temps restant.",
+        toggleDuration: "Alterna entre la durada i el temps restant.",
+        position: "{current} de {duration}",
+        unknown: "Contingut multim\xE8dia no carregat, temps desconegut."
+      },
+      playback: { rate: "Velocitat de reproducci\xF3, {rate}" },
+      volume: {
+        mutedValue: "{percent}, silenciat",
+        muted: "Silenciat",
+        label: "Volum",
+        value: "Volum {value}"
+      },
+      status: {
+        captionsOn: "Subt\xEDtols activats",
+        captionsOff: "Subt\xEDtols desactivats",
+        paused: "En pausa",
+        playing: "S'est\xE0 reproduint",
+        fullscreen: "Pantalla completa",
+        pip: "Imatge en imatge",
+        exitPip: "Surt de la imatge en imatge",
+        seekedTo: "S'ha saltat a {time}"
+      },
+      container: { label: "Reproductor multim\xE8dia" },
+      errors: {
+        aborted: "Heu aturat la reproducci\xF3 del contingut multim\xE8dia abans que acab\xE9s.",
+        network: "No s'ha pogut carregar aquest contingut multim\xE8dia a causa d'un problema de xarxa o del servidor.",
+        decode: "No s'ha pogut reproduir aquest contingut multim\xE8dia. Pot ser que estigui malm\xE8s o que el navegador no n'admeti el format.",
+        source: "No s'ha pogut carregar aquest contingut multim\xE8dia. Pot ser que no estigui disponible o que el navegador no n'admeti el format.",
+        encrypted: "No s'ha pogut reproduir aquest contingut multim\xE8dia perqu\xE8 no s'ha pogut desxifrar.",
+        unplayable: "El reproductor no admet aquest contingut multim\xE8dia.",
+        title: "Alguna cosa ha anat malament.",
+        unexpected: "S'ha produ\xEFt un error inesperat."
+      },
+      common: {
+        empty: "",
+        ok: "Tanca"
+      },
+      menu: {
+        settings: "Configuraci\xF3",
+        quality: "Qualitat",
+        audio: "\xC0udio",
+        default: "Predeterminat",
+        speed: "Velocitat",
+        captions: "Subt\xEDtols",
+        playbackRate: "Velocitat de reproducci\xF3",
+        customRate: "Personalitzada, {rate}",
+        back: "Enrere",
+        off: "Desactivat",
+        auto: "Autom\xE0tic",
+        autoWithLabel: "Autom\xE0tic ({label})",
+        subtitles: "Subt\xEDtols"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/cs.js
+var cs_exports = {};
+__export(cs_exports, {
+  default: () => cs_default
+});
+var cs_default;
+var init_cs = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/cs.js"() {
+    "use strict";
+    cs_default = {
+      buttons: {
+        play: "P\u0159ehr\xE1t",
+        pause: "Pozastavit",
+        replay: "P\u0159ehr\xE1t znovu",
+        mute: "Ztlumit",
+        unmute: "Zru\u0161it ztlumen\xED"
+      },
+      seek: {
+        forward: "Posunout vp\u0159ed o {seconds} s",
+        backward: "Posunout zp\u011Bt o {seconds} s"
+      },
+      fullscreen: {
+        enter: "Cel\xE1 obrazovka",
+        exit: "Ukon\u010Dit celou obrazovku"
+      },
+      captions: {
+        enable: "Zapnout titulky",
+        disable: "Vypnout titulky"
+      },
+      pip: {
+        enter: "Obraz v obraze",
+        exit: "Ukon\u010Dit obraz v obraze"
+      },
+      live: {
+        playing: "P\u0159ehr\xE1v\xE1 se \u017Eiv\u011B",
+        seekToEdge: "P\u0159ej\xEDt na \u017Eiv\xE9 vys\xEDl\xE1n\xED",
+        badge: "\u017Div\u011B"
+      },
+      cast: {
+        start: "Spustit odes\xEDl\xE1n\xED",
+        stop: "Ukon\u010Dit odes\xEDl\xE1n\xED",
+        connecting: "P\u0159ipojov\xE1n\xED"
+      },
+      airplay: {
+        start: "Spustit AirPlay",
+        stop: "Zastavit AirPlay"
+      },
+      slider: { seek: "Posun" },
+      time: {
+        current: "Aktu\xE1ln\xED \u010Das",
+        duration: "Doba trv\xE1n\xED",
+        remaining: "Zb\xFDvaj\xEDc\xED \u010Das",
+        elapsedSuffix: "{duration} uplynul\xE9ho \u010Dasu",
+        durationSuffix: "{duration} doby trv\xE1n\xED",
+        remainingSuffix: "Zb\xFDv\xE1 {duration}",
+        showElapsed: "Zobrazit uplynul\xFD \u010Das, {duration}.",
+        showDuration: "Zobrazit dobu trv\xE1n\xED, {duration}.",
+        showRemaining: "Zobrazit zb\xFDvaj\xEDc\xED \u010Das, {duration}.",
+        toggleElapsed: "P\u0159ep\xEDn\xE1n\xED mezi uplynul\xFDm a zb\xFDvaj\xEDc\xEDm \u010Dasem.",
+        toggleDuration: "P\u0159ep\xEDn\xE1n\xED mezi dobou trv\xE1n\xED a zb\xFDvaj\xEDc\xEDm \u010Dasem.",
+        position: "{current} / {duration}",
+        unknown: "M\xE9dium se nena\u010Detlo, \u010Das nen\xED zn\xE1m\xFD."
+      },
+      playback: { rate: "Rychlost p\u0159ehr\xE1v\xE1n\xED, {rate}" },
+      volume: {
+        mutedValue: "{percent}, ztlumeno",
+        muted: "Ztlumeno",
+        label: "Hlasitost",
+        value: "Hlasitost {value}"
+      },
+      status: {
+        captionsOn: "Titulky zapnuty",
+        captionsOff: "Titulky vypnuty",
+        paused: "Pozastaveno",
+        playing: "P\u0159ehr\xE1v\xE1n\xED",
+        fullscreen: "Cel\xE1 obrazovka",
+        pip: "Obraz v obraze",
+        exitPip: "Obraz v obraze vypnut",
+        seekedTo: "P\u0159esunuto na {time}"
+      },
+      container: { label: "P\u0159ehr\xE1va\u010D m\xE9di\xED" },
+      errors: {
+        aborted: "Zastavili jste p\u0159ehr\xE1v\xE1n\xED m\xE9dia p\u0159ed jeho dokon\u010Den\xEDm.",
+        network: "Toto m\xE9dium se nepoda\u0159ilo na\u010D\xEDst kv\u016Fli pot\xED\u017E\xEDm se s\xEDt\xED nebo serverem.",
+        decode: "Toto m\xE9dium se nepoda\u0159ilo p\u0159ehr\xE1t. M\u016F\u017Ee b\xFDt po\u0161kozen\xE9 nebo v\xE1\u0161 prohl\xED\u017Ee\u010D nemus\xED podporovat jeho form\xE1t.",
+        source: "Toto m\xE9dium se nepoda\u0159ilo na\u010D\xEDst. M\u016F\u017Ee b\xFDt nedostupn\xE9 nebo v\xE1\u0161 prohl\xED\u017Ee\u010D nemus\xED podporovat jeho form\xE1t.",
+        encrypted: "Toto m\xE9dium se nepoda\u0159ilo p\u0159ehr\xE1t, proto\u017Ee se jej nepoda\u0159ilo de\u0161ifrovat.",
+        unplayable: "Toto m\xE9dium p\u0159ehr\xE1va\u010D nepodporuje.",
+        title: "N\u011Bco se pokazilo.",
+        unexpected: "Do\u0161lo k neo\u010Dek\xE1van\xE9 chyb\u011B."
+      },
+      common: {
+        empty: "",
+        ok: "Zav\u0159\xEDt"
+      },
+      menu: {
+        settings: "Nastaven\xED",
+        quality: "Kvalita",
+        audio: "Zvuk",
+        default: "V\xFDchoz\xED",
+        speed: "Rychlost",
+        captions: "Titulky",
+        playbackRate: "Rychlost p\u0159ehr\xE1v\xE1n\xED",
+        customRate: "Vlastn\xED, {rate}",
+        back: "Zp\u011Bt",
+        off: "Vypnuto",
+        auto: "Automaticky",
+        autoWithLabel: "Automaticky ({label})",
+        subtitles: "Titulky"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/cy.js
+var cy_exports = {};
+__export(cy_exports, {
+  default: () => cy_default
+});
+var cy_default;
+var init_cy = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/cy.js"() {
+    "use strict";
+    cy_default = {
+      buttons: {
+        play: "Chwarae",
+        pause: "Oedi",
+        replay: "Ailchwarae",
+        mute: "Tewi",
+        unmute: "Dad-dewi"
+      },
+      seek: {
+        forward: "Neidio ymlaen {seconds} eiliad",
+        backward: "Neidio yn \xF4l {seconds} eiliad"
+      },
+      fullscreen: {
+        enter: "Sgrin lawn",
+        exit: "Gadael sgrin lawn"
+      },
+      captions: {
+        enable: "Galluogi capsiynau",
+        disable: "Analluogi capsiynau"
+      },
+      pip: {
+        enter: "Llun mewn llun",
+        exit: "Gadael llun mewn llun"
+      },
+      live: {
+        playing: "Yn chwarae\u2019n fyw",
+        seekToEdge: "Mynd i\u2019r darllediad byw",
+        badge: "Yn fyw"
+      },
+      cast: {
+        start: "Dechrau darlledu i\u2019r sgrin",
+        stop: "Stopio darlledu i\u2019r sgrin",
+        connecting: "Cysylltu"
+      },
+      airplay: {
+        start: "Cychwyn AirPlay",
+        stop: "Stopio AirPlay"
+      },
+      slider: { seek: "Safle" },
+      time: {
+        current: "Amser cyfredol",
+        duration: "Hyd",
+        remaining: "Amser ar \xF4l",
+        elapsedSuffix: "{duration} wedi mynd heibio",
+        durationSuffix: "{duration} o hyd",
+        remainingSuffix: "{duration} yn weddill",
+        showElapsed: "Dangos yr amser a aeth heibio, {duration}.",
+        showDuration: "Dangos hyd, {duration}.",
+        showRemaining: "Dangos yr amser sy'n weddill, {duration}.",
+        toggleElapsed: "Toglo rhwng yr amser a aeth heibio a'r amser sy'n weddill.",
+        toggleDuration: "Toglo rhwng yr hyd a'r amser sy'n weddill.",
+        position: "{current} o {duration}",
+        unknown: "Nid yw'r cyfrwng wedi llwytho, amser anhysbys."
+      },
+      playback: { rate: "Cyfradd chwarae, {rate}" },
+      volume: {
+        mutedValue: "{percent}, wedi tewi",
+        muted: "Wedi tewi",
+        label: "Lefel sain",
+        value: "Lefel sain {value}"
+      },
+      status: {
+        captionsOn: "Capsiynau ymlaen",
+        captionsOff: "Capsiynau i ffwrdd",
+        paused: "Wedi oedi",
+        playing: "Yn chwarae",
+        fullscreen: "Sgrin lawn",
+        pip: "Llun mewn llun",
+        exitPip: "Gadael llun mewn llun",
+        seekedTo: "Wedi symud i {time}"
+      },
+      container: { label: "Chwaraewr cyfryngau" },
+      errors: {
+        aborted: "Gwnaethoch atal chwarae'r cyfrwng cyn iddo orffen.",
+        network: "Nid oedd modd llwytho'r cyfrwng hwn oherwydd problem rhwydwaith neu weinydd.",
+        decode: "Nid oedd modd chwarae'r cyfrwng hwn. Efallai ei fod wedi'i lygru, neu efallai nad yw'ch porwr yn cefnogi ei fformat.",
+        source: "Nid oedd modd llwytho'r cyfrwng hwn. Efallai nad yw ar gael, neu efallai nad yw'ch porwr yn cefnogi ei fformat.",
+        encrypted: "Nid oedd modd chwarae'r cyfrwng hwn am nad oedd modd ei ddadgryptio.",
+        unplayable: "Nid yw'r chwaraewr yn cefnogi'r cyfrwng hwn.",
+        title: "Aeth rhywbeth o'i le.",
+        unexpected: "Digwyddodd gwall annisgwyl."
+      },
+      common: {
+        empty: "",
+        ok: "Cau"
+      },
+      menu: {
+        settings: "Gosodiadau",
+        quality: "Ansawdd",
+        audio: "Sain",
+        default: "Rhagosodedig",
+        speed: "Cyflymder",
+        captions: "Capsiynau",
+        playbackRate: "Cyfradd chwarae",
+        customRate: "Cyfaddas, {rate}",
+        back: "Yn \xF4l",
+        off: "I ffwrdd",
+        auto: "Awtomatig",
+        autoWithLabel: "Awtomatig ({label})",
+        subtitles: "Isdeitlau"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/da.js
+var da_exports = {};
+__export(da_exports, {
+  default: () => da_default
+});
+var da_default;
+var init_da = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/da.js"() {
+    "use strict";
+    da_default = {
+      buttons: {
+        play: "Afspil",
+        pause: "Pause",
+        replay: "Afspil igen",
+        mute: "Sl\xE5 lyden fra",
+        unmute: "Sl\xE5 lyden til"
+      },
+      seek: {
+        forward: "Spring {seconds} sekunder frem",
+        backward: "Spring {seconds} sekunder tilbage"
+      },
+      fullscreen: {
+        enter: "Fuld sk\xE6rm",
+        exit: "Afslut fuld sk\xE6rm"
+      },
+      captions: {
+        enable: "Aktiv\xE9r undertekster",
+        disable: "Deaktiv\xE9r undertekster"
+      },
+      pip: {
+        enter: "Billede i billede",
+        exit: "Afslut billede i billede"
+      },
+      live: {
+        playing: "Afspiller live",
+        seekToEdge: "G\xE5 til live",
+        badge: "Live"
+      },
+      cast: {
+        start: "Start cast",
+        stop: "Stop cast",
+        connecting: "Forbinder"
+      },
+      airplay: {
+        start: "Start AirPlay",
+        stop: "Stop AirPlay"
+      },
+      slider: { seek: "Spol" },
+      time: {
+        current: "Aktuel tid",
+        duration: "Varighed",
+        remaining: "Resterende tid",
+        elapsedSuffix: "{duration} forl\xF8bet tid",
+        durationSuffix: "{duration} varighed",
+        remainingSuffix: "{duration} tilbage",
+        showElapsed: "Vis forl\xF8bet tid, {duration}.",
+        showDuration: "Vis varighed, {duration}.",
+        showRemaining: "Vis resterende tid, {duration}.",
+        toggleElapsed: "Skift mellem forl\xF8bet og resterende tid.",
+        toggleDuration: "Skift mellem varighed og resterende tid.",
+        position: "{current} af {duration}",
+        unknown: "Mediet er ikke indl\xE6st, tidspunktet er ukendt."
+      },
+      playback: { rate: "Afspilningshastighed, {rate}" },
+      volume: {
+        mutedValue: "{percent}, lydl\xF8s",
+        muted: "Lydl\xF8s",
+        label: "Lydstyrke",
+        value: "Lydstyrke {value}"
+      },
+      status: {
+        captionsOn: "Undertekster til",
+        captionsOff: "Undertekster fra",
+        paused: "Pauseret",
+        playing: "Afspiller",
+        fullscreen: "Fuld sk\xE6rm",
+        pip: "Billede i billede",
+        exitPip: "Billede i billede fra",
+        seekedTo: "Sprunget til {time}"
+      },
+      container: { label: "Medieafspiller" },
+      errors: {
+        aborted: "Du stoppede afspilningen af mediet, f\xF8r den var f\xE6rdig.",
+        network: "Mediet kunne ikke indl\xE6ses p\xE5 grund af et netv\xE6rks- eller serverproblem.",
+        decode: "Mediet kunne ikke afspilles. Det er muligvis beskadiget, eller din browser underst\xF8tter ikke formatet.",
+        source: "Mediet kunne ikke indl\xE6ses. Det er muligvis ikke tilg\xE6ngeligt, eller din browser underst\xF8tter ikke formatet.",
+        encrypted: "Mediet kunne ikke afspilles, fordi det ikke kunne dekrypteres.",
+        unplayable: "Denne mediefil underst\xF8ttes ikke af afspilleren.",
+        title: "Noget gik galt.",
+        unexpected: "Der opstod en uventet fejl."
+      },
+      common: {
+        empty: "",
+        ok: "OK"
+      },
+      menu: {
+        settings: "Indstillinger",
+        quality: "Kvalitet",
+        audio: "Lyd",
+        default: "Standard",
+        speed: "Hastighed",
+        captions: "Undertekster",
+        playbackRate: "Afspilningshastighed",
+        customRate: "Tilpasset, {rate}",
+        back: "Tilbage",
+        off: "Fra",
+        auto: "Automatisk",
+        autoWithLabel: "Automatisk ({label})",
+        subtitles: "Undertekster"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/de.js
+var de_exports = {};
+__export(de_exports, {
+  default: () => de_default
+});
+var de_default;
+var init_de = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/de.js"() {
+    "use strict";
+    de_default = {
+      buttons: {
+        play: "Wiedergabe",
+        pause: "Pause",
+        replay: "Erneut abspielen",
+        mute: "Stummschalten",
+        unmute: "Ton einschalten"
+      },
+      seek: {
+        forward: "{seconds} Sekunden vorspulen",
+        backward: "{seconds} Sekunden zur\xFCckspulen"
+      },
+      fullscreen: {
+        enter: "Vollbild",
+        exit: "Vollbild beenden"
+      },
+      captions: {
+        enable: "Untertitel einschalten",
+        disable: "Untertitel ausschalten"
+      },
+      pip: {
+        enter: "Bild-im-Bild-Modus starten",
+        exit: "Bild-im-Bild-Modus beenden"
+      },
+      live: {
+        playing: "Wird live wiedergegeben",
+        seekToEdge: "Zum Livestream springen",
+        badge: "Live"
+      },
+      cast: {
+        start: "\xDCbertragung starten",
+        stop: "\xDCbertragung beenden",
+        connecting: "Wird verbunden"
+      },
+      airplay: {
+        start: "AirPlay starten",
+        stop: "AirPlay beenden"
+      },
+      slider: { seek: "Wiedergabeposition" },
+      time: {
+        current: "Aktueller Zeitpunkt",
+        duration: "Dauer",
+        remaining: "Verbleibende Zeit",
+        elapsedSuffix: "{duration} verstrichen",
+        durationSuffix: "{duration} Dauer",
+        remainingSuffix: "noch {duration}",
+        showElapsed: "Verstrichene Zeit anzeigen, {duration}.",
+        showDuration: "Dauer anzeigen, {duration}.",
+        showRemaining: "Verbleibende Zeit anzeigen, {duration}.",
+        toggleElapsed: "Zwischen verstrichener und verbleibender Zeit wechseln.",
+        toggleDuration: "Zwischen Dauer und verbleibender Zeit wechseln.",
+        position: "{current} von {duration}",
+        unknown: "Medium nicht geladen, Zeit unbekannt."
+      },
+      playback: { rate: "Wiedergabegeschwindigkeit, {rate}" },
+      volume: {
+        mutedValue: "{percent}, stummgeschaltet",
+        muted: "Stummgeschaltet",
+        label: "Lautst\xE4rke",
+        value: "Lautst\xE4rke {value}"
+      },
+      status: {
+        captionsOn: "Untertitel ein",
+        captionsOff: "Untertitel aus",
+        paused: "Pausiert",
+        playing: "Wird wiedergegeben",
+        fullscreen: "Vollbild",
+        pip: "Bild-im-Bild",
+        exitPip: "Bild-im-Bild beendet",
+        seekedTo: "Zu {time} gesprungen"
+      },
+      container: { label: "Mediaplayer" },
+      errors: {
+        aborted: "Sie haben die Medienwiedergabe abgebrochen, bevor sie beendet war.",
+        network: "Dieses Medium konnte aufgrund eines Netzwerk- oder Serverproblems nicht geladen werden.",
+        decode: "Dieses Medium konnte nicht wiedergegeben werden. Es ist m\xF6glicherweise besch\xE4digt oder Ihr Browser unterst\xFCtzt das Format nicht.",
+        source: "Dieses Medium konnte nicht geladen werden. Es ist m\xF6glicherweise nicht verf\xFCgbar oder Ihr Browser unterst\xFCtzt das Format nicht.",
+        encrypted: "Dieses Medium konnte nicht wiedergegeben werden, da es nicht entschl\xFCsselt werden konnte.",
+        unplayable: "Dieses Medium wird vom Player nicht unterst\xFCtzt.",
+        title: "Etwas ist schiefgelaufen.",
+        unexpected: "Ein unerwarteter Fehler ist aufgetreten."
+      },
+      common: {
+        empty: "",
+        ok: "Schlie\xDFen"
+      },
+      menu: {
+        settings: "Einstellungen",
+        quality: "Qualit\xE4t",
+        audio: "Audiospur",
+        default: "Standard",
+        speed: "Geschwindigkeit",
+        captions: "Untertitel",
+        playbackRate: "Wiedergabegeschwindigkeit",
+        customRate: "Benutzerdefiniert, {rate}",
+        back: "Zur\xFCck",
+        off: "Aus",
+        auto: "Automatisch",
+        autoWithLabel: "Automatisch ({label})",
+        subtitles: "Untertitel"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/el.js
+var el_exports = {};
+__export(el_exports, {
+  default: () => el_default
+});
+var el_default;
+var init_el = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/el.js"() {
+    "use strict";
+    el_default = {
+      buttons: {
+        play: "\u0391\u03BD\u03B1\u03C0\u03B1\u03C1\u03B1\u03B3\u03C9\u03B3\u03AE",
+        pause: "\u03A0\u03B1\u03CD\u03C3\u03B7",
+        replay: "\u0395\u03C0\u03B1\u03BD\u03AC\u03BB\u03B7\u03C8\u03B7",
+        mute: "\u03A3\u03AF\u03B3\u03B1\u03C3\u03B7",
+        unmute: "\u039A\u03B1\u03C4\u03AC\u03C1\u03B3\u03B7\u03C3\u03B7 \u03C3\u03AF\u03B3\u03B1\u03C3\u03B7\u03C2"
+      },
+      seek: {
+        forward: "\u039C\u03B5\u03C4\u03AC\u03B2\u03B1\u03C3\u03B7 \u03BC\u03C0\u03C1\u03BF\u03C3\u03C4\u03AC \u03BA\u03B1\u03C4\u03AC {seconds} \u03B4\u03B5\u03C5\u03C4\u03B5\u03C1\u03CC\u03BB\u03B5\u03C0\u03C4\u03B1",
+        backward: "\u039C\u03B5\u03C4\u03AC\u03B2\u03B1\u03C3\u03B7 \u03C0\u03AF\u03C3\u03C9 \u03BA\u03B1\u03C4\u03AC {seconds} \u03B4\u03B5\u03C5\u03C4\u03B5\u03C1\u03CC\u03BB\u03B5\u03C0\u03C4\u03B1"
+      },
+      fullscreen: {
+        enter: "\u03A0\u03BB\u03AE\u03C1\u03B7\u03C2 \u03BF\u03B8\u03CC\u03BD\u03B7",
+        exit: "\u0388\u03BE\u03BF\u03B4\u03BF\u03C2 \u03B1\u03C0\u03CC \u03C0\u03BB\u03AE\u03C1\u03B7 \u03BF\u03B8\u03CC\u03BD\u03B7"
+      },
+      captions: {
+        enable: "\u0395\u03BD\u03B5\u03C1\u03B3\u03BF\u03C0\u03BF\u03AF\u03B7\u03C3\u03B7 \u03C5\u03C0\u03BF\u03C4\u03AF\u03C4\u03BB\u03C9\u03BD",
+        disable: "\u0391\u03C0\u03B5\u03BD\u03B5\u03C1\u03B3\u03BF\u03C0\u03BF\u03AF\u03B7\u03C3\u03B7 \u03C5\u03C0\u03BF\u03C4\u03AF\u03C4\u03BB\u03C9\u03BD"
+      },
+      pip: {
+        enter: "\u0395\u03B9\u03BA\u03CC\u03BD\u03B1 \u03BC\u03AD\u03C3\u03B1 \u03C3\u03B5 \u03B5\u03B9\u03BA\u03CC\u03BD\u03B1",
+        exit: "\u0388\u03BE\u03BF\u03B4\u03BF\u03C2 \u03B1\u03C0\u03CC \u03B5\u03B9\u03BA\u03CC\u03BD\u03B1 \u03BC\u03AD\u03C3\u03B1 \u03C3\u03B5 \u03B5\u03B9\u03BA\u03CC\u03BD\u03B1"
+      },
+      live: {
+        playing: "\u0391\u03BD\u03B1\u03C0\u03B1\u03C1\u03B1\u03B3\u03C9\u03B3\u03AE \u03B6\u03C9\u03BD\u03C4\u03B1\u03BD\u03AC",
+        seekToEdge: "\u039C\u03B5\u03C4\u03AC\u03B2\u03B1\u03C3\u03B7 \u03C3\u03C4\u03B7 \u03B6\u03C9\u03BD\u03C4\u03B1\u03BD\u03AE \u03BC\u03B5\u03C4\u03AC\u03B4\u03BF\u03C3\u03B7",
+        badge: "\u0396\u03C9\u03BD\u03C4\u03B1\u03BD\u03AC"
+      },
+      cast: {
+        start: "\u0388\u03BD\u03B1\u03C1\u03BE\u03B7 \u03BC\u03B5\u03C4\u03AC\u03B4\u03BF\u03C3\u03B7\u03C2",
+        stop: "\u0394\u03B9\u03B1\u03BA\u03BF\u03C0\u03AE \u03BC\u03B5\u03C4\u03AC\u03B4\u03BF\u03C3\u03B7\u03C2",
+        connecting: "\u03A3\u03CD\u03BD\u03B4\u03B5\u03C3\u03B7"
+      },
+      airplay: {
+        start: "\u0388\u03BD\u03B1\u03C1\u03BE\u03B7 AirPlay",
+        stop: "\u0394\u03B9\u03B1\u03BA\u03BF\u03C0\u03AE AirPlay"
+      },
+      slider: { seek: "\u039C\u03B5\u03C4\u03B1\u03BA\u03AF\u03BD\u03B7\u03C3\u03B7" },
+      time: {
+        current: "\u03A4\u03C1\u03AD\u03C7\u03C9\u03BD \u03C7\u03C1\u03CC\u03BD\u03BF\u03C2",
+        duration: "\u0394\u03B9\u03AC\u03C1\u03BA\u03B5\u03B9\u03B1",
+        remaining: "\u03A5\u03C0\u03BF\u03BB\u03B5\u03B9\u03C0\u03CC\u03BC\u03B5\u03BD\u03BF\u03C2 \u03C7\u03C1\u03CC\u03BD\u03BF\u03C2",
+        elapsedSuffix: "\u03A0\u03AD\u03C1\u03B1\u03C3\u03B1\u03BD {duration}",
+        durationSuffix: "\u0394\u03B9\u03AC\u03C1\u03BA\u03B5\u03B9\u03B1 {duration}",
+        remainingSuffix: "\u0391\u03C0\u03BF\u03BC\u03AD\u03BD\u03BF\u03C5\u03BD {duration}",
+        showElapsed: "\u0395\u03BC\u03C6\u03AC\u03BD\u03B9\u03C3\u03B7 \u03C7\u03C1\u03CC\u03BD\u03BF\u03C5 \u03C0\u03BF\u03C5 \u03C0\u03AD\u03C1\u03B1\u03C3\u03B5, {duration}.",
+        showDuration: "\u0395\u03BC\u03C6\u03AC\u03BD\u03B9\u03C3\u03B7 \u03B4\u03B9\u03AC\u03C1\u03BA\u03B5\u03B9\u03B1\u03C2, {duration}.",
+        showRemaining: "\u0395\u03BC\u03C6\u03AC\u03BD\u03B9\u03C3\u03B7 \u03C5\u03C0\u03BF\u03BB\u03B5\u03B9\u03C0\u03CC\u03BC\u03B5\u03BD\u03BF\u03C5 \u03C7\u03C1\u03CC\u03BD\u03BF\u03C5, {duration}.",
+        toggleElapsed: "\u0395\u03BD\u03B1\u03BB\u03BB\u03B1\u03B3\u03AE \u03BC\u03B5\u03C4\u03B1\u03BE\u03CD \u03C7\u03C1\u03CC\u03BD\u03BF\u03C5 \u03C0\u03BF\u03C5 \u03C0\u03AD\u03C1\u03B1\u03C3\u03B5 \u03BA\u03B1\u03B9 \u03C7\u03C1\u03CC\u03BD\u03BF\u03C5 \u03C0\u03BF\u03C5 \u03B1\u03C0\u03BF\u03BC\u03AD\u03BD\u03B5\u03B9.",
+        toggleDuration: "\u0395\u03BD\u03B1\u03BB\u03BB\u03B1\u03B3\u03AE \u03BC\u03B5\u03C4\u03B1\u03BE\u03CD \u03B4\u03B9\u03AC\u03C1\u03BA\u03B5\u03B9\u03B1\u03C2 \u03BA\u03B1\u03B9 \u03C7\u03C1\u03CC\u03BD\u03BF\u03C5 \u03C0\u03BF\u03C5 \u03B1\u03C0\u03BF\u03BC\u03AD\u03BD\u03B5\u03B9.",
+        position: "{current} \u03B1\u03C0\u03CC {duration}",
+        unknown: "\u03A4\u03BF \u03BC\u03AD\u03C3\u03BF \u03B4\u03B5\u03BD \u03C6\u03BF\u03C1\u03C4\u03CE\u03B8\u03B7\u03BA\u03B5, \u03AC\u03B3\u03BD\u03C9\u03C3\u03C4\u03B7 \u03B4\u03B9\u03AC\u03C1\u03BA\u03B5\u03B9\u03B1."
+      },
+      playback: { rate: "\u03A1\u03C5\u03B8\u03BC\u03CC\u03C2 \u03B1\u03BD\u03B1\u03C0\u03B1\u03C1\u03B1\u03B3\u03C9\u03B3\u03AE\u03C2, {rate}" },
+      volume: {
+        mutedValue: "{percent}, \u03C3\u03B5 \u03C3\u03AF\u03B3\u03B1\u03C3\u03B7",
+        muted: "\u03A3\u03B5 \u03C3\u03AF\u03B3\u03B1\u03C3\u03B7",
+        label: "\u0388\u03BD\u03C4\u03B1\u03C3\u03B7",
+        value: "\u0388\u03BD\u03C4\u03B1\u03C3\u03B7 {value}"
+      },
+      status: {
+        captionsOn: "\u03A5\u03C0\u03CC\u03C4\u03B9\u03C4\u03BB\u03BF\u03B9 \u03B5\u03BD\u03B5\u03C1\u03B3\u03BF\u03AF",
+        captionsOff: "\u03A5\u03C0\u03CC\u03C4\u03B9\u03C4\u03BB\u03BF\u03B9 \u03B1\u03BD\u03B5\u03BD\u03B5\u03C1\u03B3\u03BF\u03AF",
+        paused: "\u03A3\u03B5 \u03C0\u03B1\u03CD\u03C3\u03B7",
+        playing: "\u03A3\u03B5 \u03B1\u03BD\u03B1\u03C0\u03B1\u03C1\u03B1\u03B3\u03C9\u03B3\u03AE",
+        fullscreen: "\u03A0\u03BB\u03AE\u03C1\u03B7\u03C2 \u03BF\u03B8\u03CC\u03BD\u03B7",
+        pip: "\u0395\u03B9\u03BA\u03CC\u03BD\u03B1 \u03BC\u03AD\u03C3\u03B1 \u03C3\u03B5 \u03B5\u03B9\u03BA\u03CC\u03BD\u03B1",
+        exitPip: "\u0388\u03BE\u03BF\u03B4\u03BF\u03C2 \u03B1\u03C0\u03CC \u03B5\u03B9\u03BA\u03CC\u03BD\u03B1 \u03BC\u03AD\u03C3\u03B1 \u03C3\u03B5 \u03B5\u03B9\u03BA\u03CC\u03BD\u03B1",
+        seekedTo: "\u039C\u03B5\u03C4\u03AC\u03B2\u03B1\u03C3\u03B7 \u03C3\u03B5 {time}"
+      },
+      container: { label: "\u03A0\u03C1\u03CC\u03B3\u03C1\u03B1\u03BC\u03BC\u03B1 \u03B1\u03BD\u03B1\u03C0\u03B1\u03C1\u03B1\u03B3\u03C9\u03B3\u03AE\u03C2 \u03C0\u03BF\u03BB\u03C5\u03BC\u03AD\u03C3\u03C9\u03BD" },
+      errors: {
+        aborted: "\u0394\u03B9\u03B1\u03BA\u03CC\u03C8\u03B1\u03C4\u03B5 \u03C4\u03B7\u03BD \u03B1\u03BD\u03B1\u03C0\u03B1\u03C1\u03B1\u03B3\u03C9\u03B3\u03AE \u03C4\u03BF\u03C5 \u03BC\u03AD\u03C3\u03BF\u03C5 \u03C0\u03C1\u03B9\u03BD \u03BF\u03BB\u03BF\u03BA\u03BB\u03B7\u03C1\u03C9\u03B8\u03B5\u03AF.",
+        network: "\u0394\u03B5\u03BD \u03AE\u03C4\u03B1\u03BD \u03B4\u03C5\u03BD\u03B1\u03C4\u03AE \u03B7 \u03C6\u03CC\u03C1\u03C4\u03C9\u03C3\u03B7 \u03B1\u03C5\u03C4\u03BF\u03CD \u03C4\u03BF\u03C5 \u03BC\u03AD\u03C3\u03BF\u03C5 \u03BB\u03CC\u03B3\u03C9 \u03C0\u03C1\u03BF\u03B2\u03BB\u03AE\u03BC\u03B1\u03C4\u03BF\u03C2 \u03B4\u03B9\u03BA\u03C4\u03CD\u03BF\u03C5 \u03AE \u03B4\u03B9\u03B1\u03BA\u03BF\u03BC\u03B9\u03C3\u03C4\u03AE.",
+        decode: "\u0394\u03B5\u03BD \u03AE\u03C4\u03B1\u03BD \u03B4\u03C5\u03BD\u03B1\u03C4\u03AE \u03B7 \u03B1\u03BD\u03B1\u03C0\u03B1\u03C1\u03B1\u03B3\u03C9\u03B3\u03AE \u03B1\u03C5\u03C4\u03BF\u03CD \u03C4\u03BF\u03C5 \u03BC\u03AD\u03C3\u03BF\u03C5. \u039C\u03C0\u03BF\u03C1\u03B5\u03AF \u03BD\u03B1 \u03B5\u03AF\u03BD\u03B1\u03B9 \u03BA\u03B1\u03C4\u03B5\u03C3\u03C4\u03C1\u03B1\u03BC\u03BC\u03AD\u03BD\u03BF \u03AE \u03C4\u03BF \u03C0\u03C1\u03CC\u03B3\u03C1\u03B1\u03BC\u03BC\u03B1 \u03C0\u03B5\u03C1\u03B9\u03AE\u03B3\u03B7\u03C3\u03AE\u03C2 \u03C3\u03B1\u03C2 \u03BD\u03B1 \u03BC\u03B7\u03BD \u03C5\u03C0\u03BF\u03C3\u03C4\u03B7\u03C1\u03AF\u03B6\u03B5\u03B9 \u03C4\u03B7 \u03BC\u03BF\u03C1\u03C6\u03AE \u03C4\u03BF\u03C5.",
+        source: "\u0394\u03B5\u03BD \u03AE\u03C4\u03B1\u03BD \u03B4\u03C5\u03BD\u03B1\u03C4\u03AE \u03B7 \u03C6\u03CC\u03C1\u03C4\u03C9\u03C3\u03B7 \u03B1\u03C5\u03C4\u03BF\u03CD \u03C4\u03BF\u03C5 \u03BC\u03AD\u03C3\u03BF\u03C5. \u039C\u03C0\u03BF\u03C1\u03B5\u03AF \u03BD\u03B1 \u03BC\u03B7\u03BD \u03B5\u03AF\u03BD\u03B1\u03B9 \u03B4\u03B9\u03B1\u03B8\u03AD\u03C3\u03B9\u03BC\u03BF \u03AE \u03C4\u03BF \u03C0\u03C1\u03CC\u03B3\u03C1\u03B1\u03BC\u03BC\u03B1 \u03C0\u03B5\u03C1\u03B9\u03AE\u03B3\u03B7\u03C3\u03AE\u03C2 \u03C3\u03B1\u03C2 \u03BD\u03B1 \u03BC\u03B7\u03BD \u03C5\u03C0\u03BF\u03C3\u03C4\u03B7\u03C1\u03AF\u03B6\u03B5\u03B9 \u03C4\u03B7 \u03BC\u03BF\u03C1\u03C6\u03AE \u03C4\u03BF\u03C5.",
+        encrypted: "\u0394\u03B5\u03BD \u03AE\u03C4\u03B1\u03BD \u03B4\u03C5\u03BD\u03B1\u03C4\u03AE \u03B7 \u03B1\u03BD\u03B1\u03C0\u03B1\u03C1\u03B1\u03B3\u03C9\u03B3\u03AE \u03B1\u03C5\u03C4\u03BF\u03CD \u03C4\u03BF\u03C5 \u03BC\u03AD\u03C3\u03BF\u03C5, \u03B5\u03C0\u03B5\u03B9\u03B4\u03AE \u03B4\u03B5\u03BD \u03BC\u03C0\u03CC\u03C1\u03B5\u03C3\u03B5 \u03BD\u03B1 \u03B1\u03C0\u03BF\u03BA\u03C1\u03C5\u03C0\u03C4\u03BF\u03B3\u03C1\u03B1\u03C6\u03B7\u03B8\u03B5\u03AF.",
+        unplayable: "\u0391\u03C5\u03C4\u03CC \u03C4\u03BF \u03BC\u03AD\u03C3\u03BF \u03B4\u03B5\u03BD \u03C5\u03C0\u03BF\u03C3\u03C4\u03B7\u03C1\u03AF\u03B6\u03B5\u03C4\u03B1\u03B9 \u03B1\u03C0\u03CC \u03C4\u03BF \u03C0\u03C1\u03CC\u03B3\u03C1\u03B1\u03BC\u03BC\u03B1 \u03B1\u03BD\u03B1\u03C0\u03B1\u03C1\u03B1\u03B3\u03C9\u03B3\u03AE\u03C2.",
+        title: "\u039A\u03AC\u03C4\u03B9 \u03C0\u03AE\u03B3\u03B5 \u03C3\u03C4\u03C1\u03B1\u03B2\u03AC.",
+        unexpected: "\u03A0\u03B1\u03C1\u03BF\u03C5\u03C3\u03B9\u03AC\u03C3\u03C4\u03B7\u03BA\u03B5 \u03BC\u03B7 \u03B1\u03BD\u03B1\u03BC\u03B5\u03BD\u03CC\u03BC\u03B5\u03BD\u03BF \u03C3\u03C6\u03AC\u03BB\u03BC\u03B1."
+      },
+      common: {
+        empty: "",
+        ok: "\u039A\u03BB\u03B5\u03AF\u03C3\u03B9\u03BC\u03BF"
+      },
+      menu: {
+        settings: "\u03A1\u03C5\u03B8\u03BC\u03AF\u03C3\u03B5\u03B9\u03C2",
+        quality: "\u03A0\u03BF\u03B9\u03CC\u03C4\u03B7\u03C4\u03B1",
+        audio: "\u0389\u03C7\u03BF\u03C2",
+        default: "\u03A0\u03C1\u03BF\u03B5\u03C0\u03B9\u03BB\u03BF\u03B3\u03AE",
+        speed: "\u03A4\u03B1\u03C7\u03CD\u03C4\u03B7\u03C4\u03B1",
+        captions: "\u039B\u03B5\u03B6\u03AC\u03BD\u03C4\u03B5\u03C2",
+        playbackRate: "\u03A1\u03C5\u03B8\u03BC\u03CC\u03C2 \u03B1\u03BD\u03B1\u03C0\u03B1\u03C1\u03B1\u03B3\u03C9\u03B3\u03AE\u03C2",
+        customRate: "\u03A0\u03C1\u03BF\u03C3\u03B1\u03C1\u03BC\u03BF\u03B3\u03AE, {rate}",
+        back: "\u03A0\u03AF\u03C3\u03C9",
+        off: "\u0391\u03C0\u03B5\u03BD\u03B5\u03C1\u03B3\u03BF\u03C0\u03BF\u03AF\u03B7\u03C3\u03B7",
+        auto: "\u0391\u03C5\u03C4\u03CC\u03BC\u03B1\u03C4\u03B1",
+        autoWithLabel: "\u0391\u03C5\u03C4\u03CC\u03BC\u03B1\u03C4\u03B1 ({label})",
+        subtitles: "\u03A5\u03C0\u03CC\u03C4\u03B9\u03C4\u03BB\u03BF\u03B9"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/es.js
+var es_exports = {};
+__export(es_exports, {
+  default: () => es_default
+});
+var es_default;
+var init_es = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/es.js"() {
+    "use strict";
+    es_default = {
+      buttons: {
+        play: "Reproducir",
+        pause: "Pausar",
+        replay: "Volver a reproducir",
+        mute: "Silenciar",
+        unmute: "Activar el sonido"
+      },
+      seek: {
+        forward: "Avanzar {seconds} segundos",
+        backward: "Retroceder {seconds} segundos"
+      },
+      fullscreen: {
+        enter: "Pantalla completa",
+        exit: "Salir de pantalla completa"
+      },
+      captions: {
+        enable: "Activar subt\xEDtulos",
+        disable: "Desactivar subt\xEDtulos"
+      },
+      pip: {
+        enter: "Imagen en imagen",
+        exit: "Salir de imagen en imagen"
+      },
+      live: {
+        playing: "Reproduciendo en directo",
+        seekToEdge: "Ir al directo",
+        badge: "Directo"
+      },
+      cast: {
+        start: "Iniciar transmisi\xF3n",
+        stop: "Detener transmisi\xF3n",
+        connecting: "Conectando"
+      },
+      airplay: {
+        start: "Iniciar AirPlay",
+        stop: "Detener AirPlay"
+      },
+      slider: { seek: "Buscar" },
+      time: {
+        current: "Tiempo reproducido",
+        duration: "Duraci\xF3n total",
+        remaining: "Tiempo restante",
+        elapsedSuffix: "{duration} de tiempo transcurrido",
+        durationSuffix: "{duration} de duraci\xF3n",
+        remainingSuffix: "Quedan {duration}",
+        showElapsed: "Mostrar tiempo transcurrido, {duration}.",
+        showDuration: "Mostrar duraci\xF3n, {duration}.",
+        showRemaining: "Mostrar tiempo restante, {duration}.",
+        toggleElapsed: "Alternar entre el tiempo transcurrido y el tiempo restante.",
+        toggleDuration: "Alternar entre la duraci\xF3n y el tiempo restante.",
+        position: "{current} de {duration}",
+        unknown: "Contenido multimedia no cargado, tiempo desconocido."
+      },
+      playback: { rate: "Velocidad de reproducci\xF3n, {rate}" },
+      volume: {
+        mutedValue: "{percent}, silenciado",
+        muted: "Silenciado",
+        label: "Volumen",
+        value: "Volumen {value}"
+      },
+      status: {
+        captionsOn: "Subt\xEDtulos activados",
+        captionsOff: "Subt\xEDtulos desactivados",
+        paused: "En pausa",
+        playing: "Reproduciendo",
+        fullscreen: "Pantalla completa",
+        pip: "Imagen en imagen",
+        exitPip: "Salir de imagen en imagen",
+        seekedTo: "Se ha saltado a {time}"
+      },
+      container: { label: "Reproductor multimedia" },
+      errors: {
+        aborted: "Has detenido la reproducci\xF3n del contenido multimedia antes de que terminara.",
+        network: "No se ha podido cargar este contenido multimedia debido a un problema de red o del servidor.",
+        decode: "No se ha podido reproducir este contenido multimedia. Puede que est\xE9 da\xF1ado o que tu navegador no admita su formato.",
+        source: "No se ha podido cargar este contenido multimedia. Puede que no est\xE9 disponible o que tu navegador no admita su formato.",
+        encrypted: "No se ha podido reproducir este contenido multimedia porque no se ha podido descifrar.",
+        unplayable: "El reproductor no admite este contenido multimedia.",
+        title: "Algo ha salido mal.",
+        unexpected: "Se ha producido un error inesperado."
+      },
+      common: {
+        empty: "",
+        ok: "Cerrar"
+      },
+      menu: {
+        settings: "Configuraci\xF3n",
+        quality: "Calidad",
+        audio: "Audio",
+        default: "Predeterminado",
+        speed: "Velocidad",
+        captions: "Subt\xEDtulos",
+        playbackRate: "Velocidad de reproducci\xF3n",
+        customRate: "Personalizada, {rate}",
+        back: "Atr\xE1s",
+        off: "Desactivado",
+        auto: "Autom\xE1tico",
+        autoWithLabel: "Autom\xE1tico ({label})",
+        subtitles: "Subt\xEDtulos"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/et.js
+var et_exports = {};
+__export(et_exports, {
+  default: () => et_default
+});
+var et_default;
+var init_et = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/et.js"() {
+    "use strict";
+    et_default = {
+      buttons: {
+        play: "Esita",
+        pause: "Peata",
+        replay: "Esita uuesti",
+        mute: "Vaigista",
+        unmute: "L\xF5peta vaigistus"
+      },
+      seek: {
+        forward: "Keri edasi {seconds} sek.",
+        backward: "Keri tagasi {seconds} sek."
+      },
+      fullscreen: {
+        enter: "T\xE4isekraan",
+        exit: "V\xE4lju t\xE4isekraanist"
+      },
+      captions: {
+        enable: "L\xFClita subtiitrid sisse",
+        disable: "L\xFClita subtiitrid v\xE4lja"
+      },
+      pip: {
+        enter: "Pilt pildis",
+        exit: "V\xE4lju re\u017Eiimist Pilt pildis"
+      },
+      live: {
+        playing: "Esitatakse reaalajas",
+        seekToEdge: "Mine otse\xFClekande juurde",
+        badge: "Otse"
+      },
+      cast: {
+        start: "Alusta \xFClekandmist",
+        stop: "L\xF5peta \xFClekandmine",
+        connecting: "\xDChendumine"
+      },
+      airplay: {
+        start: "K\xE4ivita AirPlay",
+        stop: "Peata AirPlay"
+      },
+      slider: { seek: "Kerimine" },
+      time: {
+        current: "Praegune aeg",
+        duration: "Kestus",
+        remaining: "J\xE4relej\xE4\xE4nud aeg",
+        elapsedSuffix: "{duration} m\xF6\xF6dunud aega",
+        durationSuffix: "{duration} kestust",
+        remainingSuffix: "J\xE4\xE4nud {duration}",
+        showElapsed: "Kuva m\xF6\xF6dunud aeg, {duration}.",
+        showDuration: "Kuva kestus, {duration}.",
+        showRemaining: "Kuva j\xE4relej\xE4\xE4nud aeg, {duration}.",
+        toggleElapsed: "L\xFClita m\xF6\xF6dunud ja j\xE4relej\xE4\xE4nud aja vahel.",
+        toggleDuration: "L\xFClita kestuse ja j\xE4relej\xE4\xE4nud aja vahel.",
+        position: "{current} / {duration}",
+        unknown: "Meedium pole laaditud, aeg teadmata."
+      },
+      playback: { rate: "Taasesituse kiirus, {rate}" },
+      volume: {
+        mutedValue: "{percent}, vaigistatud",
+        muted: "Vaigistatud",
+        label: "Helitugevus",
+        value: "Helitugevus {value}"
+      },
+      status: {
+        captionsOn: "Subtiitrid sees",
+        captionsOff: "Subtiitrid v\xE4ljas",
+        paused: "Peatatud",
+        playing: "Esitatakse",
+        fullscreen: "T\xE4isekraan",
+        pip: "Pilt pildis",
+        exitPip: "Pilt pildis v\xE4lja l\xFClitatud",
+        seekedTo: "Keritud: {time}"
+      },
+      container: { label: "Meediumipleier" },
+      errors: {
+        aborted: "Katkestasite meediumi taasesituse enne selle l\xF5ppu.",
+        network: "Seda meediumi ei \xF5nnestunud laadida v\xF5rgu- v\xF5i serverit\xF5rke t\xF5ttu.",
+        decode: "Seda meediumi ei \xF5nnestunud esitada. See v\xF5ib olla rikutud v\xF5i ei toeta teie brauser selle vormingut.",
+        source: "Seda meediumi ei \xF5nnestunud laadida. See v\xF5ib olla k\xE4ttesaamatu v\xF5i ei toeta teie brauser selle vormingut.",
+        encrypted: "Seda meediumi ei \xF5nnestunud esitada, sest seda ei saanud dekr\xFCpteerida.",
+        unplayable: "Pleier ei toeta seda meediumi.",
+        title: "Midagi l\xE4ks valesti.",
+        unexpected: "Ilmnes ootamatu viga."
+      },
+      common: {
+        empty: "",
+        ok: "Sule"
+      },
+      menu: {
+        settings: "Seaded",
+        quality: "Kvaliteet",
+        audio: "Heliriba",
+        default: "Vaikimisi",
+        speed: "Kiirus",
+        captions: "Subtiitrid",
+        playbackRate: "Taasesituse kiirus",
+        customRate: "Kohandatud, {rate}",
+        back: "Tagasi",
+        off: "V\xE4ljas",
+        auto: "Automaatne",
+        autoWithLabel: "Automaatne ({label})",
+        subtitles: "Subtiitrid"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/eu.js
+var eu_exports = {};
+__export(eu_exports, {
+  default: () => eu_default
+});
+var eu_default;
+var init_eu = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/eu.js"() {
+    "use strict";
+    eu_default = {
+      buttons: {
+        play: "Hasi",
+        pause: "Gelditu",
+        replay: "Berriz hasi",
+        mute: "Ixildu",
+        unmute: "Soinua jarri"
+      },
+      seek: {
+        forward: "Joan aurrera {seconds} segundo",
+        backward: "Joan atzera {seconds} segundo"
+      },
+      fullscreen: {
+        enter: "Pantaila osoa",
+        exit: "Irten pantaila osotik"
+      },
+      captions: {
+        enable: "Aktibatu azpitituluak",
+        disable: "Desaktibatu azpitituluak"
+      },
+      pip: {
+        enter: "Irudiz-irudi",
+        exit: "Irten irudiz-irudiztik"
+      },
+      live: {
+        playing: "Zuzenean erreproduzitzen",
+        seekToEdge: "Zuzeneko ertzeraino joan",
+        badge: "Zuzenean"
+      },
+      cast: {
+        start: "Hasi emankizuna",
+        stop: "Gelditu emankizuna",
+        connecting: "Konektatzen"
+      },
+      airplay: {
+        start: "Hasi AirPlay",
+        stop: "Gelditu AirPlay"
+      },
+      slider: { seek: "Bilatu" },
+      time: {
+        current: "Uneko denbora",
+        duration: "Iraupena",
+        remaining: "Gelditzen den denbora",
+        elapsedSuffix: "{duration} igarotako denbora",
+        durationSuffix: "{duration} iraupena",
+        remainingSuffix: "Geratzen den {duration}",
+        showElapsed: "Erakutsi igarotako denbora, {duration}.",
+        showDuration: "Erakutsi iraupena, {duration}.",
+        showRemaining: "Erakutsi geratzen den denbora, {duration}.",
+        toggleElapsed: "Txandakatu igarotako denboraren eta geratzen den denboraren artean.",
+        toggleDuration: "Txandakatu iraupenaren eta geratzen den denboraren artean.",
+        position: "{current} / {duration}",
+        unknown: "Multimedia ez da kargatu, ordu ezezaguna."
+      },
+      playback: { rate: "Erreprodukzio-abiadura, {rate}" },
+      volume: {
+        mutedValue: "{percent}, isilarazia",
+        muted: "Isilarazia",
+        label: "Bolumena",
+        value: "Bolumena {value}"
+      },
+      status: {
+        captionsOn: "Oharrak aktibo",
+        captionsOff: "Oharrak ez aktibo",
+        paused: "Geldituta",
+        playing: "Erreproduzitzen",
+        fullscreen: "Pantaila osoa",
+        pip: "Irudiz irudi",
+        exitPip: "Irten irudiz irudiztik",
+        seekedTo: "{time} denborara jauzi egin da"
+      },
+      container: { label: "Multimedia-erreproduzitzailea" },
+      errors: {
+        aborted: "Bertan behera utzi duzu",
+        network: "Sare errore batek deskargak huts egitea eragin du.",
+        decode: "Bertan behera gelditu da fitxategia ondo ez dagoelako edo zure nabigatzailean erabili ezin diren ezaugarriak dituelako.",
+        source: "Media ezin izan da kargatu, zerbitzariak edo sareak huts egin duelako edo formatu horretako media erabili ezin delako.",
+        encrypted: "Media zifratuta dago eta ez ditugu beharrezko gakoak.",
+        unplayable: "Erreproduzitzaileak ez du media hau onartzen.",
+        title: "Zerbait gaizki joan da.",
+        unexpected: "Errore bat gertatu da. Saiatu berriro."
+      },
+      common: {
+        empty: "",
+        ok: "Itxi"
+      },
+      menu: {
+        settings: "Ezarpenak",
+        quality: "Kalitatea",
+        audio: "Audioa",
+        default: "Lehenetsia",
+        speed: "Abiadura",
+        captions: "Azpitituluak",
+        playbackRate: "Erreprodukzio-abiadura",
+        customRate: "Pertsonalizatua, {rate}",
+        back: "Atzera",
+        off: "Desaktibatuta",
+        auto: "Automatikoa",
+        autoWithLabel: "Automatikoa ({label})",
+        subtitles: "Azpitituluak"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/fa.js
+var fa_exports = {};
+__export(fa_exports, {
+  default: () => fa_default
+});
+var fa_default;
+var init_fa = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/fa.js"() {
+    "use strict";
+    fa_default = {
+      buttons: {
+        play: "\u067E\u062E\u0634",
+        pause: "\u062A\u0648\u0642\u0641 \u0645\u0648\u0642\u062A",
+        replay: "\u067E\u062E\u0634 \u0645\u062C\u062F\u062F",
+        mute: "\u0628\u06CC\u200C\u0635\u062F\u0627 \u06A9\u0631\u062F\u0646",
+        unmute: "\u0635\u062F\u0627\u062F\u0627\u0631 \u06A9\u0631\u062F\u0646"
+      },
+      seek: {
+        forward: "{seconds} \u062B\u0627\u0646\u06CC\u0647 \u0628\u0639\u062F",
+        backward: "{seconds} \u062B\u0627\u0646\u06CC\u0647 \u0642\u0628\u0644"
+      },
+      fullscreen: {
+        enter: "\u062A\u0645\u0627\u0645\u200C\u0635\u0641\u062D\u0647",
+        exit: "\u062E\u0631\u0648\u062C \u0627\u0632 \u062A\u0645\u0627\u0645\u200C\u0635\u0641\u062D\u0647"
+      },
+      captions: {
+        enable: "\u0641\u0639\u0627\u0644\u200C\u0633\u0627\u0632\u06CC \u0632\u06CC\u0631\u0646\u0648\u06CC\u0633",
+        disable: "\u063A\u06CC\u0631\u0641\u0639\u0627\u0644\u200C\u0633\u0627\u0632\u06CC \u0632\u06CC\u0631\u0646\u0648\u06CC\u0633"
+      },
+      pip: {
+        enter: "\u062A\u0635\u0648\u06CC\u0631 \u062F\u0631 \u062A\u0635\u0648\u06CC\u0631",
+        exit: "\u062E\u0631\u0648\u062C \u0627\u0632 \u062D\u0627\u0644\u062A \u062A\u0635\u0648\u06CC\u0631 \u062F\u0631 \u062A\u0635\u0648\u06CC\u0631"
+      },
+      live: {
+        playing: "\u067E\u062E\u0634 \u0632\u0646\u062F\u0647",
+        seekToEdge: "\u0631\u0641\u062A\u0646 \u0628\u0647 \u067E\u062E\u0634 \u0632\u0646\u062F\u0647",
+        badge: "\u0632\u0646\u062F\u0647"
+      },
+      cast: {
+        start: "\u0634\u0631\u0648\u0639 \u067E\u062E\u0634 \u0628\u0647 \u062A\u0644\u0648\u06CC\u0632\u06CC\u0648\u0646",
+        stop: "\u062A\u0648\u0642\u0641 \u067E\u062E\u0634 \u0628\u0647 \u062A\u0644\u0648\u06CC\u0632\u06CC\u0648\u0646",
+        connecting: "\u062F\u0631 \u062D\u0627\u0644 \u0627\u062A\u0635\u0627\u0644"
+      },
+      airplay: {
+        start: "\u0634\u0631\u0648\u0639 AirPlay",
+        stop: "\u062A\u0648\u0642\u0641 AirPlay"
+      },
+      slider: { seek: "\u062C\u0633\u062A\u062C\u0648" },
+      time: {
+        current: "\u0632\u0645\u0627\u0646 \u0641\u0639\u0644\u06CC",
+        duration: "\u0645\u062F\u062A\u200C\u0632\u0645\u0627\u0646",
+        remaining: "\u0632\u0645\u0627\u0646 \u0628\u0627\u0642\u06CC\u200C\u0645\u0627\u0646\u062F\u0647",
+        elapsedSuffix: "{duration} \u0632\u0645\u0627\u0646 \u0633\u067E\u0631\u06CC\u200C\u0634\u062F\u0647",
+        durationSuffix: "{duration} \u0645\u062F\u062A\u200C\u0632\u0645\u0627\u0646",
+        remainingSuffix: "{duration} \u0628\u0627\u0642\u06CC\u200C\u0645\u0627\u0646\u062F\u0647",
+        showElapsed: "\u0646\u0645\u0627\u06CC\u0634 \u0632\u0645\u0627\u0646 \u0633\u067E\u0631\u06CC\u200C\u0634\u062F\u0647\u060C {duration}.",
+        showDuration: "\u0646\u0645\u0627\u06CC\u0634 \u0645\u062F\u062A\u200C\u0632\u0645\u0627\u0646\u060C {duration}.",
+        showRemaining: "\u0646\u0645\u0627\u06CC\u0634 \u0632\u0645\u0627\u0646 \u0628\u0627\u0642\u06CC\u200C\u0645\u0627\u0646\u062F\u0647\u060C {duration}.",
+        toggleElapsed: "\u062A\u063A\u06CC\u06CC\u0631 \u0628\u06CC\u0646 \u0632\u0645\u0627\u0646 \u0633\u067E\u0631\u06CC\u200C\u0634\u062F\u0647 \u0648 \u0632\u0645\u0627\u0646 \u0628\u0627\u0642\u06CC\u200C\u0645\u0627\u0646\u062F\u0647.",
+        toggleDuration: "\u062A\u063A\u06CC\u06CC\u0631 \u0628\u06CC\u0646 \u0645\u062F\u062A\u200C\u0632\u0645\u0627\u0646 \u0648 \u0632\u0645\u0627\u0646 \u0628\u0627\u0642\u06CC\u200C\u0645\u0627\u0646\u062F\u0647.",
+        position: "{current} \u0627\u0632 {duration}",
+        unknown: "\u0631\u0633\u0627\u0646\u0647 \u0628\u0627\u0631\u06AF\u0630\u0627\u0631\u06CC \u0646\u0634\u062F\u0647\u060C \u0632\u0645\u0627\u0646 \u0646\u0627\u0645\u0634\u062E\u0635."
+      },
+      playback: { rate: "\u0633\u0631\u0639\u062A \u067E\u062E\u0634\u060C {rate}" },
+      volume: {
+        mutedValue: "{percent}\u060C \u0628\u06CC\u200C\u0635\u062F\u0627",
+        muted: "\u0628\u06CC\u200C\u0635\u062F\u0627",
+        label: "\u0645\u06CC\u0632\u0627\u0646 \u0635\u062F\u0627",
+        value: "\u0645\u06CC\u0632\u0627\u0646 \u0635\u062F\u0627 {value}"
+      },
+      status: {
+        captionsOn: "\u0632\u06CC\u0631\u0646\u0648\u06CC\u0633 \u0631\u0648\u0634\u0646",
+        captionsOff: "\u0632\u06CC\u0631\u0646\u0648\u06CC\u0633 \u062E\u0627\u0645\u0648\u0634",
+        paused: "\u0645\u062A\u0648\u0642\u0641 \u0634\u062F\u0647",
+        playing: "\u062F\u0631 \u062D\u0627\u0644 \u067E\u062E\u0634",
+        fullscreen: "\u062A\u0645\u0627\u0645\u200C\u0635\u0641\u062D\u0647",
+        pip: "\u062A\u0635\u0648\u06CC\u0631 \u062F\u0631 \u062A\u0635\u0648\u06CC\u0631",
+        exitPip: "\u062E\u0631\u0648\u062C \u0627\u0632 \u062D\u0627\u0644\u062A \u062A\u0635\u0648\u06CC\u0631 \u062F\u0631 \u062A\u0635\u0648\u06CC\u0631",
+        seekedTo: "\u067E\u0631\u0634 \u0628\u0647 {time}"
+      },
+      container: { label: "\u067E\u062E\u0634\u200C\u06A9\u0646\u0646\u062F\u0647 \u0631\u0633\u0627\u0646\u0647" },
+      errors: {
+        aborted: "\u0634\u0645\u0627 \u067E\u062E\u0634 \u0631\u0633\u0627\u0646\u0647 \u0631\u0627 \u067E\u06CC\u0634 \u0627\u0632 \u067E\u0627\u06CC\u0627\u0646 \u0622\u0646 \u0645\u062A\u0648\u0642\u0641 \u06A9\u0631\u062F\u06CC\u062F.",
+        network: "\u0627\u06CC\u0646 \u0631\u0633\u0627\u0646\u0647 \u0628\u0647\u200C\u062F\u0644\u06CC\u0644 \u0645\u0634\u06A9\u0644 \u0634\u0628\u06A9\u0647 \u06CC\u0627 \u0633\u0631\u0648\u0631 \u0628\u0627\u0631\u06AF\u0630\u0627\u0631\u06CC \u0646\u0634\u062F.",
+        decode: "\u0627\u06CC\u0646 \u0631\u0633\u0627\u0646\u0647 \u067E\u062E\u0634 \u0646\u0634\u062F. \u0645\u0645\u06A9\u0646 \u0627\u0633\u062A \u0622\u0633\u06CC\u0628\u200C\u062F\u06CC\u062F\u0647 \u0628\u0627\u0634\u062F \u06CC\u0627 \u0645\u0631\u0648\u0631\u06AF\u0631 \u0634\u0645\u0627 \u0627\u0632 \u0642\u0627\u0644\u0628 \u0622\u0646 \u067E\u0634\u062A\u06CC\u0628\u0627\u0646\u06CC \u0646\u06A9\u0646\u062F.",
+        source: "\u0627\u06CC\u0646 \u0631\u0633\u0627\u0646\u0647 \u0628\u0627\u0631\u06AF\u0630\u0627\u0631\u06CC \u0646\u0634\u062F. \u0645\u0645\u06A9\u0646 \u0627\u0633\u062A \u062F\u0631 \u062F\u0633\u062A\u0631\u0633 \u0646\u0628\u0627\u0634\u062F \u06CC\u0627 \u0645\u0631\u0648\u0631\u06AF\u0631 \u0634\u0645\u0627 \u0627\u0632 \u0642\u0627\u0644\u0628 \u0622\u0646 \u067E\u0634\u062A\u06CC\u0628\u0627\u0646\u06CC \u0646\u06A9\u0646\u062F.",
+        encrypted: "\u0627\u06CC\u0646 \u0631\u0633\u0627\u0646\u0647 \u067E\u062E\u0634 \u0646\u0634\u062F\u060C \u0632\u06CC\u0631\u0627 \u0631\u0645\u0632\u06AF\u0634\u0627\u06CC\u06CC \u0622\u0646 \u0645\u0645\u06A9\u0646 \u0646\u0628\u0648\u062F.",
+        unplayable: "\u0627\u06CC\u0646 \u0631\u0633\u0627\u0646\u0647 \u062A\u0648\u0633\u0637 \u067E\u062E\u0634\u200C\u06A9\u0646\u0646\u062F\u0647 \u067E\u0634\u062A\u06CC\u0628\u0627\u0646\u06CC \u0646\u0645\u06CC\u200C\u0634\u0648\u062F.",
+        title: "\u0645\u0634\u06A9\u0644\u06CC \u067E\u06CC\u0634 \u0622\u0645\u062F.",
+        unexpected: "\u062E\u0637\u0627\u06CC \u063A\u06CC\u0631\u0645\u0646\u062A\u0638\u0631\u0647\u200C\u0627\u06CC \u0631\u062E \u062F\u0627\u062F."
+      },
+      common: {
+        empty: "",
+        ok: "\u0628\u0633\u062A\u0646"
+      },
+      menu: {
+        settings: "\u062A\u0646\u0638\u06CC\u0645\u0627\u062A",
+        quality: "\u06A9\u06CC\u0641\u06CC\u062A",
+        audio: "\u0635\u062F\u0627",
+        default: "\u067E\u06CC\u0634\u200C\u0641\u0631\u0636",
+        speed: "\u0633\u0631\u0639\u062A",
+        captions: "\u0632\u06CC\u0631\u0646\u0648\u06CC\u0633\u200C\u0647\u0627",
+        playbackRate: "\u0633\u0631\u0639\u062A \u067E\u062E\u0634",
+        customRate: "\u0633\u0641\u0627\u0631\u0634\u06CC\u060C {rate}",
+        back: "\u0628\u0627\u0632\u06AF\u0634\u062A",
+        off: "\u062E\u0627\u0645\u0648\u0634",
+        auto: "\u062E\u0648\u062F\u06A9\u0627\u0631",
+        autoWithLabel: "\u062E\u0648\u062F\u06A9\u0627\u0631 ({label})",
+        subtitles: "\u0632\u06CC\u0631\u0646\u0648\u06CC\u0633\u200C\u0647\u0627"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/fi.js
+var fi_exports = {};
+__export(fi_exports, {
+  default: () => fi_default
+});
+var fi_default;
+var init_fi = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/fi.js"() {
+    "use strict";
+    fi_default = {
+      buttons: {
+        play: "Toista",
+        pause: "Keskeyt\xE4",
+        replay: "Toista uudelleen",
+        mute: "Mykist\xE4",
+        unmute: "Poista mykistys"
+      },
+      seek: {
+        forward: "Siirry eteenp\xE4in {seconds} sekuntia",
+        backward: "Siirry taaksep\xE4in {seconds} sekuntia"
+      },
+      fullscreen: {
+        enter: "Siirry koko n\xE4yt\xF6n tilaan",
+        exit: "Poistu koko n\xE4yt\xF6n tilasta"
+      },
+      captions: {
+        enable: "Ota tekstitykset k\xE4ytt\xF6\xF6n",
+        disable: "Poista tekstitykset k\xE4yt\xF6st\xE4"
+      },
+      pip: {
+        enter: "Siirry kuva kuvassa -tilaan",
+        exit: "Poistu kuva kuvassa -tilasta"
+      },
+      live: {
+        playing: "Toistetaan liven\xE4",
+        seekToEdge: "Siirry liveen",
+        badge: "Live"
+      },
+      cast: {
+        start: "Aloita l\xE4hetys",
+        stop: "Lopeta l\xE4hetys",
+        connecting: "Yhdistet\xE4\xE4n"
+      },
+      airplay: {
+        start: "K\xE4ynnist\xE4 AirPlay",
+        stop: "Lopeta AirPlay"
+      },
+      slider: { seek: "Kelaa" },
+      time: {
+        current: "T\xE4m\xE4nhetkinen aika",
+        duration: "Kokonaiskesto",
+        remaining: "J\xE4ljell\xE4 oleva aika",
+        elapsedSuffix: "{duration} kulunutta aikaa",
+        durationSuffix: "{duration} kesto",
+        remainingSuffix: "{duration} j\xE4ljell\xE4",
+        showElapsed: "N\xE4yt\xE4 kulunut aika, {duration}.",
+        showDuration: "N\xE4yt\xE4 kesto, {duration}.",
+        showRemaining: "N\xE4yt\xE4 j\xE4ljell\xE4 oleva aika, {duration}.",
+        toggleElapsed: "Vaihda kuluneen ja j\xE4ljell\xE4 olevan ajan v\xE4lill\xE4.",
+        toggleDuration: "Vaihda keston ja j\xE4ljell\xE4 olevan ajan v\xE4lill\xE4.",
+        position: "{current} / {duration}",
+        unknown: "Mediaa ei ole ladattu, aika ei ole tiedossa."
+      },
+      playback: { rate: "Toistonopeus, {rate}" },
+      volume: {
+        mutedValue: "{percent}, mykistetty",
+        muted: "Mykistetty",
+        label: "\xC4\xE4nenvoimakkuus",
+        value: "\xC4\xE4nenvoimakkuus {value}"
+      },
+      status: {
+        captionsOn: "Tekstitykset p\xE4\xE4ll\xE4",
+        captionsOff: "Tekstitykset pois p\xE4\xE4lt\xE4",
+        paused: "Keskeytetty",
+        playing: "Toistetaan",
+        fullscreen: "Koko n\xE4ytt\xF6",
+        pip: "Kuva kuvassa",
+        exitPip: "Kuva kuvassa -tila p\xE4\xE4ttyi",
+        seekedTo: "Siirrytty kohtaan {time}"
+      },
+      container: { label: "Mediasoitin" },
+      errors: {
+        aborted: "Keskeytit median toiston ennen kuin se p\xE4\xE4ttyi.",
+        network: "T\xE4m\xE4n median lataaminen ep\xE4onnistui verkko- tai palvelinongelman vuoksi.",
+        decode: "T\xE4m\xE4n median toistaminen ep\xE4onnistui. Se voi olla vioittunut tai selaimesi ei tue sen muotoa.",
+        source: "T\xE4m\xE4n median lataaminen ep\xE4onnistui. Se ei ehk\xE4 ole saatavilla tai selaimesi ei tue sen muotoa.",
+        encrypted: "T\xE4m\xE4n median toistaminen ep\xE4onnistui, koska sen salausta ei voitu purkaa.",
+        unplayable: "Soitin ei tue t\xE4t\xE4 mediaa.",
+        title: "Jotain meni pieleen.",
+        unexpected: "Tapahtui odottamaton virhe."
+      },
+      common: {
+        empty: "",
+        ok: "OK"
+      },
+      menu: {
+        settings: "Asetukset",
+        quality: "Laatu",
+        audio: "\xC4\xE4ni",
+        default: "Oletus",
+        speed: "Nopeus",
+        captions: "Tekstitykset",
+        playbackRate: "Toistonopeus",
+        customRate: "Oma, {rate}",
+        back: "Takaisin",
+        off: "Pois",
+        auto: "Automaattinen",
+        autoWithLabel: "Automaattinen ({label})",
+        subtitles: "Tekstitykset"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/fr.js
+var fr_exports = {};
+__export(fr_exports, {
+  default: () => fr_default
+});
+var fr_default;
+var init_fr = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/fr.js"() {
+    "use strict";
+    fr_default = {
+      buttons: {
+        play: "Lecture",
+        pause: "Pause",
+        replay: "Revoir",
+        mute: "Couper le son",
+        unmute: "Activer le son"
+      },
+      seek: {
+        forward: "Avancer de {seconds} secondes",
+        backward: "Reculer de {seconds} secondes"
+      },
+      fullscreen: {
+        enter: "Plein \xE9cran",
+        exit: "Quitter le plein \xE9cran"
+      },
+      captions: {
+        enable: "Activer les sous-titres",
+        disable: "D\xE9sactiver les sous-titres"
+      },
+      pip: {
+        enter: "Image dans l\u2019image",
+        exit: "Quitter le mode image dans l\u2019image"
+      },
+      live: {
+        playing: "Lecture en direct",
+        seekToEdge: "Aller au direct",
+        badge: "En direct"
+      },
+      cast: {
+        start: "D\xE9marrer la diffusion",
+        stop: "Arr\xEAter la diffusion",
+        connecting: "Connexion"
+      },
+      airplay: {
+        start: "D\xE9marrer AirPlay",
+        stop: "Arr\xEAter AirPlay"
+      },
+      slider: { seek: "Barre de lecture" },
+      time: {
+        current: "Temps actuel",
+        duration: "Dur\xE9e",
+        remaining: "Temps restant",
+        elapsedSuffix: "{duration} de temps \xE9coul\xE9",
+        durationSuffix: "{duration} de dur\xE9e",
+        remainingSuffix: "Il reste {duration}",
+        showElapsed: "Afficher le temps \xE9coul\xE9, {duration}.",
+        showDuration: "Afficher la dur\xE9e, {duration}.",
+        showRemaining: "Afficher le temps restant, {duration}.",
+        toggleElapsed: "Basculer entre le temps \xE9coul\xE9 et le temps restant.",
+        toggleDuration: "Basculer entre la dur\xE9e et le temps restant.",
+        position: "{current} sur {duration}",
+        unknown: "M\xE9dia non charg\xE9, dur\xE9e inconnue."
+      },
+      playback: { rate: "Vitesse de lecture, {rate}" },
+      volume: {
+        mutedValue: "{percent}, son coup\xE9",
+        muted: "Son coup\xE9",
+        label: "Niveau de volume",
+        value: "Niveau de volume {value}"
+      },
+      status: {
+        captionsOn: "Sous-titres activ\xE9s",
+        captionsOff: "Sous-titres d\xE9sactiv\xE9s",
+        paused: "En pause",
+        playing: "Lecture en cours",
+        fullscreen: "Plein \xE9cran",
+        pip: "Image dans l\u2019image",
+        exitPip: "Quitter l\u2019image dans l\u2019image",
+        seekedTo: "Position de lecture\xA0: {time}"
+      },
+      container: { label: "Lecteur multim\xE9dia" },
+      errors: {
+        aborted: "Vous avez interrompu la lecture du m\xE9dia avant la fin.",
+        network: "Ce m\xE9dia n\u2019a pas pu \xEAtre charg\xE9 en raison d\u2019un probl\xE8me de r\xE9seau ou de serveur.",
+        decode: "Ce m\xE9dia n\u2019a pas pu \xEAtre lu. Il est peut-\xEAtre endommag\xE9, ou votre navigateur ne prend pas en charge son format.",
+        source: "Ce m\xE9dia n\u2019a pas pu \xEAtre charg\xE9. Il est peut-\xEAtre indisponible, ou votre navigateur ne prend pas en charge son format.",
+        encrypted: "Ce m\xE9dia n\u2019a pas pu \xEAtre lu, car son d\xE9chiffrement a \xE9chou\xE9.",
+        unplayable: "Ce m\xE9dia n\u2019est pas pris en charge par le lecteur.",
+        title: "Une erreur s\u2019est produite.",
+        unexpected: "Une erreur inattendue s\u2019est produite."
+      },
+      common: {
+        empty: "",
+        ok: "Fermer"
+      },
+      menu: {
+        settings: "Param\xE8tres",
+        quality: "Qualit\xE9",
+        audio: "Audio",
+        default: "Par d\xE9faut",
+        speed: "Vitesse",
+        captions: "Sous-titres",
+        playbackRate: "Vitesse de lecture",
+        customRate: "Personnalis\xE9e, {rate}",
+        back: "Retour",
+        off: "D\xE9sactiv\xE9",
+        auto: "Auto",
+        autoWithLabel: "Auto ({label})",
+        subtitles: "Sous-titres"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/gd.js
+var gd_exports = {};
+__export(gd_exports, {
+  default: () => gd_default
+});
+var gd_default;
+var init_gd = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/gd.js"() {
+    "use strict";
+    gd_default = {
+      buttons: {
+        play: "Cluich",
+        pause: "Cuir \u2019na stad",
+        replay: "Cluich a-rithist",
+        mute: "M\xF9ch",
+        unmute: "D\xEC-mh\xF9ch"
+      },
+      seek: {
+        forward: "Gluais air adhart {seconds} diog",
+        backward: "Gluais air ais {seconds} diog"
+      },
+      fullscreen: {
+        enter: "L\xE0n-sgr\xECn",
+        exit: "F\xE0g an l\xE0n-sgr\xECn"
+      },
+      captions: {
+        enable: "Cuir caipseanan air",
+        disable: "Thoir caipseanan dheth"
+      },
+      pip: {
+        enter: "Dealbh am broinn deilbh",
+        exit: "F\xE0g dealbh am broinn deilbh"
+      },
+      live: {
+        playing: "A\u2019 cluich be\xF2",
+        seekToEdge: "Sir an sruth be\xF2",
+        badge: "Be\xF2"
+      },
+      cast: {
+        start: "T\xF2isich air tar-chur",
+        stop: "Cuir stad air tar-chur",
+        connecting: "A\u2019 ceangal"
+      },
+      airplay: {
+        start: "T\xF2isich air AirPlay",
+        stop: "Cuir stad air AirPlay"
+      },
+      slider: { seek: "Sireadh" },
+      time: {
+        current: "An \xF9ine l\xE0ithreach",
+        duration: "Faide",
+        remaining: "An \xF9ine air fh\xE0gail",
+        elapsedSuffix: "{duration} den \xF9ine a chaidh seachad",
+        durationSuffix: "{duration} de dh\u2019fhaid",
+        remainingSuffix: "{duration} air fh\xE0gail",
+        showElapsed: "Seall an \xF9ine a chaidh seachad, {duration}.",
+        showDuration: "Seall an \xF9ine iomlan, {duration}.",
+        showRemaining: "Seall an \xF9ine air fh\xE0gail, {duration}.",
+        toggleElapsed: "Toglaich eadar an \xF9ine a chaidh seachad agus an \xF9ine air fh\xE0gail.",
+        toggleDuration: "Toglaich eadar an fhaid agus an \xF9ine air fh\xE0gail.",
+        position: "{current} \xE0 {duration}",
+        unknown: "Cha deach am meadhan a luchdadh, \xE0m neo-aithnichte."
+      },
+      playback: { rate: "Reat na cluiche, {rate}" },
+      volume: {
+        mutedValue: "{percent}, air m\xF9chadh",
+        muted: "Air m\xF9chadh",
+        label: "\xC0irde na fuaime",
+        value: "\xC0irde na fuaime {value}"
+      },
+      status: {
+        captionsOn: "Caipseanan air",
+        captionsOff: "Caipseanan dheth",
+        paused: "Air stad",
+        playing: "A\u2019 cluich",
+        fullscreen: "L\xE0n-sgr\xECn",
+        pip: "Dealbh am broinn deilbh",
+        exitPip: "F\xE0g dealbh am broinn deilbh",
+        seekedTo: "Air a leum gu {time}"
+      },
+      container: { label: "Cluicheadair mheadhanan" },
+      errors: {
+        aborted: "Sguir thu de chluich a\u2019 mheadhain mus do chr\xECochnaich e.",
+        network: "Cha ghabh am meadhan seo a luchdadh ri linn duilgheadas l\xEConraidh no frithealaiche.",
+        decode: "Cha ghabh am meadhan seo a chluich \u2013 dh\u2019fhaoidte gu bheil e coirbte no nach cuir am brabhsair agad taic ris an fh\xF2rmat aige.",
+        source: "Cha ghabh am meadhan seo a luchdadh \u2013 dh\u2019fhaoidte nach eil e ri fhaighinn no nach cuir am brabhsair agad taic ris an fh\xF2rmat aige.",
+        encrypted: "Cha ghabh am meadhan seo a chluich a chionn \u2019s nach gabh a dh\xEC-chrioptachadh.",
+        unplayable: "Cha toir an cluicheadair taic dhan mheadhan seo.",
+        title: "Chaidh rudeigin ce\xE0rr.",
+        unexpected: "Thachair mearachd ris nach robh d\xF9il."
+      },
+      common: {
+        empty: "",
+        ok: "D\xF9in"
+      },
+      menu: {
+        settings: "Roghainnean",
+        quality: "C\xE0ileachd",
+        audio: "Fuaim",
+        default: "Bunaiteach",
+        speed: "Astar",
+        captions: "Caipseanan",
+        playbackRate: "Reat na cluiche",
+        customRate: "Gn\xE0thaichte, {rate}",
+        back: "Air ais",
+        off: "Dheth",
+        auto: "F\xE8in-obrachail",
+        autoWithLabel: "F\xE8in-obrachail ({label})",
+        subtitles: "Fo-thiotalan"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/gl.js
+var gl_exports = {};
+__export(gl_exports, {
+  default: () => gl_default
+});
+var gl_default;
+var init_gl = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/gl.js"() {
+    "use strict";
+    gl_default = {
+      buttons: {
+        play: "Reproducir",
+        pause: "Pausa",
+        replay: "Repetir",
+        mute: "Silenciar",
+        unmute: "Activar o son"
+      },
+      seek: {
+        forward: "Avanzar {seconds} segundos",
+        backward: "Retroceder {seconds} segundos"
+      },
+      fullscreen: {
+        enter: "Pantalla completa",
+        exit: "Sa\xEDr da pantalla completa"
+      },
+      captions: {
+        enable: "Activar subt\xEDtulos",
+        disable: "Desactivar subt\xEDtulos"
+      },
+      pip: {
+        enter: "Imaxe en imaxe",
+        exit: "Sa\xEDr de imaxe en imaxe"
+      },
+      live: {
+        playing: "Reproducindo en directo",
+        seekToEdge: "Ir ao directo",
+        badge: "En directo"
+      },
+      cast: {
+        start: "Iniciar emisi\xF3n",
+        stop: "Deter emisi\xF3n",
+        connecting: "Conectando"
+      },
+      airplay: {
+        start: "Iniciar AirPlay",
+        stop: "Deter AirPlay"
+      },
+      slider: { seek: "Buscar" },
+      time: {
+        current: "Tempo reproducido",
+        duration: "Duraci\xF3n",
+        remaining: "Tempo restante",
+        elapsedSuffix: "{duration} de tempo transcorrido",
+        durationSuffix: "{duration} de duraci\xF3n",
+        remainingSuffix: "Quedan {duration}",
+        showElapsed: "Amosar tempo transcorrido, {duration}.",
+        showDuration: "Amosar duraci\xF3n, {duration}.",
+        showRemaining: "Amosar tempo restante, {duration}.",
+        toggleElapsed: "Alternar entre o tempo transcorrido e o tempo restante.",
+        toggleDuration: "Alternar entre a duraci\xF3n e o tempo restante.",
+        position: "{current} de {duration}",
+        unknown: "Contido multimedia non cargado, tempo desco\xF1ecido."
+      },
+      playback: { rate: "Velocidade de reproduci\xF3n, {rate}" },
+      volume: {
+        mutedValue: "{percent}, silenciado",
+        muted: "Silenciado",
+        label: "Nivel do volume",
+        value: "Nivel do volume {value}"
+      },
+      status: {
+        captionsOn: "Subt\xEDtulos activados",
+        captionsOff: "Subt\xEDtulos desactivados",
+        paused: "En pausa",
+        playing: "Reproducindo",
+        fullscreen: "Pantalla completa",
+        pip: "Imaxe en imaxe",
+        exitPip: "Sa\xEDr de imaxe en imaxe",
+        seekedTo: "Saltouse a {time}"
+      },
+      container: { label: "Reprodutor multimedia" },
+      errors: {
+        aborted: "Vostede detivo a reproduci\xF3n do contido multimedia antes de que rematase.",
+        network: "Non foi pos\xEDbel cargar este contido multimedia por mor dun problema de rede ou do servidor.",
+        decode: "Non foi pos\xEDbel reproducir este contido multimedia. Pode que estea danado ou que o seu navegador non admita o seu formato.",
+        source: "Non foi pos\xEDbel cargar este contido multimedia. Pode que non estea dispo\xF1\xEDbel ou que o seu navegador non admita o seu formato.",
+        encrypted: "Non foi pos\xEDbel reproducir este contido multimedia porque non se puido descifrar.",
+        unplayable: "O reprodutor non admite este contido multimedia.",
+        title: "Algo sa\xEDu mal.",
+        unexpected: "Produciuse un erro inesperado."
+      },
+      common: {
+        empty: "",
+        ok: "Pechar"
+      },
+      menu: {
+        settings: "Axustes",
+        quality: "Calidade",
+        audio: "Son",
+        default: "Predeterminado",
+        speed: "Velocidade",
+        captions: "Subt\xEDtulos para xordos",
+        playbackRate: "Velocidade de reproduci\xF3n",
+        customRate: "Velocidade personalizada, {rate}",
+        back: "Atr\xE1s",
+        off: "Desactivado",
+        auto: "Autom\xE1tico",
+        autoWithLabel: "Autom\xE1tico ({label})",
+        subtitles: "Subt\xEDtulos"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/he.js
+var he_exports = {};
+__export(he_exports, {
+  default: () => he_default
+});
+var he_default;
+var init_he = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/he.js"() {
+    "use strict";
+    he_default = {
+      buttons: {
+        play: "\u05D4\u05E4\u05E2\u05DC\u05D4",
+        pause: "\u05D4\u05E9\u05D4\u05D9\u05D4",
+        replay: "\u05D4\u05E4\u05E2\u05DC\u05D4 \u05DE\u05D7\u05D3\u05E9",
+        mute: "\u05D4\u05E9\u05EA\u05E7\u05D4",
+        unmute: "\u05D1\u05D9\u05D8\u05D5\u05DC \u05D4\u05E9\u05EA\u05E7\u05D4"
+      },
+      seek: {
+        forward: "\u05D3\u05D9\u05DC\u05D5\u05D2 \u05E7\u05D3\u05D9\u05DE\u05D4 {seconds} \u05E9\u05E0\u05D9\u05D5\u05EA",
+        backward: "\u05D3\u05D9\u05DC\u05D5\u05D2 \u05D0\u05D7\u05D5\u05E8\u05D4 {seconds} \u05E9\u05E0\u05D9\u05D5\u05EA"
+      },
+      fullscreen: {
+        enter: "\u05D4\u05E4\u05E2\u05DC\u05EA \u05DE\u05E1\u05DA \u05DE\u05DC\u05D0",
+        exit: "\u05D9\u05E6\u05D9\u05D0\u05D4 \u05DE\u05DE\u05E1\u05DA \u05DE\u05DC\u05D0"
+      },
+      captions: {
+        enable: "\u05D4\u05E4\u05E2\u05DC\u05EA \u05DB\u05EA\u05D5\u05D1\u05D9\u05D5\u05EA",
+        disable: "\u05D4\u05E9\u05D1\u05EA\u05EA \u05DB\u05EA\u05D5\u05D1\u05D9\u05D5\u05EA"
+      },
+      pip: {
+        enter: "\u05EA\u05DE\u05D5\u05E0\u05D4 \u05D1\u05EA\u05D5\u05DA \u05EA\u05DE\u05D5\u05E0\u05D4",
+        exit: "\u05D9\u05E6\u05D9\u05D0\u05D4 \u05DE\u05EA\u05DE\u05D5\u05E0\u05D4 \u05D1\u05EA\u05D5\u05DA \u05EA\u05DE\u05D5\u05E0\u05D4"
+      },
+      live: {
+        playing: "\u05DE\u05E9\u05D3\u05E8 \u05D7\u05D9",
+        seekToEdge: "\u05E2\u05D1\u05D5\u05E8 \u05DC\u05E9\u05D9\u05D3\u05D5\u05E8 \u05D7\u05D9",
+        badge: "\u05E9\u05D9\u05D3\u05D5\u05E8 \u05D7\u05D9"
+      },
+      cast: {
+        start: "\u05D4\u05EA\u05D7\u05DC\u05EA \u05D4\u05E2\u05D1\u05E8\u05D4",
+        stop: "\u05D4\u05E4\u05E1\u05E7\u05EA \u05D4\u05D4\u05E2\u05D1\u05E8\u05D4",
+        connecting: "\u05DE\u05EA\u05D7\u05D1\u05E8"
+      },
+      airplay: {
+        start: "\u05D4\u05E4\u05E2\u05DC\u05EA AirPlay",
+        stop: "\u05D4\u05E4\u05E1\u05E7\u05EA AirPlay"
+      },
+      slider: { seek: "\u05D3\u05D9\u05DC\u05D5\u05D2" },
+      time: {
+        current: "\u05D6\u05DE\u05DF \u05E0\u05D5\u05DB\u05D7\u05D9",
+        duration: "\u05DE\u05E9\u05DA \u05D4\u05D6\u05DE\u05DF",
+        remaining: "\u05D6\u05DE\u05DF \u05E0\u05D5\u05EA\u05E8",
+        elapsedSuffix: "{duration} \u05D6\u05DE\u05DF \u05E9\u05D7\u05DC\u05E3",
+        durationSuffix: "{duration} \u05DE\u05E9\u05DA \u05D6\u05DE\u05DF",
+        remainingSuffix: "\u05E0\u05D5\u05EA\u05E8\u05D5 {duration}",
+        showElapsed: "\u05D4\u05E6\u05D2\u05EA \u05D4\u05D6\u05DE\u05DF \u05E9\u05D7\u05DC\u05E3, {duration}.",
+        showDuration: "\u05D4\u05E6\u05D2\u05EA \u05DE\u05E9\u05DA \u05D4\u05D6\u05DE\u05DF, {duration}.",
+        showRemaining: "\u05D4\u05E6\u05D2\u05EA \u05D4\u05D6\u05DE\u05DF \u05E9\u05E0\u05D5\u05EA\u05E8, {duration}.",
+        toggleElapsed: "\u05D4\u05D7\u05DC\u05E4\u05D4 \u05D1\u05D9\u05DF \u05D4\u05D6\u05DE\u05DF \u05E9\u05D7\u05DC\u05E3 \u05DC\u05D6\u05DE\u05DF \u05E9\u05E0\u05D5\u05EA\u05E8.",
+        toggleDuration: "\u05D4\u05D7\u05DC\u05E4\u05D4 \u05D1\u05D9\u05DF \u05DE\u05E9\u05DA \u05D4\u05D6\u05DE\u05DF \u05DC\u05D6\u05DE\u05DF \u05E9\u05E0\u05D5\u05EA\u05E8.",
+        position: "{current} \u05DE\u05EA\u05D5\u05DA {duration}",
+        unknown: "\u05D4\u05DE\u05D3\u05D9\u05D4 \u05DC\u05D0 \u05E0\u05D8\u05E2\u05E0\u05D4, \u05D6\u05DE\u05DF \u05DC\u05D0 \u05D9\u05D3\u05D5\u05E2."
+      },
+      playback: { rate: "\u05DE\u05D4\u05D9\u05E8\u05D5\u05EA \u05D4\u05D4\u05E4\u05E2\u05DC\u05D4, {rate}" },
+      volume: {
+        mutedValue: "{percent}, \u05DE\u05D5\u05E9\u05EA\u05E7",
+        muted: "\u05DE\u05D5\u05E9\u05EA\u05E7",
+        label: "\u05E2\u05D5\u05E6\u05DE\u05EA \u05E7\u05D5\u05DC",
+        value: "\u05E2\u05D5\u05E6\u05DE\u05EA \u05E7\u05D5\u05DC {value}"
+      },
+      status: {
+        captionsOn: "\u05DB\u05EA\u05D5\u05D1\u05D9\u05D5\u05EA \u05E4\u05D5\u05E2\u05DC\u05D5\u05EA",
+        captionsOff: "\u05DB\u05EA\u05D5\u05D1\u05D9\u05D5\u05EA \u05DB\u05D1\u05D5\u05D9\u05D5\u05EA",
+        paused: "\u05DE\u05D5\u05E9\u05D4\u05D4",
+        playing: "\u05DE\u05EA\u05E0\u05D2\u05DF",
+        fullscreen: "\u05DE\u05E1\u05DA \u05DE\u05DC\u05D0",
+        pip: "\u05EA\u05DE\u05D5\u05E0\u05D4 \u05D1\u05EA\u05D5\u05DA \u05EA\u05DE\u05D5\u05E0\u05D4",
+        exitPip: "\u05D9\u05E6\u05D9\u05D0\u05D4 \u05DE\u05EA\u05DE\u05D5\u05E0\u05D4 \u05D1\u05EA\u05D5\u05DA \u05EA\u05DE\u05D5\u05E0\u05D4",
+        seekedTo: "\u05D3\u05D9\u05DC\u05D5\u05D2 \u05D0\u05DC {time}"
+      },
+      container: { label: "\u05E0\u05D2\u05DF \u05DE\u05D3\u05D9\u05D4" },
+      errors: {
+        aborted: "\u05D4\u05E4\u05E1\u05E7\u05EA \u05D0\u05EA \u05D4\u05E4\u05E2\u05DC\u05EA \u05D4\u05DE\u05D3\u05D9\u05D4 \u05DC\u05E4\u05E0\u05D9 \u05E9\u05D4\u05E1\u05EA\u05D9\u05D9\u05DE\u05D4.",
+        network: "\u05DC\u05D0 \u05E0\u05D9\u05EA\u05DF \u05D4\u05D9\u05D4 \u05DC\u05D8\u05E2\u05D5\u05DF \u05D0\u05EA \u05D4\u05DE\u05D3\u05D9\u05D4 \u05D4\u05D6\u05D5 \u05D1\u05D2\u05DC\u05DC \u05D1\u05E2\u05D9\u05D9\u05EA \u05E8\u05E9\u05EA \u05D0\u05D5 \u05E9\u05E8\u05EA.",
+        decode: "\u05DC\u05D0 \u05E0\u05D9\u05EA\u05DF \u05D4\u05D9\u05D4 \u05DC\u05D4\u05E4\u05E2\u05D9\u05DC \u05D0\u05EA \u05D4\u05DE\u05D3\u05D9\u05D4 \u05D4\u05D6\u05D5. \u05D9\u05D9\u05EA\u05DB\u05DF \u05E9\u05D4\u05D9\u05D0 \u05E4\u05D2\u05D5\u05DE\u05D4 \u05D0\u05D5 \u05E9\u05D4\u05D3\u05E4\u05D3\u05E4\u05DF \u05E9\u05DC\u05DA \u05DC\u05D0 \u05EA\u05D5\u05DE\u05DA \u05D1\u05E4\u05D5\u05E8\u05DE\u05D8 \u05E9\u05DC\u05D4.",
+        source: "\u05DC\u05D0 \u05E0\u05D9\u05EA\u05DF \u05D4\u05D9\u05D4 \u05DC\u05D8\u05E2\u05D5\u05DF \u05D0\u05EA \u05D4\u05DE\u05D3\u05D9\u05D4 \u05D4\u05D6\u05D5. \u05D9\u05D9\u05EA\u05DB\u05DF \u05E9\u05D4\u05D9\u05D0 \u05DC\u05D0 \u05D6\u05DE\u05D9\u05E0\u05D4 \u05D0\u05D5 \u05E9\u05D4\u05D3\u05E4\u05D3\u05E4\u05DF \u05E9\u05DC\u05DA \u05DC\u05D0 \u05EA\u05D5\u05DE\u05DA \u05D1\u05E4\u05D5\u05E8\u05DE\u05D8 \u05E9\u05DC\u05D4.",
+        encrypted: "\u05DC\u05D0 \u05E0\u05D9\u05EA\u05DF \u05D4\u05D9\u05D4 \u05DC\u05D4\u05E4\u05E2\u05D9\u05DC \u05D0\u05EA \u05D4\u05DE\u05D3\u05D9\u05D4 \u05D4\u05D6\u05D5 \u05DB\u05D9 \u05DC\u05D0 \u05E0\u05D9\u05EA\u05DF \u05D4\u05D9\u05D4 \u05DC\u05E4\u05E2\u05E0\u05D7 \u05D0\u05D5\u05EA\u05D4.",
+        unplayable: "\u05D4\u05DE\u05D3\u05D9\u05D4 \u05D4\u05D6\u05D5 \u05D0\u05D9\u05E0\u05D4 \u05E0\u05EA\u05DE\u05DB\u05EA \u05E2\u05DC \u05D9\u05D3\u05D9 \u05D4\u05E0\u05D2\u05DF.",
+        title: "\u05DE\u05E9\u05D4\u05D5 \u05D4\u05E9\u05EA\u05D1\u05E9.",
+        unexpected: "\u05D0\u05D9\u05E8\u05E2\u05D4 \u05E9\u05D2\u05D9\u05D0\u05D4 \u05D1\u05DC\u05EA\u05D9 \u05E6\u05E4\u05D5\u05D9\u05D4."
+      },
+      common: {
+        empty: "",
+        ok: "\u05E1\u05D2\u05D9\u05E8\u05D4"
+      },
+      menu: {
+        settings: "\u05D4\u05D2\u05D3\u05E8\u05D5\u05EA",
+        quality: "\u05D0\u05D9\u05DB\u05D5\u05EA",
+        audio: "\u05E9\u05DE\u05E2",
+        default: "\u05D1\u05E8\u05D9\u05E8\u05EA \u05DE\u05D7\u05D3\u05DC",
+        speed: "\u05DE\u05D4\u05D9\u05E8\u05D5\u05EA",
+        captions: "\u05DB\u05EA\u05D5\u05D1\u05D9\u05D5\u05EA",
+        playbackRate: "\u05DE\u05D4\u05D9\u05E8\u05D5\u05EA \u05D4\u05D4\u05E4\u05E2\u05DC\u05D4",
+        customRate: "\u05D4\u05EA\u05D0\u05DE\u05D4 \u05D0\u05D9\u05E9\u05D9\u05EA, {rate}",
+        back: "\u05D7\u05D6\u05E8\u05D4",
+        off: "\u05DB\u05D1\u05D5\u05D9",
+        auto: "\u05D0\u05D5\u05D8\u05D5\u05DE\u05D8\u05D9",
+        autoWithLabel: "\u05D0\u05D5\u05D8\u05D5\u05DE\u05D8\u05D9 ({label})",
+        subtitles: "\u05DB\u05EA\u05D5\u05D1\u05D9\u05D5\u05EA"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/hi.js
+var hi_exports = {};
+__export(hi_exports, {
+  default: () => hi_default
+});
+var hi_default;
+var init_hi = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/hi.js"() {
+    "use strict";
+    hi_default = {
+      buttons: {
+        play: "\u091A\u0932\u093E\u090F\u0901",
+        pause: "\u0930\u094B\u0915\u0947\u0902",
+        replay: "\u092B\u093F\u0930 \u0938\u0947 \u091A\u0932\u093E\u090F\u0901",
+        mute: "\u092E\u094D\u092F\u0942\u091F \u0915\u0930\u0947\u0902",
+        unmute: "\u0905\u0928\u092E\u094D\u092F\u0942\u091F \u0915\u0930\u0947\u0902"
+      },
+      seek: {
+        forward: "{seconds} \u0938\u0947\u0915\u0902\u0921 \u0906\u0917\u0947 \u092C\u0922\u093C\u0947\u0902",
+        backward: "{seconds} \u0938\u0947\u0915\u0902\u0921 \u092A\u0940\u091B\u0947 \u091C\u093E\u090F\u0901"
+      },
+      fullscreen: {
+        enter: "\u092A\u0942\u0930\u094D\u0923 \u0938\u094D\u0915\u094D\u0930\u0940\u0928",
+        exit: "\u092A\u0942\u0930\u094D\u0923 \u0938\u094D\u0915\u094D\u0930\u0940\u0928 \u0938\u0947 \u092C\u093E\u0939\u0930 \u0928\u093F\u0915\u0932\u0947\u0902"
+      },
+      captions: {
+        enable: "\u0915\u0948\u092A\u094D\u0936\u0928 \u091A\u093E\u0932\u0942 \u0915\u0930\u0947\u0902",
+        disable: "\u0915\u0948\u092A\u094D\u0936\u0928 \u092C\u0902\u0926 \u0915\u0930\u0947\u0902"
+      },
+      pip: {
+        enter: "\u092A\u093F\u0915\u094D\u091A\u0930 \u092E\u0947\u0902 \u092A\u093F\u0915\u094D\u091A\u0930 \u091A\u093E\u0932\u0942 \u0915\u0930\u0947\u0902",
+        exit: "\u092A\u093F\u0915\u094D\u091A\u0930 \u092E\u0947\u0902 \u092A\u093F\u0915\u094D\u091A\u0930 \u092C\u0902\u0926 \u0915\u0930\u0947\u0902"
+      },
+      live: {
+        playing: "\u0932\u093E\u0907\u0935 \u091A\u0932 \u0930\u0939\u093E \u0939\u0948",
+        seekToEdge: "\u0932\u093E\u0907\u0935 \u092A\u0930 \u091C\u093E\u090F\u0901",
+        badge: "\u0932\u093E\u0907\u0935"
+      },
+      cast: {
+        start: "\u0915\u093E\u0938\u094D\u091F\u093F\u0902\u0917 \u0936\u0941\u0930\u0942 \u0915\u0930\u0947\u0902",
+        stop: "\u0915\u093E\u0938\u094D\u091F\u093F\u0902\u0917 \u092C\u0902\u0926 \u0915\u0930\u0947\u0902",
+        connecting: "\u0915\u0928\u0947\u0915\u094D\u091F \u0939\u094B \u0930\u0939\u093E \u0939\u0948"
+      },
+      airplay: {
+        start: "AirPlay \u0936\u0941\u0930\u0942 \u0915\u0930\u0947\u0902",
+        stop: "AirPlay \u092C\u0902\u0926 \u0915\u0930\u0947\u0902"
+      },
+      slider: { seek: "\u0938\u0940\u0915 \u0915\u0930\u0947\u0902" },
+      time: {
+        current: "\u0935\u0930\u094D\u0924\u092E\u093E\u0928 \u0938\u092E\u092F",
+        duration: "\u0905\u0935\u0927\u093F",
+        remaining: "\u0936\u0947\u0937 \u0938\u092E\u092F",
+        elapsedSuffix: "{duration} \u092C\u0940\u0924\u093E \u0938\u092E\u092F",
+        durationSuffix: "{duration} \u0905\u0935\u0927\u093F",
+        remainingSuffix: "{duration} \u0936\u0947\u0937",
+        showElapsed: "\u092C\u0940\u0924\u093E \u0938\u092E\u092F \u0926\u093F\u0916\u093E\u090F\u0901, {duration}\u0964",
+        showDuration: "\u0905\u0935\u0927\u093F \u0926\u093F\u0916\u093E\u090F\u0901, {duration}\u0964",
+        showRemaining: "\u0936\u0947\u0937 \u0938\u092E\u092F \u0926\u093F\u0916\u093E\u090F\u0901, {duration}\u0964",
+        toggleElapsed: "\u092C\u0940\u0924\u0947 \u0938\u092E\u092F \u0914\u0930 \u0936\u0947\u0937 \u0938\u092E\u092F \u0915\u0947 \u092C\u0940\u091A \u091F\u0949\u0917\u0932 \u0915\u0930\u0947\u0902\u0964",
+        toggleDuration: "\u0905\u0935\u0927\u093F \u0914\u0930 \u0936\u0947\u0937 \u0938\u092E\u092F \u0915\u0947 \u092C\u0940\u091A \u091F\u0949\u0917\u0932 \u0915\u0930\u0947\u0902\u0964",
+        position: "{duration} \u092E\u0947\u0902 \u0938\u0947 {current}",
+        unknown: "\u092E\u0940\u0921\u093F\u092F\u093E \u0932\u094B\u0921 \u0928\u0939\u0940\u0902 \u0939\u0941\u0906, \u0938\u092E\u092F \u0905\u091C\u094D\u091E\u093E\u0924 \u0939\u0948\u0964"
+      },
+      playback: { rate: "\u092A\u094D\u0932\u0947\u092C\u0948\u0915 \u0926\u0930, {rate}" },
+      volume: {
+        mutedValue: "{percent}, \u092E\u094D\u092F\u0942\u091F",
+        muted: "\u092E\u094D\u092F\u0942\u091F",
+        label: "\u0935\u0949\u0932\u094D\u092F\u0942\u092E",
+        value: "\u0935\u0949\u0932\u094D\u092F\u0942\u092E {value}"
+      },
+      status: {
+        captionsOn: "\u0915\u0948\u092A\u094D\u0936\u0928 \u091A\u093E\u0932\u0942",
+        captionsOff: "\u0915\u0948\u092A\u094D\u0936\u0928 \u092C\u0902\u0926",
+        paused: "\u0930\u094B\u0915\u093E \u0917\u092F\u093E",
+        playing: "\u091A\u0932 \u0930\u0939\u093E \u0939\u0948",
+        fullscreen: "\u092A\u0942\u0930\u094D\u0923 \u0938\u094D\u0915\u094D\u0930\u0940\u0928",
+        pip: "\u092A\u093F\u0915\u094D\u091A\u0930 \u092E\u0947\u0902 \u092A\u093F\u0915\u094D\u091A\u0930",
+        exitPip: "\u092A\u093F\u0915\u094D\u091A\u0930 \u092E\u0947\u0902 \u092A\u093F\u0915\u094D\u091A\u0930 \u092C\u0902\u0926 \u0939\u0941\u0906",
+        seekedTo: "{time} \u092A\u0930 \u092A\u0939\u0941\u0901\u091A\u093E"
+      },
+      container: { label: "\u092E\u0940\u0921\u093F\u092F\u093E \u092A\u094D\u0932\u0947\u092F\u0930" },
+      errors: {
+        aborted: "\u0906\u092A\u0928\u0947 \u092E\u0940\u0921\u093F\u092F\u093E \u0915\u0947 \u092A\u0942\u0930\u093E \u0939\u094B\u0928\u0947 \u0938\u0947 \u092A\u0939\u0932\u0947 \u0939\u0940 \u0909\u0938\u0947 \u091A\u0932\u093E\u0928\u093E \u092C\u0902\u0926 \u0915\u0930 \u0926\u093F\u092F\u093E\u0964",
+        network: "\u0928\u0947\u091F\u0935\u0930\u094D\u0915 \u092F\u093E \u0938\u0930\u094D\u0935\u0930 \u0915\u0940 \u0938\u092E\u0938\u094D\u092F\u093E \u0915\u0940 \u0935\u091C\u0939 \u0938\u0947 \u092F\u0939 \u092E\u0940\u0921\u093F\u092F\u093E \u0932\u094B\u0921 \u0928\u0939\u0940\u0902 \u0939\u094B \u0938\u0915\u093E\u0964",
+        decode: "\u092F\u0939 \u092E\u0940\u0921\u093F\u092F\u093E \u091A\u0932\u093E\u092F\u093E \u0928\u0939\u0940\u0902 \u091C\u093E \u0938\u0915\u093E\u0964 \u0939\u094B \u0938\u0915\u0924\u093E \u0939\u0948 \u0915\u093F \u092F\u0939 \u0916\u0930\u093E\u092C \u0939\u094B \u092F\u093E \u0906\u092A\u0915\u093E \u092C\u094D\u0930\u093E\u0909\u091C\u093C\u0930 \u0907\u0938\u0915\u0947 \u092B\u093C\u0949\u0930\u094D\u092E\u0948\u091F \u0915\u0947 \u0938\u093E\u0925 \u0915\u093E\u092E \u0928 \u0915\u0930\u0924\u093E \u0939\u094B\u0964",
+        source: "\u092F\u0939 \u092E\u0940\u0921\u093F\u092F\u093E \u0932\u094B\u0921 \u0928\u0939\u0940\u0902 \u0939\u094B \u0938\u0915\u093E\u0964 \u0939\u094B \u0938\u0915\u0924\u093E \u0939\u0948 \u0915\u093F \u092F\u0939 \u0909\u092A\u0932\u092C\u094D\u0927 \u0928 \u0939\u094B \u092F\u093E \u0906\u092A\u0915\u093E \u092C\u094D\u0930\u093E\u0909\u091C\u093C\u0930 \u0907\u0938\u0915\u0947 \u092B\u093C\u0949\u0930\u094D\u092E\u0948\u091F \u0915\u0947 \u0938\u093E\u0925 \u0915\u093E\u092E \u0928 \u0915\u0930\u0924\u093E \u0939\u094B\u0964",
+        encrypted: "\u092F\u0939 \u092E\u0940\u0921\u093F\u092F\u093E \u091A\u0932\u093E\u092F\u093E \u0928\u0939\u0940\u0902 \u091C\u093E \u0938\u0915\u093E, \u0915\u094D\u092F\u094B\u0902\u0915\u093F \u0907\u0938\u0947 \u0921\u093F\u0915\u094D\u0930\u093F\u092A\u094D\u091F \u0928\u0939\u0940\u0902 \u0915\u093F\u092F\u093E \u091C\u093E \u0938\u0915\u093E\u0964",
+        unplayable: "\u092F\u0939 \u092E\u0940\u0921\u093F\u092F\u093E \u092A\u094D\u0932\u0947\u092F\u0930 \u0926\u094D\u0935\u093E\u0930\u093E \u0938\u092E\u0930\u094D\u0925\u093F\u0924 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964",
+        title: "\u0915\u0941\u091B \u0917\u0921\u093C\u092C\u0921\u093C \u0939\u0941\u0908\u0964",
+        unexpected: "\u0915\u094B\u0908 \u0905\u0928\u092A\u0947\u0915\u094D\u0937\u093F\u0924 \u0924\u094D\u0930\u0941\u091F\u093F \u0939\u0941\u0908\u0964"
+      },
+      common: {
+        empty: "",
+        ok: "\u092C\u0902\u0926 \u0915\u0930\u0947\u0902"
+      },
+      menu: {
+        settings: "\u0938\u0947\u091F\u093F\u0902\u0917\u094D\u0938",
+        quality: "\u0930\u0947\u091C\u093C\u094B\u0932\u094D\u092F\u0942\u0936\u0928",
+        audio: "\u0911\u0921\u093F\u092F\u094B",
+        default: "\u0921\u093F\u092B\u093C\u0949\u0932\u094D\u091F",
+        speed: "\u0938\u094D\u092A\u0940\u0921",
+        captions: "\u0915\u0948\u092A\u094D\u0936\u0928",
+        playbackRate: "\u092A\u094D\u0932\u0947\u092C\u0948\u0915 \u0926\u0930",
+        customRate: "\u0915\u0938\u094D\u091F\u092E, {rate}",
+        back: "\u0935\u093E\u092A\u0938",
+        off: "\u092C\u0902\u0926",
+        auto: "\u0911\u091F\u094B",
+        autoWithLabel: "\u0911\u091F\u094B ({label})",
+        subtitles: "\u0938\u092C\u091F\u093E\u0907\u091F\u0932"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/hr.js
+var hr_exports = {};
+__export(hr_exports, {
+  default: () => hr_default
+});
+var hr_default;
+var init_hr = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/hr.js"() {
+    "use strict";
+    hr_default = {
+      buttons: {
+        play: "Reproduciraj",
+        pause: "Pauziraj",
+        replay: "Ponovi",
+        mute: "Isklju\u010Di zvuk",
+        unmute: "Uklju\u010Di zvuk"
+      },
+      seek: {
+        forward: "Presko\u010Di naprijed {seconds} sek.",
+        backward: "Presko\u010Di unatrag {seconds} sek."
+      },
+      fullscreen: {
+        enter: "Cijeli zaslon",
+        exit: "Iza\u0111i iz cijelog zaslona"
+      },
+      captions: {
+        enable: "Uklju\u010Di titlove",
+        disable: "Isklju\u010Di titlove"
+      },
+      pip: {
+        enter: "Slika u slici",
+        exit: "Iza\u0111i iz slike u slici"
+      },
+      live: {
+        playing: "Reprodukcija u\u017Eivo",
+        seekToEdge: "Prije\u0111i na prijenos u\u017Eivo",
+        badge: "U\u017Eivo"
+      },
+      cast: {
+        start: "Pokreni emitiranje",
+        stop: "Zaustavi emitiranje",
+        connecting: "Povezivanje"
+      },
+      airplay: {
+        start: "Pokreni AirPlay",
+        stop: "Zaustavi AirPlay"
+      },
+      slider: { seek: "Premotavanje" },
+      time: {
+        current: "Trenutno vrijeme",
+        duration: "Vrijeme trajanja",
+        remaining: "Preostalo vrijeme",
+        elapsedSuffix: "{duration} proteklog vremena",
+        durationSuffix: "{duration} trajanja",
+        remainingSuffix: "Preostalo {duration}",
+        showElapsed: "Prika\u017Ei proteklo vrijeme, {duration}.",
+        showDuration: "Prika\u017Ei trajanje, {duration}.",
+        showRemaining: "Prika\u017Ei preostalo vrijeme, {duration}.",
+        toggleElapsed: "Prebacivanje izme\u0111u proteklog i preostalog vremena.",
+        toggleDuration: "Prebacivanje izme\u0111u trajanja i preostalog vremena.",
+        position: "{current} / {duration}",
+        unknown: "Medijski sadr\u017Eaj nije u\u010Ditan, vrijeme nije poznato."
+      },
+      playback: { rate: "Brzina reprodukcije, {rate}" },
+      volume: {
+        mutedValue: "{percent}, uti\u0161ano",
+        muted: "Uti\u0161ano",
+        label: "Glasno\u0107a",
+        value: "Glasno\u0107a {value}"
+      },
+      status: {
+        captionsOn: "Titlovi uklju\u010Deni",
+        captionsOff: "Titlovi isklju\u010Deni",
+        paused: "Pauzirano",
+        playing: "Reproducira se",
+        fullscreen: "Cijeli zaslon",
+        pip: "Slika u slici",
+        exitPip: "Iza\u0111i iz slike u slici",
+        seekedTo: "Premotano: {time}"
+      },
+      container: { label: "Medijski reproduktor" },
+      errors: {
+        aborted: "Zaustavili ste reprodukciju medijskog sadr\u017Eaja prije zavr\u0161etka.",
+        network: "Ovaj medijski sadr\u017Eaj nije mogu\u0107e u\u010Ditati zbog problema s mre\u017Eom ili poslu\u017Eiteljem.",
+        decode: "Ovaj medijski sadr\u017Eaj nije mogu\u0107e reproducirati. Mo\u017Eda je o\u0161te\u0107en ili va\u0161 preglednik ne podr\u017Eava njegov format.",
+        source: "Ovaj medijski sadr\u017Eaj nije mogu\u0107e u\u010Ditati. Mo\u017Eda nije dostupan ili va\u0161 preglednik ne podr\u017Eava njegov format.",
+        encrypted: "Ovaj medijski sadr\u017Eaj nije mogu\u0107e reproducirati jer ga nije mogu\u0107e de\u0161ifrirati.",
+        unplayable: "Reproduktor ne podr\u017Eava ovaj medijski sadr\u017Eaj.",
+        title: "Ne\u0161to je po\u0161lo po zlu.",
+        unexpected: "Do\u0161lo je do neo\u010Dekivane pogre\u0161ke."
+      },
+      common: {
+        empty: "",
+        ok: "Zatvori"
+      },
+      menu: {
+        settings: "Postavke",
+        quality: "Kvaliteta",
+        audio: "Zvuk",
+        default: "Zadano",
+        speed: "Brzina",
+        captions: "Titlovi",
+        playbackRate: "Brzina reprodukcije",
+        customRate: "Prilago\u0111eno, {rate}",
+        back: "Natrag",
+        off: "Isklju\u010Deno",
+        auto: "Automatski",
+        autoWithLabel: "Automatski ({label})",
+        subtitles: "Titlovi"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/hu.js
+var hu_exports = {};
+__export(hu_exports, {
+  default: () => hu_default
+});
+var hu_default;
+var init_hu = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/hu.js"() {
+    "use strict";
+    hu_default = {
+      buttons: {
+        play: "Lej\xE1tsz\xE1s",
+        pause: "Sz\xFCnet",
+        replay: "Visszaj\xE1tsz\xE1s",
+        mute: "N\xE9m\xEDt\xE1s",
+        unmute: "N\xE9m\xEDt\xE1s felold\xE1sa"
+      },
+      seek: {
+        forward: "Ugr\xE1s el\u0151re {seconds} m\xE1sodperccel",
+        backward: "Ugr\xE1s vissza {seconds} m\xE1sodperccel"
+      },
+      fullscreen: {
+        enter: "Teljes k\xE9perny\u0151",
+        exit: "Kil\xE9p\xE9s teljes k\xE9perny\u0151b\u0151l"
+      },
+      captions: {
+        enable: "Feliratok bekapcsol\xE1sa",
+        disable: "Feliratok kikapcsol\xE1sa"
+      },
+      pip: {
+        enter: "K\xE9p a k\xE9pben",
+        exit: "Kil\xE9p\xE9s k\xE9p a k\xE9pben m\xF3db\xF3l"
+      },
+      live: {
+        playing: "\xC9l\u0151 ad\xE1s",
+        seekToEdge: "Ugr\xE1s az \xE9l\u0151 ad\xE1shoz",
+        badge: "\xC9l\u0151"
+      },
+      cast: {
+        start: "\xC1tk\xFCld\xE9s ind\xEDt\xE1sa",
+        stop: "\xC1tk\xFCld\xE9s le\xE1ll\xEDt\xE1sa",
+        connecting: "Csatlakoz\xE1s"
+      },
+      airplay: {
+        start: "AirPlay ind\xEDt\xE1sa",
+        stop: "AirPlay le\xE1ll\xEDt\xE1sa"
+      },
+      slider: { seek: "Teker\xE9s" },
+      time: {
+        current: "Aktu\xE1lis id\u0151",
+        duration: "Hossz",
+        remaining: "H\xE1tral\xE9v\u0151 id\u0151",
+        elapsedSuffix: "{duration} eltelt id\u0151",
+        durationSuffix: "{duration} id\u0151tartam",
+        remainingSuffix: "{duration} van h\xE1tra",
+        showElapsed: "Eltelt id\u0151 megjelen\xEDt\xE9se, {duration}.",
+        showDuration: "Id\u0151tartam megjelen\xEDt\xE9se, {duration}.",
+        showRemaining: "H\xE1tral\xE9v\u0151 id\u0151 megjelen\xEDt\xE9se, {duration}.",
+        toggleElapsed: "V\xE1lt\xE1s az eltelt \xE9s a h\xE1tral\xE9v\u0151 id\u0151 k\xF6z\xF6tt.",
+        toggleDuration: "V\xE1lt\xE1s az id\u0151tartam \xE9s a h\xE1tral\xE9v\u0151 id\u0151 k\xF6z\xF6tt.",
+        position: "{current} / {duration}",
+        unknown: "A m\xE9dia nem t\xF6lt\u0151d\xF6tt be, ismeretlen hossz."
+      },
+      playback: { rate: "Lej\xE1tsz\xE1si sebess\xE9g, {rate}" },
+      volume: {
+        mutedValue: "{percent}, n\xE9m\xEDtva",
+        muted: "N\xE9m\xEDtva",
+        label: "Hanger\u0151",
+        value: "Hanger\u0151 {value}"
+      },
+      status: {
+        captionsOn: "Feliratok bekapcsolva",
+        captionsOff: "Feliratok kikapcsolva",
+        paused: "Sz\xFCneteltetve",
+        playing: "Lej\xE1tsz\xE1s folyamatban",
+        fullscreen: "Teljes k\xE9perny\u0151",
+        pip: "K\xE9p a k\xE9pben",
+        exitPip: "K\xE9p a k\xE9pben m\xF3d kikapcsolva",
+        seekedTo: "Ugr\xE1s ide: {time}"
+      },
+      container: { label: "M\xE9dialej\xE1tsz\xF3" },
+      errors: {
+        aborted: "Le\xE1ll\xEDtotta a m\xE9dia lej\xE1tsz\xE1s\xE1t, miel\u0151tt az v\xE9get \xE9rt volna.",
+        network: "A m\xE9dia bet\xF6lt\xE9se h\xE1l\xF3zati vagy kiszolg\xE1l\xF3i hiba miatt nem siker\xFClt.",
+        decode: "A m\xE9dia nem j\xE1tszhat\xF3 le. Lehet, hogy s\xE9r\xFClt, vagy a b\xF6ng\xE9sz\u0151je nem t\xE1mogatja a form\xE1tum\xE1t.",
+        source: "A m\xE9dia nem t\xF6lthet\u0151 be. Lehet, hogy nem \xE9rhet\u0151 el, vagy a b\xF6ng\xE9sz\u0151je nem t\xE1mogatja a form\xE1tum\xE1t.",
+        encrypted: "A m\xE9dia nem j\xE1tszhat\xF3 le, mert nem siker\xFClt visszafejteni.",
+        unplayable: "A lej\xE1tsz\xF3 nem t\xE1mogatja ezt a m\xE9di\xE1t.",
+        title: "Valami hiba t\xF6rt\xE9nt.",
+        unexpected: "V\xE1ratlan hiba t\xF6rt\xE9nt."
+      },
+      common: {
+        empty: "",
+        ok: "Bez\xE1r\xE1s"
+      },
+      menu: {
+        settings: "Be\xE1ll\xEDt\xE1sok",
+        quality: "Min\u0151s\xE9g",
+        audio: "Hang",
+        default: "Alap\xE9rtelmezett",
+        speed: "Sebess\xE9g",
+        captions: "Feliratok",
+        playbackRate: "Lej\xE1tsz\xE1si sebess\xE9g",
+        customRate: "Egy\xE9ni, {rate}",
+        back: "Vissza",
+        off: "Ki",
+        auto: "Automatikus",
+        autoWithLabel: "Automatikus ({label})",
+        subtitles: "Feliratok"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/id.js
+var id_exports = {};
+__export(id_exports, {
+  default: () => id_default
+});
+var id_default;
+var init_id = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/id.js"() {
+    "use strict";
+    id_default = {
+      buttons: {
+        play: "Putar",
+        pause: "Jeda",
+        replay: "Putar ulang",
+        mute: "Bisukan",
+        unmute: "Bunyikan"
+      },
+      seek: {
+        forward: "Maju {seconds} detik",
+        backward: "Mundur {seconds} detik"
+      },
+      fullscreen: {
+        enter: "Masuk layar penuh",
+        exit: "Keluar dari layar penuh"
+      },
+      captions: {
+        enable: "Aktifkan teks",
+        disable: "Nonaktifkan teks"
+      },
+      pip: {
+        enter: "Masuk mode mini",
+        exit: "Keluar dari mode mini"
+      },
+      live: {
+        playing: "Sedang diputar langsung",
+        seekToEdge: "Ke siaran langsung",
+        badge: "Langsung"
+      },
+      cast: {
+        start: "Mulai transmisi",
+        stop: "Hentikan transmisi",
+        connecting: "Menghubungkan"
+      },
+      airplay: {
+        start: "Mulai AirPlay",
+        stop: "Hentikan AirPlay"
+      },
+      slider: { seek: "Bilah geser" },
+      time: {
+        current: "Waktu saat ini",
+        duration: "Durasi",
+        remaining: "Waktu tersisa",
+        elapsedSuffix: "{duration} berlalu",
+        durationSuffix: "Durasi {duration}",
+        remainingSuffix: "{duration} tersisa",
+        showElapsed: "Tampilkan waktu berlalu, {duration}.",
+        showDuration: "Tampilkan durasi, {duration}.",
+        showRemaining: "Tampilkan waktu tersisa, {duration}.",
+        toggleElapsed: "Beralih antara waktu berlalu dan waktu tersisa.",
+        toggleDuration: "Beralih antara durasi dan waktu tersisa.",
+        position: "{current} dari {duration}",
+        unknown: "Media belum dimuat, waktu tidak diketahui."
+      },
+      playback: { rate: "Kecepatan pemutaran, {rate}" },
+      volume: {
+        mutedValue: "{percent}, dibisukan",
+        muted: "Dibisukan",
+        label: "Volume",
+        value: "Volume {value}"
+      },
+      status: {
+        captionsOn: "Teks aktif",
+        captionsOff: "Teks nonaktif",
+        paused: "Dijeda",
+        playing: "Sedang diputar",
+        fullscreen: "Layar penuh",
+        pip: "Mode mini",
+        exitPip: "Keluar dari mode mini",
+        seekedTo: "Melompat ke {time}"
+      },
+      container: { label: "Pemutar media" },
+      errors: {
+        aborted: "Anda menghentikan pemutaran media sebelum selesai.",
+        network: "Media tidak dapat dimuat karena masalah jaringan atau server.",
+        decode: "Media tidak dapat diputar. Media mungkin rusak atau formatnya tidak didukung oleh peramban Anda.",
+        source: "Media tidak dapat dimuat. Media mungkin tidak tersedia atau formatnya tidak didukung oleh peramban Anda.",
+        encrypted: "Media tidak dapat diputar karena tidak dapat didekripsi.",
+        unplayable: "Media ini tidak didukung oleh pemutar.",
+        title: "Terjadi kesalahan.",
+        unexpected: "Terjadi kesalahan yang tidak terduga."
+      },
+      common: {
+        empty: "",
+        ok: "OK"
+      },
+      menu: {
+        settings: "Pengaturan",
+        quality: "Kualitas",
+        audio: "Audio",
+        default: "Bawaan",
+        speed: "Kecepatan",
+        captions: "Pilihan teks",
+        playbackRate: "Kecepatan pemutaran",
+        customRate: "Khusus, {rate}",
+        back: "Kembali",
+        off: "Nonaktif",
+        auto: "Otomatis",
+        autoWithLabel: "Otomatis ({label})",
+        subtitles: "Subtitel"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/it.js
+var it_exports = {};
+__export(it_exports, {
+  default: () => it_default
+});
+var it_default;
+var init_it = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/it.js"() {
+    "use strict";
+    it_default = {
+      buttons: {
+        play: "Riproduci",
+        pause: "Pausa",
+        replay: "Riproduci di nuovo",
+        mute: "Disattiva l\u2019audio",
+        unmute: "Attiva l\u2019audio"
+      },
+      seek: {
+        forward: "Avanti di {seconds} secondi",
+        backward: "Indietro di {seconds} secondi"
+      },
+      fullscreen: {
+        enter: "Schermo intero",
+        exit: "Esci da schermo intero"
+      },
+      captions: {
+        enable: "Attiva i sottotitoli",
+        disable: "Disattiva i sottotitoli"
+      },
+      pip: {
+        enter: "Riproduzione in finestra",
+        exit: "Chiudi riproduzione in finestra"
+      },
+      live: {
+        playing: "Riproduzione in diretta",
+        seekToEdge: "Vai alla diretta",
+        badge: "In diretta"
+      },
+      cast: {
+        start: "Avvia trasmissione",
+        stop: "Interrompi trasmissione",
+        connecting: "Connessione"
+      },
+      airplay: {
+        start: "Avvia AirPlay",
+        stop: "Interrompi AirPlay"
+      },
+      slider: { seek: "Scorrimento" },
+      time: {
+        current: "Tempo attuale",
+        duration: "Durata",
+        remaining: "Tempo rimanente",
+        elapsedSuffix: "{duration} di tempo trascorso",
+        durationSuffix: "{duration} di durata",
+        remainingSuffix: "Restano {duration}",
+        showElapsed: "Mostra tempo trascorso, {duration}.",
+        showDuration: "Mostra durata, {duration}.",
+        showRemaining: "Mostra tempo rimanente, {duration}.",
+        toggleElapsed: "Alterna tra il tempo trascorso e il tempo rimanente.",
+        toggleDuration: "Alterna tra la durata e il tempo rimanente.",
+        position: "{current} di {duration}",
+        unknown: "Contenuto multimediale non caricato, tempo sconosciuto."
+      },
+      playback: { rate: "Velocit\xE0 di riproduzione, {rate}" },
+      volume: {
+        mutedValue: "{percent}, audio disattivato",
+        muted: "Audio disattivato",
+        label: "Livello del volume",
+        value: "Livello del volume {value}"
+      },
+      status: {
+        captionsOn: "Sottotitoli attivi",
+        captionsOff: "Sottotitoli disattivi",
+        paused: "In pausa",
+        playing: "In riproduzione",
+        fullscreen: "Schermo intero",
+        pip: "Riproduzione in finestra",
+        exitPip: "Chiudi riproduzione in finestra",
+        seekedTo: "Posizione di riproduzione: {time}"
+      },
+      container: { label: "Lettore multimediale" },
+      errors: {
+        aborted: "Hai interrotto la riproduzione del contenuto multimediale prima della fine.",
+        network: "Impossibile caricare il contenuto multimediale a causa di un problema di rete o del server.",
+        decode: "Impossibile riprodurre il contenuto multimediale. Potrebbe essere danneggiato oppure il browser potrebbe non supportarne il formato.",
+        source: "Impossibile caricare il contenuto multimediale. Potrebbe non essere disponibile oppure il browser potrebbe non supportarne il formato.",
+        encrypted: "Impossibile riprodurre il contenuto multimediale perch\xE9 non \xE8 stato possibile decriptarlo.",
+        unplayable: "Questo contenuto multimediale non \xE8 supportato dal lettore.",
+        title: "Qualcosa \xE8 andato storto.",
+        unexpected: "Si \xE8 verificato un errore imprevisto."
+      },
+      common: {
+        empty: "",
+        ok: "Chiudi"
+      },
+      menu: {
+        settings: "Impostazioni",
+        quality: "Qualit\xE0",
+        audio: "Audio",
+        default: "Predefinito",
+        speed: "Velocit\xE0",
+        captions: "Sottotitoli",
+        playbackRate: "Velocit\xE0 di riproduzione",
+        customRate: "Personalizzata, {rate}",
+        back: "Indietro",
+        off: "Disattivato",
+        auto: "Auto",
+        autoWithLabel: "Auto ({label})",
+        subtitles: "Sottotitoli"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/ja.js
+var ja_exports = {};
+__export(ja_exports, {
+  default: () => ja_default
+});
+var ja_default;
+var init_ja = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/ja.js"() {
+    "use strict";
+    ja_default = {
+      buttons: {
+        play: "\u518D\u751F",
+        pause: "\u4E00\u6642\u505C\u6B62",
+        replay: "\u3082\u3046\u4E00\u5EA6\u518D\u751F",
+        mute: "\u30DF\u30E5\u30FC\u30C8",
+        unmute: "\u30DF\u30E5\u30FC\u30C8\u89E3\u9664"
+      },
+      seek: {
+        forward: "{seconds}\u79D2\u9032\u3080",
+        backward: "{seconds}\u79D2\u623B\u308B"
+      },
+      fullscreen: {
+        enter: "\u5168\u753B\u9762\u8868\u793A",
+        exit: "\u5168\u753B\u9762\u8868\u793A\u89E3\u9664"
+      },
+      captions: {
+        enable: "\u5B57\u5E55\u3092\u8868\u793A",
+        disable: "\u5B57\u5E55\u3092\u975E\u8868\u793A"
+      },
+      pip: {
+        enter: "\u30D4\u30AF\u30C1\u30E3\u30FC \u30A4\u30F3 \u30D4\u30AF\u30C1\u30E3\u30FC",
+        exit: "\u30D4\u30AF\u30C1\u30E3\u30FC \u30A4\u30F3 \u30D4\u30AF\u30C1\u30E3\u30FC\u3092\u7D42\u4E86"
+      },
+      live: {
+        playing: "\u30E9\u30A4\u30D6\u518D\u751F\u4E2D",
+        seekToEdge: "\u30E9\u30A4\u30D6\u4F4D\u7F6E\u3078\u79FB\u52D5",
+        badge: "\u30E9\u30A4\u30D6"
+      },
+      cast: {
+        start: "\u30AD\u30E3\u30B9\u30C8\u958B\u59CB",
+        stop: "\u30AD\u30E3\u30B9\u30C8\u505C\u6B62",
+        connecting: "\u63A5\u7D9A\u4E2D"
+      },
+      airplay: {
+        start: "AirPlay\u3092\u958B\u59CB",
+        stop: "AirPlay\u3092\u505C\u6B62"
+      },
+      slider: { seek: "\u30B7\u30FC\u30AF" },
+      time: {
+        current: "\u73FE\u5728\u306E\u6642\u9593",
+        duration: "\u518D\u751F\u6642\u9593",
+        remaining: "\u6B8B\u308A\u306E\u6642\u9593",
+        elapsedSuffix: "\u7D4C\u904E\u6642\u9593 {duration}",
+        durationSuffix: "\u518D\u751F\u6642\u9593 {duration}",
+        remainingSuffix: "\u6B8B\u308A {duration}",
+        showElapsed: "\u7D4C\u904E\u6642\u9593\u3092\u8868\u793A\u3001{duration}\u3002",
+        showDuration: "\u518D\u751F\u6642\u9593\u3092\u8868\u793A\u3001{duration}\u3002",
+        showRemaining: "\u6B8B\u308A\u6642\u9593\u3092\u8868\u793A\u3001{duration}\u3002",
+        toggleElapsed: "\u7D4C\u904E\u6642\u9593\u3068\u6B8B\u308A\u6642\u9593\u3092\u5207\u308A\u66FF\u3048\u307E\u3059\u3002",
+        toggleDuration: "\u518D\u751F\u6642\u9593\u3068\u6B8B\u308A\u6642\u9593\u3092\u5207\u308A\u66FF\u3048\u307E\u3059\u3002",
+        position: "{current} / {duration}",
+        unknown: "\u30E1\u30C7\u30A3\u30A2\u304C\u8AAD\u307F\u8FBC\u307E\u308C\u3066\u3044\u306A\u3044\u305F\u3081\u3001\u6642\u9593\u306F\u4E0D\u660E\u3067\u3059\u3002"
+      },
+      playback: { rate: "\u518D\u751F\u901F\u5EA6\u3001{rate}" },
+      volume: {
+        mutedValue: "{percent}\u3001\u30DF\u30E5\u30FC\u30C8",
+        muted: "\u30DF\u30E5\u30FC\u30C8",
+        label: "\u97F3\u91CF",
+        value: "\u97F3\u91CF {value}"
+      },
+      status: {
+        captionsOn: "\u5B57\u5E55\u30AA\u30F3",
+        captionsOff: "\u5B57\u5E55\u30AA\u30D5",
+        paused: "\u4E00\u6642\u505C\u6B62\u4E2D",
+        playing: "\u518D\u751F\u4E2D",
+        fullscreen: "\u5168\u753B\u9762\u8868\u793A",
+        pip: "\u30D4\u30AF\u30C1\u30E3\u30FC \u30A4\u30F3 \u30D4\u30AF\u30C1\u30E3\u30FC\u8868\u793A",
+        exitPip: "\u30D4\u30AF\u30C1\u30E3\u30FC \u30A4\u30F3 \u30D4\u30AF\u30C1\u30E3\u30FC\u8868\u793A\u89E3\u9664",
+        seekedTo: "{time}\u306B\u79FB\u52D5\u3057\u307E\u3057\u305F"
+      },
+      container: { label: "\u30E1\u30C7\u30A3\u30A2\u30D7\u30EC\u30FC\u30E4\u30FC" },
+      errors: {
+        aborted: "\u30E1\u30C7\u30A3\u30A2\u306E\u518D\u751F\u304C\u5B8C\u4E86\u3059\u308B\u524D\u306B\u505C\u6B62\u3055\u308C\u307E\u3057\u305F\u3002",
+        network: "\u30CD\u30C3\u30C8\u30EF\u30FC\u30AF\u307E\u305F\u306F\u30B5\u30FC\u30D0\u30FC\u306E\u554F\u984C\u306B\u3088\u308A\u3001\u3053\u306E\u30E1\u30C7\u30A3\u30A2\u3092\u8AAD\u307F\u8FBC\u3081\u307E\u305B\u3093\u3067\u3057\u305F\u3002",
+        decode: "\u3053\u306E\u30E1\u30C7\u30A3\u30A2\u3092\u518D\u751F\u3067\u304D\u307E\u305B\u3093\u3067\u3057\u305F\u3002\u30C7\u30FC\u30BF\u304C\u7834\u640D\u3057\u3066\u3044\u308B\u304B\u3001\u304A\u4F7F\u3044\u306E\u30D6\u30E9\u30A6\u30B6\u304C\u3053\u306E\u5F62\u5F0F\u3092\u30B5\u30DD\u30FC\u30C8\u3057\u3066\u3044\u306A\u3044\u53EF\u80FD\u6027\u304C\u3042\u308A\u307E\u3059\u3002",
+        source: "\u3053\u306E\u30E1\u30C7\u30A3\u30A2\u3092\u8AAD\u307F\u8FBC\u3081\u307E\u305B\u3093\u3067\u3057\u305F\u3002\u73FE\u5728\u5229\u7528\u3067\u304D\u306A\u3044\u304B\u3001\u304A\u4F7F\u3044\u306E\u30D6\u30E9\u30A6\u30B6\u304C\u3053\u306E\u5F62\u5F0F\u3092\u30B5\u30DD\u30FC\u30C8\u3057\u3066\u3044\u306A\u3044\u53EF\u80FD\u6027\u304C\u3042\u308A\u307E\u3059\u3002",
+        encrypted: "\u3053\u306E\u30E1\u30C7\u30A3\u30A2\u306F\u5FA9\u53F7\u3067\u304D\u306A\u304B\u3063\u305F\u305F\u3081\u3001\u518D\u751F\u3067\u304D\u307E\u305B\u3093\u3067\u3057\u305F\u3002",
+        unplayable: "\u3053\u306E\u30E1\u30C7\u30A3\u30A2\u306F\u30D7\u30EC\u30FC\u30E4\u30FC\u3067\u30B5\u30DD\u30FC\u30C8\u3055\u308C\u3066\u3044\u307E\u305B\u3093\u3002",
+        title: "\u554F\u984C\u304C\u767A\u751F\u3057\u307E\u3057\u305F\u3002",
+        unexpected: "\u4E88\u671F\u3057\u306A\u3044\u30A8\u30E9\u30FC\u304C\u767A\u751F\u3057\u307E\u3057\u305F\u3002"
+      },
+      common: {
+        empty: "",
+        ok: "\u9589\u3058\u308B"
+      },
+      menu: {
+        settings: "\u8A2D\u5B9A",
+        quality: "\u753B\u8CEA",
+        audio: "\u97F3\u58F0",
+        default: "\u30C7\u30D5\u30A9\u30EB\u30C8",
+        speed: "\u901F\u5EA6",
+        captions: "\u5B57\u5E55",
+        playbackRate: "\u518D\u751F\u901F\u5EA6",
+        customRate: "\u30AB\u30B9\u30BF\u30E0\u3001{rate}",
+        back: "\u623B\u308B",
+        off: "\u30AA\u30D5",
+        auto: "\u81EA\u52D5",
+        autoWithLabel: "\u81EA\u52D5 ({label})",
+        subtitles: "\u5B57\u5E55"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/ko.js
+var ko_exports = {};
+__export(ko_exports, {
+  default: () => ko_default
+});
+var ko_default;
+var init_ko = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/ko.js"() {
+    "use strict";
+    ko_default = {
+      buttons: {
+        play: "\uC7AC\uC0DD",
+        pause: "\uC77C\uC2DC\uC911\uC9C0",
+        replay: "\uB2E4\uC2DC \uC7AC\uC0DD",
+        mute: "\uC74C\uC18C\uAC70",
+        unmute: "\uC74C\uC18C\uAC70 \uD574\uC81C"
+      },
+      seek: {
+        forward: "{seconds}\uCD08 \uC55E\uC73C\uB85C \uD0D0\uC0C9",
+        backward: "{seconds}\uCD08 \uB4A4\uB85C \uD0D0\uC0C9"
+      },
+      fullscreen: {
+        enter: "\uC804\uCCB4 \uD654\uBA74",
+        exit: "\uC804\uCCB4 \uD654\uBA74 \uC885\uB8CC"
+      },
+      captions: {
+        enable: "\uC790\uB9C9 \uCF1C\uAE30",
+        disable: "\uC790\uB9C9 \uB044\uAE30"
+      },
+      pip: {
+        enter: "\uD654\uBA74 \uC18D \uD654\uBA74",
+        exit: "\uD654\uBA74 \uC18D \uD654\uBA74 \uC885\uB8CC"
+      },
+      live: {
+        playing: "\uB77C\uC774\uBE0C \uC7AC\uC0DD \uC911",
+        seekToEdge: "\uB77C\uC774\uBE0C \uC9C0\uC810\uC73C\uB85C \uC774\uB3D9",
+        badge: "\uB77C\uC774\uBE0C"
+      },
+      cast: {
+        start: "\uC804\uC1A1 \uC2DC\uC791",
+        stop: "\uC804\uC1A1 \uC911\uC9C0",
+        connecting: "\uC5F0\uACB0 \uC911"
+      },
+      airplay: {
+        start: "AirPlay \uC2DC\uC791",
+        stop: "AirPlay \uC911\uC9C0"
+      },
+      slider: { seek: "\uD0D0\uC0C9" },
+      time: {
+        current: "\uD604\uC7AC \uC2DC\uAC04",
+        duration: "\uC7AC\uC0DD \uC2DC\uAC04",
+        remaining: "\uB0A8\uC740 \uC2DC\uAC04",
+        elapsedSuffix: "{duration} \uACBD\uACFC",
+        durationSuffix: "{duration} \uC7AC\uC0DD \uC2DC\uAC04",
+        remainingSuffix: "{duration} \uB0A8\uC74C",
+        showElapsed: "\uACBD\uACFC \uC2DC\uAC04 \uD45C\uC2DC, {duration}.",
+        showDuration: "\uC7AC\uC0DD \uC2DC\uAC04 \uD45C\uC2DC, {duration}.",
+        showRemaining: "\uB0A8\uC740 \uC2DC\uAC04 \uD45C\uC2DC, {duration}.",
+        toggleElapsed: "\uACBD\uACFC \uC2DC\uAC04\uACFC \uB0A8\uC740 \uC2DC\uAC04 \uC0AC\uC774\uB97C \uC804\uD658\uD569\uB2C8\uB2E4.",
+        toggleDuration: "\uC7AC\uC0DD \uC2DC\uAC04\uACFC \uB0A8\uC740 \uC2DC\uAC04 \uC0AC\uC774\uB97C \uC804\uD658\uD569\uB2C8\uB2E4.",
+        position: "{duration} \uC911 {current}",
+        unknown: "\uBBF8\uB514\uC5B4\uB97C \uBD88\uB7EC\uC624\uC9C0 \uBABB\uD588\uC2B5\uB2C8\uB2E4. \uC7AC\uC0DD \uC2DC\uAC04\uC744 \uD655\uC778\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4."
+      },
+      playback: { rate: "\uC7AC\uC0DD \uC18D\uB3C4, {rate}" },
+      volume: {
+        mutedValue: "{percent}, \uC74C\uC18C\uAC70",
+        muted: "\uC74C\uC18C\uAC70",
+        label: "\uBCFC\uB968",
+        value: "\uBCFC\uB968 {value}"
+      },
+      status: {
+        captionsOn: "\uC790\uB9C9 \uCF1C\uC9D0",
+        captionsOff: "\uC790\uB9C9 \uAEBC\uC9D0",
+        paused: "\uC77C\uC2DC\uC911\uC9C0\uB428",
+        playing: "\uC7AC\uC0DD \uC911",
+        fullscreen: "\uC804\uCCB4 \uD654\uBA74",
+        pip: "\uD654\uBA74 \uC18D \uD654\uBA74",
+        exitPip: "\uD654\uBA74 \uC18D \uD654\uBA74 \uC885\uB8CC",
+        seekedTo: "\uC774\uB3D9 \uC704\uCE58: {time}"
+      },
+      container: { label: "\uBBF8\uB514\uC5B4 \uD50C\uB808\uC774\uC5B4" },
+      errors: {
+        aborted: "\uBBF8\uB514\uC5B4\uAC00 \uB05D\uB098\uAE30 \uC804\uC5D0 \uC7AC\uC0DD\uC744 \uC911\uC9C0\uD588\uC2B5\uB2C8\uB2E4.",
+        network: "\uB124\uD2B8\uC6CC\uD06C \uB610\uB294 \uC11C\uBC84 \uBB38\uC81C\uB85C \uC778\uD574 \uC774 \uBBF8\uB514\uC5B4\uB97C \uBD88\uB7EC\uC62C \uC218 \uC5C6\uC2B5\uB2C8\uB2E4.",
+        decode: "\uC774 \uBBF8\uB514\uC5B4\uB97C \uC7AC\uC0DD\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4. \uBBF8\uB514\uC5B4\uAC00 \uC190\uC0C1\uB418\uC5C8\uAC70\uB098 \uBE0C\uB77C\uC6B0\uC800\uC5D0\uC11C \uD574\uB2F9 \uD615\uC2DD\uC744 \uC9C0\uC6D0\uD558\uC9C0 \uC54A\uC744 \uC218 \uC788\uC2B5\uB2C8\uB2E4.",
+        source: "\uC774 \uBBF8\uB514\uC5B4\uB97C \uBD88\uB7EC\uC62C \uC218 \uC5C6\uC2B5\uB2C8\uB2E4. \uBBF8\uB514\uC5B4\uB97C \uC0AC\uC6A9\uD560 \uC218 \uC5C6\uAC70\uB098 \uBE0C\uB77C\uC6B0\uC800\uC5D0\uC11C \uD574\uB2F9 \uD615\uC2DD\uC744 \uC9C0\uC6D0\uD558\uC9C0 \uC54A\uC744 \uC218 \uC788\uC2B5\uB2C8\uB2E4.",
+        encrypted: "\uC554\uD638\uB97C \uD574\uB3C5\uD560 \uC218 \uC5C6\uC5B4 \uC774 \uBBF8\uB514\uC5B4\uB97C \uC7AC\uC0DD\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4.",
+        unplayable: "\uC774 \uBBF8\uB514\uC5B4\uB294 \uD50C\uB808\uC774\uC5B4\uC5D0\uC11C \uC9C0\uC6D0\uB418\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4.",
+        title: "\uBB38\uC81C\uAC00 \uBC1C\uC0DD\uD588\uC2B5\uB2C8\uB2E4.",
+        unexpected: "\uC608\uAE30\uCE58 \uC54A\uC740 \uC624\uB958\uAC00 \uBC1C\uC0DD\uD588\uC2B5\uB2C8\uB2E4."
+      },
+      common: {
+        empty: "",
+        ok: "\uB2EB\uAE30"
+      },
+      menu: {
+        settings: "\uC124\uC815",
+        quality: "\uD654\uC9C8",
+        audio: "\uC624\uB514\uC624",
+        default: "\uAE30\uBCF8\uAC12",
+        speed: "\uC18D\uB3C4",
+        captions: "\uCEA1\uC158",
+        playbackRate: "\uC7AC\uC0DD \uC18D\uB3C4",
+        customRate: "\uB9DE\uCDA4 \uC124\uC815, {rate}",
+        back: "\uB4A4\uB85C",
+        off: "\uB044\uAE30",
+        auto: "\uC790\uB3D9",
+        autoWithLabel: "\uC790\uB3D9 ({label})",
+        subtitles: "\uC790\uB9C9"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/lt.js
+var lt_exports = {};
+__export(lt_exports, {
+  default: () => lt_default
+});
+var lt_default;
+var init_lt = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/lt.js"() {
+    "use strict";
+    lt_default = {
+      buttons: {
+        play: "Leisti",
+        pause: "Pristabdyti",
+        replay: "Leisti i\u0161 naujo",
+        mute: "I\u0161jungti gars\u0105",
+        unmute: "\u012Ejungti gars\u0105"
+      },
+      seek: {
+        forward: "Persukti pirmyn {seconds} sek.",
+        backward: "Persukti atgal {seconds} sek."
+      },
+      fullscreen: {
+        enter: "Visas ekranas",
+        exit: "I\u0161eiti i\u0161 viso ekrano"
+      },
+      captions: {
+        enable: "\u012Ejungti subtitrus",
+        disable: "I\u0161jungti subtitrus"
+      },
+      pip: {
+        enter: "Vaizdas vaizde",
+        exit: "I\u0161jungti vaizd\u0105 vaizde"
+      },
+      live: {
+        playing: "Rodoma tiesiogiai",
+        seekToEdge: "Pereiti prie tiesiogin\u0117s transliacijos",
+        badge: "Tiesiogiai"
+      },
+      cast: {
+        start: "Prad\u0117ti perdavim\u0105",
+        stop: "Stabdyti perdavim\u0105",
+        connecting: "Prisijungiama"
+      },
+      airplay: {
+        start: "\u012Ejungti AirPlay",
+        stop: "I\u0161jungti AirPlay"
+      },
+      slider: { seek: "Persukimas" },
+      time: {
+        current: "Dabartinis laikas",
+        duration: "Trukm\u0117",
+        remaining: "Lik\u0119s laikas",
+        elapsedSuffix: "{duration} pra\u0117jusio laiko",
+        durationSuffix: "{duration} trukm\u0117s",
+        remainingSuffix: "Liko {duration}",
+        showElapsed: "Rodyti pra\u0117jus\u012F laik\u0105, {duration}.",
+        showDuration: "Rodyti trukm\u0119, {duration}.",
+        showRemaining: "Rodyti likus\u012F laik\u0105, {duration}.",
+        toggleElapsed: "Perjungti pra\u0117jus\u012F ir likus\u012F laik\u0105.",
+        toggleDuration: "Perjungti trukm\u0119 ir likus\u012F laik\u0105.",
+        position: "{current} / {duration}",
+        unknown: "Medija ne\u012Fkelta, laikas ne\u017Einomas."
+      },
+      playback: { rate: "Atk\u016Brimo greitis, {rate}" },
+      volume: {
+        mutedValue: "{percent}, garsas i\u0161jungtas",
+        muted: "Garsas i\u0161jungtas",
+        label: "Garsumas",
+        value: "Garsumas {value}"
+      },
+      status: {
+        captionsOn: "Subtitrai \u012Fjungti",
+        captionsOff: "Subtitrai i\u0161jungti",
+        paused: "Pristabdyta",
+        playing: "Leid\u017Eiama",
+        fullscreen: "Visas ekranas",
+        pip: "Vaizdas vaizde",
+        exitPip: "Vaizdas vaizde i\u0161jungtas",
+        seekedTo: "Persukta: {time}"
+      },
+      container: { label: "Medijos leistuv\u0117" },
+      errors: {
+        aborted: "Sustabd\u0117te atk\u016Brim\u0105 jam dar nepasibaigus.",
+        network: "\u0160ios medijos nepavyko \u012Fkelti d\u0117l tinklo arba serverio klaidos.",
+        decode: "\u0160ios medijos nepavyko atkurti. Ji gali b\u016Bti sugadinta arba nar\u0161ykl\u0117 nepalaiko jos formato.",
+        source: "\u0160ios medijos nepavyko \u012Fkelti. Ji gali b\u016Bti nepasiekiama arba nar\u0161ykl\u0117 nepalaiko jos formato.",
+        encrypted: "\u0160ios medijos nepavyko atkurti, nes nepavyko jos i\u0161\u0161ifruoti.",
+        unplayable: "Leistuv\u0117 nepalaiko \u0161ios medijos.",
+        title: "Ka\u017Ekas nutiko ne taip.",
+        unexpected: "\u012Evyko nenumatyta klaida."
+      },
+      common: {
+        empty: "",
+        ok: "U\u017Edaryti"
+      },
+      menu: {
+        settings: "Nustatymai",
+        quality: "Kokyb\u0117",
+        audio: "Garso takelis",
+        default: "Numatytasis",
+        speed: "Greitis",
+        captions: "Subtitrai",
+        playbackRate: "Atk\u016Brimo greitis",
+        customRate: "Tinkintas, {rate}",
+        back: "Atgal",
+        off: "I\u0161jungta",
+        auto: "Automatin\u0117",
+        autoWithLabel: "Automatin\u0117 ({label})",
+        subtitles: "Subtitrai"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/lv.js
+var lv_exports = {};
+__export(lv_exports, {
+  default: () => lv_default
+});
+var lv_default;
+var init_lv = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/lv.js"() {
+    "use strict";
+    lv_default = {
+      buttons: {
+        play: "Atska\u0146ot",
+        pause: "Pauz\u0113t",
+        replay: "Atk\u0101rtot",
+        mute: "Izsl\u0113gt ska\u0146u",
+        unmute: "Iesl\u0113gt ska\u0146u"
+      },
+      seek: {
+        forward: "P\u0101rt\u012Bt uz priek\u0161u {seconds} sek.",
+        backward: "P\u0101rt\u012Bt atpaka\u013C {seconds} sek."
+      },
+      fullscreen: {
+        enter: "Pilnekr\u0101na re\u017E\u012Bms",
+        exit: "Iziet no pilnekr\u0101na re\u017E\u012Bma"
+      },
+      captions: {
+        enable: "Iesl\u0113gt subtitrus",
+        disable: "Izsl\u0113gt subtitrus"
+      },
+      pip: {
+        enter: "Att\u0113ls att\u0113l\u0101",
+        exit: "Iziet no re\u017E\u012Bma \u201CAtt\u0113ls att\u0113l\u0101\u201D"
+      },
+      live: {
+        playing: "Notiek tie\u0161raide",
+        seekToEdge: "P\u0101riet uz tie\u0161raidi",
+        badge: "Tie\u0161raide"
+      },
+      cast: {
+        start: "S\u0101kt apraidi",
+        stop: "Aptur\u0113t apraidi",
+        connecting: "Savieno\u0161an\u0101s"
+      },
+      airplay: {
+        start: "S\u0101kt AirPlay",
+        stop: "Aptur\u0113t AirPlay"
+      },
+      slider: { seek: "P\u0101rt\u012Bt" },
+      time: {
+        current: "Pa\u0161reiz\u0113jais laiks",
+        duration: "Ilgums",
+        remaining: "Atliku\u0161ais laiks",
+        elapsedSuffix: "{duration} pag\u0101ju\u0161\u0101 laika",
+        durationSuffix: "{duration} ilgums",
+        remainingSuffix: "Atlicis {duration}",
+        showElapsed: "R\u0101d\u012Bt pag\u0101ju\u0161o laiku, {duration}.",
+        showDuration: "R\u0101d\u012Bt ilgumu, {duration}.",
+        showRemaining: "R\u0101d\u012Bt atliku\u0161o laiku, {duration}.",
+        toggleElapsed: "P\u0101rsl\u0113gties starp pag\u0101ju\u0161o un atliku\u0161o laiku.",
+        toggleDuration: "P\u0101rsl\u0113gties starp ilgumu un atliku\u0161o laiku.",
+        position: "{current} / {duration}",
+        unknown: "Multivide nav iel\u0101d\u0113ta, laiks nav zin\u0101ms."
+      },
+      playback: { rate: "Atska\u0146o\u0161anas \u0101trums, {rate}" },
+      volume: {
+        mutedValue: "{percent}, ska\u0146a izsl\u0113gta",
+        muted: "Ska\u0146a izsl\u0113gta",
+        label: "Ska\u013Cums",
+        value: "Ska\u013Cums {value}"
+      },
+      status: {
+        captionsOn: "Subtitri iesl\u0113gti",
+        captionsOff: "Subtitri izsl\u0113gti",
+        paused: "Pauz\u0113ts",
+        playing: "Atska\u0146o",
+        fullscreen: "Pilnekr\u0101na re\u017E\u012Bms",
+        pip: "Att\u0113ls att\u0113l\u0101",
+        exitPip: "Re\u017E\u012Bms \u201CAtt\u0113ls att\u0113l\u0101\u201D izsl\u0113gts",
+        seekedTo: "P\u0101rt\u012Bts: {time}"
+      },
+      container: { label: "Multivides atska\u0146ot\u0101js" },
+      errors: {
+        aborted: "J\u016Bs aptur\u0113j\u0101t multivides atska\u0146o\u0161anu pirms t\u0101s beig\u0101m.",
+        network: "\u0160o multividi nevar\u0113ja iel\u0101d\u0113t t\u012Bkla vai servera probl\u0113mas d\u0113\u013C.",
+        decode: "\u0160o multividi nevar\u0113ja atska\u0146ot. Iesp\u0113jams, t\u0101 ir boj\u0101ta vai p\u0101rl\u016Bkprogramma neatbalsta t\u0101s form\u0101tu.",
+        source: "\u0160o multividi nevar\u0113ja iel\u0101d\u0113t. Iesp\u0113jams, t\u0101 nav pieejama vai p\u0101rl\u016Bkprogramma neatbalsta t\u0101s form\u0101tu.",
+        encrypted: "\u0160o multividi nevar\u0113ja atska\u0146ot, jo to nevar\u0113ja at\u0161ifr\u0113t.",
+        unplayable: "Atska\u0146ot\u0101js neatbalsta \u0161o multividi.",
+        title: "Kaut kas nog\u0101ja greizi.",
+        unexpected: "Rad\u0101s neparedz\u0113ta k\u013C\u016Bda."
+      },
+      common: {
+        empty: "",
+        ok: "Aizv\u0113rt"
+      },
+      menu: {
+        settings: "Iestat\u012Bjumi",
+        quality: "Kvalit\u0101te",
+        audio: "Audio ieraksts",
+        default: "Noklus\u0113jums",
+        speed: "\u0100trums",
+        captions: "Subtitri",
+        playbackRate: "Atska\u0146o\u0161anas \u0101trums",
+        customRate: "Piel\u0101gots, {rate}",
+        back: "Atpaka\u013C",
+        off: "Izsl\u0113gts",
+        auto: "Autom\u0101tiski",
+        autoWithLabel: "Autom\u0101tiski ({label})",
+        subtitles: "Subtitri"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/mr.js
+var mr_exports = {};
+__export(mr_exports, {
+  default: () => mr_default
+});
+var mr_default;
+var init_mr = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/mr.js"() {
+    "use strict";
+    mr_default = {
+      buttons: {
+        play: "\u092A\u094D\u0932\u0947 \u0915\u0930\u093E",
+        pause: "\u0925\u093E\u0902\u092C\u0935\u093E",
+        replay: "\u092A\u0941\u0928\u094D\u0939\u093E \u092A\u094D\u0932\u0947 \u0915\u0930\u093E",
+        mute: "\u092E\u094D\u092F\u0942\u091F \u0915\u0930\u093E",
+        unmute: "\u0905\u0928\u092E\u094D\u092F\u0942\u091F \u0915\u0930\u093E"
+      },
+      seek: {
+        forward: "{seconds} \u0938\u0947\u0915\u0902\u0926 \u092A\u0941\u0922\u0947 \u091C\u093E",
+        backward: "{seconds} \u0938\u0947\u0915\u0902\u0926 \u092E\u093E\u0917\u0947 \u091C\u093E"
+      },
+      fullscreen: {
+        enter: "\u092B\u0941\u0932 \u0938\u094D\u0915\u094D\u0930\u0940\u0928",
+        exit: "\u092B\u0941\u0932 \u0938\u094D\u0915\u094D\u0930\u0940\u0928\u092E\u0927\u0942\u0928 \u092C\u093E\u0939\u0947\u0930 \u092A\u0921\u093E"
+      },
+      captions: {
+        enable: "\u0915\u0945\u092A\u094D\u0936\u0928 \u0938\u0941\u0930\u0942 \u0915\u0930\u093E",
+        disable: "\u0915\u0945\u092A\u094D\u0936\u0928 \u092C\u0902\u0926 \u0915\u0930\u093E"
+      },
+      pip: {
+        enter: "\u092A\u093F\u0915\u094D\u091A\u0930-\u0907\u0928-\u092A\u093F\u0915\u094D\u091A\u0930 \u0938\u0941\u0930\u0942 \u0915\u0930\u093E",
+        exit: "\u092A\u093F\u0915\u094D\u091A\u0930-\u0907\u0928-\u092A\u093F\u0915\u094D\u091A\u0930 \u092C\u0902\u0926 \u0915\u0930\u093E"
+      },
+      live: {
+        playing: "\u0925\u0947\u091F \u092A\u094D\u0930\u0938\u093E\u0930\u0923 \u0938\u0941\u0930\u0942 \u0906\u0939\u0947",
+        seekToEdge: "\u0925\u0947\u091F \u092A\u094D\u0930\u0938\u093E\u0930\u0923\u093E\u0915\u0921\u0947 \u091C\u093E",
+        badge: "\u0925\u0947\u091F \u092A\u094D\u0930\u0938\u093E\u0930\u0923"
+      },
+      cast: {
+        start: "\u0915\u093E\u0938\u094D\u091F\u093F\u0902\u0917 \u0938\u0941\u0930\u0942 \u0915\u0930\u093E",
+        stop: "\u0915\u093E\u0938\u094D\u091F\u093F\u0902\u0917 \u0925\u093E\u0902\u092C\u0935\u093E",
+        connecting: "\u0915\u0928\u0947\u0915\u094D\u091F \u0939\u094B\u0924 \u0906\u0939\u0947"
+      },
+      airplay: {
+        start: "AirPlay \u0938\u0941\u0930\u0942 \u0915\u0930\u093E",
+        stop: "AirPlay \u0925\u093E\u0902\u092C\u0935\u093E"
+      },
+      slider: { seek: "\u0938\u0940\u0915 \u0915\u0930\u093E" },
+      time: {
+        current: "\u0935\u0930\u094D\u0924\u092E\u093E\u0928 \u0935\u0947\u0933",
+        duration: "\u0915\u093E\u0932\u093E\u0935\u0927\u0940",
+        remaining: "\u0909\u0930\u0932\u0947\u0932\u093E \u0935\u0947\u0933",
+        elapsedSuffix: "{duration} \u0917\u0947\u0932\u0947\u0932\u093E \u0935\u0947\u0933",
+        durationSuffix: "{duration} \u0915\u093E\u0932\u093E\u0935\u0927\u0940",
+        remainingSuffix: "{duration} \u0909\u0930\u0932\u0947\u0932\u093E \u0935\u0947\u0933",
+        showElapsed: "\u0917\u0947\u0932\u0947\u0932\u093E \u0935\u0947\u0933 \u0926\u093E\u0916\u0935\u093E, {duration}.",
+        showDuration: "\u0915\u093E\u0932\u093E\u0935\u0927\u0940 \u0926\u093E\u0916\u0935\u093E, {duration}.",
+        showRemaining: "\u0909\u0930\u0932\u0947\u0932\u093E \u0935\u0947\u0933 \u0926\u093E\u0916\u0935\u093E, {duration}.",
+        toggleElapsed: "\u0917\u0947\u0932\u0947\u0932\u093E \u0935\u0947\u0933 \u0906\u0923\u093F \u0909\u0930\u0932\u0947\u0932\u093E \u0935\u0947\u0933 \u092F\u093E\u0902\u092E\u0927\u094D\u092F\u0947 \u091F\u0949\u0917\u0932 \u0915\u0930\u093E.",
+        toggleDuration: "\u0915\u093E\u0932\u093E\u0935\u0927\u0940 \u0906\u0923\u093F \u0909\u0930\u0932\u0947\u0932\u093E \u0935\u0947\u0933 \u092F\u093E\u0902\u092E\u0927\u094D\u092F\u0947 \u091F\u0949\u0917\u0932 \u0915\u0930\u093E.",
+        position: "{duration} \u092A\u0948\u0915\u0940 {current}",
+        unknown: "\u092E\u0940\u0921\u093F\u092F\u093E \u0932\u094B\u0921 \u091D\u093E\u0932\u0947\u0932\u093E \u0928\u093E\u0939\u0940, \u0935\u0947\u0933 \u0905\u091C\u094D\u091E\u093E\u0924 \u0906\u0939\u0947."
+      },
+      playback: { rate: "\u092A\u094D\u0932\u0947\u092C\u0945\u0915 \u0926\u0930, {rate}" },
+      volume: {
+        mutedValue: "{percent}, \u092E\u094D\u092F\u0942\u091F \u0915\u0947\u0932\u0947\u0932\u0947",
+        muted: "\u092E\u094D\u092F\u0942\u091F \u0915\u0947\u0932\u0947\u0932\u0947",
+        label: "\u0906\u0935\u093E\u091C",
+        value: "\u0906\u0935\u093E\u091C {value}"
+      },
+      status: {
+        captionsOn: "\u0915\u0945\u092A\u094D\u0936\u0928 \u0938\u0941\u0930\u0942",
+        captionsOff: "\u0915\u0945\u092A\u094D\u0936\u0928 \u092C\u0902\u0926",
+        paused: "\u0925\u093E\u0902\u092C\u0935\u0932\u0947",
+        playing: "\u092A\u094D\u0932\u0947 \u0939\u094B\u0924 \u0906\u0939\u0947",
+        fullscreen: "\u092B\u0941\u0932 \u0938\u094D\u0915\u094D\u0930\u0940\u0928",
+        pip: "\u092A\u093F\u0915\u094D\u091A\u0930-\u0907\u0928-\u092A\u093F\u0915\u094D\u091A\u0930",
+        exitPip: "\u092A\u093F\u0915\u094D\u091A\u0930-\u0907\u0928-\u092A\u093F\u0915\u094D\u091A\u0930 \u092C\u0902\u0926 \u091D\u093E\u0932\u0947",
+        seekedTo: "{time} \u0935\u0930 \u092A\u094B\u0939\u094B\u091A\u0932\u0947"
+      },
+      container: { label: "\u092E\u0940\u0921\u093F\u092F\u093E \u092A\u094D\u0932\u0947\u092F\u0930" },
+      errors: {
+        aborted: "\u092E\u0940\u0921\u093F\u092F\u093E \u0938\u0902\u092A\u0923\u094D\u092F\u093E\u092A\u0942\u0930\u094D\u0935\u0940\u091A \u0924\u0941\u092E\u094D\u0939\u0940 \u092A\u094D\u0932\u0947\u092C\u0945\u0915 \u0925\u093E\u0902\u092C\u0935\u0932\u093E.",
+        network: "\u0928\u0947\u091F\u0935\u0930\u094D\u0915 \u0915\u093F\u0902\u0935\u093E \u0938\u0930\u094D\u0935\u094D\u0939\u0930\u091A\u094D\u092F\u093E \u0938\u092E\u0938\u094D\u092F\u0947\u092E\u0941\u0933\u0947 \u0939\u093E \u092E\u0940\u0921\u093F\u092F\u093E \u0932\u094B\u0921 \u0915\u0930\u0924\u093E \u0906\u0932\u093E \u0928\u093E\u0939\u0940.",
+        decode: "\u0939\u093E \u092E\u0940\u0921\u093F\u092F\u093E \u092A\u094D\u0932\u0947 \u0915\u0930\u0924\u093E \u0906\u0932\u093E \u0928\u093E\u0939\u0940. \u0924\u094B \u0916\u0930\u093E\u092C \u091D\u093E\u0932\u0947\u0932\u093E \u0905\u0938\u0942 \u0936\u0915\u0924\u094B \u0915\u093F\u0902\u0935\u093E \u0924\u0941\u092E\u091A\u094D\u092F\u093E \u092C\u094D\u0930\u093E\u0909\u091D\u0930\u092E\u0927\u094D\u092F\u0947 \u0924\u094D\u092F\u093E\u091A\u093E \u092B\u0949\u0930\u092E\u0945\u091F \u0938\u092E\u0930\u094D\u0925\u093F\u0924 \u0928\u0938\u0947\u0932.",
+        source: "\u0939\u093E \u092E\u0940\u0921\u093F\u092F\u093E \u0932\u094B\u0921 \u0915\u0930\u0924\u093E \u0906\u0932\u093E \u0928\u093E\u0939\u0940. \u0924\u094B \u0909\u092A\u0932\u092C\u094D\u0927 \u0928\u0938\u0947\u0932 \u0915\u093F\u0902\u0935\u093E \u0924\u0941\u092E\u091A\u094D\u092F\u093E \u092C\u094D\u0930\u093E\u0909\u091D\u0930\u092E\u0927\u094D\u092F\u0947 \u0924\u094D\u092F\u093E\u091A\u093E \u092B\u0949\u0930\u092E\u0945\u091F \u0938\u092E\u0930\u094D\u0925\u093F\u0924 \u0928\u0938\u0947\u0932.",
+        encrypted: "\u0939\u093E \u092E\u0940\u0921\u093F\u092F\u093E \u0921\u093F\u0915\u094D\u0930\u093F\u092A\u094D\u091F \u0915\u0930\u0924\u093E \u0906\u0932\u093E \u0928\u093E\u0939\u0940, \u0924\u094D\u092F\u093E\u092E\u0941\u0933\u0947 \u0924\u094B \u092A\u094D\u0932\u0947 \u0915\u0930\u0924\u093E \u0906\u0932\u093E \u0928\u093E\u0939\u0940.",
+        unplayable: "\u0939\u0947 \u092E\u0940\u0921\u093F\u092F\u093E \u092A\u094D\u0932\u0947\u092F\u0930\u0926\u094D\u0935\u093E\u0930\u0947 \u0938\u092E\u0930\u094D\u0925\u093F\u0924 \u0928\u093E\u0939\u0940.",
+        title: "\u0915\u093E\u0939\u0940\u0924\u0930\u0940 \u091A\u0941\u0915\u0932\u0947.",
+        unexpected: "\u0905\u0928\u092A\u0947\u0915\u094D\u0937\u093F\u0924 \u0924\u094D\u0930\u0941\u091F\u0940 \u0906\u0932\u0940."
+      },
+      common: {
+        empty: "",
+        ok: "\u092C\u0902\u0926 \u0915\u0930\u093E"
+      },
+      menu: {
+        settings: "\u0938\u0947\u091F\u093F\u0902\u0917\u094D\u091C",
+        quality: "\u0917\u0941\u0923\u0935\u0924\u094D\u0924\u093E",
+        audio: "\u0911\u0921\u093F\u0913",
+        default: "\u0921\u0940\u092B\u0949\u0932\u094D\u091F",
+        speed: "\u0935\u0947\u0917",
+        captions: "\u0915\u0945\u092A\u094D\u0936\u0928",
+        playbackRate: "\u092A\u094D\u0932\u0947\u092C\u0945\u0915 \u0926\u0930",
+        customRate: "\u0915\u0938\u094D\u091F\u092E, {rate}",
+        back: "\u092E\u093E\u0917\u0947",
+        off: "\u092C\u0902\u0926",
+        auto: "\u0938\u094D\u0935\u092F\u0902\u091A\u0932\u093F\u0924",
+        autoWithLabel: "\u0938\u094D\u0935\u092F\u0902\u091A\u0932\u093F\u0924 ({label})",
+        subtitles: "\u0909\u092A\u0936\u0940\u0930\u094D\u0937\u0915\u0947"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/nb.js
+var nb_exports = {};
+__export(nb_exports, {
+  default: () => nb_default
+});
+var nb_default;
+var init_nb = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/nb.js"() {
+    "use strict";
+    nb_default = {
+      buttons: {
+        play: "Spill av",
+        pause: "Pause",
+        replay: "Spill av p\xE5 nytt",
+        mute: "Sl\xE5 av lyden",
+        unmute: "Sl\xE5 p\xE5 lyden"
+      },
+      seek: {
+        forward: "Hopp frem {seconds} sekunder",
+        backward: "Hopp tilbake {seconds} sekunder"
+      },
+      fullscreen: {
+        enter: "Fullskjerm",
+        exit: "Avslutt fullskjerm"
+      },
+      captions: {
+        enable: "Sl\xE5 p\xE5 teksting",
+        disable: "Sl\xE5 av teksting"
+      },
+      pip: {
+        enter: "Bilde-i-bilde",
+        exit: "Avslutt bilde-i-bilde"
+      },
+      live: {
+        playing: "Spiller direkte",
+        seekToEdge: "G\xE5 til direktesendingen",
+        badge: "Direkte"
+      },
+      cast: {
+        start: "Start casting",
+        stop: "Stopp casting",
+        connecting: "Kobler til"
+      },
+      airplay: {
+        start: "Start AirPlay",
+        stop: "Stopp AirPlay"
+      },
+      slider: { seek: "Spol" },
+      time: {
+        current: "Aktuell tid",
+        duration: "Varighet",
+        remaining: "Gjenst\xE5ende tid",
+        elapsedSuffix: "{duration} avspilt tid",
+        durationSuffix: "{duration} varighet",
+        remainingSuffix: "{duration} igjen",
+        showElapsed: "Vis avspilt tid, {duration}.",
+        showDuration: "Vis varighet, {duration}.",
+        showRemaining: "Vis gjenst\xE5ende tid, {duration}.",
+        toggleElapsed: "Bytt mellom avspilt og gjenst\xE5ende tid.",
+        toggleDuration: "Bytt mellom varighet og gjenst\xE5ende tid.",
+        position: "{current} av {duration}",
+        unknown: "Mediet er ikke lastet inn, ukjent tid."
+      },
+      playback: { rate: "Avspillingshastighet, {rate}" },
+      volume: {
+        mutedValue: "{percent}, dempet",
+        muted: "Dempet",
+        label: "Volum",
+        value: "Volum {value}"
+      },
+      status: {
+        captionsOn: "Teksting p\xE5",
+        captionsOff: "Teksting av",
+        paused: "Satt p\xE5 pause",
+        playing: "Spiller",
+        fullscreen: "Fullskjerm",
+        pip: "Bilde-i-bilde",
+        exitPip: "Bilde-i-bilde av",
+        seekedTo: "Hoppet til {time}"
+      },
+      container: { label: "Mediespiller" },
+      errors: {
+        aborted: "Du stoppet avspillingen av mediet f\xF8r den var ferdig.",
+        network: "Dette mediet kunne ikke lastes inn p\xE5 grunn av en nettverks- eller serverfeil.",
+        decode: "Dette mediet kunne ikke spilles av. Det kan v\xE6re \xF8delagt, eller nettleseren din st\xF8tter kanskje ikke formatet.",
+        source: "Dette mediet kunne ikke lastes inn. Det kan v\xE6re utilgjengelig, eller nettleseren din st\xF8tter kanskje ikke formatet.",
+        encrypted: "Dette mediet kunne ikke spilles av fordi det ikke kunne dekrypteres.",
+        unplayable: "Denne mediefilen st\xF8ttes ikke av spilleren.",
+        title: "Noe gikk galt.",
+        unexpected: "Det oppstod en uventet feil."
+      },
+      common: {
+        empty: "",
+        ok: "Lukk"
+      },
+      menu: {
+        settings: "Innstillinger",
+        quality: "Kvalitet",
+        audio: "Lyd",
+        default: "Standard",
+        speed: "Hastighet",
+        captions: "Teksting",
+        playbackRate: "Avspillingshastighet",
+        customRate: "Tilpasset, {rate}",
+        back: "Tilbake",
+        off: "Av",
+        auto: "Auto",
+        autoWithLabel: "Auto ({label})",
+        subtitles: "Undertekster"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/nl.js
+var nl_exports = {};
+__export(nl_exports, {
+  default: () => nl_default
+});
+var nl_default;
+var init_nl = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/nl.js"() {
+    "use strict";
+    nl_default = {
+      buttons: {
+        play: "Afspelen",
+        pause: "Pauzeren",
+        replay: "Opnieuw afspelen",
+        mute: "Dempen",
+        unmute: "Dempen opheffen"
+      },
+      seek: {
+        forward: "{seconds} seconden vooruit",
+        backward: "{seconds} seconden terug"
+      },
+      fullscreen: {
+        enter: "Volledig scherm",
+        exit: "Volledig scherm verlaten"
+      },
+      captions: {
+        enable: "Ondertiteling inschakelen",
+        disable: "Ondertiteling uitschakelen"
+      },
+      pip: {
+        enter: "Beeld-in-beeld starten",
+        exit: "Beeld-in-beeld stoppen"
+      },
+      live: {
+        playing: "Wordt live afgespeeld",
+        seekToEdge: "Naar de livestream gaan",
+        badge: "Live"
+      },
+      cast: {
+        start: "Casten starten",
+        stop: "Casten stoppen",
+        connecting: "Verbinden"
+      },
+      airplay: {
+        start: "AirPlay starten",
+        stop: "AirPlay stoppen"
+      },
+      slider: { seek: "Spoelen" },
+      time: {
+        current: "Huidige tijd",
+        duration: "Tijdsduur",
+        remaining: "Resterende tijd",
+        elapsedSuffix: "{duration} verstreken",
+        durationSuffix: "{duration} totaal",
+        remainingSuffix: "Nog {duration}",
+        showElapsed: "Verstreken tijd tonen, {duration}.",
+        showDuration: "Duur tonen, {duration}.",
+        showRemaining: "Resterende tijd tonen, {duration}.",
+        toggleElapsed: "Schakelen tussen verstreken en resterende tijd.",
+        toggleDuration: "Schakelen tussen duur en resterende tijd.",
+        position: "{current} van {duration}",
+        unknown: "Media niet geladen, onbekende tijd."
+      },
+      playback: { rate: "Afspeelsnelheid, {rate}" },
+      volume: {
+        mutedValue: "{percent}, gedempt",
+        muted: "Gedempt",
+        label: "Geluidsniveau",
+        value: "Geluidsniveau {value}"
+      },
+      status: {
+        captionsOn: "Ondertiteling aan",
+        captionsOff: "Ondertiteling uit",
+        paused: "Gepauzeerd",
+        playing: "Wordt afgespeeld",
+        fullscreen: "Volledig scherm",
+        pip: "Beeld-in-beeld",
+        exitPip: "Beeld-in-beeld stoppen",
+        seekedTo: "Gesprongen naar {time}"
+      },
+      container: { label: "Mediaspeler" },
+      errors: {
+        aborted: "U heeft het afspelen van de media gestopt voordat deze was afgelopen.",
+        network: "Deze media kon niet worden geladen vanwege een netwerk- of serverprobleem.",
+        decode: "Deze media kon niet worden afgespeeld. Mogelijk is het bestand beschadigd of ondersteunt uw browser de indeling niet.",
+        source: "Deze media kon niet worden geladen. Mogelijk is deze niet beschikbaar of ondersteunt uw browser de indeling niet.",
+        encrypted: "Deze media kon niet worden afgespeeld omdat deze niet kon worden ontsleuteld.",
+        unplayable: "Deze media wordt niet ondersteund door de speler.",
+        title: "Er is iets misgegaan.",
+        unexpected: "Er is een onverwachte fout opgetreden."
+      },
+      common: {
+        empty: "",
+        ok: "Sluiten"
+      },
+      menu: {
+        settings: "Instellingen",
+        quality: "Kwaliteit",
+        audio: "Audio",
+        default: "Standaard",
+        speed: "Snelheid",
+        captions: "Ondertiteling",
+        playbackRate: "Afspeelsnelheid",
+        customRate: "Aangepast, {rate}",
+        back: "Terug",
+        off: "Uit",
+        auto: "Automatisch",
+        autoWithLabel: "Automatisch ({label})",
+        subtitles: "Ondertiteling"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/nn.js
+var nn_exports = {};
+__export(nn_exports, {
+  default: () => nn_default
+});
+var nn_default;
+var init_nn = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/nn.js"() {
+    "use strict";
+    nn_default = {
+      buttons: {
+        play: "Spel av",
+        pause: "Pause",
+        replay: "Spel av p\xE5 nytt",
+        mute: "Sl\xE5 av lyden",
+        unmute: "Sl\xE5 p\xE5 lyden"
+      },
+      seek: {
+        forward: "Hopp fram {seconds} sekund",
+        backward: "Hopp tilbake {seconds} sekund"
+      },
+      fullscreen: {
+        enter: "Fullskjerm",
+        exit: "Avslutt fullskjerm"
+      },
+      captions: {
+        enable: "Sl\xE5 p\xE5 teksting",
+        disable: "Sl\xE5 av teksting"
+      },
+      pip: {
+        enter: "Bilete-i-bilete",
+        exit: "Avslutt bilete-i-bilete"
+      },
+      live: {
+        playing: "Spelar direkte",
+        seekToEdge: "G\xE5 til direktesendinga",
+        badge: "Direkte"
+      },
+      cast: {
+        start: "Start casting",
+        stop: "Stopp casting",
+        connecting: "Koplar til"
+      },
+      airplay: {
+        start: "Start AirPlay",
+        stop: "Stopp AirPlay"
+      },
+      slider: { seek: "Spol" },
+      time: {
+        current: "Aktuell tid",
+        duration: "Varigheit",
+        remaining: "Tid att",
+        elapsedSuffix: "{duration} avspelt tid",
+        durationSuffix: "{duration} varigheit",
+        remainingSuffix: "{duration} att",
+        showElapsed: "Vis avspelt tid, {duration}.",
+        showDuration: "Vis varigheit, {duration}.",
+        showRemaining: "Vis tid att, {duration}.",
+        toggleElapsed: "Byt mellom avspelt tid og tid att.",
+        toggleDuration: "Byt mellom varigheit og tid att.",
+        position: "{current} av {duration}",
+        unknown: "Mediet er ikkje lasta inn, ukjend tid."
+      },
+      playback: { rate: "Avspelingshastigheit, {rate}" },
+      volume: {
+        mutedValue: "{percent}, dempa",
+        muted: "Dempa",
+        label: "Volum",
+        value: "Volum {value}"
+      },
+      status: {
+        captionsOn: "Teksting p\xE5",
+        captionsOff: "Teksting av",
+        paused: "Sett p\xE5 pause",
+        playing: "Spelar",
+        fullscreen: "Fullskjerm",
+        pip: "Bilete-i-bilete",
+        exitPip: "Bilete-i-bilete av",
+        seekedTo: "Hoppa til {time}"
+      },
+      container: { label: "Mediespelar" },
+      errors: {
+        aborted: "Du stoppa avspelinga av mediet f\xF8r ho var ferdig.",
+        network: "Dette mediet kunne ikkje lastast inn p\xE5 grunn av ein nettverks- eller serverfeil.",
+        decode: "Dette mediet kunne ikkje spelast av. Det kan vera \xF8ydelagt, eller nettlesaren din st\xF8ttar kanskje ikkje formatet.",
+        source: "Dette mediet kunne ikkje lastast inn. Det kan vera utilgjengeleg, eller nettlesaren din st\xF8ttar kanskje ikkje formatet.",
+        encrypted: "Dette mediet kunne ikkje spelast av fordi det ikkje kunne dekrypterast.",
+        unplayable: "Denne mediefila er ikkje st\xF8tta av spelaren.",
+        title: "Noko gjekk gale.",
+        unexpected: "Det oppstod ein uventa feil."
+      },
+      common: {
+        empty: "",
+        ok: "Lukk"
+      },
+      menu: {
+        settings: "Innstillingar",
+        quality: "Kvalitet",
+        audio: "Lyd",
+        default: "Standard",
+        speed: "Fart",
+        captions: "Teksting",
+        playbackRate: "Avspelingshastigheit",
+        customRate: "Tilpassa, {rate}",
+        back: "Tilbake",
+        off: "Av",
+        auto: "Auto",
+        autoWithLabel: "Auto ({label})",
+        subtitles: "Undertekstar"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/ne.js
+var ne_exports = {};
+__export(ne_exports, {
+  default: () => ne_default
+});
+var ne_default;
+var init_ne = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/ne.js"() {
+    "use strict";
+    ne_default = {
+      buttons: {
+        play: "\u091A\u0932\u093E\u0909\u0928\u0941\u0939\u094B\u0938\u094D",
+        pause: "\u0930\u094B\u0915\u094D\u0928\u0941\u0939\u094B\u0938\u094D",
+        replay: "\u092B\u0947\u0930\u093F \u091A\u0932\u093E\u0909\u0928\u0941\u0939\u094B\u0938\u094D",
+        mute: "\u092E\u094D\u092F\u0942\u091F \u0917\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D",
+        unmute: "\u0905\u0928\u092E\u094D\u092F\u0942\u091F \u0917\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D"
+      },
+      seek: {
+        forward: "{seconds} \u0938\u0947\u0915\u0947\u0928\u094D\u0921 \u0905\u0917\u093E\u0921\u093F \u0938\u093E\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D",
+        backward: "{seconds} \u0938\u0947\u0915\u0947\u0928\u094D\u0921 \u092A\u091B\u093E\u0921\u093F \u0938\u093E\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D"
+      },
+      fullscreen: {
+        enter: "\u092A\u0942\u0930\u094D\u0923 \u0938\u094D\u0915\u094D\u0930\u093F\u0928",
+        exit: "\u092A\u0942\u0930\u094D\u0923 \u0938\u094D\u0915\u094D\u0930\u093F\u0928\u092C\u093E\u091F \u092C\u093E\u0939\u093F\u0930 \u0928\u093F\u0938\u094D\u0915\u0928\u0941\u0939\u094B\u0938\u094D"
+      },
+      captions: {
+        enable: "\u0915\u094D\u092F\u093E\u092A\u094D\u0936\u0928 \u0905\u0928 \u0917\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D",
+        disable: "\u0915\u094D\u092F\u093E\u092A\u094D\u0936\u0928 \u0905\u092B \u0917\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D"
+      },
+      pip: {
+        enter: "\u092A\u093F\u0915\u094D\u091A\u0930-\u0907\u0928-\u092A\u093F\u0915\u094D\u091A\u0930",
+        exit: "\u092A\u093F\u0915\u094D\u091A\u0930-\u0907\u0928-\u092A\u093F\u0915\u094D\u091A\u0930\u092C\u093E\u091F \u092C\u093E\u0939\u093F\u0930 \u0928\u093F\u0938\u094D\u0915\u0928\u0941\u0939\u094B\u0938\u094D"
+      },
+      live: {
+        playing: "\u0932\u093E\u0907\u092D \u091A\u0932\u093F\u0930\u0939\u0947\u0915\u094B \u091B",
+        seekToEdge: "\u0932\u093E\u0907\u092D\u092E\u093E \u091C\u093E\u0928\u0941\u0939\u094B\u0938\u094D",
+        badge: "\u0932\u093E\u0907\u092D"
+      },
+      cast: {
+        start: "\u0915\u093E\u0938\u094D\u091F\u093F\u0919 \u0938\u0941\u0930\u0941 \u0917\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D",
+        stop: "\u0915\u093E\u0938\u094D\u091F\u093F\u0919 \u0930\u094B\u0915\u094D\u0928\u0941\u0939\u094B\u0938\u094D",
+        connecting: "\u091C\u0921\u093E\u0928 \u0939\u0941\u0901\u0926\u0948\u091B"
+      },
+      airplay: {
+        start: "AirPlay \u0938\u0941\u0930\u0941 \u0917\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D",
+        stop: "AirPlay \u0930\u094B\u0915\u094D\u0928\u0941\u0939\u094B\u0938\u094D"
+      },
+      slider: { seek: "\u0938\u092E\u092F \u0938\u093E\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D" },
+      time: {
+        current: "\u0939\u093E\u0932\u0915\u094B \u0938\u092E\u092F",
+        duration: "\u0905\u0935\u0927\u093F",
+        remaining: "\u092C\u093E\u0901\u0915\u0940 \u0938\u092E\u092F",
+        elapsedSuffix: "{duration} \u092C\u093F\u0924\u0947\u0915\u094B \u0938\u092E\u092F",
+        durationSuffix: "{duration} \u0905\u0935\u0927\u093F",
+        remainingSuffix: "{duration} \u092C\u093E\u0901\u0915\u0940",
+        showElapsed: "\u092C\u093F\u0924\u0947\u0915\u094B \u0938\u092E\u092F \u0926\u0947\u0916\u093E\u0909\u0928\u0941\u0939\u094B\u0938\u094D, {duration}\u0964",
+        showDuration: "\u0905\u0935\u0927\u093F \u0926\u0947\u0916\u093E\u0909\u0928\u0941\u0939\u094B\u0938\u094D, {duration}\u0964",
+        showRemaining: "\u092C\u093E\u0901\u0915\u0940 \u0938\u092E\u092F \u0926\u0947\u0916\u093E\u0909\u0928\u0941\u0939\u094B\u0938\u094D, {duration}\u0964",
+        toggleElapsed: "\u092C\u093F\u0924\u0947\u0915\u094B \u0938\u092E\u092F \u0930 \u092C\u093E\u0901\u0915\u0940 \u0938\u092E\u092F\u092C\u0940\u091A \u091F\u0917\u0932 \u0917\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964",
+        toggleDuration: "\u0905\u0935\u0927\u093F \u0930 \u092C\u093E\u0901\u0915\u0940 \u0938\u092E\u092F\u092C\u0940\u091A \u091F\u0917\u0932 \u0917\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D\u0964",
+        position: "{duration} \u092E\u0927\u094D\u092F\u0947 {current}",
+        unknown: "\u092E\u093F\u0921\u093F\u092F\u093E \u0932\u094B\u0921 \u092D\u090F\u0915\u094B \u091B\u0948\u0928, \u0938\u092E\u092F \u0905\u091C\u094D\u091E\u093E\u0924 \u091B\u0964"
+      },
+      playback: { rate: "\u092A\u094D\u0932\u0947\u092C\u094D\u092F\u093E\u0915 \u0926\u0930, {rate}" },
+      volume: {
+        mutedValue: "{percent}, \u092E\u094D\u092F\u0942\u091F",
+        muted: "\u092E\u094D\u092F\u0942\u091F",
+        label: "\u092D\u094B\u0932\u094D\u092F\u0941\u092E",
+        value: "\u092D\u094B\u0932\u094D\u092F\u0941\u092E {value}"
+      },
+      status: {
+        captionsOn: "\u0915\u094D\u092F\u093E\u092A\u094D\u0936\u0928 \u0905\u0928",
+        captionsOff: "\u0915\u094D\u092F\u093E\u092A\u094D\u0936\u0928 \u0905\u092B",
+        paused: "\u0930\u094B\u0915\u093F\u090F\u0915\u094B",
+        playing: "\u091A\u0932\u093F\u0930\u0939\u0947\u0915\u094B",
+        fullscreen: "\u092A\u0942\u0930\u094D\u0923 \u0938\u094D\u0915\u094D\u0930\u093F\u0928",
+        pip: "\u092A\u093F\u0915\u094D\u091A\u0930 \u0907\u0928 \u092A\u093F\u0915\u094D\u091A\u0930",
+        exitPip: "\u092A\u093F\u0915\u094D\u091A\u0930 \u0907\u0928 \u092A\u093F\u0915\u094D\u091A\u0930\u092C\u093E\u091F \u092C\u093E\u0939\u093F\u0930",
+        seekedTo: "{time}\u092E\u093E \u0938\u093E\u0930\u093F\u092F\u094B"
+      },
+      container: { label: "\u092E\u093F\u0921\u093F\u092F\u093E \u092A\u094D\u0932\u0947\u092F\u0930" },
+      errors: {
+        aborted: "\u092E\u093F\u0921\u093F\u092F\u093E \u092A\u094D\u0932\u0947\u092C\u094D\u092F\u093E\u0915 \u0938\u0915\u093F\u0928\u0941\u0905\u0918\u093F \u0928\u0948 \u0924\u092A\u093E\u0908\u0902\u0932\u0947 \u0930\u094B\u0915\u094D\u0928\u0941\u092D\u092F\u094B\u0964",
+        network: "\u0928\u0947\u091F\u0935\u0930\u094D\u0915 \u0935\u093E \u0938\u0930\u094D\u092D\u0930\u0915\u094B \u0938\u092E\u0938\u094D\u092F\u093E\u0915\u093E \u0915\u093E\u0930\u0923 \u092F\u094B \u092E\u093F\u0921\u093F\u092F\u093E \u0932\u094B\u0921 \u0917\u0930\u094D\u0928 \u0938\u0915\u093F\u090F\u0928\u0964",
+        decode: "\u092F\u094B \u092E\u093F\u0921\u093F\u092F\u093E \u091A\u0932\u093E\u0909\u0928 \u0938\u0915\u093F\u090F\u0928\u0964 \u092F\u094B \u092C\u093F\u0917\u094D\u0930\u093F\u090F\u0915\u094B \u0939\u0941\u0928 \u0938\u0915\u094D\u091B, \u0935\u093E \u0924\u092A\u093E\u0908\u0902\u0915\u094B \u092C\u094D\u0930\u093E\u0909\u091C\u0930\u0932\u0947 \u092F\u0938\u0915\u094B \u0922\u093E\u0901\u091A\u093E\u0932\u093E\u0908 \u0938\u092E\u0930\u094D\u0925\u0928 \u0928\u0917\u0930\u094D\u0928 \u0938\u0915\u094D\u091B\u0964",
+        source: "\u092F\u094B \u092E\u093F\u0921\u093F\u092F\u093E \u0932\u094B\u0921 \u0917\u0930\u094D\u0928 \u0938\u0915\u093F\u090F\u0928\u0964 \u092F\u094B \u0909\u092A\u0932\u092C\u094D\u0927 \u0928\u0939\u0941\u0928 \u0938\u0915\u094D\u091B, \u0935\u093E \u0924\u092A\u093E\u0908\u0902\u0915\u094B \u092C\u094D\u0930\u093E\u0909\u091C\u0930\u0932\u0947 \u092F\u0938\u0915\u094B \u0922\u093E\u0901\u091A\u093E\u0932\u093E\u0908 \u0938\u092E\u0930\u094D\u0925\u0928 \u0928\u0917\u0930\u094D\u0928 \u0938\u0915\u094D\u091B\u0964",
+        encrypted: "\u092F\u094B \u092E\u093F\u0921\u093F\u092F\u093E \u0921\u093F\u0915\u094D\u0930\u093F\u092A\u094D\u091F \u0917\u0930\u094D\u0928 \u0928\u0938\u0915\u093F\u090F\u0915\u093E\u0932\u0947 \u091A\u0932\u093E\u0909\u0928 \u0938\u0915\u093F\u090F\u0928\u0964",
+        unplayable: "\u092F\u094B \u092E\u093F\u0921\u093F\u092F\u093E \u092A\u094D\u0932\u0947\u092F\u0930\u0932\u0947 \u0938\u092E\u0930\u094D\u0925\u0928 \u0917\u0930\u094D\u0926\u0948\u0928\u0964",
+        title: "\u0915\u0947\u0939\u0940 \u0917\u0932\u0924 \u092D\u092F\u094B\u0964",
+        unexpected: "\u0905\u092A\u094D\u0930\u0924\u094D\u092F\u093E\u0936\u093F\u0924 \u0924\u094D\u0930\u0941\u091F\u093F \u092D\u092F\u094B\u0964"
+      },
+      common: {
+        empty: "",
+        ok: "\u092C\u0928\u094D\u0926 \u0917\u0930\u094D\u0928\u0941\u0939\u094B\u0938\u094D"
+      },
+      menu: {
+        settings: "\u0938\u0947\u091F\u093F\u0919\u0939\u0930\u0942",
+        quality: "\u0917\u0941\u0923\u0938\u094D\u0924\u0930",
+        audio: "\u0905\u0921\u093F\u092F\u094B",
+        default: "\u092A\u0942\u0930\u094D\u0935\u0928\u093F\u0930\u094D\u0927\u093E\u0930\u093F\u0924",
+        speed: "\u0917\u0924\u093F",
+        captions: "\u0915\u094D\u092F\u093E\u092A\u094D\u0936\u0928",
+        playbackRate: "\u092A\u094D\u0932\u0947\u092C\u094D\u092F\u093E\u0915 \u0926\u0930",
+        customRate: "\u0915\u0938\u094D\u091F\u092E, {rate}",
+        back: "\u092A\u091B\u093E\u0921\u093F",
+        off: "\u092C\u0928\u094D\u0926",
+        auto: "\u0938\u094D\u0935\u0924\u0903",
+        autoWithLabel: "\u0938\u094D\u0935\u0924\u0903 ({label})",
+        subtitles: "\u0909\u092A\u0936\u0940\u0930\u094D\u0937\u0915"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/oc.js
+var oc_exports = {};
+__export(oc_exports, {
+  default: () => oc_default
+});
+var oc_default;
+var init_oc = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/oc.js"() {
+    "use strict";
+    oc_default = {
+      buttons: {
+        play: "Legir",
+        pause: "Pausa",
+        replay: "Tornar legir",
+        mute: "Copar lo son",
+        unmute: "Restablir lo son"
+      },
+      seek: {
+        forward: "Avan\xE7ar de {seconds} segondas",
+        backward: "Recular de {seconds} segondas"
+      },
+      fullscreen: {
+        enter: "Ecran compl\xE8t",
+        exit: "Sortir de l'ecran compl\xE8t"
+      },
+      captions: {
+        enable: "Activar las legendas",
+        disable: "Desactivar las legendas"
+      },
+      pip: {
+        enter: "Vid\xE8o incrustada",
+        exit: "Sortir de la vid\xE8o incrustada"
+      },
+      live: {
+        playing: "Lectura dir\xE8cta",
+        seekToEdge: "Anar al dir\xE8cte",
+        badge: "Dir\xE8cte"
+      },
+      cast: {
+        start: "Aviar la difusion",
+        stop: "Aturar la difusion",
+        connecting: "Connexion en cors"
+      },
+      airplay: {
+        start: "Aviar AirPlay",
+        stop: "Arrestar AirPlay"
+      },
+      slider: { seek: "Posicion" },
+      time: {
+        current: "Temps actual",
+        duration: "Durada",
+        remaining: "Temps restant",
+        elapsedSuffix: "{duration} de temps passat",
+        durationSuffix: "{duration} de durada",
+        remainingSuffix: "Dem\xF2ra {duration}",
+        showElapsed: "Afichar lo temps passat, {duration}.",
+        showDuration: "Afichar la durada, {duration}.",
+        showRemaining: "Afichar lo temps que dem\xF2ra, {duration}.",
+        toggleElapsed: "Alternar entre lo temps passat e lo temps que dem\xF2ra.",
+        toggleDuration: "Alternar entre la durada e lo temps que dem\xF2ra.",
+        position: "{current} sus {duration}",
+        unknown: "M\xE8dia pas cargat, temps desconegut."
+      },
+      playback: { rate: "Velocitat de lectura, {rate}" },
+      volume: {
+        mutedValue: "{percent}, silenciat",
+        muted: "Silenciat",
+        label: "Volum",
+        value: "Volum {value}"
+      },
+      status: {
+        captionsOn: "Legendas activadas",
+        captionsOff: "Legendas desactivadas",
+        paused: "En pausa",
+        playing: "En lectura",
+        fullscreen: "Ecran compl\xE8t",
+        pip: "Vid\xE8o incrustada",
+        exitPip: "Sortir de la vid\xE8o incrustada",
+        seekedTo: "Avan\xE7at fins a {time}"
+      },
+      container: { label: "Lector multim\xE8dia" },
+      errors: {
+        aborted: "Av\xE8tz copat la lectura del m\xE8dia abans la fin.",
+        network: "Aqueste m\xE8dia a pas pogut \xE8sser cargat a causa d'un probl\xE8ma de ret o de servidor.",
+        decode: "Aqueste m\xE8dia a pas pogut \xE8sser legit. Benl\xE8u qu'es damatjat, o que v\xF2stre navegador pren pas en carga son format.",
+        source: "Aqueste m\xE8dia a pas pogut \xE8sser cargat. Benl\xE8u qu'es indisponible, o que v\xF2stre navegador pren pas en carga son format.",
+        encrypted: "Aqueste m\xE8dia a pas pogut \xE8sser legit perque son deschiframent a fracassat.",
+        unplayable: "Aqueste m\xE8dia es pas pres en carga pel lector.",
+        title: "Quaucar\xE8n s'es mal passat.",
+        unexpected: "Una error inesperada s'es produsida."
+      },
+      common: {
+        empty: "",
+        ok: "Tampar"
+      },
+      menu: {
+        settings: "Param\xE8tres",
+        quality: "Qualitat",
+        audio: "\xC0udio",
+        default: "Per defaut",
+        speed: "Velocitat",
+        captions: "Legendas",
+        playbackRate: "Velocitat de lectura",
+        customRate: "Personalizada, {rate}",
+        back: "Retorn",
+        off: "Desactivat",
+        auto: "Automatic",
+        autoWithLabel: "Automatic ({label})",
+        subtitles: "Sost\xEDtols"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/pl.js
+var pl_exports = {};
+__export(pl_exports, {
+  default: () => pl_default
+});
+var pl_default;
+var init_pl = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/pl.js"() {
+    "use strict";
+    pl_default = {
+      buttons: {
+        play: "Odtw\xF3rz",
+        pause: "Wstrzymaj",
+        replay: "Odtw\xF3rz ponownie",
+        mute: "Wycisz",
+        unmute: "Wy\u0142\u0105cz wyciszenie"
+      },
+      seek: {
+        forward: "Przewi\u0144 do przodu o {seconds} s",
+        backward: "Przewi\u0144 do ty\u0142u o {seconds} s"
+      },
+      fullscreen: {
+        enter: "Pe\u0142ny ekran",
+        exit: "Wyjd\u017A z pe\u0142nego ekranu"
+      },
+      captions: {
+        enable: "W\u0142\u0105cz napisy",
+        disable: "Wy\u0142\u0105cz napisy"
+      },
+      pip: {
+        enter: "Obraz w obrazie",
+        exit: "Wyjd\u017A z trybu obraz w obrazie"
+      },
+      live: {
+        playing: "Odtwarzanie na \u017Cywo",
+        seekToEdge: "Przejd\u017A na transmisj\u0119 na \u017Cywo",
+        badge: "Na \u017Cywo"
+      },
+      cast: {
+        start: "Rozpocznij przesy\u0142anie",
+        stop: "Zatrzymaj przesy\u0142anie",
+        connecting: "\u0141\u0105czenie"
+      },
+      airplay: {
+        start: "Uruchom AirPlay",
+        stop: "Zatrzymaj AirPlay"
+      },
+      slider: { seek: "Przewijanie" },
+      time: {
+        current: "Aktualny czas",
+        duration: "Czas trwania",
+        remaining: "Pozosta\u0142y czas",
+        elapsedSuffix: "{duration} czasu, kt\xF3ry up\u0142yn\u0105\u0142",
+        durationSuffix: "{duration} czasu trwania",
+        remainingSuffix: "Pozosta\u0142o {duration}",
+        showElapsed: "Poka\u017C up\u0142yw czasu, {duration}.",
+        showDuration: "Poka\u017C czas trwania, {duration}.",
+        showRemaining: "Poka\u017C pozosta\u0142y czas, {duration}.",
+        toggleElapsed: "Prze\u0142\u0105cz mi\u0119dzy czasem, kt\xF3ry up\u0142yn\u0105\u0142, a pozosta\u0142ym czasem.",
+        toggleDuration: "Prze\u0142\u0105cz mi\u0119dzy czasem trwania a pozosta\u0142ym czasem.",
+        position: "{current} / {duration}",
+        unknown: "Multimedia nie zosta\u0142y za\u0142adowane, czas jest nieznany."
+      },
+      playback: { rate: "Szybko\u015B\u0107 odtwarzania, {rate}" },
+      volume: {
+        mutedValue: "{percent}, wyciszono",
+        muted: "Wyciszono",
+        label: "G\u0142o\u015Bno\u015B\u0107",
+        value: "G\u0142o\u015Bno\u015B\u0107 {value}"
+      },
+      status: {
+        captionsOn: "Napisy w\u0142\u0105czone",
+        captionsOff: "Napisy wy\u0142\u0105czone",
+        paused: "Wstrzymano",
+        playing: "Odtwarzanie",
+        fullscreen: "Pe\u0142ny ekran",
+        pip: "Obraz w obrazie",
+        exitPip: "Obraz w obrazie wy\u0142\u0105czony",
+        seekedTo: "Przewini\u0119to: {time}"
+      },
+      container: { label: "Odtwarzacz multimedi\xF3w" },
+      errors: {
+        aborted: "Zatrzymano odtwarzanie przed jego zako\u0144czeniem.",
+        network: "Nie uda\u0142o si\u0119 wczyta\u0107 tego materia\u0142u z powodu problemu z sieci\u0105 lub serwerem.",
+        decode: "Nie uda\u0142o si\u0119 odtworzy\u0107 tego materia\u0142u. Mo\u017Ce by\u0107 uszkodzony lub przegl\u0105darka mo\u017Ce nie obs\u0142ugiwa\u0107 jego formatu.",
+        source: "Nie uda\u0142o si\u0119 wczyta\u0107 tego materia\u0142u. Mo\u017Ce by\u0107 niedost\u0119pny lub przegl\u0105darka mo\u017Ce nie obs\u0142ugiwa\u0107 jego formatu.",
+        encrypted: "Nie uda\u0142o si\u0119 odtworzy\u0107 tego materia\u0142u, poniewa\u017C nie uda\u0142o si\u0119 go odszyfrowa\u0107.",
+        unplayable: "Ten materia\u0142 nie jest obs\u0142ugiwany przez odtwarzacz.",
+        title: "Co\u015B posz\u0142o nie tak.",
+        unexpected: "Wyst\u0105pi\u0142 nieoczekiwany b\u0142\u0105d."
+      },
+      common: {
+        empty: "",
+        ok: "Zamknij"
+      },
+      menu: {
+        settings: "Ustawienia",
+        quality: "Jako\u015B\u0107",
+        audio: "D\u017Awi\u0119k",
+        default: "Domy\u015Blne",
+        speed: "Szybko\u015B\u0107",
+        captions: "Napisy",
+        playbackRate: "Szybko\u015B\u0107 odtwarzania",
+        customRate: "Niestandardowa, {rate}",
+        back: "Wstecz",
+        off: "Wy\u0142\u0105czone",
+        auto: "Auto",
+        autoWithLabel: "Auto ({label})",
+        subtitles: "Napisy"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/pt-BR.js
+var pt_BR_exports = {};
+__export(pt_BR_exports, {
+  default: () => pt_BR_default
+});
+var pt_BR_default;
+var init_pt_BR = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/pt-BR.js"() {
+    "use strict";
+    pt_BR_default = {
+      buttons: {
+        play: "Reproduzir",
+        pause: "Pausar",
+        replay: "Reproduzir novamente",
+        mute: "Silenciar",
+        unmute: "Ativar o som"
+      },
+      seek: {
+        forward: "Avan\xE7ar {seconds} segundos",
+        backward: "Retroceder {seconds} segundos"
+      },
+      fullscreen: {
+        enter: "Entrar em tela cheia",
+        exit: "Sair da tela cheia"
+      },
+      captions: {
+        enable: "Ativar legendas",
+        disable: "Desativar legendas"
+      },
+      pip: {
+        enter: "Entrar em picture-in-picture",
+        exit: "Sair do picture-in-picture"
+      },
+      live: {
+        playing: "Reproduzindo ao vivo",
+        seekToEdge: "Ir para a transmiss\xE3o ao vivo",
+        badge: "Ao vivo"
+      },
+      cast: {
+        start: "Iniciar transmiss\xE3o",
+        stop: "Parar transmiss\xE3o",
+        connecting: "Conectando"
+      },
+      airplay: {
+        start: "Iniciar AirPlay",
+        stop: "Parar AirPlay"
+      },
+      slider: { seek: "Buscar" },
+      time: {
+        current: "Tempo atual",
+        duration: "Dura\xE7\xE3o",
+        remaining: "Tempo restante",
+        elapsedSuffix: "{duration} de tempo decorrido",
+        durationSuffix: "{duration} de dura\xE7\xE3o",
+        remainingSuffix: "Restam {duration}",
+        showElapsed: "Mostrar tempo decorrido, {duration}.",
+        showDuration: "Mostrar dura\xE7\xE3o, {duration}.",
+        showRemaining: "Mostrar tempo restante, {duration}.",
+        toggleElapsed: "Alternar entre o tempo decorrido e o tempo restante.",
+        toggleDuration: "Alternar entre a dura\xE7\xE3o e o tempo restante.",
+        position: "{current} de {duration}",
+        unknown: "M\xEDdia n\xE3o carregada, o tempo \xE9 desconhecido."
+      },
+      playback: { rate: "Velocidade de reprodu\xE7\xE3o, {rate}" },
+      volume: {
+        mutedValue: "{percent}, silenciado",
+        muted: "Silenciado",
+        label: "N\xEDvel de volume",
+        value: "N\xEDvel de volume {value}"
+      },
+      status: {
+        captionsOn: "Legendas ativadas",
+        captionsOff: "Legendas desativadas",
+        paused: "Pausado",
+        playing: "Reproduzindo",
+        fullscreen: "Tela cheia",
+        pip: "Picture-in-picture",
+        exitPip: "Sair do picture-in-picture",
+        seekedTo: "Posi\xE7\xE3o alterada para {time}"
+      },
+      container: { label: "Reprodutor de m\xEDdia" },
+      errors: {
+        aborted: "Voc\xEA interrompeu a reprodu\xE7\xE3o da m\xEDdia antes de ela terminar.",
+        network: "N\xE3o foi poss\xEDvel carregar esta m\xEDdia devido a um problema de rede ou do servidor.",
+        decode: "N\xE3o foi poss\xEDvel reproduzir esta m\xEDdia. Ela pode estar corrompida ou seu navegador pode n\xE3o suportar o formato.",
+        source: "N\xE3o foi poss\xEDvel carregar esta m\xEDdia. Ela pode estar indispon\xEDvel ou seu navegador pode n\xE3o suportar o formato.",
+        encrypted: "N\xE3o foi poss\xEDvel reproduzir esta m\xEDdia porque n\xE3o foi poss\xEDvel descriptograf\xE1-la.",
+        unplayable: "Esta m\xEDdia n\xE3o \xE9 suportada pelo reprodutor.",
+        title: "Algo deu errado.",
+        unexpected: "Ocorreu um erro inesperado."
+      },
+      common: {
+        empty: "",
+        ok: "Fechar"
+      },
+      menu: {
+        settings: "Configura\xE7\xF5es",
+        quality: "Qualidade",
+        audio: "\xC1udio",
+        default: "Padr\xE3o",
+        speed: "Velocidade",
+        captions: "Legendas",
+        playbackRate: "Velocidade de reprodu\xE7\xE3o",
+        customRate: "Personalizada, {rate}",
+        back: "Voltar",
+        off: "Desativado",
+        auto: "Auto",
+        autoWithLabel: "Auto ({label})",
+        subtitles: "Legendas"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/pt-PT.js
+var pt_PT_exports = {};
+__export(pt_PT_exports, {
+  default: () => pt_PT_default
+});
+var pt_PT_default;
+var init_pt_PT = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/pt-PT.js"() {
+    "use strict";
+    pt_PT_default = {
+      buttons: {
+        play: "Reproduzir",
+        pause: "Pausar",
+        replay: "Reiniciar",
+        mute: "Desativar som",
+        unmute: "Ativar som"
+      },
+      seek: {
+        forward: "Avan\xE7ar {seconds} segundos",
+        backward: "Recuar {seconds} segundos"
+      },
+      fullscreen: {
+        enter: "Ecr\xE3 inteiro",
+        exit: "Sair do ecr\xE3 inteiro"
+      },
+      captions: {
+        enable: "Ativar legendas",
+        disable: "Desativar legendas"
+      },
+      pip: {
+        enter: "Imagem em imagem",
+        exit: "Sair do modo de imagem em imagem"
+      },
+      live: {
+        playing: "A reproduzir em direto",
+        seekToEdge: "Ir para a emiss\xE3o em direto",
+        badge: "Em direto"
+      },
+      cast: {
+        start: "Iniciar transmiss\xE3o",
+        stop: "Parar transmiss\xE3o",
+        connecting: "A ligar"
+      },
+      airplay: {
+        start: "Iniciar AirPlay",
+        stop: "Parar AirPlay"
+      },
+      slider: { seek: "Procurar" },
+      time: {
+        current: "Tempo atual",
+        duration: "Dura\xE7\xE3o",
+        remaining: "Tempo restante",
+        elapsedSuffix: "{duration} de tempo decorrido",
+        durationSuffix: "{duration} de dura\xE7\xE3o",
+        remainingSuffix: "Restam {duration}",
+        showElapsed: "Mostrar tempo decorrido, {duration}.",
+        showDuration: "Mostrar dura\xE7\xE3o, {duration}.",
+        showRemaining: "Mostrar tempo restante, {duration}.",
+        toggleElapsed: "Alternar entre o tempo decorrido e o tempo restante.",
+        toggleDuration: "Alternar entre a dura\xE7\xE3o e o tempo restante.",
+        position: "{current} de {duration}",
+        unknown: "Conte\xFAdo multim\xE9dia n\xE3o carregado, tempo desconhecido."
+      },
+      playback: { rate: "Velocidade de reprodu\xE7\xE3o, {rate}" },
+      volume: {
+        mutedValue: "{percent}, sem som",
+        muted: "Sem som",
+        label: "N\xEDvel de volume",
+        value: "N\xEDvel de volume {value}"
+      },
+      status: {
+        captionsOn: "Legendas ativadas",
+        captionsOff: "Legendas desativadas",
+        paused: "Em pausa",
+        playing: "A reproduzir",
+        fullscreen: "Ecr\xE3 inteiro",
+        pip: "Imagem em imagem",
+        exitPip: "Sair do modo de imagem em imagem",
+        seekedTo: "Posi\xE7\xE3o alterada para {time}"
+      },
+      container: { label: "Leitor multim\xE9dia" },
+      errors: {
+        aborted: "Parou a reprodu\xE7\xE3o do conte\xFAdo multim\xE9dia antes de esta terminar.",
+        network: "N\xE3o foi poss\xEDvel carregar este conte\xFAdo multim\xE9dia devido a um problema de rede ou do servidor.",
+        decode: "N\xE3o foi poss\xEDvel reproduzir este conte\xFAdo multim\xE9dia. Pode estar danificado ou o seu navegador pode n\xE3o suportar o formato.",
+        source: "N\xE3o foi poss\xEDvel carregar este conte\xFAdo multim\xE9dia. Pode estar indispon\xEDvel ou o seu navegador pode n\xE3o suportar o formato.",
+        encrypted: "N\xE3o foi poss\xEDvel reproduzir este conte\xFAdo multim\xE9dia porque n\xE3o foi poss\xEDvel desencript\xE1-lo.",
+        unplayable: "Este conte\xFAdo multim\xE9dia n\xE3o \xE9 suportado pelo leitor.",
+        title: "Algo correu mal.",
+        unexpected: "Ocorreu um erro inesperado."
+      },
+      common: {
+        empty: "",
+        ok: "Fechar"
+      },
+      menu: {
+        settings: "Defini\xE7\xF5es",
+        quality: "Qualidade",
+        audio: "\xC1udio",
+        default: "Predefini\xE7\xE3o",
+        speed: "Velocidade",
+        captions: "Legendas",
+        playbackRate: "Velocidade de reprodu\xE7\xE3o",
+        customRate: "Personalizada, {rate}",
+        back: "Voltar",
+        off: "Desativado",
+        auto: "Auto",
+        autoWithLabel: "Auto ({label})",
+        subtitles: "Legendas"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/ro.js
+var ro_exports = {};
+__export(ro_exports, {
+  default: () => ro_default
+});
+var ro_default;
+var init_ro = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/ro.js"() {
+    "use strict";
+    ro_default = {
+      buttons: {
+        play: "Red\u0103",
+        pause: "Pauz\u0103",
+        replay: "Red\u0103 din nou",
+        mute: "Dezactiveaz\u0103 sunetul",
+        unmute: "Activeaz\u0103 sunetul"
+      },
+      seek: {
+        forward: "Deruleaz\u0103 \xEEnainte {seconds} sec.",
+        backward: "Deruleaz\u0103 \xEEnapoi {seconds} sec."
+      },
+      fullscreen: {
+        enter: "Ecran complet",
+        exit: "Ie\u0219i din ecranul complet"
+      },
+      captions: {
+        enable: "Activeaz\u0103 subtitr\u0103rile",
+        disable: "Dezactiveaz\u0103 subtitr\u0103rile"
+      },
+      pip: {
+        enter: "Imagine \xEEn imagine",
+        exit: "Ie\u0219i din modul imagine \xEEn imagine"
+      },
+      live: {
+        playing: "Redare \xEEn direct",
+        seekToEdge: "Salt la direct",
+        badge: "\xCEn direct"
+      },
+      cast: {
+        start: "\xCEncepe proiectarea",
+        stop: "Opre\u0219te proiectarea",
+        connecting: "Se conecteaz\u0103"
+      },
+      airplay: {
+        start: "Porne\u0219te AirPlay",
+        stop: "Opre\u0219te AirPlay"
+      },
+      slider: { seek: "Derulare" },
+      time: {
+        current: "Timp curent",
+        duration: "Durat\u0103",
+        remaining: "Timp r\u0103mas",
+        elapsedSuffix: "{duration} de timp scurs",
+        durationSuffix: "{duration} durat\u0103",
+        remainingSuffix: "Mai r\u0103m\xE2n {duration}",
+        showElapsed: "Afi\u0219eaz\u0103 timpul scurs, {duration}.",
+        showDuration: "Afi\u0219eaz\u0103 durata, {duration}.",
+        showRemaining: "Afi\u0219eaz\u0103 timpul r\u0103mas, {duration}.",
+        toggleElapsed: "Comut\u0103 \xEEntre timpul scurs \u0219i timpul r\u0103mas.",
+        toggleDuration: "Comut\u0103 \xEEntre durat\u0103 \u0219i timpul r\u0103mas.",
+        position: "{current} din {duration}",
+        unknown: "Fi\u0219ierul media nu s-a \xEEnc\u0103rcat, durat\u0103 necunoscut\u0103."
+      },
+      playback: { rate: "Rat\u0103 de redare, {rate}" },
+      volume: {
+        mutedValue: "{percent}, sunet dezactivat",
+        muted: "Sunet dezactivat",
+        label: "Volum",
+        value: "Volum {value}"
+      },
+      status: {
+        captionsOn: "Subtitr\u0103ri activate",
+        captionsOff: "Subtitr\u0103ri dezactivate",
+        paused: "\xCEn pauz\u0103",
+        playing: "Se red\u0103",
+        fullscreen: "Ecran complet",
+        pip: "Imagine \xEEn imagine",
+        exitPip: "Imagine \xEEn imagine dezactivat\u0103",
+        seekedTo: "S-a trecut la {time}"
+      },
+      container: { label: "Player media" },
+      errors: {
+        aborted: "A\u021Bi oprit redarea con\u021Binutului media \xEEnainte de finalizare.",
+        network: "Acest con\u021Binut media nu a putut fi \xEEnc\u0103rcat din cauza unei probleme de re\u021Bea sau de server.",
+        decode: "Acest con\u021Binut media nu a putut fi redat. Este posibil s\u0103 fie deteriorat sau browserul dvs. s\u0103 nu accepte formatul s\u0103u.",
+        source: "Acest con\u021Binut media nu a putut fi \xEEnc\u0103rcat. Este posibil s\u0103 fie indisponibil sau browserul dvs. s\u0103 nu accepte formatul s\u0103u.",
+        encrypted: "Acest con\u021Binut media nu a putut fi redat deoarece nu a putut fi decriptat.",
+        unplayable: "Acest fi\u0219ier media nu este acceptat de player.",
+        title: "Ceva nu a func\u021Bionat corect.",
+        unexpected: "A ap\u0103rut o eroare nea\u0219teptat\u0103."
+      },
+      common: {
+        empty: "",
+        ok: "\xCEnchidere"
+      },
+      menu: {
+        settings: "Set\u0103ri",
+        quality: "Calitate",
+        audio: "Audio",
+        default: "Implicit",
+        speed: "Vitez\u0103",
+        captions: "Subtitr\u0103ri",
+        playbackRate: "Rat\u0103 de redare",
+        customRate: "Personalizat, {rate}",
+        back: "\xCEnapoi",
+        off: "Dezactivat",
+        auto: "Automat",
+        autoWithLabel: "Automat ({label})",
+        subtitles: "Subtitr\u0103ri"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/ru.js
+var ru_exports = {};
+__export(ru_exports, {
+  default: () => ru_default
+});
+var ru_default;
+var init_ru = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/ru.js"() {
+    "use strict";
+    ru_default = {
+      buttons: {
+        play: "\u0412\u043E\u0441\u043F\u0440\u043E\u0438\u0437\u0432\u0435\u0441\u0442\u0438",
+        pause: "\u041F\u0440\u0438\u043E\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C",
+        replay: "\u0412\u043E\u0441\u043F\u0440\u043E\u0438\u0437\u0432\u0435\u0441\u0442\u0438 \u0441\u043D\u043E\u0432\u0430",
+        mute: "\u041E\u0442\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u0437\u0432\u0443\u043A",
+        unmute: "\u0412\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u0437\u0432\u0443\u043A"
+      },
+      seek: {
+        forward: "\u041F\u0435\u0440\u0435\u043C\u043E\u0442\u0430\u0442\u044C \u0432\u043F\u0435\u0440\u0435\u0434 \u043D\u0430 {seconds} \u0441",
+        backward: "\u041F\u0435\u0440\u0435\u043C\u043E\u0442\u0430\u0442\u044C \u043D\u0430\u0437\u0430\u0434 \u043D\u0430 {seconds} \u0441"
+      },
+      fullscreen: {
+        enter: "\u041F\u043E\u043B\u043D\u043E\u044D\u043A\u0440\u0430\u043D\u043D\u044B\u0439 \u0440\u0435\u0436\u0438\u043C",
+        exit: "\u0412\u044B\u0439\u0442\u0438 \u0438\u0437 \u043F\u043E\u043B\u043D\u043E\u044D\u043A\u0440\u0430\u043D\u043D\u043E\u0433\u043E \u0440\u0435\u0436\u0438\u043C\u0430"
+      },
+      captions: {
+        enable: "\u0412\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u0441\u0443\u0431\u0442\u0438\u0442\u0440\u044B",
+        disable: "\u041E\u0442\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u0441\u0443\u0431\u0442\u0438\u0442\u0440\u044B"
+      },
+      pip: {
+        enter: "\u041A\u0430\u0440\u0442\u0438\u043D\u043A\u0430 \u0432 \u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0435",
+        exit: "\u0417\u0430\u043A\u0440\u044B\u0442\u044C \u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0443 \u0432 \u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0435"
+      },
+      live: {
+        playing: "\u041F\u0440\u044F\u043C\u043E\u0439 \u044D\u0444\u0438\u0440",
+        seekToEdge: "\u041F\u0435\u0440\u0435\u0439\u0442\u0438 \u043A \u043F\u0440\u044F\u043C\u043E\u043C\u0443 \u044D\u0444\u0438\u0440\u0443",
+        badge: "\u041F\u0440\u044F\u043C\u043E\u0439 \u044D\u0444\u0438\u0440"
+      },
+      cast: {
+        start: "\u041D\u0430\u0447\u0430\u0442\u044C \u0442\u0440\u0430\u043D\u0441\u043B\u044F\u0446\u0438\u044E",
+        stop: "\u041E\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u0442\u0440\u0430\u043D\u0441\u043B\u044F\u0446\u0438\u044E",
+        connecting: "\u041F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435"
+      },
+      airplay: {
+        start: "\u0417\u0430\u043F\u0443\u0441\u0442\u0438\u0442\u044C AirPlay",
+        stop: "\u041E\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C AirPlay"
+      },
+      slider: { seek: "\u041F\u0435\u0440\u0435\u043C\u043E\u0442\u043A\u0430" },
+      time: {
+        current: "\u0422\u0435\u043A\u0443\u0449\u0435\u0435 \u0432\u0440\u0435\u043C\u044F",
+        duration: "\u041F\u0440\u043E\u0434\u043E\u043B\u0436\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0441\u0442\u044C",
+        remaining: "\u041E\u0441\u0442\u0430\u0432\u0448\u0435\u0435\u0441\u044F \u0432\u0440\u0435\u043C\u044F",
+        elapsedSuffix: "{duration} \u043F\u0440\u043E\u0448\u0435\u0434\u0448\u0435\u0433\u043E \u0432\u0440\u0435\u043C\u0435\u043D\u0438",
+        durationSuffix: "\u041F\u0440\u043E\u0434\u043E\u043B\u0436\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0441\u0442\u044C {duration}",
+        remainingSuffix: "\u041E\u0441\u0442\u0430\u043B\u043E\u0441\u044C {duration}",
+        showElapsed: "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u043F\u0440\u043E\u0448\u0435\u0434\u0448\u0435\u0435 \u0432\u0440\u0435\u043C\u044F, {duration}.",
+        showDuration: "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u043F\u0440\u043E\u0434\u043E\u043B\u0436\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0441\u0442\u044C, {duration}.",
+        showRemaining: "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u043E\u0441\u0442\u0430\u0432\u0448\u0435\u0435\u0441\u044F \u0432\u0440\u0435\u043C\u044F, {duration}.",
+        toggleElapsed: "\u041F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435 \u043C\u0435\u0436\u0434\u0443 \u043F\u0440\u043E\u0448\u0435\u0434\u0448\u0438\u043C \u0438 \u043E\u0441\u0442\u0430\u0432\u0448\u0438\u043C\u0441\u044F \u0432\u0440\u0435\u043C\u0435\u043D\u0435\u043C.",
+        toggleDuration: "\u041F\u0435\u0440\u0435\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435 \u043C\u0435\u0436\u0434\u0443 \u043F\u0440\u043E\u0434\u043E\u043B\u0436\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0441\u0442\u044C\u044E \u0438 \u043E\u0441\u0442\u0430\u0432\u0448\u0438\u043C\u0441\u044F \u0432\u0440\u0435\u043C\u0435\u043D\u0435\u043C.",
+        position: "{current} / {duration}",
+        unknown: "\u041C\u0435\u0434\u0438\u0430\u0444\u0430\u0439\u043B \u043D\u0435 \u0437\u0430\u0433\u0440\u0443\u0436\u0435\u043D, \u0432\u0440\u0435\u043C\u044F \u043D\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043D\u043E."
+      },
+      playback: { rate: "\u0421\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0432\u043E\u0441\u043F\u0440\u043E\u0438\u0437\u0432\u0435\u0434\u0435\u043D\u0438\u044F, {rate}" },
+      volume: {
+        mutedValue: "{percent}, \u0431\u0435\u0437 \u0437\u0432\u0443\u043A\u0430",
+        muted: "\u0411\u0435\u0437 \u0437\u0432\u0443\u043A\u0430",
+        label: "\u0413\u0440\u043E\u043C\u043A\u043E\u0441\u0442\u044C",
+        value: "\u0413\u0440\u043E\u043C\u043A\u043E\u0441\u0442\u044C {value}"
+      },
+      status: {
+        captionsOn: "\u0421\u0443\u0431\u0442\u0438\u0442\u0440\u044B \u0432\u043A\u043B\u044E\u0447\u0435\u043D\u044B",
+        captionsOff: "\u0421\u0443\u0431\u0442\u0438\u0442\u0440\u044B \u0432\u044B\u043A\u043B\u044E\u0447\u0435\u043D\u044B",
+        paused: "\u041D\u0430 \u043F\u0430\u0443\u0437\u0435",
+        playing: "\u0412\u043E\u0441\u043F\u0440\u043E\u0438\u0437\u0432\u0435\u0434\u0435\u043D\u0438\u0435",
+        fullscreen: "\u041F\u043E\u043B\u043D\u043E\u044D\u043A\u0440\u0430\u043D\u043D\u044B\u0439 \u0440\u0435\u0436\u0438\u043C",
+        pip: "\u041A\u0430\u0440\u0442\u0438\u043D\u043A\u0430 \u0432 \u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0435",
+        exitPip: "\u0420\u0435\u0436\u0438\u043C \xAB\u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0430 \u0432 \u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0435\xBB \u0432\u044B\u043A\u043B\u044E\u0447\u0435\u043D",
+        seekedTo: "\u041F\u0435\u0440\u0435\u0445\u043E\u0434 \u043A \u043E\u0442\u043C\u0435\u0442\u043A\u0435 {time}"
+      },
+      container: { label: "\u041C\u0435\u0434\u0438\u0430\u043F\u043B\u0435\u0435\u0440" },
+      errors: {
+        aborted: "\u0412\u044B \u043E\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u043B\u0438 \u0432\u043E\u0441\u043F\u0440\u043E\u0438\u0437\u0432\u0435\u0434\u0435\u043D\u0438\u0435 \u043C\u0435\u0434\u0438\u0430\u0444\u0430\u0439\u043B\u0430 \u0434\u043E \u0435\u0433\u043E \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043D\u0438\u044F.",
+        network: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C \u044D\u0442\u043E\u0442 \u043C\u0435\u0434\u0438\u0430\u0444\u0430\u0439\u043B \u0438\u0437-\u0437\u0430 \u043F\u0440\u043E\u0431\u043B\u0435\u043C\u044B \u0441 \u0441\u0435\u0442\u044C\u044E \u0438\u043B\u0438 \u0441\u0435\u0440\u0432\u0435\u0440\u043E\u043C.",
+        decode: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0432\u043E\u0441\u043F\u0440\u043E\u0438\u0437\u0432\u0435\u0441\u0442\u0438 \u044D\u0442\u043E\u0442 \u043C\u0435\u0434\u0438\u0430\u0444\u0430\u0439\u043B. \u0412\u043E\u0437\u043C\u043E\u0436\u043D\u043E, \u043E\u043D \u043F\u043E\u0432\u0440\u0435\u0436\u0434\u0435\u043D \u0438\u043B\u0438 \u0432\u0430\u0448 \u0431\u0440\u0430\u0443\u0437\u0435\u0440 \u043D\u0435 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442 \u0435\u0433\u043E \u0444\u043E\u0440\u043C\u0430\u0442.",
+        source: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C \u044D\u0442\u043E\u0442 \u043C\u0435\u0434\u0438\u0430\u0444\u0430\u0439\u043B. \u0412\u043E\u0437\u043C\u043E\u0436\u043D\u043E, \u043E\u043D \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D \u0438\u043B\u0438 \u0432\u0430\u0448 \u0431\u0440\u0430\u0443\u0437\u0435\u0440 \u043D\u0435 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442 \u0435\u0433\u043E \u0444\u043E\u0440\u043C\u0430\u0442.",
+        encrypted: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0432\u043E\u0441\u043F\u0440\u043E\u0438\u0437\u0432\u0435\u0441\u0442\u0438 \u044D\u0442\u043E\u0442 \u043C\u0435\u0434\u0438\u0430\u0444\u0430\u0439\u043B, \u0442\u0430\u043A \u043A\u0430\u043A \u0435\u0433\u043E \u043D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0440\u0430\u0441\u0448\u0438\u0444\u0440\u043E\u0432\u0430\u0442\u044C.",
+        unplayable: "\u042D\u0442\u043E\u0442 \u043C\u0435\u0434\u0438\u0430\u0444\u0430\u0439\u043B \u043D\u0435 \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442\u0441\u044F \u043F\u043B\u0435\u0435\u0440\u043E\u043C.",
+        title: "\u0427\u0442\u043E-\u0442\u043E \u043F\u043E\u0448\u043B\u043E \u043D\u0435 \u0442\u0430\u043A.",
+        unexpected: "\u041F\u0440\u043E\u0438\u0437\u043E\u0448\u043B\u0430 \u043D\u0435\u043F\u0440\u0435\u0434\u0432\u0438\u0434\u0435\u043D\u043D\u0430\u044F \u043E\u0448\u0438\u0431\u043A\u0430."
+      },
+      common: {
+        empty: "",
+        ok: "\u0417\u0430\u043A\u0440\u044B\u0442\u044C"
+      },
+      menu: {
+        settings: "\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438",
+        quality: "\u041A\u0430\u0447\u0435\u0441\u0442\u0432\u043E",
+        audio: "\u0410\u0443\u0434\u0438\u043E",
+        default: "\u041F\u043E \u0443\u043C\u043E\u043B\u0447\u0430\u043D\u0438\u044E",
+        speed: "\u0421\u043A\u043E\u0440\u043E\u0441\u0442\u044C",
+        captions: "\u0421\u0443\u0431\u0442\u0438\u0442\u0440\u044B",
+        playbackRate: "\u0421\u043A\u043E\u0440\u043E\u0441\u0442\u044C \u0432\u043E\u0441\u043F\u0440\u043E\u0438\u0437\u0432\u0435\u0434\u0435\u043D\u0438\u044F",
+        customRate: "\u0418\u0437\u043C\u0435\u043D\u0435\u043D\u043D\u0430\u044F, {rate}",
+        back: "\u041D\u0430\u0437\u0430\u0434",
+        off: "\u0412\u044B\u043A\u043B.",
+        auto: "\u0410\u0432\u0442\u043E",
+        autoWithLabel: "\u0410\u0432\u0442\u043E ({label})",
+        subtitles: "\u0421\u0443\u0431\u0442\u0438\u0442\u0440\u044B"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/sk.js
+var sk_exports = {};
+__export(sk_exports, {
+  default: () => sk_default
+});
+var sk_default;
+var init_sk = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/sk.js"() {
+    "use strict";
+    sk_default = {
+      buttons: {
+        play: "Prehra\u0165",
+        pause: "Pozastavi\u0165",
+        replay: "Prehra\u0165 znova",
+        mute: "Stlmi\u0165",
+        unmute: "Zru\u0161i\u0165 stlmenie"
+      },
+      seek: {
+        forward: "Posun\xFA\u0165 dopredu o {seconds} s",
+        backward: "Posun\xFA\u0165 dozadu o {seconds} s"
+      },
+      fullscreen: {
+        enter: "Re\u017Eim celej obrazovky",
+        exit: "Ukon\u010Di\u0165 re\u017Eim celej obrazovky"
+      },
+      captions: {
+        enable: "Zapn\xFA\u0165 titulky",
+        disable: "Vypn\xFA\u0165 titulky"
+      },
+      pip: {
+        enter: "Obraz v obraze",
+        exit: "Ukon\u010Di\u0165 obraz v obraze"
+      },
+      live: {
+        playing: "Prehr\xE1va sa na\u017Eivo",
+        seekToEdge: "Prejs\u0165 na \u017Eiv\xE9 vysielanie",
+        badge: "Na\u017Eivo"
+      },
+      cast: {
+        start: "Spusti\u0165 prenos",
+        stop: "Zastavi\u0165 prenos",
+        connecting: "Prip\xE1janie"
+      },
+      airplay: {
+        start: "Spusti\u0165 AirPlay",
+        stop: "Zastavi\u0165 AirPlay"
+      },
+      slider: { seek: "Posun" },
+      time: {
+        current: "Aktu\xE1lny \u010Das",
+        duration: "\u010Cas trvania",
+        remaining: "Zost\xE1vaj\xFAci \u010Das",
+        elapsedSuffix: "{duration} uplynul\xE9ho \u010Dasu",
+        durationSuffix: "{duration} trvania",
+        remainingSuffix: "Zost\xE1va {duration}",
+        showElapsed: "Zobrazi\u0165 uplynul\xFD \u010Das, {duration}.",
+        showDuration: "Zobrazi\u0165 trvanie, {duration}.",
+        showRemaining: "Zobrazi\u0165 zost\xE1vaj\xFAci \u010Das, {duration}.",
+        toggleElapsed: "Prep\xEDnanie medzi uplynul\xFDm a zost\xE1vaj\xFAcim \u010Dasom.",
+        toggleDuration: "Prep\xEDnanie medzi trvan\xEDm a zost\xE1vaj\xFAcim \u010Dasom.",
+        position: "{current} / {duration}",
+        unknown: "M\xE9dium sa nena\u010D\xEDtalo, \u010Das nie je zn\xE1my."
+      },
+      playback: { rate: "R\xFDchlos\u0165 prehr\xE1vania, {rate}" },
+      volume: {
+        mutedValue: "{percent}, stlmen\xE9",
+        muted: "Stlmen\xE9",
+        label: "Hlasitos\u0165",
+        value: "Hlasitos\u0165 {value}"
+      },
+      status: {
+        captionsOn: "Titulky zapnut\xE9",
+        captionsOff: "Titulky vypnut\xE9",
+        paused: "Pozastaven\xE9",
+        playing: "Prehr\xE1va sa",
+        fullscreen: "Cel\xE1 obrazovka",
+        pip: "Obraz v obraze",
+        exitPip: "Obraz v obraze vypnut\xFD",
+        seekedTo: "Presunut\xE9 na {time}"
+      },
+      container: { label: "Prehr\xE1va\u010D m\xE9di\xED" },
+      errors: {
+        aborted: "Zastavili ste prehr\xE1vanie m\xE9dia pred jeho dokon\u010Den\xEDm.",
+        network: "Toto m\xE9dium sa nepodarilo na\u010D\xEDta\u0165 pre probl\xE9m so sie\u0165ou alebo serverom.",
+        decode: "Toto m\xE9dium sa nepodarilo prehra\u0165. M\xF4\u017Ee by\u0165 po\u0161koden\xE9 alebo v\xE1\u0161 prehliada\u010D nemus\xED podporova\u0165 jeho form\xE1t.",
+        source: "Toto m\xE9dium sa nepodarilo na\u010D\xEDta\u0165. M\xF4\u017Ee by\u0165 nedostupn\xE9 alebo v\xE1\u0161 prehliada\u010D nemus\xED podporova\u0165 jeho form\xE1t.",
+        encrypted: "Toto m\xE9dium sa nepodarilo prehra\u0165, preto\u017Ee sa ho nepodarilo de\u0161ifrova\u0165.",
+        unplayable: "Toto m\xE9dium prehr\xE1va\u010D nepodporuje.",
+        title: "Nie\u010Do sa pokazilo.",
+        unexpected: "Vyskytla sa neo\u010Dak\xE1van\xE1 chyba."
+      },
+      common: {
+        empty: "",
+        ok: "Zatvori\u0165"
+      },
+      menu: {
+        settings: "Nastavenia",
+        quality: "Kvalita",
+        audio: "Zvuk",
+        default: "Predvolen\xE9",
+        speed: "R\xFDchlos\u0165",
+        captions: "Titulky",
+        playbackRate: "R\xFDchlos\u0165 prehr\xE1vania",
+        customRate: "Vlastn\xE1, {rate}",
+        back: "Sp\xE4\u0165",
+        off: "Vypnut\xE9",
+        auto: "Automaticky",
+        autoWithLabel: "Automaticky ({label})",
+        subtitles: "Titulky"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/sl.js
+var sl_exports = {};
+__export(sl_exports, {
+  default: () => sl_default
+});
+var sl_default;
+var init_sl = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/sl.js"() {
+    "use strict";
+    sl_default = {
+      buttons: {
+        play: "Predvajaj",
+        pause: "Za\u010Dasno ustavi",
+        replay: "Predvajaj ponovno",
+        mute: "Izklopi zvok",
+        unmute: "Vklopi zvok"
+      },
+      seek: {
+        forward: "Presko\u010Di naprej {seconds} sek.",
+        backward: "Presko\u010Di nazaj {seconds} sek."
+      },
+      fullscreen: {
+        enter: "Celozaslonski prikaz",
+        exit: "Izhod iz celozaslonskega prikaza"
+      },
+      captions: {
+        enable: "Vklopi podnapise",
+        disable: "Izklopi podnapise"
+      },
+      pip: {
+        enter: "Slika v sliki",
+        exit: "Izhod iz slike v sliki"
+      },
+      live: {
+        playing: "Predvajanje v \u017Eivo",
+        seekToEdge: "Sko\u010Di na predvajanje v \u017Eivo",
+        badge: "V \u017Eivo"
+      },
+      cast: {
+        start: "Za\u010Dni predvajanje na zaslonu",
+        stop: "Ustavi predvajanje na zaslonu",
+        connecting: "Povezovanje"
+      },
+      airplay: {
+        start: "Za\u017Eeni AirPlay",
+        stop: "Ustavi AirPlay"
+      },
+      slider: { seek: "Premikanje" },
+      time: {
+        current: "Trenutni \u010Das",
+        duration: "Trajanje",
+        remaining: "Preostali \u010Das",
+        elapsedSuffix: "{duration} preteklega \u010Dasa",
+        durationSuffix: "{duration} trajanja",
+        remainingSuffix: "Preostane {duration}",
+        showElapsed: "Prika\u017Ei pretekli \u010Das, {duration}.",
+        showDuration: "Prika\u017Ei trajanje, {duration}.",
+        showRemaining: "Prika\u017Ei preostali \u010Das, {duration}.",
+        toggleElapsed: "Preklopi med preteklim in preostalim \u010Dasom.",
+        toggleDuration: "Preklopi med trajanjem in preostalim \u010Dasom.",
+        position: "{current} / {duration}",
+        unknown: "Predstavnostna vsebina se ni nalo\u017Eila, \u010Das ni znan."
+      },
+      playback: { rate: "Hitrost predvajanja, {rate}" },
+      volume: {
+        mutedValue: "{percent}, zvok izklopljen",
+        muted: "Zvok izklopljen",
+        label: "Glasnost",
+        value: "Glasnost {value}"
+      },
+      status: {
+        captionsOn: "Podnapisi vklopljeni",
+        captionsOff: "Podnapisi izklopljeni",
+        paused: "Za\u010Dasno ustavljeno",
+        playing: "Predvajanje",
+        fullscreen: "Celozaslonski prikaz",
+        pip: "Slika v sliki",
+        exitPip: "Izhod iz slike v sliki",
+        seekedTo: "Premaknjeno: {time}"
+      },
+      container: { label: "Medijski predvajalnik" },
+      errors: {
+        aborted: "Predvajanje predstavnostne vsebine ste prekinili, preden se je kon\u010Dalo.",
+        network: "Te predstavnostne vsebine ni bilo mogo\u010De nalo\u017Eiti zaradi te\u017Eave z omre\u017Ejem ali stre\u017Enikom.",
+        decode: "Te predstavnostne vsebine ni bilo mogo\u010De predvajati. Morda je po\u0161kodovana ali pa brskalnik ne podpira njene oblike zapisa.",
+        source: "Te predstavnostne vsebine ni bilo mogo\u010De nalo\u017Eiti. Morda ni na voljo ali pa brskalnik ne podpira njene oblike zapisa.",
+        encrypted: "Te predstavnostne vsebine ni bilo mogo\u010De predvajati, ker je ni bilo mogo\u010De de\u0161ifrirati.",
+        unplayable: "Predvajalnik ne podpira te predstavnostne vsebine.",
+        title: "Nekaj je \u0161lo narobe.",
+        unexpected: "Pri\u0161lo je do nepri\u010Dakovane napake."
+      },
+      common: {
+        empty: "",
+        ok: "Zapri"
+      },
+      menu: {
+        settings: "Nastavitve",
+        quality: "Kakovost",
+        audio: "Zvok",
+        default: "Privzeto",
+        speed: "Hitrost",
+        captions: "Podnapisi",
+        playbackRate: "Hitrost predvajanja",
+        customRate: "Po meri, {rate}",
+        back: "Nazaj",
+        off: "Izklopljeno",
+        auto: "Samodejno",
+        autoWithLabel: "Samodejno ({label})",
+        subtitles: "Podnapisi"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/sr.js
+var sr_exports = {};
+__export(sr_exports, {
+  default: () => sr_default
+});
+var sr_default;
+var init_sr = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/sr.js"() {
+    "use strict";
+    sr_default = {
+      buttons: {
+        play: "Pusti",
+        pause: "Pauziraj",
+        replay: "Ponovi",
+        mute: "Uti\u0161aj",
+        unmute: "Poni\u0161ti uti\u0161avanje"
+      },
+      seek: {
+        forward: "Premotaj unapred {seconds} sek.",
+        backward: "Premotaj unazad {seconds} sek."
+      },
+      fullscreen: {
+        enter: "Re\u017Eim celog ekrana",
+        exit: "Iza\u0111i iz re\u017Eima celog ekrana"
+      },
+      captions: {
+        enable: "Uklju\u010Di titlove",
+        disable: "Isklju\u010Di titlove"
+      },
+      pip: {
+        enter: "Slika u slici",
+        exit: "Iza\u0111i iz slike u slici"
+      },
+      live: {
+        playing: "Reprodukcija u\u017Eivo",
+        seekToEdge: "Idi na prenos u\u017Eivo",
+        badge: "U\u017Eivo"
+      },
+      cast: {
+        start: "Zapo\u010Dni prebacivanje",
+        stop: "Zaustavi prebacivanje",
+        connecting: "Povezivanje"
+      },
+      airplay: {
+        start: "Pokreni AirPlay",
+        stop: "Zaustavi AirPlay"
+      },
+      slider: { seek: "Premotavanje" },
+      time: {
+        current: "Trenutno vreme",
+        duration: "Vreme trajanja",
+        remaining: "Preostalo vreme",
+        elapsedSuffix: "{duration} proteklog vremena",
+        durationSuffix: "{duration} trajanja",
+        remainingSuffix: "Preostalo {duration}",
+        showElapsed: "Prika\u017Ei proteklo vreme, {duration}.",
+        showDuration: "Prika\u017Ei trajanje, {duration}.",
+        showRemaining: "Prika\u017Ei preostalo vreme, {duration}.",
+        toggleElapsed: "Prebacivanje izme\u0111u proteklog i preostalog vremena.",
+        toggleDuration: "Prebacivanje izme\u0111u trajanja i preostalog vremena.",
+        position: "{current} / {duration}",
+        unknown: "Medijski sadr\u017Eaj nije u\u010Ditan, vreme nije poznato."
+      },
+      playback: { rate: "Brzina reprodukcije, {rate}" },
+      volume: {
+        mutedValue: "{percent}, uti\u0161ano",
+        muted: "Uti\u0161ano",
+        label: "Ja\u010Dina zvuka",
+        value: "Ja\u010Dina zvuka {value}"
+      },
+      status: {
+        captionsOn: "Titlovi uklju\u010Deni",
+        captionsOff: "Titlovi isklju\u010Deni",
+        paused: "Pauzirano",
+        playing: "Reprodukuje se",
+        fullscreen: "Re\u017Eim celog ekrana",
+        pip: "Slika u slici",
+        exitPip: "Iza\u0111i iz slike u slici",
+        seekedTo: "Premotano: {time}"
+      },
+      container: { label: "Medija plejer" },
+      errors: {
+        aborted: "Zaustavili ste reprodukciju medijskog sadr\u017Eaja pre nego \u0161to se zavr\u0161ila.",
+        network: "Ovaj medijski sadr\u017Eaj nije mogu\u0107e u\u010Ditati zbog problema sa mre\u017Eom ili serverom.",
+        decode: "Ovaj medijski sadr\u017Eaj nije mogu\u0107e reprodukovati. Mo\u017Eda je o\u0161te\u0107en ili va\u0161 pregleda\u010D ne podr\u017Eava njegov format.",
+        source: "Ovaj medijski sadr\u017Eaj nije mogu\u0107e u\u010Ditati. Mo\u017Eda nije dostupan ili va\u0161 pregleda\u010D ne podr\u017Eava njegov format.",
+        encrypted: "Ovaj medijski sadr\u017Eaj nije mogu\u0107e reprodukovati jer ga nije mogu\u0107e de\u0161ifrovati.",
+        unplayable: "Plejer ne podr\u017Eava ovaj medijski sadr\u017Eaj.",
+        title: "Ne\u0161to je po\u0161lo po zlu.",
+        unexpected: "Do\u0161lo je do neo\u010Dekivane gre\u0161ke."
+      },
+      common: {
+        empty: "",
+        ok: "Zatvori"
+      },
+      menu: {
+        settings: "Pode\u0161avanja",
+        quality: "Kvalitet",
+        audio: "Zvuk",
+        default: "Podrazumevano",
+        speed: "Brzina",
+        captions: "Titlovi",
+        playbackRate: "Brzina reprodukcije",
+        customRate: "Prilago\u0111eno, {rate}",
+        back: "Nazad",
+        off: "Isklju\u010Deno",
+        auto: "Automatski",
+        autoWithLabel: "Automatski ({label})",
+        subtitles: "Titlovi"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/sv.js
+var sv_exports = {};
+__export(sv_exports, {
+  default: () => sv_default
+});
+var sv_default;
+var init_sv = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/sv.js"() {
+    "use strict";
+    sv_default = {
+      buttons: {
+        play: "Spela upp",
+        pause: "Pausa",
+        replay: "Spela upp igen",
+        mute: "Ljud av",
+        unmute: "Ljud p\xE5"
+      },
+      seek: {
+        forward: "Hoppa fram\xE5t {seconds} sekunder",
+        backward: "Hoppa bak\xE5t {seconds} sekunder"
+      },
+      fullscreen: {
+        enter: "Fullsk\xE4rm",
+        exit: "Avsluta fullsk\xE4rm"
+      },
+      captions: {
+        enable: "Aktivera textning",
+        disable: "Inaktivera textning"
+      },
+      pip: {
+        enter: "Bild-i-bild",
+        exit: "Avsluta bild-i-bild"
+      },
+      live: {
+        playing: "S\xE4nds live",
+        seekToEdge: "G\xE5 till live",
+        badge: "Live"
+      },
+      cast: {
+        start: "B\xF6rja casta",
+        stop: "Sluta casta",
+        connecting: "Ansluter"
+      },
+      airplay: {
+        start: "Starta AirPlay",
+        stop: "Stoppa AirPlay"
+      },
+      slider: { seek: "Spola" },
+      time: {
+        current: "Aktuell tid",
+        duration: "Total tid",
+        remaining: "\xC5terst\xE5ende tid",
+        elapsedSuffix: "{duration} f\xF6rfluten tid",
+        durationSuffix: "{duration} total tid",
+        remainingSuffix: "{duration} kvar",
+        showElapsed: "Visa f\xF6rfluten tid, {duration}.",
+        showDuration: "Visa total tid, {duration}.",
+        showRemaining: "Visa \xE5terst\xE5ende tid, {duration}.",
+        toggleElapsed: "V\xE4xla mellan f\xF6rfluten och \xE5terst\xE5ende tid.",
+        toggleDuration: "V\xE4xla mellan total tid och \xE5terst\xE5ende tid.",
+        position: "{current} av {duration}",
+        unknown: "Mediet laddades inte, ok\xE4nd tid."
+      },
+      playback: { rate: "Uppspelningshastighet, {rate}" },
+      volume: {
+        mutedValue: "{percent}, tystat",
+        muted: "Tystat",
+        label: "Volym",
+        value: "Volym {value}"
+      },
+      status: {
+        captionsOn: "Textning p\xE5",
+        captionsOff: "Textning av",
+        paused: "Pausad",
+        playing: "Spelas upp",
+        fullscreen: "Fullsk\xE4rm",
+        pip: "Bild-i-bild",
+        exitPip: "Bild-i-bild avslutat",
+        seekedTo: "Hoppade till {time}"
+      },
+      container: { label: "Mediaspelare" },
+      errors: {
+        aborted: "Du avbr\xF6t uppspelningen av mediet innan den var klar.",
+        network: "Det gick inte att l\xE4sa in det h\xE4r mediet p\xE5 grund av ett n\xE4tverks- eller serverfel.",
+        decode: "Det h\xE4r mediet kunde inte spelas upp. Det kan vara skadat eller s\xE5 st\xF6der din webbl\xE4sare inte formatet.",
+        source: "Det h\xE4r mediet kunde inte l\xE4sas in. Det kan vara otillg\xE4ngligt eller s\xE5 st\xF6der din webbl\xE4sare inte formatet.",
+        encrypted: "Det h\xE4r mediet kunde inte spelas upp eftersom det inte gick att dekryptera.",
+        unplayable: "Det h\xE4r mediet st\xF6ds inte av spelaren.",
+        title: "N\xE5got gick fel.",
+        unexpected: "Ett ov\xE4ntat fel intr\xE4ffade."
+      },
+      common: {
+        empty: "",
+        ok: "St\xE4ng"
+      },
+      menu: {
+        settings: "Inst\xE4llningar",
+        quality: "Kvalitet",
+        audio: "Ljud",
+        default: "Standard",
+        speed: "Hastighet",
+        captions: "Textning",
+        playbackRate: "Uppspelningshastighet",
+        customRate: "Anpassad, {rate}",
+        back: "Tillbaka",
+        off: "Av",
+        auto: "Auto",
+        autoWithLabel: "Auto ({label})",
+        subtitles: "Undertexter"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/te.js
+var te_exports = {};
+__export(te_exports, {
+  default: () => te_default
+});
+var te_default;
+var init_te = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/te.js"() {
+    "use strict";
+    te_default = {
+      buttons: {
+        play: "\u0C2A\u0C4D\u0C32\u0C47 \u0C1A\u0C47\u0C2F\u0C02\u0C21\u0C3F",
+        pause: "\u0C2A\u0C3E\u0C1C\u0C4D \u0C1A\u0C47\u0C2F\u0C02\u0C21\u0C3F",
+        replay: "\u0C30\u0C40\u0C2A\u0C4D\u0C32\u0C47 \u0C1A\u0C47\u0C2F\u0C02\u0C21\u0C3F",
+        mute: "\u0C2E\u0C4D\u0C2F\u0C42\u0C1F\u0C4D \u0C1A\u0C47\u0C2F\u0C02\u0C21\u0C3F",
+        unmute: "\u0C05\u0C28\u0C4D\u200C\u0C2E\u0C4D\u0C2F\u0C42\u0C1F\u0C4D \u0C1A\u0C47\u0C2F\u0C02\u0C21\u0C3F"
+      },
+      seek: {
+        forward: "{seconds} \u0C38\u0C46\u0C15\u0C28\u0C4D\u0C32\u0C41 \u0C2E\u0C41\u0C02\u0C26\u0C41\u0C15\u0C41 \u0C35\u0C46\u0C33\u0C4D\u0C32\u0C02\u0C21\u0C3F",
+        backward: "{seconds} \u0C38\u0C46\u0C15\u0C28\u0C4D\u0C32\u0C41 \u0C35\u0C46\u0C28\u0C41\u0C15\u0C15\u0C41 \u0C35\u0C46\u0C33\u0C4D\u0C32\u0C02\u0C21\u0C3F"
+      },
+      fullscreen: {
+        enter: "\u0C2A\u0C42\u0C30\u0C4D\u0C24\u0C3F \u0C38\u0C4D\u0C15\u0C4D\u0C30\u0C40\u0C28\u0C4D",
+        exit: "\u0C2A\u0C42\u0C30\u0C4D\u0C24\u0C3F \u0C38\u0C4D\u0C15\u0C4D\u0C30\u0C40\u0C28\u0C4D \u0C28\u0C41\u0C02\u0C21\u0C3F \u0C28\u0C3F\u0C37\u0C4D\u0C15\u0C4D\u0C30\u0C2E\u0C3F\u0C02\u0C1A\u0C02\u0C21\u0C3F"
+      },
+      captions: {
+        enable: "\u0C15\u0C4D\u0C2F\u0C3E\u0C2A\u0C4D\u0C37\u0C28\u0C4D\u200C\u0C32\u0C28\u0C41 \u0C06\u0C28\u0C4D \u0C1A\u0C47\u0C2F\u0C02\u0C21\u0C3F",
+        disable: "\u0C15\u0C4D\u0C2F\u0C3E\u0C2A\u0C4D\u0C37\u0C28\u0C4D\u200C\u0C32\u0C28\u0C41 \u0C06\u0C2B\u0C4D \u0C1A\u0C47\u0C2F\u0C02\u0C21\u0C3F"
+      },
+      pip: {
+        enter: "\u0C2A\u0C3F\u0C15\u0C4D\u0C1A\u0C30\u0C4D-\u0C07\u0C28\u0C4D-\u0C2A\u0C3F\u0C15\u0C4D\u0C1A\u0C30\u0C4D",
+        exit: "\u0C2A\u0C3F\u0C15\u0C4D\u0C1A\u0C30\u0C4D-\u0C07\u0C28\u0C4D-\u0C2A\u0C3F\u0C15\u0C4D\u0C1A\u0C30\u0C4D \u0C28\u0C41\u0C02\u0C21\u0C3F \u0C28\u0C3F\u0C37\u0C4D\u0C15\u0C4D\u0C30\u0C2E\u0C3F\u0C02\u0C1A\u0C02\u0C21\u0C3F"
+      },
+      live: {
+        playing: "\u0C32\u0C48\u0C35\u0C4D\u200C\u0C32\u0C4B \u0C2A\u0C4D\u0C32\u0C47 \u0C05\u0C35\u0C41\u0C24\u0C4B\u0C02\u0C26\u0C3F",
+        seekToEdge: "\u0C32\u0C48\u0C35\u0C4D\u200C\u0C15\u0C41 \u0C35\u0C46\u0C33\u0C4D\u0C32\u0C02\u0C21\u0C3F",
+        badge: "\u0C32\u0C48\u0C35\u0C4D"
+      },
+      cast: {
+        start: "\u0C2A\u0C4D\u0C30\u0C38\u0C3E\u0C30\u0C02 \u0C2A\u0C4D\u0C30\u0C3E\u0C30\u0C02\u0C2D\u0C3F\u0C02\u0C1A\u0C02\u0C21\u0C3F",
+        stop: "\u0C2A\u0C4D\u0C30\u0C38\u0C3E\u0C30\u0C02 \u0C06\u0C2A\u0C02\u0C21\u0C3F",
+        connecting: "\u0C15\u0C28\u0C46\u0C15\u0C4D\u0C1F\u0C4D \u0C05\u0C35\u0C41\u0C24\u0C4B\u0C02\u0C26\u0C3F"
+      },
+      airplay: {
+        start: "AirPlay \u0C2A\u0C4D\u0C30\u0C3E\u0C30\u0C02\u0C2D\u0C3F\u0C02\u0C1A\u0C02\u0C21\u0C3F",
+        stop: "AirPlay \u0C06\u0C2A\u0C02\u0C21\u0C3F"
+      },
+      slider: { seek: "\u0C38\u0C40\u0C15\u0C4D \u0C1A\u0C47\u0C2F\u0C02\u0C21\u0C3F" },
+      time: {
+        current: "\u0C2A\u0C4D\u0C30\u0C38\u0C4D\u0C24\u0C41\u0C24 \u0C38\u0C2E\u0C2F\u0C02",
+        duration: "\u0C35\u0C4D\u0C2F\u0C35\u0C27\u0C3F",
+        remaining: "\u0C2E\u0C3F\u0C17\u0C3F\u0C32\u0C3F\u0C28 \u0C38\u0C2E\u0C2F\u0C02",
+        elapsedSuffix: "{duration} \u0C17\u0C21\u0C3F\u0C1A\u0C3F\u0C28 \u0C38\u0C2E\u0C2F\u0C02",
+        durationSuffix: "{duration} \u0C35\u0C4D\u0C2F\u0C35\u0C27\u0C3F",
+        remainingSuffix: "{duration} \u0C2E\u0C3F\u0C17\u0C3F\u0C32\u0C3F \u0C09\u0C02\u0C26\u0C3F",
+        showElapsed: "\u0C17\u0C21\u0C3F\u0C1A\u0C3F\u0C28 \u0C38\u0C2E\u0C2F\u0C02 \u0C1A\u0C42\u0C2A\u0C02\u0C21\u0C3F, {duration}.",
+        showDuration: "\u0C35\u0C4D\u0C2F\u0C35\u0C27\u0C3F \u0C1A\u0C42\u0C2A\u0C02\u0C21\u0C3F, {duration}.",
+        showRemaining: "\u0C2E\u0C3F\u0C17\u0C3F\u0C32\u0C3F\u0C28 \u0C38\u0C2E\u0C2F\u0C02 \u0C1A\u0C42\u0C2A\u0C02\u0C21\u0C3F, {duration}.",
+        toggleElapsed: "\u0C17\u0C21\u0C3F\u0C1A\u0C3F\u0C28 \u0C38\u0C2E\u0C2F\u0C02 \u0C2E\u0C30\u0C3F\u0C2F\u0C41 \u0C2E\u0C3F\u0C17\u0C3F\u0C32\u0C3F\u0C28 \u0C38\u0C2E\u0C2F\u0C02 \u0C2E\u0C27\u0C4D\u0C2F \u0C2E\u0C3E\u0C30\u0C4D\u0C1A\u0C02\u0C21\u0C3F.",
+        toggleDuration: "\u0C35\u0C4D\u0C2F\u0C35\u0C27\u0C3F \u0C2E\u0C30\u0C3F\u0C2F\u0C41 \u0C2E\u0C3F\u0C17\u0C3F\u0C32\u0C3F\u0C28 \u0C38\u0C2E\u0C2F\u0C02 \u0C2E\u0C27\u0C4D\u0C2F \u0C2E\u0C3E\u0C30\u0C4D\u0C1A\u0C02\u0C21\u0C3F.",
+        position: "{current} / {duration}",
+        unknown: "\u0C2E\u0C40\u0C21\u0C3F\u0C2F\u0C3E \u0C32\u0C4B\u0C21\u0C4D \u0C15\u0C3E\u0C32\u0C47\u0C26\u0C41, \u0C38\u0C2E\u0C2F\u0C02 \u0C24\u0C46\u0C32\u0C3F\u0C2F\u0C26\u0C41."
+      },
+      playback: { rate: "\u0C2A\u0C4D\u0C32\u0C47\u0C2C\u0C4D\u0C2F\u0C3E\u0C15\u0C4D \u0C30\u0C47\u0C1F\u0C4D, {rate}" },
+      volume: {
+        mutedValue: "{percent}, \u0C2E\u0C4D\u0C2F\u0C42\u0C1F\u0C4D \u0C1A\u0C47\u0C2F\u0C2C\u0C21\u0C3F\u0C02\u0C26\u0C3F",
+        muted: "\u0C2E\u0C4D\u0C2F\u0C42\u0C1F\u0C4D \u0C1A\u0C47\u0C2F\u0C2C\u0C21\u0C3F\u0C02\u0C26\u0C3F",
+        label: "\u0C35\u0C3E\u0C32\u0C4D\u0C2F\u0C42\u0C2E\u0C4D",
+        value: "\u0C35\u0C3E\u0C32\u0C4D\u0C2F\u0C42\u0C2E\u0C4D {value}"
+      },
+      status: {
+        captionsOn: "\u0C15\u0C4D\u0C2F\u0C3E\u0C2A\u0C4D\u0C37\u0C28\u0C4D\u200C\u0C32\u0C41 \u0C06\u0C28\u0C4D",
+        captionsOff: "\u0C15\u0C4D\u0C2F\u0C3E\u0C2A\u0C4D\u0C37\u0C28\u0C4D\u200C\u0C32\u0C41 \u0C06\u0C2B\u0C4D",
+        paused: "\u0C2A\u0C3E\u0C1C\u0C4D \u0C1A\u0C47\u0C2F\u0C2C\u0C21\u0C3F\u0C02\u0C26\u0C3F",
+        playing: "\u0C2A\u0C4D\u0C32\u0C47 \u0C05\u0C35\u0C41\u0C24\u0C4B\u0C02\u0C26\u0C3F",
+        fullscreen: "\u0C2A\u0C42\u0C30\u0C4D\u0C24\u0C3F \u0C38\u0C4D\u0C15\u0C4D\u0C30\u0C40\u0C28\u0C4D",
+        pip: "\u0C2A\u0C3F\u0C15\u0C4D\u0C1A\u0C30\u0C4D \u0C07\u0C28\u0C4D \u0C2A\u0C3F\u0C15\u0C4D\u0C1A\u0C30\u0C4D",
+        exitPip: "\u0C2A\u0C3F\u0C15\u0C4D\u0C1A\u0C30\u0C4D \u0C07\u0C28\u0C4D \u0C2A\u0C3F\u0C15\u0C4D\u0C1A\u0C30\u0C4D \u0C28\u0C41\u0C02\u0C21\u0C3F \u0C28\u0C3F\u0C37\u0C4D\u0C15\u0C4D\u0C30\u0C2E\u0C3F\u0C02\u0C1A\u0C02\u0C21\u0C3F",
+        seekedTo: "{time}\u0C15\u0C3F \u0C24\u0C30\u0C32\u0C3F\u0C02\u0C1A\u0C2C\u0C21\u0C3F\u0C02\u0C26\u0C3F"
+      },
+      container: { label: "\u0C2E\u0C40\u0C21\u0C3F\u0C2F\u0C3E \u0C2A\u0C4D\u0C32\u0C47\u0C2F\u0C30\u0C4D" },
+      errors: {
+        aborted: "\u0C2E\u0C40\u0C21\u0C3F\u0C2F\u0C3E \u0C2A\u0C4D\u0C32\u0C47\u0C2C\u0C4D\u0C2F\u0C3E\u0C15\u0C4D \u0C2A\u0C42\u0C30\u0C4D\u0C24\u0C3F \u0C15\u0C3E\u0C15\u0C2E\u0C41\u0C02\u0C26\u0C47 \u0C2E\u0C40\u0C30\u0C41 \u0C26\u0C3E\u0C28\u0C4D\u0C28\u0C3F \u0C06\u0C2A\u0C3F\u0C35\u0C47\u0C36\u0C3E\u0C30\u0C41.",
+        network: "\u0C28\u0C46\u0C1F\u0C4D\u200C\u0C35\u0C30\u0C4D\u0C15\u0C4D \u0C32\u0C47\u0C26\u0C3E \u0C38\u0C30\u0C4D\u0C35\u0C30\u0C4D \u0C38\u0C2E\u0C38\u0C4D\u0C2F \u0C15\u0C3E\u0C30\u0C23\u0C02\u0C17\u0C3E \u0C08 \u0C2E\u0C40\u0C21\u0C3F\u0C2F\u0C3E\u0C28\u0C41 \u0C32\u0C4B\u0C21\u0C4D \u0C1A\u0C47\u0C2F\u0C21\u0C02 \u0C38\u0C3E\u0C27\u0C4D\u0C2F\u0C02 \u0C15\u0C3E\u0C32\u0C47\u0C26\u0C41.",
+        decode: "\u0C08 \u0C2E\u0C40\u0C21\u0C3F\u0C2F\u0C3E\u0C28\u0C41 \u0C2A\u0C4D\u0C32\u0C47 \u0C1A\u0C47\u0C2F\u0C21\u0C02 \u0C38\u0C3E\u0C27\u0C4D\u0C2F\u0C02 \u0C15\u0C3E\u0C32\u0C47\u0C26\u0C41. \u0C05\u0C26\u0C3F \u0C2A\u0C3E\u0C21\u0C48\u0C2A\u0C4B\u0C2F\u0C3F \u0C09\u0C02\u0C21\u0C35\u0C1A\u0C4D\u0C1A\u0C41, \u0C32\u0C47\u0C26\u0C3E \u0C26\u0C3E\u0C28\u0C3F \u0C2B\u0C3E\u0C30\u0C4D\u0C2E\u0C3E\u0C1F\u0C4D\u200C\u0C15\u0C41 \u0C2E\u0C40 \u0C2C\u0C4D\u0C30\u0C4C\u0C1C\u0C30\u0C4D \u0C2E\u0C26\u0C4D\u0C26\u0C24\u0C41 \u0C07\u0C35\u0C4D\u0C35\u0C15\u0C2A\u0C4B\u0C35\u0C1A\u0C4D\u0C1A\u0C41.",
+        source: "\u0C08 \u0C2E\u0C40\u0C21\u0C3F\u0C2F\u0C3E\u0C28\u0C41 \u0C32\u0C4B\u0C21\u0C4D \u0C1A\u0C47\u0C2F\u0C21\u0C02 \u0C38\u0C3E\u0C27\u0C4D\u0C2F\u0C02 \u0C15\u0C3E\u0C32\u0C47\u0C26\u0C41. \u0C05\u0C26\u0C3F \u0C05\u0C02\u0C26\u0C41\u0C2C\u0C3E\u0C1F\u0C41\u0C32\u0C4B \u0C32\u0C47\u0C15\u0C2A\u0C4B\u0C35\u0C1A\u0C4D\u0C1A\u0C41, \u0C32\u0C47\u0C26\u0C3E \u0C26\u0C3E\u0C28\u0C3F \u0C2B\u0C3E\u0C30\u0C4D\u0C2E\u0C3E\u0C1F\u0C4D\u200C\u0C15\u0C41 \u0C2E\u0C40 \u0C2C\u0C4D\u0C30\u0C4C\u0C1C\u0C30\u0C4D \u0C2E\u0C26\u0C4D\u0C26\u0C24\u0C41 \u0C07\u0C35\u0C4D\u0C35\u0C15\u0C2A\u0C4B\u0C35\u0C1A\u0C4D\u0C1A\u0C41.",
+        encrypted: "\u0C21\u0C40\u0C15\u0C4D\u0C30\u0C3F\u0C2A\u0C4D\u0C1F\u0C4D \u0C1A\u0C47\u0C2F\u0C21\u0C02 \u0C38\u0C3E\u0C27\u0C4D\u0C2F\u0C02 \u0C15\u0C3E\u0C28\u0C02\u0C26\u0C41\u0C28 \u0C08 \u0C2E\u0C40\u0C21\u0C3F\u0C2F\u0C3E\u0C28\u0C41 \u0C2A\u0C4D\u0C32\u0C47 \u0C1A\u0C47\u0C2F\u0C21\u0C02 \u0C38\u0C3E\u0C27\u0C4D\u0C2F\u0C02 \u0C15\u0C3E\u0C32\u0C47\u0C26\u0C41.",
+        unplayable: "\u0C08 \u0C2E\u0C40\u0C21\u0C3F\u0C2F\u0C3E\u0C15\u0C41 \u0C2A\u0C4D\u0C32\u0C47\u0C2F\u0C30\u0C4D \u0C2E\u0C26\u0C4D\u0C26\u0C24\u0C41 \u0C07\u0C35\u0C4D\u0C35\u0C26\u0C41.",
+        title: "\u0C0F\u0C26\u0C4B \u0C24\u0C2A\u0C4D\u0C2A\u0C41 \u0C1C\u0C30\u0C3F\u0C17\u0C3F\u0C02\u0C26\u0C3F.",
+        unexpected: "\u0C0A\u0C39\u0C3F\u0C02\u0C1A\u0C28\u0C3F \u0C32\u0C4B\u0C2A\u0C02 \u0C38\u0C02\u0C2D\u0C35\u0C3F\u0C02\u0C1A\u0C3F\u0C02\u0C26\u0C3F."
+      },
+      common: {
+        empty: "",
+        ok: "\u0C2E\u0C42\u0C38\u0C3F\u0C35\u0C47\u0C2F\u0C02\u0C21\u0C3F"
+      },
+      menu: {
+        settings: "\u0C38\u0C46\u0C1F\u0C4D\u0C1F\u0C3F\u0C02\u0C17\u0C4D\u200C\u0C32\u0C41",
+        quality: "\u0C28\u0C3E\u0C23\u0C4D\u0C2F\u0C24",
+        audio: "\u0C06\u0C21\u0C3F\u0C2F\u0C4B",
+        default: "\u0C21\u0C3F\u0C2B\u0C3E\u0C32\u0C4D\u0C1F\u0C4D",
+        speed: "\u0C35\u0C47\u0C17\u0C02",
+        captions: "\u0C15\u0C4D\u0C2F\u0C3E\u0C2A\u0C4D\u0C37\u0C28\u0C4D\u200C\u0C32\u0C41",
+        playbackRate: "\u0C2A\u0C4D\u0C32\u0C47\u0C2C\u0C4D\u0C2F\u0C3E\u0C15\u0C4D \u0C30\u0C47\u0C1F\u0C4D",
+        customRate: "\u0C05\u0C28\u0C41\u0C15\u0C42\u0C32\u0C02, {rate}",
+        back: "\u0C35\u0C46\u0C28\u0C41\u0C15\u0C15\u0C41",
+        off: "\u0C06\u0C2B\u0C4D",
+        auto: "\u0C06\u0C1F\u0C4B",
+        autoWithLabel: "\u0C06\u0C1F\u0C4B ({label})",
+        subtitles: "\u0C09\u0C2A\u0C36\u0C40\u0C30\u0C4D\u0C37\u0C3F\u0C15\u0C32\u0C41"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/th.js
+var th_exports = {};
+__export(th_exports, {
+  default: () => th_default
+});
+var th_default;
+var init_th = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/th.js"() {
+    "use strict";
+    th_default = {
+      buttons: {
+        play: "\u0E40\u0E25\u0E48\u0E19",
+        pause: "\u0E2B\u0E22\u0E38\u0E14\u0E0A\u0E31\u0E48\u0E27\u0E04\u0E23\u0E32\u0E27",
+        replay: "\u0E40\u0E25\u0E48\u0E19\u0E0B\u0E49\u0E33",
+        mute: "\u0E1B\u0E34\u0E14\u0E40\u0E2A\u0E35\u0E22\u0E07",
+        unmute: "\u0E40\u0E1B\u0E34\u0E14\u0E40\u0E2A\u0E35\u0E22\u0E07"
+      },
+      seek: {
+        forward: "\u0E01\u0E23\u0E2D\u0E44\u0E1B\u0E02\u0E49\u0E32\u0E07\u0E2B\u0E19\u0E49\u0E32 {seconds} \u0E27\u0E34\u0E19\u0E32\u0E17\u0E35",
+        backward: "\u0E22\u0E49\u0E2D\u0E19\u0E01\u0E25\u0E31\u0E1A {seconds} \u0E27\u0E34\u0E19\u0E32\u0E17\u0E35"
+      },
+      fullscreen: {
+        enter: "\u0E40\u0E15\u0E47\u0E21\u0E2B\u0E19\u0E49\u0E32\u0E08\u0E2D",
+        exit: "\u0E2D\u0E2D\u0E01\u0E08\u0E32\u0E01\u0E42\u0E2B\u0E21\u0E14\u0E40\u0E15\u0E47\u0E21\u0E2B\u0E19\u0E49\u0E32\u0E08\u0E2D"
+      },
+      captions: {
+        enable: "\u0E40\u0E1B\u0E34\u0E14\u0E04\u0E33\u0E1A\u0E23\u0E23\u0E22\u0E32\u0E22",
+        disable: "\u0E1B\u0E34\u0E14\u0E04\u0E33\u0E1A\u0E23\u0E23\u0E22\u0E32\u0E22"
+      },
+      pip: {
+        enter: "\u0E20\u0E32\u0E1E\u0E0B\u0E49\u0E2D\u0E19\u0E20\u0E32\u0E1E",
+        exit: "\u0E2D\u0E2D\u0E01\u0E08\u0E32\u0E01\u0E20\u0E32\u0E1E\u0E0B\u0E49\u0E2D\u0E19\u0E20\u0E32\u0E1E"
+      },
+      live: {
+        playing: "\u0E01\u0E33\u0E25\u0E31\u0E07\u0E16\u0E48\u0E32\u0E22\u0E17\u0E2D\u0E14\u0E2A\u0E14",
+        seekToEdge: "\u0E44\u0E1B\u0E22\u0E31\u0E07\u0E08\u0E38\u0E14\u0E16\u0E48\u0E32\u0E22\u0E17\u0E2D\u0E14\u0E2A\u0E14",
+        badge: "\u0E16\u0E48\u0E32\u0E22\u0E17\u0E2D\u0E14\u0E2A\u0E14"
+      },
+      cast: {
+        start: "\u0E40\u0E23\u0E34\u0E48\u0E21\u0E41\u0E04\u0E2A\u0E15\u0E4C",
+        stop: "\u0E2B\u0E22\u0E38\u0E14\u0E41\u0E04\u0E2A\u0E15\u0E4C",
+        connecting: "\u0E01\u0E33\u0E25\u0E31\u0E07\u0E40\u0E0A\u0E37\u0E48\u0E2D\u0E21\u0E15\u0E48\u0E2D"
+      },
+      airplay: {
+        start: "\u0E40\u0E23\u0E34\u0E48\u0E21 AirPlay",
+        stop: "\u0E2B\u0E22\u0E38\u0E14 AirPlay"
+      },
+      slider: { seek: "\u0E41\u0E16\u0E1A\u0E40\u0E25\u0E37\u0E48\u0E2D\u0E19\u0E04\u0E49\u0E19\u0E2B\u0E32" },
+      time: {
+        current: "\u0E40\u0E27\u0E25\u0E32\u0E1B\u0E31\u0E08\u0E08\u0E38\u0E1A\u0E31\u0E19",
+        duration: "\u0E23\u0E30\u0E22\u0E30\u0E40\u0E27\u0E25\u0E32",
+        remaining: "\u0E40\u0E27\u0E25\u0E32\u0E17\u0E35\u0E48\u0E40\u0E2B\u0E25\u0E37\u0E2D",
+        elapsedSuffix: "\u0E40\u0E27\u0E25\u0E32\u0E17\u0E35\u0E48\u0E1C\u0E48\u0E32\u0E19\u0E44\u0E1B {duration}",
+        durationSuffix: "\u0E23\u0E30\u0E22\u0E30\u0E40\u0E27\u0E25\u0E32 {duration}",
+        remainingSuffix: "\u0E40\u0E2B\u0E25\u0E37\u0E2D {duration}",
+        showElapsed: "\u0E41\u0E2A\u0E14\u0E07\u0E40\u0E27\u0E25\u0E32\u0E17\u0E35\u0E48\u0E1C\u0E48\u0E32\u0E19\u0E44\u0E1B {duration}",
+        showDuration: "\u0E41\u0E2A\u0E14\u0E07\u0E23\u0E30\u0E22\u0E30\u0E40\u0E27\u0E25\u0E32 {duration}",
+        showRemaining: "\u0E41\u0E2A\u0E14\u0E07\u0E40\u0E27\u0E25\u0E32\u0E17\u0E35\u0E48\u0E40\u0E2B\u0E25\u0E37\u0E2D {duration}",
+        toggleElapsed: "\u0E2A\u0E25\u0E31\u0E1A\u0E23\u0E30\u0E2B\u0E27\u0E48\u0E32\u0E07\u0E40\u0E27\u0E25\u0E32\u0E17\u0E35\u0E48\u0E1C\u0E48\u0E32\u0E19\u0E44\u0E1B\u0E01\u0E31\u0E1A\u0E40\u0E27\u0E25\u0E32\u0E17\u0E35\u0E48\u0E40\u0E2B\u0E25\u0E37\u0E2D",
+        toggleDuration: "\u0E2A\u0E25\u0E31\u0E1A\u0E23\u0E30\u0E2B\u0E27\u0E48\u0E32\u0E07\u0E23\u0E30\u0E22\u0E30\u0E40\u0E27\u0E25\u0E32\u0E01\u0E31\u0E1A\u0E40\u0E27\u0E25\u0E32\u0E17\u0E35\u0E48\u0E40\u0E2B\u0E25\u0E37\u0E2D",
+        position: "{current} \u0E08\u0E32\u0E01 {duration}",
+        unknown: "\u0E44\u0E21\u0E48\u0E44\u0E14\u0E49\u0E42\u0E2B\u0E25\u0E14\u0E2A\u0E37\u0E48\u0E2D \u0E44\u0E21\u0E48\u0E17\u0E23\u0E32\u0E1A\u0E40\u0E27\u0E25\u0E32"
+      },
+      playback: { rate: "\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E01\u0E32\u0E23\u0E40\u0E25\u0E48\u0E19 {rate}" },
+      volume: {
+        mutedValue: "{percent}, \u0E1B\u0E34\u0E14\u0E40\u0E2A\u0E35\u0E22\u0E07\u0E41\u0E25\u0E49\u0E27",
+        muted: "\u0E1B\u0E34\u0E14\u0E40\u0E2A\u0E35\u0E22\u0E07\u0E41\u0E25\u0E49\u0E27",
+        label: "\u0E23\u0E30\u0E14\u0E31\u0E1A\u0E40\u0E2A\u0E35\u0E22\u0E07",
+        value: "\u0E23\u0E30\u0E14\u0E31\u0E1A\u0E40\u0E2A\u0E35\u0E22\u0E07 {value}"
+      },
+      status: {
+        captionsOn: "\u0E04\u0E33\u0E1A\u0E23\u0E23\u0E22\u0E32\u0E22\u0E40\u0E1B\u0E34\u0E14\u0E2D\u0E22\u0E39\u0E48",
+        captionsOff: "\u0E04\u0E33\u0E1A\u0E23\u0E23\u0E22\u0E32\u0E22\u0E1B\u0E34\u0E14\u0E2D\u0E22\u0E39\u0E48",
+        paused: "\u0E2B\u0E22\u0E38\u0E14\u0E0A\u0E31\u0E48\u0E27\u0E04\u0E23\u0E32\u0E27\u0E2D\u0E22\u0E39\u0E48",
+        playing: "\u0E01\u0E33\u0E25\u0E31\u0E07\u0E40\u0E25\u0E48\u0E19",
+        fullscreen: "\u0E40\u0E15\u0E47\u0E21\u0E2B\u0E19\u0E49\u0E32\u0E08\u0E2D",
+        pip: "\u0E20\u0E32\u0E1E\u0E0B\u0E49\u0E2D\u0E19\u0E20\u0E32\u0E1E",
+        exitPip: "\u0E2D\u0E2D\u0E01\u0E08\u0E32\u0E01\u0E20\u0E32\u0E1E\u0E0B\u0E49\u0E2D\u0E19\u0E20\u0E32\u0E1E\u0E41\u0E25\u0E49\u0E27",
+        seekedTo: "\u0E40\u0E25\u0E37\u0E48\u0E2D\u0E19\u0E44\u0E1B\u0E17\u0E35\u0E48 {time}"
+      },
+      container: { label: "\u0E40\u0E04\u0E23\u0E37\u0E48\u0E2D\u0E07\u0E40\u0E25\u0E48\u0E19\u0E2A\u0E37\u0E48\u0E2D" },
+      errors: {
+        aborted: "\u0E04\u0E38\u0E13\u0E2B\u0E22\u0E38\u0E14\u0E40\u0E25\u0E48\u0E19\u0E2A\u0E37\u0E48\u0E2D\u0E01\u0E48\u0E2D\u0E19\u0E17\u0E35\u0E48\u0E08\u0E30\u0E40\u0E25\u0E48\u0E19\u0E08\u0E1A",
+        network: "\u0E44\u0E21\u0E48\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E42\u0E2B\u0E25\u0E14\u0E2A\u0E37\u0E48\u0E2D\u0E19\u0E35\u0E49\u0E44\u0E14\u0E49\u0E40\u0E19\u0E37\u0E48\u0E2D\u0E07\u0E08\u0E32\u0E01\u0E1B\u0E31\u0E0D\u0E2B\u0E32\u0E02\u0E2D\u0E07\u0E40\u0E04\u0E23\u0E37\u0E2D\u0E02\u0E48\u0E32\u0E22\u0E2B\u0E23\u0E37\u0E2D\u0E40\u0E0B\u0E34\u0E23\u0E4C\u0E1F\u0E40\u0E27\u0E2D\u0E23\u0E4C",
+        decode: "\u0E44\u0E21\u0E48\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E40\u0E25\u0E48\u0E19\u0E2A\u0E37\u0E48\u0E2D\u0E19\u0E35\u0E49\u0E44\u0E14\u0E49 \u0E2A\u0E37\u0E48\u0E2D\u0E2D\u0E32\u0E08\u0E40\u0E2A\u0E35\u0E22\u0E2B\u0E32\u0E22\u0E2B\u0E23\u0E37\u0E2D\u0E40\u0E1A\u0E23\u0E32\u0E27\u0E4C\u0E40\u0E0B\u0E2D\u0E23\u0E4C\u0E02\u0E2D\u0E07\u0E04\u0E38\u0E13\u0E2D\u0E32\u0E08\u0E44\u0E21\u0E48\u0E23\u0E2D\u0E07\u0E23\u0E31\u0E1A\u0E23\u0E39\u0E1B\u0E41\u0E1A\u0E1A\u0E02\u0E2D\u0E07\u0E2A\u0E37\u0E48\u0E2D",
+        source: "\u0E44\u0E21\u0E48\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E42\u0E2B\u0E25\u0E14\u0E2A\u0E37\u0E48\u0E2D\u0E19\u0E35\u0E49\u0E44\u0E14\u0E49 \u0E2A\u0E37\u0E48\u0E2D\u0E2D\u0E32\u0E08\u0E44\u0E21\u0E48\u0E1E\u0E23\u0E49\u0E2D\u0E21\u0E43\u0E0A\u0E49\u0E07\u0E32\u0E19\u0E2B\u0E23\u0E37\u0E2D\u0E40\u0E1A\u0E23\u0E32\u0E27\u0E4C\u0E40\u0E0B\u0E2D\u0E23\u0E4C\u0E02\u0E2D\u0E07\u0E04\u0E38\u0E13\u0E2D\u0E32\u0E08\u0E44\u0E21\u0E48\u0E23\u0E2D\u0E07\u0E23\u0E31\u0E1A\u0E23\u0E39\u0E1B\u0E41\u0E1A\u0E1A\u0E02\u0E2D\u0E07\u0E2A\u0E37\u0E48\u0E2D",
+        encrypted: "\u0E44\u0E21\u0E48\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E40\u0E25\u0E48\u0E19\u0E2A\u0E37\u0E48\u0E2D\u0E19\u0E35\u0E49\u0E44\u0E14\u0E49\u0E40\u0E19\u0E37\u0E48\u0E2D\u0E07\u0E08\u0E32\u0E01\u0E44\u0E21\u0E48\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E16\u0E2D\u0E14\u0E23\u0E2B\u0E31\u0E2A\u0E44\u0E14\u0E49",
+        unplayable: "\u0E40\u0E04\u0E23\u0E37\u0E48\u0E2D\u0E07\u0E40\u0E25\u0E48\u0E19\u0E2A\u0E37\u0E48\u0E2D\u0E44\u0E21\u0E48\u0E23\u0E2D\u0E07\u0E23\u0E31\u0E1A\u0E2A\u0E37\u0E48\u0E2D\u0E19\u0E35\u0E49",
+        title: "\u0E40\u0E01\u0E34\u0E14\u0E02\u0E49\u0E2D\u0E1C\u0E34\u0E14\u0E1E\u0E25\u0E32\u0E14",
+        unexpected: "\u0E40\u0E01\u0E34\u0E14\u0E02\u0E49\u0E2D\u0E1C\u0E34\u0E14\u0E1E\u0E25\u0E32\u0E14\u0E17\u0E35\u0E48\u0E44\u0E21\u0E48\u0E04\u0E32\u0E14\u0E04\u0E34\u0E14"
+      },
+      common: {
+        empty: "",
+        ok: "\u0E1B\u0E34\u0E14"
+      },
+      menu: {
+        settings: "\u0E01\u0E32\u0E23\u0E15\u0E31\u0E49\u0E07\u0E04\u0E48\u0E32",
+        quality: "\u0E04\u0E38\u0E13\u0E20\u0E32\u0E1E",
+        audio: "\u0E40\u0E2A\u0E35\u0E22\u0E07",
+        default: "\u0E04\u0E48\u0E32\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E49\u0E19",
+        speed: "\u0E04\u0E27\u0E32\u0E21\u0E40\u0E23\u0E47\u0E27",
+        captions: "\u0E04\u0E33\u0E1A\u0E23\u0E23\u0E22\u0E32\u0E22",
+        playbackRate: "\u0E2D\u0E31\u0E15\u0E23\u0E32\u0E01\u0E32\u0E23\u0E40\u0E25\u0E48\u0E19",
+        customRate: "\u0E01\u0E33\u0E2B\u0E19\u0E14\u0E40\u0E2D\u0E07 {rate}",
+        back: "\u0E01\u0E25\u0E31\u0E1A",
+        off: "\u0E1B\u0E34\u0E14",
+        auto: "\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34",
+        autoWithLabel: "\u0E2D\u0E31\u0E15\u0E42\u0E19\u0E21\u0E31\u0E15\u0E34 ({label})",
+        subtitles: "\u0E04\u0E33\u0E1A\u0E23\u0E23\u0E22\u0E32\u0E22"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/tr.js
+var tr_exports = {};
+__export(tr_exports, {
+  default: () => tr_default
+});
+var tr_default;
+var init_tr = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/tr.js"() {
+    "use strict";
+    tr_default = {
+      buttons: {
+        play: "Oynat",
+        pause: "Duraklat",
+        replay: "Yeniden oynat",
+        mute: "Sesi kapat",
+        unmute: "Sesi a\xE7"
+      },
+      seek: {
+        forward: "{seconds} saniye ileri sar",
+        backward: "{seconds} saniye geri sar"
+      },
+      fullscreen: {
+        enter: "Tam ekran",
+        exit: "Tam ekrandan \xE7\u0131k"
+      },
+      captions: {
+        enable: "Altyaz\u0131lar\u0131 a\xE7",
+        disable: "Altyaz\u0131lar\u0131 kapat"
+      },
+      pip: {
+        enter: "Resim i\xE7inde resim",
+        exit: "Resim i\xE7inde resimden \xE7\u0131k"
+      },
+      live: {
+        playing: "Canl\u0131 oynat\u0131l\u0131yor",
+        seekToEdge: "Canl\u0131 yay\u0131na git",
+        badge: "Canl\u0131"
+      },
+      cast: {
+        start: "Yay\u0131nlamay\u0131 ba\u015Flat",
+        stop: "Yay\u0131nlamay\u0131 durdur",
+        connecting: "Ba\u011Flan\u0131yor"
+      },
+      airplay: {
+        start: "AirPlay'i ba\u015Flat",
+        stop: "AirPlay'i durdur"
+      },
+      slider: { seek: "Sar" },
+      time: {
+        current: "Ge\xE7en s\xFCre",
+        duration: "Toplam s\xFCre",
+        remaining: "Kalan s\xFCre",
+        elapsedSuffix: "{duration} ge\xE7en s\xFCre",
+        durationSuffix: "{duration} toplam s\xFCre",
+        remainingSuffix: "{duration} kald\u0131",
+        showElapsed: "Ge\xE7en s\xFCreyi g\xF6ster, {duration}.",
+        showDuration: "Toplam s\xFCreyi g\xF6ster, {duration}.",
+        showRemaining: "Kalan s\xFCreyi g\xF6ster, {duration}.",
+        toggleElapsed: "Ge\xE7en s\xFCre ile kalan s\xFCre aras\u0131nda ge\xE7i\u015F yap.",
+        toggleDuration: "Toplam s\xFCre ile kalan s\xFCre aras\u0131nda ge\xE7i\u015F yap.",
+        position: "{current} / {duration}",
+        unknown: "Medya y\xFCklenmedi, s\xFCre bilinmiyor."
+      },
+      playback: { rate: "Oynatma h\u0131z\u0131, {rate}" },
+      volume: {
+        mutedValue: "{percent}, sessiz",
+        muted: "Sessiz",
+        label: "Ses",
+        value: "Ses {value}"
+      },
+      status: {
+        captionsOn: "Altyaz\u0131lar a\xE7\u0131k",
+        captionsOff: "Altyaz\u0131lar kapal\u0131",
+        paused: "Duraklat\u0131ld\u0131",
+        playing: "Oynat\u0131l\u0131yor",
+        fullscreen: "Tam ekran",
+        pip: "Resim i\xE7inde resim",
+        exitPip: "Resim i\xE7inde resimden \xE7\u0131k",
+        seekedTo: "{time} konumuna gidildi"
+      },
+      container: { label: "Medya oynat\u0131c\u0131" },
+      errors: {
+        aborted: "Medyan\u0131n oynat\u0131lmas\u0131n\u0131 bitmeden durdurdunuz.",
+        network: "Bir a\u011F veya sunucu sorunu nedeniyle bu medya y\xFCklenemedi.",
+        decode: "Bu medya oynat\u0131lamad\u0131. Bozuk olabilir veya taray\u0131c\u0131n\u0131z bi\xE7imini desteklemiyor olabilir.",
+        source: "Bu medya y\xFCklenemedi. Kullan\u0131lam\u0131yor olabilir veya taray\u0131c\u0131n\u0131z bi\xE7imini desteklemiyor olabilir.",
+        encrypted: "\u015Eifresi \xE7\xF6z\xFClemedi\u011Fi i\xE7in bu medya oynat\u0131lamad\u0131.",
+        unplayable: "Bu medya, oynat\u0131c\u0131 taraf\u0131ndan desteklenmiyor.",
+        title: "Bir \u015Feyler ters gitti.",
+        unexpected: "Beklenmeyen bir hata olu\u015Ftu."
+      },
+      common: {
+        empty: "",
+        ok: "Kapat"
+      },
+      menu: {
+        settings: "Ayarlar",
+        quality: "Kalite",
+        audio: "Ses",
+        default: "Varsay\u0131lan",
+        speed: "H\u0131z",
+        captions: "Altyaz\u0131lar",
+        playbackRate: "Oynatma h\u0131z\u0131",
+        customRate: "\xD6zel, {rate}",
+        back: "Geri",
+        off: "Kapal\u0131",
+        auto: "Otomatik",
+        autoWithLabel: "Otomatik ({label})",
+        subtitles: "Altyaz\u0131lar"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/uk.js
+var uk_exports = {};
+__export(uk_exports, {
+  default: () => uk_default
+});
+var uk_default;
+var init_uk = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/uk.js"() {
+    "use strict";
+    uk_default = {
+      buttons: {
+        play: "\u0412\u0456\u0434\u0442\u0432\u043E\u0440\u0438\u0442\u0438",
+        pause: "\u041F\u0440\u0438\u0437\u0443\u043F\u0438\u043D\u0438\u0442\u0438",
+        replay: "\u0412\u0456\u0434\u0442\u0432\u043E\u0440\u0438\u0442\u0438 \u0437\u043D\u043E\u0432\u0443",
+        mute: "\u0412\u0438\u043C\u043A\u043D\u0443\u0442\u0438 \u0437\u0432\u0443\u043A",
+        unmute: "\u0423\u0432\u0456\u043C\u043A\u043D\u0443\u0442\u0438 \u0437\u0432\u0443\u043A"
+      },
+      seek: {
+        forward: "\u041F\u0435\u0440\u0435\u043C\u043E\u0442\u0430\u0442\u0438 \u0432\u043F\u0435\u0440\u0435\u0434 \u043D\u0430 {seconds} \u0441",
+        backward: "\u041F\u0435\u0440\u0435\u043C\u043E\u0442\u0430\u0442\u0438 \u043D\u0430\u0437\u0430\u0434 \u043D\u0430 {seconds} \u0441"
+      },
+      fullscreen: {
+        enter: "\u041F\u043E\u0432\u043D\u043E\u0435\u043A\u0440\u0430\u043D\u043D\u0438\u0439 \u0440\u0435\u0436\u0438\u043C",
+        exit: "\u0412\u0438\u0439\u0442\u0438 \u0437 \u043F\u043E\u0432\u043D\u043E\u0435\u043A\u0440\u0430\u043D\u043D\u043E\u0433\u043E \u0440\u0435\u0436\u0438\u043C\u0443"
+      },
+      captions: {
+        enable: "\u0423\u0432\u0456\u043C\u043A\u043D\u0443\u0442\u0438 \u0441\u0443\u0431\u0442\u0438\u0442\u0440\u0438",
+        disable: "\u0412\u0438\u043C\u043A\u043D\u0443\u0442\u0438 \u0441\u0443\u0431\u0442\u0438\u0442\u0440\u0438"
+      },
+      pip: {
+        enter: "\u041A\u0430\u0440\u0442\u0438\u043D\u043A\u0430 \u0432 \u043A\u0430\u0440\u0442\u0438\u043D\u0446\u0456",
+        exit: "\u0412\u0438\u0439\u0442\u0438 \u0437 \u0440\u0435\u0436\u0438\u043C\u0443 \xAB\u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0430 \u0432 \u043A\u0430\u0440\u0442\u0438\u043D\u0446\u0456\xBB"
+      },
+      live: {
+        playing: "\u041F\u0440\u044F\u043C\u0438\u0439 \u0435\u0444\u0456\u0440",
+        seekToEdge: "\u041F\u0435\u0440\u0435\u0439\u0442\u0438 \u0434\u043E \u043F\u0440\u044F\u043C\u043E\u0433\u043E \u0435\u0444\u0456\u0440\u0443",
+        badge: "\u041D\u0430\u0436\u0438\u0432\u043E"
+      },
+      cast: {
+        start: "\u041F\u043E\u0447\u0430\u0442\u0438 \u0442\u0440\u0430\u043D\u0441\u043B\u044F\u0446\u0456\u044E",
+        stop: "\u0417\u0443\u043F\u0438\u043D\u0438\u0442\u0438 \u0442\u0440\u0430\u043D\u0441\u043B\u044F\u0446\u0456\u044E",
+        connecting: "\u041F\u0456\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u043D\u044F"
+      },
+      airplay: {
+        start: "\u0417\u0430\u043F\u0443\u0441\u0442\u0438\u0442\u0438 AirPlay",
+        stop: "\u0417\u0443\u043F\u0438\u043D\u0438\u0442\u0438 AirPlay"
+      },
+      slider: { seek: "\u041F\u0435\u0440\u0435\u043C\u043E\u0442\u043A\u0430" },
+      time: {
+        current: "\u041F\u043E\u0442\u043E\u0447\u043D\u0438\u0439 \u0447\u0430\u0441",
+        duration: "\u0422\u0440\u0438\u0432\u0430\u043B\u0456\u0441\u0442\u044C",
+        remaining: "\u0427\u0430\u0441, \u0449\u043E \u0437\u0430\u043B\u0438\u0448\u0438\u0432\u0441\u044F",
+        elapsedSuffix: "{duration} \u043C\u0438\u043D\u0443\u043B\u043E\u0433\u043E \u0447\u0430\u0441\u0443",
+        durationSuffix: "\u0422\u0440\u0438\u0432\u0430\u043B\u0456\u0441\u0442\u044C {duration}",
+        remainingSuffix: "\u0417\u0430\u043B\u0438\u0448\u0438\u043B\u043E\u0441\u044C {duration}",
+        showElapsed: "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u0438 \u043C\u0438\u043D\u0443\u043B\u0438\u0439 \u0447\u0430\u0441, {duration}.",
+        showDuration: "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u0438 \u0442\u0440\u0438\u0432\u0430\u043B\u0456\u0441\u0442\u044C, {duration}.",
+        showRemaining: "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u0438 \u0447\u0430\u0441, \u0449\u043E \u0437\u0430\u043B\u0438\u0448\u0438\u0432\u0441\u044F, {duration}.",
+        toggleElapsed: "\u041F\u0435\u0440\u0435\u043C\u0438\u043A\u0430\u043D\u043D\u044F \u043C\u0456\u0436 \u043C\u0438\u043D\u0443\u043B\u0438\u043C \u0447\u0430\u0441\u043E\u043C \u0456 \u0447\u0430\u0441\u043E\u043C, \u0449\u043E \u0437\u0430\u043B\u0438\u0448\u0438\u0432\u0441\u044F.",
+        toggleDuration: "\u041F\u0435\u0440\u0435\u043C\u0438\u043A\u0430\u043D\u043D\u044F \u043C\u0456\u0436 \u0442\u0440\u0438\u0432\u0430\u043B\u0456\u0441\u0442\u044E \u0456 \u0447\u0430\u0441\u043E\u043C, \u0449\u043E \u0437\u0430\u043B\u0438\u0448\u0438\u0432\u0441\u044F.",
+        position: "{current} / {duration}",
+        unknown: "\u041C\u0435\u0434\u0456\u0430\u0444\u0430\u0439\u043B \u043D\u0435 \u0437\u0430\u0432\u0430\u043D\u0442\u0430\u0436\u0435\u043D\u043E, \u0447\u0430\u0441 \u043D\u0435\u0432\u0456\u0434\u043E\u043C\u0438\u0439."
+      },
+      playback: { rate: "\u0428\u0432\u0438\u0434\u043A\u0456\u0441\u0442\u044C \u0432\u0456\u0434\u0442\u0432\u043E\u0440\u0435\u043D\u043D\u044F, {rate}" },
+      volume: {
+        mutedValue: "{percent}, \u0437\u0432\u0443\u043A \u0432\u0438\u043C\u043A\u043D\u0435\u043D\u043E",
+        muted: "\u0417\u0432\u0443\u043A \u0432\u0438\u043C\u043A\u043D\u0435\u043D\u043E",
+        label: "\u0413\u0443\u0447\u043D\u0456\u0441\u0442\u044C",
+        value: "\u0413\u0443\u0447\u043D\u0456\u0441\u0442\u044C {value}"
+      },
+      status: {
+        captionsOn: "\u0421\u0443\u0431\u0442\u0438\u0442\u0440\u0438 \u0443\u0432\u0456\u043C\u043A\u043D\u0435\u043D\u043E",
+        captionsOff: "\u0421\u0443\u0431\u0442\u0438\u0442\u0440\u0438 \u0432\u0438\u043C\u043A\u043D\u0435\u043D\u043E",
+        paused: "\u041D\u0430 \u043F\u0430\u0443\u0437\u0456",
+        playing: "\u0412\u0456\u0434\u0442\u0432\u043E\u0440\u0435\u043D\u043D\u044F",
+        fullscreen: "\u041F\u043E\u0432\u043D\u043E\u0435\u043A\u0440\u0430\u043D\u043D\u0438\u0439 \u0440\u0435\u0436\u0438\u043C",
+        pip: "\u041A\u0430\u0440\u0442\u0438\u043D\u043A\u0430 \u0432 \u043A\u0430\u0440\u0442\u0438\u043D\u0446\u0456",
+        exitPip: "\u0420\u0435\u0436\u0438\u043C \xAB\u043A\u0430\u0440\u0442\u0438\u043D\u043A\u0430 \u0432 \u043A\u0430\u0440\u0442\u0438\u043D\u0446\u0456\xBB \u0432\u0438\u043C\u043A\u043D\u0435\u043D\u043E",
+        seekedTo: "\u041F\u0435\u0440\u0435\u0445\u0456\u0434 \u0434\u043E \u043F\u043E\u0437\u043D\u0430\u0447\u043A\u0438 {time}"
+      },
+      container: { label: "\u041C\u0435\u0434\u0456\u0430\u043F\u0440\u043E\u0433\u0440\u0430\u0432\u0430\u0447" },
+      errors: {
+        aborted: "\u0412\u0438 \u0437\u0443\u043F\u0438\u043D\u0438\u043B\u0438 \u0432\u0456\u0434\u0442\u0432\u043E\u0440\u0435\u043D\u043D\u044F \u043C\u0435\u0434\u0456\u0430\u0444\u0430\u0439\u043B\u0443 \u0434\u043E \u0439\u043E\u0433\u043E \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043D\u043D\u044F.",
+        network: "\u041D\u0435 \u0432\u0434\u0430\u043B\u043E\u0441\u044F \u0437\u0430\u0432\u0430\u043D\u0442\u0430\u0436\u0438\u0442\u0438 \u0446\u0435\u0439 \u043C\u0435\u0434\u0456\u0430\u0444\u0430\u0439\u043B \u0447\u0435\u0440\u0435\u0437 \u043F\u0440\u043E\u0431\u043B\u0435\u043C\u0443 \u0437 \u043C\u0435\u0440\u0435\u0436\u0435\u044E \u0430\u0431\u043E \u0441\u0435\u0440\u0432\u0435\u0440\u043E\u043C.",
+        decode: "\u041D\u0435 \u0432\u0434\u0430\u043B\u043E\u0441\u044F \u0432\u0456\u0434\u0442\u0432\u043E\u0440\u0438\u0442\u0438 \u0446\u0435\u0439 \u043C\u0435\u0434\u0456\u0430\u0444\u0430\u0439\u043B. \u041C\u043E\u0436\u043B\u0438\u0432\u043E, \u0432\u0456\u043D \u043F\u043E\u0448\u043A\u043E\u0434\u0436\u0435\u043D\u0438\u0439 \u0430\u0431\u043E \u0432\u0430\u0448 \u0431\u0440\u0430\u0443\u0437\u0435\u0440 \u043D\u0435 \u043F\u0456\u0434\u0442\u0440\u0438\u043C\u0443\u0454 \u0439\u043E\u0433\u043E \u0444\u043E\u0440\u043C\u0430\u0442.",
+        source: "\u041D\u0435 \u0432\u0434\u0430\u043B\u043E\u0441\u044F \u0437\u0430\u0432\u0430\u043D\u0442\u0430\u0436\u0438\u0442\u0438 \u0446\u0435\u0439 \u043C\u0435\u0434\u0456\u0430\u0444\u0430\u0439\u043B. \u041C\u043E\u0436\u043B\u0438\u0432\u043E, \u0432\u0456\u043D \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0438\u0439 \u0430\u0431\u043E \u0432\u0430\u0448 \u0431\u0440\u0430\u0443\u0437\u0435\u0440 \u043D\u0435 \u043F\u0456\u0434\u0442\u0440\u0438\u043C\u0443\u0454 \u0439\u043E\u0433\u043E \u0444\u043E\u0440\u043C\u0430\u0442.",
+        encrypted: "\u041D\u0435 \u0432\u0434\u0430\u043B\u043E\u0441\u044F \u0432\u0456\u0434\u0442\u0432\u043E\u0440\u0438\u0442\u0438 \u0446\u0435\u0439 \u043C\u0435\u0434\u0456\u0430\u0444\u0430\u0439\u043B, \u043E\u0441\u043A\u0456\u043B\u044C\u043A\u0438 \u0439\u043E\u0433\u043E \u043D\u0435 \u0432\u0434\u0430\u043B\u043E\u0441\u044F \u0440\u043E\u0437\u0448\u0438\u0444\u0440\u0443\u0432\u0430\u0442\u0438.",
+        unplayable: "\u0426\u0435\u0439 \u043C\u0435\u0434\u0456\u0430\u0444\u0430\u0439\u043B \u043D\u0435 \u043F\u0456\u0434\u0442\u0440\u0438\u043C\u0443\u0454\u0442\u044C\u0441\u044F \u043F\u0440\u043E\u0433\u0440\u0430\u0432\u0430\u0447\u0435\u043C.",
+        title: "\u0429\u043E\u0441\u044C \u043F\u0456\u0448\u043B\u043E \u043D\u0435 \u0442\u0430\u043A.",
+        unexpected: "\u0421\u0442\u0430\u043B\u0430\u0441\u044F \u043D\u0435\u043E\u0447\u0456\u043A\u0443\u0432\u0430\u043D\u0430 \u043F\u043E\u043C\u0438\u043B\u043A\u0430."
+      },
+      common: {
+        empty: "",
+        ok: "\u0417\u0430\u043A\u0440\u0438\u0442\u0438"
+      },
+      menu: {
+        settings: "\u041D\u0430\u043B\u0430\u0448\u0442\u0443\u0432\u0430\u043D\u043D\u044F",
+        quality: "\u042F\u043A\u0456\u0441\u0442\u044C",
+        audio: "\u0410\u0443\u0434\u0456\u043E",
+        default: "\u0417\u0430 \u0443\u043C\u043E\u0432\u0447\u0430\u043D\u043D\u044F\u043C",
+        speed: "\u0428\u0432\u0438\u0434\u043A\u0456\u0441\u0442\u044C",
+        captions: "\u0421\u0443\u0431\u0442\u0438\u0442\u0440\u0438",
+        playbackRate: "\u0428\u0432\u0438\u0434\u043A\u0456\u0441\u0442\u044C \u0432\u0456\u0434\u0442\u0432\u043E\u0440\u0435\u043D\u043D\u044F",
+        customRate: "\u0406\u043D\u0448\u0430, {rate}",
+        back: "\u041D\u0430\u0437\u0430\u0434",
+        off: "\u0412\u0438\u043C\u043A\u043D\u0435\u043D\u043E",
+        auto: "\u0410\u0432\u0442\u043E",
+        autoWithLabel: "\u0410\u0432\u0442\u043E ({label})",
+        subtitles: "\u0421\u0443\u0431\u0442\u0438\u0442\u0440\u0438"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/vi.js
+var vi_exports = {};
+__export(vi_exports, {
+  default: () => vi_default
+});
+var vi_default;
+var init_vi = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/vi.js"() {
+    "use strict";
+    vi_default = {
+      buttons: {
+        play: "Ph\xE1t",
+        pause: "T\u1EA1m d\u1EEBng",
+        replay: "Ph\xE1t l\u1EA1i",
+        mute: "T\u1EAFt ti\u1EBFng",
+        unmute: "B\u1EADt ti\u1EBFng"
+      },
+      seek: {
+        forward: "Tua t\u1EDBi {seconds} gi\xE2y",
+        backward: "Tua l\u1EA1i {seconds} gi\xE2y"
+      },
+      fullscreen: {
+        enter: "To\xE0n m\xE0n h\xECnh",
+        exit: "Tho\xE1t to\xE0n m\xE0n h\xECnh"
+      },
+      captions: {
+        enable: "B\u1EADt ph\u1EE5 \u0111\u1EC1",
+        disable: "T\u1EAFt ph\u1EE5 \u0111\u1EC1"
+      },
+      pip: {
+        enter: "H\xECnh trong h\xECnh",
+        exit: "Tho\xE1t ch\u1EBF \u0111\u1ED9 h\xECnh trong h\xECnh"
+      },
+      live: {
+        playing: "\u0110ang ph\xE1t tr\u1EF1c ti\u1EBFp",
+        seekToEdge: "Tua \u0111\u1EBFn ph\u1EA7n \u0111ang ph\xE1t tr\u1EF1c ti\u1EBFp",
+        badge: "Tr\u1EF1c ti\u1EBFp"
+      },
+      cast: {
+        start: "B\u1EAFt \u0111\u1EA7u truy\u1EC1n ph\xE1t",
+        stop: "D\u1EEBng truy\u1EC1n ph\xE1t",
+        connecting: "\u0110ang k\u1EBFt n\u1ED1i"
+      },
+      airplay: {
+        start: "B\u1EAFt \u0111\u1EA7u AirPlay",
+        stop: "D\u1EEBng AirPlay"
+      },
+      slider: { seek: "Tua" },
+      time: {
+        current: "Th\u1EDDi gian hi\u1EC7n t\u1EA1i",
+        duration: "Th\u1EDDi l\u01B0\u1EE3ng",
+        remaining: "Th\u1EDDi gian c\xF2n l\u1EA1i",
+        elapsedSuffix: "\u0110\xE3 ph\xE1t {duration}",
+        durationSuffix: "Th\u1EDDi l\u01B0\u1EE3ng {duration}",
+        remainingSuffix: "C\xF2n {duration}",
+        showElapsed: "Hi\u1EC3n th\u1ECB th\u1EDDi gian \u0111\xE3 ph\xE1t, {duration}.",
+        showDuration: "Hi\u1EC3n th\u1ECB th\u1EDDi l\u01B0\u1EE3ng, {duration}.",
+        showRemaining: "Hi\u1EC3n th\u1ECB th\u1EDDi gian c\xF2n l\u1EA1i, {duration}.",
+        toggleElapsed: "Chuy\u1EC3n \u0111\u1ED5i gi\u1EEFa th\u1EDDi gian \u0111\xE3 ph\xE1t v\xE0 th\u1EDDi gian c\xF2n l\u1EA1i.",
+        toggleDuration: "Chuy\u1EC3n \u0111\u1ED5i gi\u1EEFa th\u1EDDi l\u01B0\u1EE3ng v\xE0 th\u1EDDi gian c\xF2n l\u1EA1i.",
+        position: "{current} tr\xEAn {duration}",
+        unknown: "Ph\u01B0\u01A1ng ti\u1EC7n kh\xF4ng t\u1EA3i \u0111\u01B0\u1EE3c, th\u1EDDi gian kh\xF4ng x\xE1c \u0111\u1ECBnh."
+      },
+      playback: { rate: "T\u1ED1c \u0111\u1ED9 ph\xE1t l\u1EA1i, {rate}" },
+      volume: {
+        mutedValue: "{percent}, \u0111\xE3 t\u1EAFt ti\u1EBFng",
+        muted: "\u0110\xE3 t\u1EAFt ti\u1EBFng",
+        label: "\xC2m l\u01B0\u1EE3ng",
+        value: "\xC2m l\u01B0\u1EE3ng {value}"
+      },
+      status: {
+        captionsOn: "\u0110\xE3 b\u1EADt ph\u1EE5 \u0111\u1EC1",
+        captionsOff: "\u0110\xE3 t\u1EAFt ph\u1EE5 \u0111\u1EC1",
+        paused: "\u0110\xE3 t\u1EA1m d\u1EEBng",
+        playing: "\u0110ang ph\xE1t",
+        fullscreen: "To\xE0n m\xE0n h\xECnh",
+        pip: "H\xECnh trong h\xECnh",
+        exitPip: "\u0110\xE3 tho\xE1t ch\u1EBF \u0111\u1ED9 h\xECnh trong h\xECnh",
+        seekedTo: "\u0110\xE3 tua \u0111\u1EBFn {time}"
+      },
+      container: { label: "Tr\xECnh ph\xE1t \u0111a ph\u01B0\u01A1ng ti\u1EC7n" },
+      errors: {
+        aborted: "B\u1EA1n \u0111\xE3 d\u1EEBng ph\xE1t ph\u01B0\u01A1ng ti\u1EC7n n\xE0y tr\u01B0\u1EDBc khi k\u1EBFt th\xFAc.",
+        network: "Kh\xF4ng th\u1EC3 t\u1EA3i ph\u01B0\u01A1ng ti\u1EC7n n\xE0y do s\u1EF1 c\u1ED1 m\u1EA1ng ho\u1EB7c m\xE1y ch\u1EE7.",
+        decode: "Kh\xF4ng th\u1EC3 ph\xE1t ph\u01B0\u01A1ng ti\u1EC7n n\xE0y. Ph\u01B0\u01A1ng ti\u1EC7n c\xF3 th\u1EC3 b\u1ECB h\u1ECFng ho\u1EB7c tr\xECnh duy\u1EC7t c\u1EE7a b\u1EA1n kh\xF4ng h\u1ED7 tr\u1EE3 \u0111\u1ECBnh d\u1EA1ng n\xE0y.",
+        source: "Kh\xF4ng th\u1EC3 t\u1EA3i ph\u01B0\u01A1ng ti\u1EC7n n\xE0y. Ph\u01B0\u01A1ng ti\u1EC7n c\xF3 th\u1EC3 kh\xF4ng c\xF2n kh\u1EA3 d\u1EE5ng ho\u1EB7c tr\xECnh duy\u1EC7t c\u1EE7a b\u1EA1n kh\xF4ng h\u1ED7 tr\u1EE3 \u0111\u1ECBnh d\u1EA1ng n\xE0y.",
+        encrypted: "Kh\xF4ng th\u1EC3 ph\xE1t ph\u01B0\u01A1ng ti\u1EC7n n\xE0y v\xEC kh\xF4ng th\u1EC3 gi\u1EA3i m\xE3.",
+        unplayable: "Tr\xECnh ph\xE1t kh\xF4ng h\u1ED7 tr\u1EE3 ph\u01B0\u01A1ng ti\u1EC7n n\xE0y.",
+        title: "\u0110\xE3 x\u1EA3y ra l\u1ED7i.",
+        unexpected: "\u0110\xE3 x\u1EA3y ra l\u1ED7i kh\xF4ng mong mu\u1ED1n."
+      },
+      common: {
+        empty: "",
+        ok: "\u0110\xF3ng"
+      },
+      menu: {
+        settings: "C\xE0i \u0111\u1EB7t",
+        quality: "Ch\u1EA5t l\u01B0\u1EE3ng",
+        audio: "\xC2m thanh",
+        default: "M\u1EB7c \u0111\u1ECBnh",
+        speed: "T\u1ED1c \u0111\u1ED9",
+        captions: "Ph\u1EE5 \u0111\u1EC1",
+        playbackRate: "T\u1ED1c \u0111\u1ED9 ph\xE1t l\u1EA1i",
+        customRate: "T\xF9y ch\u1EC9nh, {rate}",
+        back: "Quay l\u1EA1i",
+        off: "T\u1EAFt",
+        auto: "T\u1EF1 \u0111\u1ED9ng",
+        autoWithLabel: "T\u1EF1 \u0111\u1ED9ng ({label})",
+        subtitles: "Ph\u1EE5 \u0111\u1EC1"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/zh-CN.js
+var zh_CN_exports = {};
+__export(zh_CN_exports, {
+  default: () => zh_CN_default
+});
+var zh_CN_default;
+var init_zh_CN = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/zh-CN.js"() {
+    "use strict";
+    zh_CN_default = {
+      buttons: {
+        play: "\u64AD\u653E",
+        pause: "\u6682\u505C",
+        replay: "\u91CD\u65B0\u64AD\u653E",
+        mute: "\u9759\u97F3",
+        unmute: "\u53D6\u6D88\u9759\u97F3"
+      },
+      seek: {
+        forward: "\u5FEB\u8FDB {seconds} \u79D2",
+        backward: "\u5FEB\u9000 {seconds} \u79D2"
+      },
+      fullscreen: {
+        enter: "\u5168\u5C4F",
+        exit: "\u9000\u51FA\u5168\u5C4F"
+      },
+      captions: {
+        enable: "\u5F00\u542F\u5B57\u5E55",
+        disable: "\u5173\u95ED\u5B57\u5E55"
+      },
+      pip: {
+        enter: "\u753B\u4E2D\u753B",
+        exit: "\u9000\u51FA\u753B\u4E2D\u753B"
+      },
+      live: {
+        playing: "\u6B63\u5728\u76F4\u64AD",
+        seekToEdge: "\u8DF3\u8F6C\u5230\u76F4\u64AD",
+        badge: "\u76F4\u64AD"
+      },
+      cast: {
+        start: "\u5F00\u59CB\u6295\u5C4F",
+        stop: "\u505C\u6B62\u6295\u5C4F",
+        connecting: "\u6B63\u5728\u8FDE\u63A5"
+      },
+      airplay: {
+        start: "\u542F\u52A8 AirPlay",
+        stop: "\u505C\u6B62 AirPlay"
+      },
+      slider: { seek: "\u5B9A\u4F4D" },
+      time: {
+        current: "\u5F53\u524D\u65F6\u95F4",
+        duration: "\u65F6\u957F",
+        remaining: "\u5269\u4F59\u65F6\u95F4",
+        elapsedSuffix: "\u5DF2\u64AD\u653E\u65F6\u95F4 {duration}",
+        durationSuffix: "\u65F6\u957F {duration}",
+        remainingSuffix: "\u5269\u4F59 {duration}",
+        showElapsed: "\u663E\u793A\u5DF2\u64AD\u653E\u65F6\u95F4\uFF0C{duration}\u3002",
+        showDuration: "\u663E\u793A\u65F6\u957F\uFF0C{duration}\u3002",
+        showRemaining: "\u663E\u793A\u5269\u4F59\u65F6\u95F4\uFF0C{duration}\u3002",
+        toggleElapsed: "\u5728\u5DF2\u64AD\u653E\u65F6\u95F4\u548C\u5269\u4F59\u65F6\u95F4\u4E4B\u95F4\u5207\u6362\u3002",
+        toggleDuration: "\u5728\u65F6\u957F\u548C\u5269\u4F59\u65F6\u95F4\u4E4B\u95F4\u5207\u6362\u3002",
+        position: "{current}\uFF0C\u603B\u65F6\u957F {duration}",
+        unknown: "\u5A92\u4F53\u672A\u52A0\u8F7D\uFF0C\u65F6\u95F4\u672A\u77E5\u3002"
+      },
+      playback: { rate: "\u64AD\u653E\u901F\u5EA6\uFF0C{rate}" },
+      volume: {
+        mutedValue: "{percent}\uFF0C\u5DF2\u9759\u97F3",
+        muted: "\u5DF2\u9759\u97F3",
+        label: "\u97F3\u91CF",
+        value: "\u97F3\u91CF {value}"
+      },
+      status: {
+        captionsOn: "\u5B57\u5E55\u5DF2\u5F00\u542F",
+        captionsOff: "\u5B57\u5E55\u5DF2\u5173\u95ED",
+        paused: "\u5DF2\u6682\u505C",
+        playing: "\u6B63\u5728\u64AD\u653E",
+        fullscreen: "\u5168\u5C4F",
+        pip: "\u753B\u4E2D\u753B",
+        exitPip: "\u9000\u51FA\u753B\u4E2D\u753B",
+        seekedTo: "\u5DF2\u8DF3\u8F6C\u81F3 {time}"
+      },
+      container: { label: "\u5A92\u4F53\u64AD\u653E\u5668" },
+      errors: {
+        aborted: "\u60A8\u5728\u5A92\u4F53\u64AD\u653E\u5B8C\u6210\u524D\u505C\u6B62\u4E86\u64AD\u653E\u3002",
+        network: "\u7531\u4E8E\u7F51\u7EDC\u6216\u670D\u52A1\u5668\u95EE\u9898\uFF0C\u65E0\u6CD5\u52A0\u8F7D\u6B64\u5A92\u4F53\u3002",
+        decode: "\u65E0\u6CD5\u64AD\u653E\u6B64\u5A92\u4F53\u3002\u6587\u4EF6\u53EF\u80FD\u5DF2\u635F\u574F\uFF0C\u6216\u60A8\u7684\u6D4F\u89C8\u5668\u53EF\u80FD\u4E0D\u652F\u6301\u5176\u683C\u5F0F\u3002",
+        source: "\u65E0\u6CD5\u52A0\u8F7D\u6B64\u5A92\u4F53\u3002\u5A92\u4F53\u53EF\u80FD\u5DF2\u4E0D\u53EF\u7528\uFF0C\u6216\u60A8\u7684\u6D4F\u89C8\u5668\u53EF\u80FD\u4E0D\u652F\u6301\u5176\u683C\u5F0F\u3002",
+        encrypted: "\u65E0\u6CD5\u64AD\u653E\u6B64\u5A92\u4F53\uFF0C\u56E0\u4E3A\u65E0\u6CD5\u89E3\u5BC6\u3002",
+        unplayable: "\u64AD\u653E\u5668\u4E0D\u652F\u6301\u6B64\u5A92\u4F53\u3002",
+        title: "\u51FA\u73B0\u95EE\u9898\u3002",
+        unexpected: "\u53D1\u751F\u4E86\u610F\u5916\u9519\u8BEF\u3002"
+      },
+      common: {
+        empty: "",
+        ok: "\u5173\u95ED"
+      },
+      menu: {
+        settings: "\u8BBE\u7F6E",
+        quality: "\u753B\u8D28",
+        audio: "\u97F3\u9891",
+        default: "\u9ED8\u8BA4",
+        speed: "\u901F\u5EA6",
+        captions: "\u5B57\u5E55",
+        playbackRate: "\u64AD\u653E\u901F\u5EA6",
+        customRate: "\u81EA\u5B9A\u4E49\uFF0C{rate}",
+        back: "\u8FD4\u56DE",
+        off: "\u5173\u95ED",
+        auto: "\u81EA\u52A8",
+        autoWithLabel: "\u81EA\u52A8\uFF08{label}\uFF09",
+        subtitles: "\u5B57\u5E55"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/zh-TW.js
+var zh_TW_exports = {};
+__export(zh_TW_exports, {
+  default: () => zh_TW_default
+});
+var zh_TW_default;
+var init_zh_TW = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/zh-TW.js"() {
+    "use strict";
+    zh_TW_default = {
+      buttons: {
+        play: "\u64AD\u653E",
+        pause: "\u66AB\u505C",
+        replay: "\u91CD\u64AD",
+        mute: "\u975C\u97F3",
+        unmute: "\u53D6\u6D88\u975C\u97F3"
+      },
+      seek: {
+        forward: "\u5FEB\u8F49 {seconds} \u79D2",
+        backward: "\u5012\u8F49 {seconds} \u79D2"
+      },
+      fullscreen: {
+        enter: "\u5168\u87A2\u5E55",
+        exit: "\u9000\u51FA\u5168\u87A2\u5E55"
+      },
+      captions: {
+        enable: "\u958B\u555F\u5B57\u5E55",
+        disable: "\u95DC\u9589\u5B57\u5E55"
+      },
+      pip: {
+        enter: "\u5B50\u6BCD\u756B\u9762",
+        exit: "\u96E2\u958B\u5B50\u6BCD\u756B\u9762"
+      },
+      live: {
+        playing: "\u6B63\u5728\u76F4\u64AD",
+        seekToEdge: "\u8DF3\u8F49\u81F3\u76F4\u64AD",
+        badge: "\u76F4\u64AD"
+      },
+      cast: {
+        start: "\u958B\u59CB\u6295\u653E",
+        stop: "\u505C\u6B62\u6295\u653E",
+        connecting: "\u9023\u7DDA\u4E2D"
+      },
+      airplay: {
+        start: "\u555F\u52D5 AirPlay",
+        stop: "\u505C\u6B62 AirPlay"
+      },
+      slider: { seek: "\u5B9A\u4F4D" },
+      time: {
+        current: "\u76EE\u524D\u6642\u9593",
+        duration: "\u7E3D\u6642\u9577",
+        remaining: "\u5269\u9918\u6642\u9593",
+        elapsedSuffix: "\u5DF2\u64AD\u653E\u6642\u9593 {duration}",
+        durationSuffix: "\u6642\u9577 {duration}",
+        remainingSuffix: "\u5269\u9918 {duration}",
+        showElapsed: "\u986F\u793A\u5DF2\u64AD\u653E\u6642\u9593\uFF0C{duration}\u3002",
+        showDuration: "\u986F\u793A\u6642\u9577\uFF0C{duration}\u3002",
+        showRemaining: "\u986F\u793A\u5269\u9918\u6642\u9593\uFF0C{duration}\u3002",
+        toggleElapsed: "\u5728\u5DF2\u64AD\u653E\u6642\u9593\u548C\u5269\u9918\u6642\u9593\u4E4B\u9593\u5207\u63DB\u3002",
+        toggleDuration: "\u5728\u6642\u9577\u548C\u5269\u9918\u6642\u9593\u4E4B\u9593\u5207\u63DB\u3002",
+        position: "{current}\uFF0C\u7E3D\u6642\u9577 {duration}",
+        unknown: "\u5A92\u9AD4\u672A\u8F09\u5165\uFF0C\u6642\u9593\u672A\u77E5\u3002"
+      },
+      playback: { rate: "\u64AD\u653E\u901F\u7387\uFF0C{rate}" },
+      volume: {
+        mutedValue: "{percent}\uFF0C\u5DF2\u975C\u97F3",
+        muted: "\u5DF2\u975C\u97F3",
+        label: "\u97F3\u91CF",
+        value: "\u97F3\u91CF {value}"
+      },
+      status: {
+        captionsOn: "\u5B57\u5E55\u5DF2\u958B\u555F",
+        captionsOff: "\u5B57\u5E55\u5DF2\u95DC\u9589",
+        paused: "\u5DF2\u66AB\u505C",
+        playing: "\u6B63\u5728\u64AD\u653E",
+        fullscreen: "\u5168\u87A2\u5E55",
+        pip: "\u5B50\u6BCD\u756B\u9762",
+        exitPip: "\u96E2\u958B\u5B50\u6BCD\u756B\u9762",
+        seekedTo: "\u5DF2\u8DF3\u8F49\u81F3 {time}"
+      },
+      container: { label: "\u5A92\u9AD4\u64AD\u653E\u5668" },
+      errors: {
+        aborted: "\u60A8\u5728\u5A92\u9AD4\u64AD\u653E\u5B8C\u6210\u524D\u505C\u6B62\u4E86\u64AD\u653E\u3002",
+        network: "\u7531\u65BC\u7DB2\u8DEF\u6216\u4F3A\u670D\u5668\u554F\u984C\uFF0C\u7121\u6CD5\u8F09\u5165\u6B64\u5A92\u9AD4\u3002",
+        decode: "\u7121\u6CD5\u64AD\u653E\u6B64\u5A92\u9AD4\u3002\u6A94\u6848\u53EF\u80FD\u5DF2\u640D\u6BC0\uFF0C\u6216\u60A8\u7684\u700F\u89BD\u5668\u53EF\u80FD\u4E0D\u652F\u63F4\u5176\u683C\u5F0F\u3002",
+        source: "\u7121\u6CD5\u8F09\u5165\u6B64\u5A92\u9AD4\u3002\u5A92\u9AD4\u53EF\u80FD\u7121\u6CD5\u4F7F\u7528\uFF0C\u6216\u60A8\u7684\u700F\u89BD\u5668\u53EF\u80FD\u4E0D\u652F\u63F4\u5176\u683C\u5F0F\u3002",
+        encrypted: "\u7121\u6CD5\u64AD\u653E\u6B64\u5A92\u9AD4\uFF0C\u56E0\u70BA\u7121\u6CD5\u89E3\u5BC6\u3002",
+        unplayable: "\u64AD\u653E\u5668\u4E0D\u652F\u63F4\u6B64\u5A92\u9AD4\u3002",
+        title: "\u767C\u751F\u554F\u984C\u3002",
+        unexpected: "\u767C\u751F\u975E\u9810\u671F\u7684\u932F\u8AA4\u3002"
+      },
+      common: {
+        empty: "",
+        ok: "\u95DC\u9589"
+      },
+      menu: {
+        settings: "\u8A2D\u5B9A",
+        quality: "\u756B\u8CEA",
+        audio: "\u97F3\u8A0A",
+        default: "\u9810\u8A2D",
+        speed: "\u901F\u5EA6",
+        captions: "\u5B57\u5E55",
+        playbackRate: "\u64AD\u653E\u901F\u7387",
+        customRate: "\u81EA\u8A02\uFF0C{rate}",
+        back: "\u8FD4\u56DE",
+        off: "\u95DC\u9589",
+        auto: "\u81EA\u52D5",
+        autoWithLabel: "\u81EA\u52D5\uFF08{label}\uFF09",
+        subtitles: "\u5B57\u5E55"
+      }
+    };
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/pt.js
+var pt_exports = {};
+__export(pt_exports, {
+  default: () => pt_BR_default
+});
+var init_pt = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/pt.js"() {
+    "use strict";
+    init_pt_BR();
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/zh.js
+var zh_exports = {};
+__export(zh_exports, {
+  default: () => zh_CN_default
+});
+var init_zh = __esm({
+  "src/node_modules/@videojs/core/dist/default/i18n/locales/zh.js"() {
+    "use strict";
+    init_zh_CN();
+  }
+});
+
+// src/web/sandbox/photoframe/config/frame-config.ts
 var FRAME_DEFAULT_CONFIG = {
   intervalSeconds: 15,
   preloadCount: 2,
@@ -24239,7 +30466,7 @@ function panesForLayout(layout) {
   return layout === "split" ? 2 : 1;
 }
 
-// src/sandbox/photoframe/model/metadata.ts
+// src/web/sandbox/photoframe/model/metadata.ts
 function deriveMetadata(asset, options, locale) {
   const exif = asset.exifInfo;
   const rawDate = (exif == null ? void 0 : exif.dateTimeOriginal) ?? asset.localDateTime;
@@ -24262,7 +30489,7 @@ function hasMetadata(meta) {
   );
 }
 
-// node_modules/thumbhash/thumbhash.js
+// src/node_modules/thumbhash/thumbhash.js
 function thumbHashToRGBA(hash) {
   let { PI, min, max, cos, round } = Math;
   let header24 = hash[0] | hash[1] << 8 | hash[2] << 16;
@@ -24434,18 +30661,18 @@ function rgbaToDataURL(w, h, rgba) {
     96,
     130
   );
-  for (let [start, end] of [[12, 29], [37, 41 + idat]]) {
-    let c = ~0;
-    for (let i = start; i < end; i++) {
-      c ^= bytes[i];
-      c = c >>> 4 ^ table[c & 15];
-      c = c >>> 4 ^ table[c & 15];
+  for (let [start2, end] of [[12, 29], [37, 41 + idat]]) {
+    let c24 = ~0;
+    for (let i = start2; i < end; i++) {
+      c24 ^= bytes[i];
+      c24 = c24 >>> 4 ^ table[c24 & 15];
+      c24 = c24 >>> 4 ^ table[c24 & 15];
     }
-    c = ~c;
-    bytes[end++] = c >>> 24;
-    bytes[end++] = c >> 16 & 255;
-    bytes[end++] = c >> 8 & 255;
-    bytes[end++] = c & 255;
+    c24 = ~c24;
+    bytes[end++] = c24 >>> 24;
+    bytes[end++] = c24 >> 16 & 255;
+    bytes[end++] = c24 >> 8 & 255;
+    bytes[end++] = c24 & 255;
   }
   return "data:image/png;base64," + btoa(String.fromCharCode(...bytes));
 }
@@ -24454,7 +30681,7 @@ function thumbHashToDataURL(hash) {
   return rgbaToDataURL(image.w, image.h, image.rgba);
 }
 
-// src/sandbox/photoframe/engine/thumbhash.ts
+// src/web/sandbox/photoframe/engine/thumbhash.ts
 function thumbhashToDataUrl(base64) {
   try {
     const binary = atob(base64);
@@ -24466,7 +30693,7 @@ function thumbhashToDataUrl(base64) {
   }
 }
 
-// src/sandbox/photoframe/engine/load-image.ts
+// src/web/sandbox/photoframe/engine/load-image.ts
 var inFlightLoads = /* @__PURE__ */ new WeakMap();
 function loadsFor(context) {
   let loads = inFlightLoads.get(context);
@@ -24477,6 +30704,11 @@ function loadsFor(context) {
   return loads;
 }
 async function fetchImageBlob(context, backend, config, asset, size, cacheKey) {
+  if (asset.mirrorSource !== void 0 && asset.mirrorKey !== void 0) {
+    const blob = await context.mirror.read(asset.mirrorSource, asset.mirrorKey);
+    if (!blob) throw new Error("Offline media is no longer stored");
+    return blob;
+  }
   if (config.cacheEnabled) {
     const result = await context.blobs.fetch({
       key: cacheKey,
@@ -24490,7 +30722,7 @@ async function fetchImageBlob(context, backend, config, asset, size, cacheKey) {
   return response.data;
 }
 async function loadImageBlob(context, backend, config, asset, size = "preview") {
-  const cacheKey = `${asset.id}:${size}`;
+  const cacheKey = `${asset.imageCacheKey ?? asset.id}:${size}`;
   const policyKey = config.cacheEnabled ? `${config.cacheMaxMB}:${config.cacheExpirationDays}` : "uncached";
   const loadKey = `${backend.poolCacheKey()}:${cacheKey}:${policyKey}`;
   const loads = loadsFor(context);
@@ -24505,10 +30737,13 @@ async function loadImageBlob(context, backend, config, asset, size = "preview") 
   }
 }
 
-// src/sandbox/photoframe/engine/useSlideshow.ts
+// src/web/sandbox/photoframe/engine/useSlideshow.ts
+var import_react4 = __toESM(require_react(), 1);
+
+// src/web/sandbox/photoframe/engine/use-photo-data.ts
 var import_react2 = __toESM(require_react(), 1);
 
-// src/sandbox/react.tsx
+// src/web/sandbox/react.tsx
 var import_react = __toESM(require_react(), 1);
 var import_client = __toESM(require_client(), 1);
 var import_pulltorefreshjs = __toESM(require_index_umd(), 1);
@@ -24541,28 +30776,116 @@ function defineReactWidget(Component) {
   };
 }
 function useWidgetData(context, options) {
-  const [snapshot, setSnapshot] = (0, import_react.useState)({
-    data: void 0,
-    isLoading: true,
-    isStale: false,
-    fetchedAt: null,
-    error: null
-  });
+  const empty = { data: void 0, isLoading: true, isStale: false, fetchedAt: null, error: null };
+  const keyId = JSON.stringify([options.key, options.enabled]);
+  const [state, setState] = (0, import_react.useState)({ key: keyId, snapshot: empty });
   const refetchRef = (0, import_react.useRef)(() => void 0);
-  const keyId = JSON.stringify(options.key);
+  const fetcherRef = (0, import_react.useRef)(options.fetcher);
+  fetcherRef.current = options.fetcher;
   (0, import_react.useEffect)(() => {
+    let active = true;
     const sub = context.useData({
       ...options,
-      onUpdate: (snap) => setSnapshot(snap)
+      fetcher: () => fetcherRef.current(),
+      onUpdate: (snapshot) => {
+        if (active) setState({ key: keyId, snapshot });
+      }
     });
     refetchRef.current = () => sub.refetch();
-    return () => sub.dispose();
+    return () => {
+      active = false;
+      sub.dispose();
+    };
   }, [keyId]);
-  return { ...snapshot, refetch: () => refetchRef.current() };
+  return { ...state.key === keyId ? state.snapshot : empty, refetch: () => refetchRef.current() };
 }
 
-// src/sandbox/photoframe/engine/useSlideshow.ts
-var BATCH = 100;
+// src/web/sandbox/photoframe/engine/use-photo-data.ts
+function usePhotoData(context, backend, staleTimeMs) {
+  var _a22, _b;
+  const mirror = backend.mirror;
+  const poolKey = backend.poolCacheKey();
+  const signal = (0, import_react2.useRef)(void 0);
+  (0, import_react2.useEffect)(() => {
+    const controller = new AbortController();
+    signal.current = controller.signal;
+    return () => controller.abort();
+  }, [context, mirror == null ? void 0 : mirror.policyKey]);
+  const live = useWidgetData(context, {
+    key: ["photoframe", poolKey],
+    enabled: backend.isConfigured(),
+    staleTimeMs,
+    refetchIntervalMs: mirror ? 6e4 : staleTimeMs,
+    networkMode: mirror ? "always" : "online",
+    reportStatus: mirror === void 0,
+    persist: mirror === void 0,
+    staleMessage: "Offline \u2014 showing cached photos",
+    errorMessage: "No photos found",
+    fetcher: async () => {
+      var _a23;
+      if (!mirror) return backend.fetchAssets(100);
+      try {
+        return { assets: await backend.fetchAssets(100), error: null, unreachable: false };
+      } catch (error) {
+        return {
+          assets: [],
+          error: "Immich photos are unavailable",
+          unreachable: ((_a23 = backend.isUnreachable) == null ? void 0 : _a23.call(backend, error)) ?? false
+        };
+      }
+    }
+  });
+  const sync = useWidgetData(context, {
+    key: ["photoframe-mirror-sync", (mirror == null ? void 0 : mirror.policyKey) ?? "disabled"],
+    fetcher: () => mirror.sync(signal.current),
+    enabled: Boolean((mirror == null ? void 0 : mirror.enabled) && backend.isConfigured()),
+    staleTimeMs: 6e4,
+    refetchIntervalMs: 6e4,
+    reportStatus: false,
+    persist: false,
+    gcTimeMs: 0
+  });
+  const local = useWidgetData(context, {
+    key: ["photoframe-mirror-read", poolKey, (mirror == null ? void 0 : mirror.policyKey) ?? "disabled"],
+    fetcher: () => mirror.readAssets(),
+    enabled: mirror !== void 0,
+    networkMode: "always",
+    staleTimeMs: 0,
+    refetchIntervalMs: 6e4,
+    reportStatus: false,
+    persist: false,
+    gcTimeMs: 0
+  });
+  (0, import_react2.useEffect)(() => {
+    if (mirror && sync.fetchedAt !== null) local.refetch();
+  }, [sync.fetchedAt]);
+  const pool = live.data && !Array.isArray(live.data) ? live.data : void 0;
+  const offline = Boolean(pool == null ? void 0 : pool.error) || live.isStale || live.error !== null;
+  const data = mirror && (offline || live.data === void 0) ? local.data : (pool == null ? void 0 : pool.assets) ?? live.data;
+  const hasPhotos = Boolean(data == null ? void 0 : data.length);
+  const syncError = ((_a22 = sync.data) == null ? void 0 : _a22.error) ?? sync.error;
+  (0, import_react2.useEffect)(() => {
+    var _a23;
+    if (!mirror) return;
+    if (local.error) context.reportStatus("error", "Offline mirror could not be read");
+    else if ((pool == null ? void 0 : pool.error) && !pool.unreachable) context.reportStatus("error", pool.error);
+    else if (syncError && !((_a23 = sync.data) == null ? void 0 : _a23.unreachable)) context.reportStatus("error", syncError);
+    else if (offline && !hasPhotos) context.reportStatus("error", "No downloaded photos match these filters");
+    else if (offline && mirror.warnOffline) context.reportStatus("stale", "Immich unavailable \u2014 showing offline mirror");
+    else context.reportStatus("ok", "");
+  }, [context, mirror, offline, hasPhotos, local.error, pool == null ? void 0 : pool.error, pool == null ? void 0 : pool.unreachable, syncError, (_b = sync.data) == null ? void 0 : _b.unreachable]);
+  return {
+    data,
+    isLoading: !hasPhotos && (live.isLoading || local.isLoading),
+    error: !hasPhotos && offline ? "No downloaded photos match these filters" : null,
+    refetch: () => {
+      live.refetch();
+      if (mirror) local.refetch();
+    }
+  };
+}
+
+// src/web/sandbox/photoframe/engine/useSlideshow.ts
 function shuffleDeck(items) {
   const result = [...items];
   for (let i = result.length - 1; i > 0; i -= 1) {
@@ -24576,36 +30899,28 @@ function shuffleDeck(items) {
 function useSlideshow(context, backend, config, tick) {
   const configured = backend.isConfigured();
   const panes = panesForLayout(config.layout);
-  const poolKey = (0, import_react2.useMemo)(() => backend.poolCacheKey(), [backend]);
-  const listTtlMs = config.listTtlMinutes * 60 * 1e3;
-  const {
-    data: assets,
-    error,
-    isLoading,
-    refetch
-  } = useWidgetData(context, {
-    key: ["photoframe", poolKey],
-    fetcher: () => backend.fetchAssets(BATCH),
-    enabled: configured,
-    staleTimeMs: listTtlMs,
-    staleMessage: "Offline \u2014 showing cached photos",
-    errorMessage: "No photos found"
-  });
-  const [deck, setDeck] = (0, import_react2.useState)([]);
-  const cursor = (0, import_react2.useRef)(0);
-  const [playing, setPlaying] = (0, import_react2.useState)(true);
-  const [slides, setSlides] = (0, import_react2.useState)([]);
-  const [progressKey, setProgressKey] = (0, import_react2.useState)(0);
-  const generation = (0, import_react2.useRef)(0);
-  (0, import_react2.useEffect)(() => {
+  const { data: assets, error, isLoading, refetch } = usePhotoData(
+    context,
+    backend,
+    config.listTtlMinutes * 60 * 1e3
+  );
+  const [deck, setDeck] = (0, import_react4.useState)([]);
+  const cursor = (0, import_react4.useRef)(0);
+  const [playing, setPlaying] = (0, import_react4.useState)(true);
+  const [slides, setSlides] = (0, import_react4.useState)([]);
+  const [progressKey, setProgressKey] = (0, import_react4.useState)(0);
+  const generation = (0, import_react4.useRef)(0);
+  (0, import_react4.useEffect)(() => {
     if (!assets || assets.length === 0) {
       setDeck([]);
+      generation.current += 1;
+      setSlides([]);
       return;
     }
     setDeck(assets.length > 2 ? shuffleDeck(assets) : [...assets]);
     cursor.current = 0;
   }, [assets]);
-  const showAt = (0, import_react2.useCallback)(
+  const showAt = (0, import_react4.useCallback)(
     async (index) => {
       if (deck.length === 0) return;
       const gen = ++generation.current;
@@ -24626,12 +30941,12 @@ function useSlideshow(context, backend, config, tick) {
       const settled = await Promise.all(
         picks.map(async (asset) => {
           try {
-            if (config.metadataShowAlbum && backend.enrichAsset) {
+            if (!asset.mirrorSource && config.metadataShowAlbum && backend.enrichAsset) {
               await backend.enrichAsset(asset).catch(() => void 0);
             }
             const source = asset.directUrl ? { kind: "direct", url: asset.directUrl } : { kind: "blob", blob: await loadImageBlob(context, backend, config, asset) };
             const placeholder = asset.thumbhash ? thumbhashToDataUrl(asset.thumbhash) : null;
-            const face = config.transition === "kenburns" && backend.fetchFaceBox ? await backend.fetchFaceBox(asset).catch(() => null) : null;
+            const face = !asset.mirrorSource && config.transition === "kenburns" && backend.fetchFaceBox ? await backend.fetchFaceBox(asset).catch(() => null) : null;
             return { asset, source, placeholder, face };
           } catch {
             return null;
@@ -24646,11 +30961,11 @@ function useSlideshow(context, backend, config, tick) {
     },
     [deck, context, backend, panes, config]
   );
-  (0, import_react2.useEffect)(() => {
+  (0, import_react4.useEffect)(() => {
     cursor.current = 0;
     if (deck.length > 0) void showAt(0);
   }, [deck]);
-  const next = (0, import_react2.useCallback)(() => {
+  const next = (0, import_react4.useCallback)(() => {
     const nextCursor = cursor.current + panes;
     if (nextCursor >= deck.length) {
       refetch();
@@ -24660,13 +30975,13 @@ function useSlideshow(context, backend, config, tick) {
     }
     void showAt(cursor.current);
   }, [panes, showAt, deck.length, refetch]);
-  const back = (0, import_react2.useCallback)(() => {
+  const back = (0, import_react4.useCallback)(() => {
     cursor.current = Math.max(0, cursor.current - panes);
     void showAt(cursor.current);
   }, [panes, showAt]);
-  const togglePlay = (0, import_react2.useCallback)(() => setPlaying((p) => !p), []);
-  const lastTick = (0, import_react2.useRef)(tick);
-  (0, import_react2.useEffect)(() => {
+  const togglePlay = (0, import_react4.useCallback)(() => setPlaying((p) => !p), []);
+  const lastTick = (0, import_react4.useRef)(tick);
+  (0, import_react4.useEffect)(() => {
     if (tick !== lastTick.current) {
       lastTick.current = tick;
       if (playing && configured) next();
@@ -24675,9 +30990,9459 @@ function useSlideshow(context, backend, config, tick) {
   return { slides, playing, error, isLoading, progressKey, next, back, togglePlay };
 }
 
-// src/sandbox/photoframe/view/AssetView.tsx
-var import_react4 = __toESM(require_react(), 1);
+// src/web/sandbox/photoframe/view/AssetView.tsx
+var import_react71 = __toESM(require_react(), 1);
+
+// src/node_modules/@videojs/react/dist/default/utils/use-composed-refs.js
+var import_react5 = __toESM(require_react(), 1);
+
+// src/node_modules/@videojs/utils/dist/predicate/predicate.js
+function isString(value) {
+  return typeof value === "string";
+}
+function isNumber(value) {
+  return typeof value === "number";
+}
+function isBoolean(value) {
+  return typeof value === "boolean";
+}
+function isFunction(value) {
+  return typeof value === "function";
+}
+function isNull(value) {
+  return value === null;
+}
+function isUndefined(value) {
+  return typeof value === "undefined";
+}
+function isNil(value) {
+  return value == null;
+}
+function isPromise(value) {
+  return value instanceof Promise;
+}
+function isObject(value) {
+  return value !== null && typeof value === "object";
+}
+
+// src/node_modules/@videojs/react/dist/default/utils/use-composed-refs.js
+function setRef(ref, value) {
+  if (isFunction(ref)) return ref(value);
+  else if (ref !== null && ref !== void 0) ref.current = value;
+}
+function composeRefs(...refs) {
+  const flatRefs = refs.flat();
+  return (node) => {
+    const cleanups = flatRefs.map((ref) => setRef(ref, node));
+    if (cleanups.some(isFunction)) return () => {
+      for (let i = 0; i < cleanups.length; i++) {
+        const cleanup = cleanups[i];
+        if (isFunction(cleanup)) cleanup();
+        else setRef(flatRefs[i], null);
+      }
+    };
+  };
+}
+function useComposedRefs(...refs) {
+  return (0, import_react5.useCallback)(composeRefs(...refs), [...refs]);
+}
+
+// src/node_modules/@videojs/utils/dist/object/defaults.js
+function defaults(object, defaultValues) {
+  const result = { ...defaultValues };
+  for (const key of Object.keys(defaultValues)) {
+    const value = object[key];
+    if (!isUndefined(value)) result[key] = value;
+  }
+  return result;
+}
+
+// src/node_modules/@videojs/utils/dist/object/flatten.js
+function flatten(object, options = {}) {
+  const { prefix: prefix9 = "" } = options;
+  const result = {};
+  for (const [key, value] of Object.entries(object)) {
+    const fullKey = prefix9 ? `${prefix9}.${key}` : key;
+    if (value !== null && typeof value === "object" && !Array.isArray(value)) Object.assign(result, flatten(value, { prefix: fullKey }));
+    else result[fullKey] = value;
+  }
+  return result;
+}
+
+// src/node_modules/@videojs/utils/dist/object/pick.js
+function pick(obj, keys) {
+  const result = {};
+  for (const key of keys) if (Object.hasOwn(obj, key)) result[key] = obj[key];
+  return result;
+}
+
+// src/node_modules/@videojs/utils/dist/object/shallow-equal.js
+var hasOwn = Object.prototype.hasOwnProperty;
+function shallowEqual(a, b) {
+  if (Object.is(a, b)) return true;
+  if (typeof a !== "object" || a === null || typeof b !== "object" || b === null) return false;
+  const keysA = Reflect.ownKeys(a);
+  const keysB = Reflect.ownKeys(b);
+  if (keysA.length !== keysB.length) return false;
+  for (const key of keysA) if (!hasOwn.call(b, key) || !Object.is(a[key], b[key])) return false;
+  return true;
+}
+
+// src/node_modules/@videojs/store/dist/default/react/hooks/use-selector.js
+var import_react_compiler_runtime = __toESM(require_dist(), 1);
+var import_react6 = __toESM(require_react(), 1);
+function useSelector(subscribe, getSnapshot, selector, t0) {
+  const $ = (0, import_react_compiler_runtime.c)(4);
+  const isEqual = t0 === void 0 ? shallowEqual : t0;
+  const cache2 = (0, import_react6.useRef)(void 0);
+  let t1;
+  if ($[0] !== getSnapshot || $[1] !== isEqual || $[2] !== selector) {
+    t1 = () => {
+      const next = selector(getSnapshot());
+      if (cache2.current !== void 0 && isEqual(cache2.current, next)) return cache2.current;
+      cache2.current = next;
+      return next;
+    };
+    $[0] = getSnapshot;
+    $[1] = isEqual;
+    $[2] = selector;
+    $[3] = t1;
+  } else t1 = $[3];
+  const getSelectedSnapshot = t1;
+  return (0, import_react6.useSyncExternalStore)(subscribe, getSelectedSnapshot, getSelectedSnapshot);
+}
+
+// src/node_modules/@videojs/utils/dist/function/noop.js
+function noop(..._args) {
+}
+
+// src/node_modules/@videojs/utils/dist/function/identity.js
+function identity(value) {
+  return value;
+}
+
+// src/node_modules/@videojs/utils/dist/function/throttle.js
+function throttle(fn, ms, options) {
+  const leading = (options == null ? void 0 : options.leading) ?? false;
+  let timerId = null;
+  let latestArgs;
+  let hasPending = false;
+  function startCooldown() {
+    timerId = setTimeout(() => {
+      timerId = null;
+      if (hasPending) {
+        hasPending = false;
+        fn(...latestArgs);
+        startCooldown();
+      }
+    }, ms);
+  }
+  const throttled = (...args) => {
+    latestArgs = args;
+    if (leading) {
+      if (timerId === null) {
+        fn(...latestArgs);
+        startCooldown();
+      } else hasPending = true;
+    } else {
+      if (timerId !== null) return;
+      timerId = setTimeout(() => {
+        timerId = null;
+        fn(...latestArgs);
+      }, ms);
+    }
+  };
+  throttled.cancel = () => {
+    if (timerId !== null) {
+      clearTimeout(timerId);
+      timerId = null;
+    }
+    hasPending = false;
+  };
+  return throttled;
+}
+
+// src/node_modules/@videojs/store/dist/default/react/hooks/use-snapshot.js
+function useSnapshot(state, selector, isEqual) {
+  "use no memo";
+  return useSelector((cb) => state.subscribe(cb), () => state.current, selector ?? identity, isEqual);
+}
+
+// src/node_modules/@videojs/store/dist/default/react/hooks/use-store.js
+var import_react_compiler_runtime2 = __toESM(require_dist(), 1);
+var noopSubscribe = () => noop;
+function useStore(store, selector, isEqual) {
+  const $ = (0, import_react_compiler_runtime2.c)(6);
+  let t0;
+  if ($[0] !== selector || $[1] !== store) {
+    t0 = selector ? (cb) => store.subscribe(cb) : noopSubscribe;
+    $[0] = selector;
+    $[1] = store;
+    $[2] = t0;
+  } else t0 = $[2];
+  const subscribe = t0;
+  let t1;
+  if ($[3] !== selector || $[4] !== store) {
+    t1 = selector ? () => store.state : () => store;
+    $[3] = selector;
+    $[4] = store;
+    $[5] = t1;
+  } else t1 = $[5];
+  return useSelector(subscribe, t1, selector ?? identity, isEqual);
+}
+
+// src/node_modules/@videojs/react/dist/default/player/context.js
+var import_react_compiler_runtime3 = __toESM(require_dist(), 1);
+var import_react8 = __toESM(require_react(), 1);
 var import_jsx_runtime2 = __toESM(require_jsx_runtime(), 1);
+var PlayerContext = (0, import_react8.createContext)(null);
+var EMPTY_UNSUBSCRIBE = () => {
+};
+var EMPTY_STORE = {
+  state: {},
+  subscribe: () => EMPTY_UNSUBSCRIBE
+};
+function PlayerContextProvider(t0) {
+  const $ = (0, import_react_compiler_runtime3.c)(3);
+  const { value, children } = t0;
+  let t1;
+  if ($[0] !== children || $[1] !== value) {
+    t1 = /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(PlayerContext.Provider, {
+      value,
+      children
+    });
+    $[0] = children;
+    $[1] = value;
+    $[2] = t1;
+  } else t1 = $[2];
+  return t1;
+}
+function usePlayerContext() {
+  const ctx = (0, import_react8.useContext)(PlayerContext);
+  if (!ctx) throw new Error("usePlayerContext must be used within a Player");
+  return ctx;
+}
+function usePlayer(selector) {
+  const { store } = usePlayerContext();
+  return useStore(store, selector);
+}
+function useOptionalPlayer(selector) {
+  const ctx = (0, import_react8.useContext)(PlayerContext);
+  const store = (ctx == null ? void 0 : ctx.store) ?? EMPTY_STORE;
+  const value = useStore(store, ctx ? selector : void 0);
+  return ctx ? value : void 0;
+}
+function useMedia() {
+  const { media } = usePlayerContext();
+  return media;
+}
+function useContainer() {
+  const { container } = usePlayerContext();
+  return container;
+}
+function useOptionalContainer() {
+  var _a22;
+  return ((_a22 = (0, import_react8.useContext)(PlayerContext)) == null ? void 0 : _a22.container) ?? null;
+}
+function useMediaAttach() {
+  var _a22;
+  return (_a22 = (0, import_react8.useContext)(PlayerContext)) == null ? void 0 : _a22.setMedia;
+}
+function useContainerAttach() {
+  var _a22;
+  return (_a22 = (0, import_react8.useContext)(PlayerContext)) == null ? void 0 : _a22.setContainer;
+}
+
+// src/node_modules/@videojs/react/dist/default/media/fallback.js
+var import_jsx_runtime3 = __toESM(require_jsx_runtime(), 1);
+var MEDIA_HELP_URL = "https://videojs.org/help";
+var videoFallback = /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("a", {
+  href: MEDIA_HELP_URL,
+  children: "Video player not working?"
+});
+
+// src/node_modules/@videojs/react/dist/default/media/video.js
+var import_react_compiler_runtime4 = __toESM(require_dist(), 1);
+var import_react9 = __toESM(require_react(), 1);
+var import_jsx_runtime4 = __toESM(require_jsx_runtime(), 1);
+var Video = (0, import_react9.forwardRef)(function Video2(t0, ref) {
+  const $ = (0, import_react_compiler_runtime4.c)(10);
+  let children;
+  let mediaRef;
+  let props;
+  let t1;
+  if ($[0] !== t0) {
+    ({ children, fallback: t1, mediaRef, ...props } = t0);
+    $[0] = t0;
+    $[1] = children;
+    $[2] = mediaRef;
+    $[3] = props;
+    $[4] = t1;
+  } else {
+    children = $[1];
+    mediaRef = $[2];
+    props = $[3];
+    t1 = $[4];
+  }
+  const fallback = t1 === void 0 ? videoFallback : t1;
+  const setMedia = useMediaAttach();
+  const composedRef = useComposedRefs(ref, mediaRef, setMedia);
+  let t2;
+  if ($[5] !== children || $[6] !== composedRef || $[7] !== fallback || $[8] !== props) {
+    t2 = /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("video", {
+      ref: composedRef,
+      ...props,
+      children: [children, fallback]
+    });
+    $[5] = children;
+    $[6] = composedRef;
+    $[7] = fallback;
+    $[8] = props;
+    $[9] = t2;
+  } else t2 = $[9];
+  return t2;
+});
+
+// src/node_modules/@videojs/core/dist/default/i18n/locales/en.js
+var en_default = {
+  buttons: {
+    play: "Play",
+    pause: "Pause",
+    replay: "Replay",
+    mute: "Mute",
+    unmute: "Unmute"
+  },
+  seek: {
+    forward: "Seek forward {seconds} seconds",
+    backward: "Seek backward {seconds} seconds"
+  },
+  fullscreen: {
+    enter: "Enter fullscreen",
+    exit: "Exit fullscreen"
+  },
+  captions: {
+    enable: "Enable captions",
+    disable: "Disable captions"
+  },
+  pip: {
+    enter: "Enter picture-in-picture",
+    exit: "Exit picture-in-picture"
+  },
+  live: {
+    playing: "Playing live",
+    seekToEdge: "Seek to live edge",
+    badge: "Live"
+  },
+  cast: {
+    start: "Start casting",
+    stop: "Stop casting",
+    connecting: "Connecting"
+  },
+  airplay: {
+    start: "Start AirPlay",
+    stop: "Stop AirPlay"
+  },
+  slider: { seek: "Seek" },
+  time: {
+    current: "Current time",
+    duration: "Duration",
+    remaining: "Remaining",
+    elapsedSuffix: "{duration} elapsed",
+    durationSuffix: "{duration} duration",
+    remainingSuffix: "{duration} remaining",
+    showElapsed: "Show elapsed time, {duration}.",
+    showDuration: "Show duration, {duration}.",
+    showRemaining: "Show remaining time, {duration}.",
+    toggleElapsed: "Toggle between elapsed and remaining time.",
+    toggleDuration: "Toggle between duration and remaining time.",
+    position: "{current} of {duration}",
+    unknown: "Media not loaded, unknown time."
+  },
+  playback: { rate: "Playback rate, {rate}" },
+  volume: {
+    mutedValue: "{percent}, muted",
+    muted: "Muted",
+    label: "Volume",
+    value: "Volume {value}"
+  },
+  status: {
+    captionsOn: "Captions on",
+    captionsOff: "Captions off",
+    paused: "Paused",
+    playing: "Playing",
+    fullscreen: "Fullscreen",
+    pip: "Picture in picture",
+    exitPip: "Exit picture in picture",
+    seekedTo: "Seeked to {time}"
+  },
+  container: { label: "Media player" },
+  errors: {
+    aborted: "You stopped media playback before it finished.",
+    network: "This media could not be loaded due to a network or server issue.",
+    decode: "This media could not be played. It may be corrupted, or your browser may not support its format.",
+    source: "This media could not be loaded. It may be unavailable, or your browser may not support its format.",
+    encrypted: "This media could not be played because it could not be decrypted.",
+    unplayable: "This media is unsupported by the player.",
+    title: "Something went wrong.",
+    unexpected: "An unexpected error occurred."
+  },
+  common: {
+    empty: "",
+    ok: "OK"
+  },
+  menu: {
+    settings: "Settings",
+    quality: "Quality",
+    audio: "Audio",
+    default: "Default",
+    speed: "Speed",
+    captions: "Captions",
+    playbackRate: "Playback rate",
+    customRate: "Custom, {rate}",
+    back: "Back",
+    off: "Off",
+    auto: "Auto",
+    autoWithLabel: "Auto ({label})",
+    subtitles: "Subtitles"
+  }
+};
+
+// src/node_modules/@videojs/core/dist/default/core/i18n/utils/flatten.js
+function flattenTranslations(locale, options = {}) {
+  return flatten(locale, options);
+}
+
+// src/node_modules/@videojs/utils/dist/i18n/direction.js
+var RTL_SCRIPTS = /* @__PURE__ */ new Set([
+  "Adlm",
+  "Arab",
+  "Hebr",
+  "Mand",
+  "Mend",
+  "Nkoo",
+  "Rohg",
+  "Samr",
+  "Syrc",
+  "Thaa",
+  "Yezi"
+]);
+function getTextDirection(locale) {
+  try {
+    const script = new Intl.Locale(locale).maximize().script;
+    return script && RTL_SCRIPTS.has(script) ? "rtl" : "ltr";
+  } catch {
+    return "ltr";
+  }
+}
+
+// src/node_modules/@videojs/utils/dist/i18n.js
+var DEFAULT_LOCALE = "en";
+function isDefaultLocale(locale) {
+  const tag = Array.isArray(locale) ? locale[0] : locale;
+  if (!tag) return true;
+  return tag === "en" || tag.startsWith(`en-`);
+}
+
+// src/node_modules/@videojs/core/dist/default/core/i18n/registry.js
+var I18N_REGISTRY_KEY = Symbol.for("@videojs/i18n-registry");
+function getRegistry() {
+  const host = globalThis;
+  const existing = host[I18N_REGISTRY_KEY];
+  if (existing) return existing;
+  const registry = {
+    layers: /* @__PURE__ */ new Map(),
+    subscribers: /* @__PURE__ */ new Set()
+  };
+  host[I18N_REGISTRY_KEY] = registry;
+  return registry;
+}
+function notify() {
+  for (const cb of getRegistry().subscribers) cb();
+}
+function normalizeLocaleTag(tag) {
+  return tag.trim().replaceAll("_", "-").toLowerCase();
+}
+function stripUnicodeExtensions(tag) {
+  const xIdx = tag.indexOf("-x-");
+  const uIdx = (xIdx === -1 ? tag : tag.slice(0, xIdx)).indexOf("-u-");
+  if (uIdx === -1) return tag;
+  return tag.slice(0, uIdx) + (xIdx === -1 ? "" : tag.slice(xIdx));
+}
+function chineseFallback(segments) {
+  if (segments[0] !== "zh") return;
+  const script = segments.find((segment) => segment === "hant" || segment === "hans");
+  return script === "hant" ? "zh-tw" : script === "hans" ? "zh-cn" : void 0;
+}
+function getLocaleKey(locale) {
+  return stripUnicodeExtensions(normalizeLocaleTag(locale));
+}
+function findLocaleKeys(locale) {
+  const base = getLocaleKey(locale);
+  if (!base) return [DEFAULT_LOCALE];
+  const segments = base.split("-").filter(Boolean);
+  const chain = [];
+  for (let len = segments.length; len >= 1; len--) chain.push(segments.slice(0, len).join("-"));
+  const zhFallback = chineseFallback(segments);
+  const zhIndex = chain.indexOf("zh");
+  if (zhFallback && zhIndex !== -1) chain.splice(zhIndex, 0, zhFallback);
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const tag of chain) if (!seen.has(tag)) {
+    seen.add(tag);
+    out.push(tag);
+  }
+  if (!seen.has(DEFAULT_LOCALE)) out.push(DEFAULT_LOCALE);
+  return out;
+}
+function mergeI18nTranslations(chain) {
+  const { layers } = getRegistry();
+  const merged = {};
+  for (let i = chain.length - 1; i >= 0; i--) {
+    const tag = chain[i];
+    const layer = layers.get(tag);
+    if (layer) Object.assign(merged, layer);
+  }
+  return merged;
+}
+function registerI18n(locale, translations) {
+  const { layers } = getRegistry();
+  const tag = getLocaleKey(locale);
+  const existing = layers.get(tag) ?? {};
+  layers.set(tag, {
+    ...existing,
+    ...flattenTranslations(translations)
+  });
+  notify();
+}
+function getI18nTranslations(locale) {
+  return mergeI18nTranslations(findLocaleKeys(locale));
+}
+function onI18nRegistryChange(callback) {
+  const { subscribers: subscribers2 } = getRegistry();
+  subscribers2.add(callback);
+  return () => {
+    subscribers2.delete(callback);
+  };
+}
+function hasRegisteredLocale(locale) {
+  return getRegistry().layers.has(getLocaleKey(locale));
+}
+
+// src/node_modules/@videojs/core/dist/default/core/i18n/browser-translation.js
+var NAMED_PLACEHOLDER = /\{([^{}]+)\}/g;
+var INDEX_PLACEHOLDER = /\{\s*(\d+)\s*\}/g;
+function maskNamedPlaceholders(source) {
+  const slots = [];
+  return {
+    masked: source.replace(NAMED_PLACEHOLDER, (_, name) => {
+      slots.push(name);
+      return `{${slots.length - 1}}`;
+    }),
+    slots
+  };
+}
+function restoreNamedPlaceholders(translated, slots) {
+  return translated.replace(INDEX_PLACEHOLDER, (match, index) => {
+    const name = slots[Number(index)];
+    return name !== void 0 ? `{${name}}` : match;
+  });
+}
+async function translateProtectingPlaceholders(translator, value) {
+  const { masked, slots } = maskNamedPlaceholders(value);
+  if (slots.length === 0) return translator.translate(value);
+  return restoreNamedPlaceholders(await translator.translate(masked), slots);
+}
+var cache = /* @__PURE__ */ new Map();
+function getBrowserTranslator() {
+  if (!("Translator" in globalThis)) return void 0;
+  return globalThis.Translator;
+}
+function resolveBrowserTranslationTarget(locale) {
+  for (const tag of findLocaleKeys(locale)) if (!isDefaultLocale(tag)) return tag;
+}
+function shouldAttemptBrowserTranslation(locale, loadedLazyTags, translations) {
+  if (!resolveBrowserTranslationTarget(locale)) return false;
+  if (loadedLazyTags.some((tag) => !isDefaultLocale(tag))) return translations !== void 0 && hasMissingEnglishTranslations(translations);
+  return !findLocaleKeys(locale).some((tag) => !isDefaultLocale(tag) && hasRegisteredLocale(tag));
+}
+function hasMissingEnglishTranslations(translations) {
+  const english = flattenTranslations(en_default);
+  return Object.keys(english).some((key) => translations[key] === void 0);
+}
+async function getBrowserTranslations(locale, options) {
+  var _a22, _b;
+  const target = resolveBrowserTranslationTarget(locale);
+  if (!target) return {};
+  const cached = cache.get(target);
+  if (cached) return cached;
+  const Translator = getBrowserTranslator();
+  if (!Translator) return {};
+  const downloadIfNeeded = (options == null ? void 0 : options.downloadIfNeeded) ?? false;
+  const availability = await Translator.availability({
+    sourceLanguage: DEFAULT_LOCALE,
+    targetLanguage: target
+  });
+  if (availability === "unavailable") return {};
+  if (!downloadIfNeeded && availability !== "available") return {};
+  const needsDownload = downloadIfNeeded && (availability === "downloadable" || availability === "downloading");
+  let downloadStarted = false;
+  const notifyDownloadStart = () => {
+    var _a23, _b2;
+    if (!needsDownload || downloadStarted) return;
+    downloadStarted = true;
+    (_b2 = (_a23 = options == null ? void 0 : options.onModelDownload) == null ? void 0 : _a23.start) == null ? void 0 : _b2.call(_a23, target);
+  };
+  notifyDownloadStart();
+  const english = flattenTranslations(en_default);
+  const keys = Object.keys(english);
+  const translator = await Translator.create({
+    sourceLanguage: DEFAULT_LOCALE,
+    targetLanguage: target,
+    ...downloadIfNeeded ? { monitor(monitor) {
+      monitor.addEventListener("downloadprogress", notifyDownloadStart);
+    } } : {}
+  });
+  if (downloadStarted) (_b = (_a22 = options == null ? void 0 : options.onModelDownload) == null ? void 0 : _a22.finish) == null ? void 0 : _b.call(_a22, target);
+  const entries = await Promise.all(keys.map(async (key) => {
+    const value = english[key];
+    if (!value) return [key, ""];
+    return [key, await translateProtectingPlaceholders(translator, value)];
+  }));
+  const result = Object.fromEntries(entries);
+  cache.set(target, result);
+  return result;
+}
+
+// src/node_modules/@videojs/core/dist/default/core/i18n/load-locale.js
+var loaders = {
+  ar: () => Promise.resolve().then(() => (init_ar(), ar_exports)),
+  az: () => Promise.resolve().then(() => (init_az(), az_exports)),
+  bs: () => Promise.resolve().then(() => (init_bs(), bs_exports)),
+  bg: () => Promise.resolve().then(() => (init_bg(), bg_exports)),
+  bn: () => Promise.resolve().then(() => (init_bn(), bn_exports)),
+  ca: () => Promise.resolve().then(() => (init_ca(), ca_exports)),
+  cs: () => Promise.resolve().then(() => (init_cs(), cs_exports)),
+  cy: () => Promise.resolve().then(() => (init_cy(), cy_exports)),
+  da: () => Promise.resolve().then(() => (init_da(), da_exports)),
+  de: () => Promise.resolve().then(() => (init_de(), de_exports)),
+  el: () => Promise.resolve().then(() => (init_el(), el_exports)),
+  es: () => Promise.resolve().then(() => (init_es(), es_exports)),
+  et: () => Promise.resolve().then(() => (init_et(), et_exports)),
+  eu: () => Promise.resolve().then(() => (init_eu(), eu_exports)),
+  fa: () => Promise.resolve().then(() => (init_fa(), fa_exports)),
+  fi: () => Promise.resolve().then(() => (init_fi(), fi_exports)),
+  fr: () => Promise.resolve().then(() => (init_fr(), fr_exports)),
+  gd: () => Promise.resolve().then(() => (init_gd(), gd_exports)),
+  gl: () => Promise.resolve().then(() => (init_gl(), gl_exports)),
+  he: () => Promise.resolve().then(() => (init_he(), he_exports)),
+  hi: () => Promise.resolve().then(() => (init_hi(), hi_exports)),
+  hr: () => Promise.resolve().then(() => (init_hr(), hr_exports)),
+  hu: () => Promise.resolve().then(() => (init_hu(), hu_exports)),
+  id: () => Promise.resolve().then(() => (init_id(), id_exports)),
+  it: () => Promise.resolve().then(() => (init_it(), it_exports)),
+  ja: () => Promise.resolve().then(() => (init_ja(), ja_exports)),
+  ko: () => Promise.resolve().then(() => (init_ko(), ko_exports)),
+  lt: () => Promise.resolve().then(() => (init_lt(), lt_exports)),
+  lv: () => Promise.resolve().then(() => (init_lv(), lv_exports)),
+  mr: () => Promise.resolve().then(() => (init_mr(), mr_exports)),
+  nb: () => Promise.resolve().then(() => (init_nb(), nb_exports)),
+  nl: () => Promise.resolve().then(() => (init_nl(), nl_exports)),
+  nn: () => Promise.resolve().then(() => (init_nn(), nn_exports)),
+  ne: () => Promise.resolve().then(() => (init_ne(), ne_exports)),
+  oc: () => Promise.resolve().then(() => (init_oc(), oc_exports)),
+  pl: () => Promise.resolve().then(() => (init_pl(), pl_exports)),
+  "pt-br": () => Promise.resolve().then(() => (init_pt_BR(), pt_BR_exports)),
+  "pt-pt": () => Promise.resolve().then(() => (init_pt_PT(), pt_PT_exports)),
+  ro: () => Promise.resolve().then(() => (init_ro(), ro_exports)),
+  ru: () => Promise.resolve().then(() => (init_ru(), ru_exports)),
+  sk: () => Promise.resolve().then(() => (init_sk(), sk_exports)),
+  sl: () => Promise.resolve().then(() => (init_sl(), sl_exports)),
+  sr: () => Promise.resolve().then(() => (init_sr(), sr_exports)),
+  sv: () => Promise.resolve().then(() => (init_sv(), sv_exports)),
+  te: () => Promise.resolve().then(() => (init_te(), te_exports)),
+  th: () => Promise.resolve().then(() => (init_th(), th_exports)),
+  tr: () => Promise.resolve().then(() => (init_tr(), tr_exports)),
+  uk: () => Promise.resolve().then(() => (init_uk(), uk_exports)),
+  vi: () => Promise.resolve().then(() => (init_vi(), vi_exports)),
+  "zh-cn": () => Promise.resolve().then(() => (init_zh_CN(), zh_CN_exports)),
+  "zh-tw": () => Promise.resolve().then(() => (init_zh_TW(), zh_TW_exports)),
+  pt: () => Promise.resolve().then(() => (init_pt(), pt_exports)),
+  zh: () => Promise.resolve().then(() => (init_zh(), zh_exports))
+};
+async function loadLocale(tag) {
+  if (hasRegisteredLocale(tag)) return void 0;
+  for (const chainTag of findLocaleKeys(tag)) {
+    if (hasRegisteredLocale(chainTag)) return void 0;
+    const load = loaders[getLocaleKey(chainTag)];
+    if (load) return flattenTranslations((await load()).default);
+  }
+}
+
+// src/node_modules/@videojs/core/dist/default/core/i18n/resolve-text.js
+function resolveText(text) {
+  return typeof text === "string" ? text : text.text;
+}
+
+// src/node_modules/@videojs/core/dist/default/core/i18n/text.js
+function isText(value) {
+  return isObject(value) && "key" in value && "text" in value;
+}
+
+// src/node_modules/@videojs/core/dist/default/core/i18n/utils/interpolate.js
+var PLACEHOLDER = /\{([^{}]+)\}/g;
+function interpolate(template, params) {
+  if (!params) return template;
+  return template.replace(PLACEHOLDER, (match, name) => {
+    return Object.hasOwn(params, name) ? String(params[name]) : match;
+  });
+}
+
+// src/node_modules/@videojs/core/dist/default/core/i18n/translate-text.js
+function translateText(text, translatorOrParams, params) {
+  if (typeof text === "string") return text;
+  if (typeof translatorOrParams === "function") return translatorOrParams(text, params);
+  return interpolate(resolveText(text), translatorOrParams ?? params);
+}
+
+// src/node_modules/@videojs/core/dist/default/core/i18n/translator.js
+function createTranslator(translations, locale) {
+  const translate = (input, params) => {
+    const options = params;
+    const isDescriptor = typeof input !== "string";
+    const key = isDescriptor ? input.key : input;
+    const translation = translations[key];
+    const fallback = options == null ? void 0 : options.default;
+    const values = options ? { ...options } : void 0;
+    if (values) delete values.default;
+    const raw = translation ?? (isDescriptor ? input.text : fallback) ?? String(key);
+    return interpolate(raw, values);
+  };
+  return translate;
+}
+
+// src/node_modules/@videojs/react/dist/default/i18n/context.js
+var import_react_compiler_runtime5 = __toESM(require_dist(), 1);
+var import_react10 = __toESM(require_react(), 1);
+var I18nContext = (0, import_react10.createContext)(null);
+var LocaleRootContext = (0, import_react10.createContext)(void 0);
+function useTranslator() {
+  const $ = (0, import_react_compiler_runtime5.c)(3);
+  const ctx = (0, import_react10.useContext)(I18nContext);
+  const [registryEpoch, invalidateRegistry] = (0, import_react10.useReducer)(_temp, 0);
+  let t0;
+  let t1;
+  if ($[0] === Symbol.for("react.memo_cache_sentinel")) {
+    t0 = () => onI18nRegistryChange(() => invalidateRegistry());
+    t1 = [];
+    $[0] = t0;
+    $[1] = t1;
+  } else {
+    t0 = $[0];
+    t1 = $[1];
+  }
+  (0, import_react10.useEffect)(t0, t1);
+  let t2;
+  if ($[2] === Symbol.for("react.memo_cache_sentinel")) {
+    t2 = createTranslator(getI18nTranslations(DEFAULT_LOCALE), DEFAULT_LOCALE);
+    $[2] = t2;
+  } else t2 = $[2];
+  const fallback = t2;
+  if (!ctx) return fallback;
+  return ctx.translator;
+}
+function _temp(epoch) {
+  return epoch + 1;
+}
+function useLocale() {
+  var _a22;
+  return ((_a22 = (0, import_react10.useContext)(I18nContext)) == null ? void 0 : _a22.locale) ?? DEFAULT_LOCALE;
+}
+
+// src/node_modules/@videojs/react/dist/default/player/popup-group-context.js
+var import_react_compiler_runtime6 = __toESM(require_dist(), 1);
+var import_react11 = __toESM(require_react(), 1);
+var import_jsx_runtime5 = __toESM(require_jsx_runtime(), 1);
+var PopupGroupContext = (0, import_react11.createContext)(void 0);
+function PopupGroupProvider(t0) {
+  const $ = (0, import_react_compiler_runtime6.c)(3);
+  const { value, children } = t0;
+  let t1;
+  if ($[0] !== children || $[1] !== value) {
+    t1 = /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(PopupGroupContext.Provider, {
+      value,
+      children
+    });
+    $[0] = children;
+    $[1] = value;
+    $[2] = t1;
+  } else t1 = $[2];
+  return t1;
+}
+
+// src/node_modules/@videojs/core/dist/default/core/ui/utils/resolve-label.js
+function resolveLabel(label, state) {
+  if (isFunction(label)) return label(state) || void 0;
+  return label || void 0;
+}
+
+// src/node_modules/@videojs/utils/dist/events/abort.js
+function anyAbortSignal(signals) {
+  if ("any" in AbortSignal) return AbortSignal.any(signals);
+  const controller = new AbortController();
+  for (const signal of signals) {
+    if (signal.aborted) {
+      controller.abort(signal.reason);
+      return controller.signal;
+    }
+    signal.addEventListener("abort", () => controller.abort(signal.reason), { signal: controller.signal });
+  }
+  return controller.signal;
+}
+
+// src/node_modules/@videojs/store/dist/default/core/abort-controller-registry.js
+var _base, _keys, _a;
+var AbortControllerRegistry = (_a = class {
+  constructor() {
+    __privateAdd(this, _base);
+    __privateAdd(this, _keys, /* @__PURE__ */ new Map());
+  }
+  /** The attach-scoped signal. Aborts on detach or reattach. */
+  get base() {
+    return (__privateGet(this, _base) ?? __privateSet(this, _base, new AbortController())).signal;
+  }
+  /** Clears all keyed signals, leaving base intact. */
+  clear() {
+    for (const controller of __privateGet(this, _keys).values()) controller.abort();
+    __privateGet(this, _keys).clear();
+  }
+  /** Resets base and clears all keyed signals. */
+  reset() {
+    var _a22;
+    this.clear();
+    (_a22 = __privateGet(this, _base)) == null ? void 0 : _a22.abort();
+    __privateSet(this, _base, void 0);
+  }
+  /** Creates a new signal for the key, superseding any previous signal. */
+  supersede(key) {
+    var _a22;
+    (_a22 = __privateGet(this, _keys).get(key)) == null ? void 0 : _a22.abort();
+    const controller = new AbortController();
+    __privateGet(this, _keys).set(key, controller);
+    return anyAbortSignal([this.base, controller.signal]);
+  }
+}, _base = new WeakMap(), _keys = new WeakMap(), _a);
+
+// src/node_modules/@videojs/store/dist/default/core/combine.js
+function combine(...slices) {
+  const derivedDefinitions = slices.map((slice) => slice.derived ?? {});
+  return {
+    state: (ctx) => {
+      const states = slices.map((slice) => slice.state(ctx));
+      return Object.assign({}, ...states);
+    },
+    preserve: Array.from(new Set(slices.flatMap((slice) => slice.preserve ?? []))),
+    derived: Object.assign({}, ...derivedDefinitions),
+    attach: (ctx) => {
+      var _a22;
+      for (const slice of slices) try {
+        (_a22 = slice.attach) == null ? void 0 : _a22.call(slice, ctx);
+      } catch (err) {
+        ctx.reportError(err);
+      }
+    }
+  };
+}
+
+// src/node_modules/@videojs/store/dist/default/core/errors.js
+var StoreError = class extends Error {
+  code;
+  cause;
+  constructor(code, options) {
+    super((options == null ? void 0 : options.message) ?? code);
+    this.name = "StoreError";
+    this.code = code;
+    this.cause = options == null ? void 0 : options.cause;
+  }
+};
+function throwNoTargetError() {
+  throw new StoreError("NO_TARGET");
+}
+function throwDestroyedError() {
+  throw new StoreError("DESTROYED");
+}
+
+// src/node_modules/@videojs/store/dist/default/core/selector.js
+var stateContext = {
+  target: throwNoTargetError,
+  signals: new AbortControllerRegistry(),
+  get: throwNoTargetError,
+  set: throwNoTargetError
+};
+function createSelector(slice) {
+  const initialState = slice.state(stateContext);
+  const keys = [...Object.keys(initialState), ...Object.keys(slice.derived ?? {})];
+  const firstKey = keys[0];
+  if (!firstKey) return Object.assign(() => void 0, { displayName: slice.name });
+  return Object.assign((state) => {
+    if (!(firstKey in state)) return void 0;
+    return pick(state, keys);
+  }, { displayName: slice.name });
+}
+
+// src/node_modules/@videojs/store/dist/default/core/state.js
+var isFlushScheduled = false;
+function scheduleFlush() {
+  if (isFlushScheduled) return;
+  isFlushScheduled = true;
+  queueMicrotask(flush);
+}
+var pendingContainers = /* @__PURE__ */ new Set();
+function flush() {
+  isFlushScheduled = false;
+  for (const container of pendingContainers) container.flush();
+  pendingContainers.clear();
+}
+var hasOwnProp = Object.prototype.hasOwnProperty;
+var _current, _listeners, _pending, _StateContainer_instances, markPending_fn, _a2;
+var StateContainer = (_a2 = class {
+  constructor(initial) {
+    __privateAdd(this, _StateContainer_instances);
+    __privateAdd(this, _current);
+    __privateAdd(this, _listeners, /* @__PURE__ */ new Set());
+    __privateAdd(this, _pending, false);
+    __privateSet(this, _current, Object.freeze({ ...initial }));
+  }
+  get current() {
+    return __privateGet(this, _current);
+  }
+  patch(partial) {
+    const next = { ...__privateGet(this, _current) };
+    let changed = false;
+    for (const key of Reflect.ownKeys(partial)) {
+      if (!hasOwnProp.call(partial, key)) continue;
+      const value = partial[key];
+      if (!Object.is(__privateGet(this, _current)[key], value)) {
+        next[key] = value;
+        changed = true;
+      }
+    }
+    if (changed) {
+      __privateSet(this, _current, Object.freeze(next));
+      __privateMethod(this, _StateContainer_instances, markPending_fn).call(this);
+    }
+  }
+  replace(next) {
+    if (shallowEqual(__privateGet(this, _current), next)) return;
+    __privateSet(this, _current, Object.freeze({ ...next }));
+    __privateMethod(this, _StateContainer_instances, markPending_fn).call(this);
+  }
+  subscribe(callback, options) {
+    const signal = options == null ? void 0 : options.signal;
+    if (signal == null ? void 0 : signal.aborted) return noop;
+    __privateGet(this, _listeners).add(callback);
+    if (!signal) return () => __privateGet(this, _listeners).delete(callback);
+    const onAbort = () => __privateGet(this, _listeners).delete(callback);
+    signal.addEventListener("abort", onAbort, { once: true });
+    return () => {
+      signal.removeEventListener("abort", onAbort);
+      __privateGet(this, _listeners).delete(callback);
+    };
+  }
+  flush() {
+    if (!__privateGet(this, _pending)) return;
+    __privateSet(this, _pending, false);
+    for (const fn of __privateGet(this, _listeners)) fn();
+  }
+}, _current = new WeakMap(), _listeners = new WeakMap(), _pending = new WeakMap(), _StateContainer_instances = new WeakSet(), markPending_fn = function() {
+  __privateSet(this, _pending, true);
+  pendingContainers.add(this);
+  scheduleFlush();
+}, _a2);
+function createState(initial) {
+  return new StateContainer(initial);
+}
+
+// src/node_modules/@videojs/store/dist/default/core/store.js
+var STORE_SYMBOL = Symbol.for("@videojs/store");
+var hasOwnProp2 = Object.prototype.hasOwnProperty;
+function createStore() {
+  return ((slice, options = {}) => {
+    var _a22;
+    let target = null;
+    let destroyed = false;
+    const setupAbort = new AbortController();
+    const signals = new AbortControllerRegistry();
+    const actions = /* @__PURE__ */ new WeakMap();
+    const reportedErrors = /* @__PURE__ */ new WeakSet();
+    let sourceState;
+    let state;
+    function validate() {
+      if (destroyed) throwDestroyedError();
+      if (!target) throwNoTargetError();
+    }
+    const initialSourceState = freezeCopy(slice.state({
+      target: () => {
+        validate();
+        return target;
+      },
+      signals,
+      get: () => sourceState,
+      set: (partial) => setSource(partial)
+    }));
+    sourceState = initialSourceState;
+    const initialDerivedState = derive(sourceState);
+    state = createState(publish(sourceState, initialDerivedState));
+    const store = {
+      [STORE_SYMBOL]: true,
+      get $state() {
+        return state;
+      },
+      get target() {
+        return target;
+      },
+      get destroyed() {
+        return destroyed;
+      },
+      get state() {
+        return state.current;
+      },
+      attach,
+      destroy,
+      subscribe
+    };
+    for (const key of Object.keys(state.current)) Object.defineProperty(store, key, {
+      get: () => state.current[key],
+      enumerable: true
+    });
+    for (const key of Object.getOwnPropertySymbols(sourceState)) {
+      if (typeof sourceState[key] !== "function") continue;
+      Object.defineProperty(store, key, { get: () => sourceState[key] });
+    }
+    try {
+      (_a22 = options.onSetup) == null ? void 0 : _a22.call(options, {
+        store,
+        signal: setupAbort.signal
+      });
+    } catch (error) {
+      reportError2(error);
+    }
+    return store;
+    function derive(source) {
+      const result = {};
+      const definitions = slice.derived;
+      if (!definitions) return result;
+      const ctx = { get: () => source };
+      for (const key of Object.keys(definitions)) result[key] = definitions[key](ctx);
+      return result;
+    }
+    function publish(source, derived) {
+      const result = {};
+      for (const key of Object.keys(source)) result[key] = source[key];
+      Object.assign(result, derived);
+      for (const key of Object.keys(result)) {
+        const value = result[key];
+        if (isFunction(value)) result[key] = wrapAction(value);
+      }
+      return result;
+    }
+    function wrapAction(action) {
+      const cached = actions.get(action);
+      if (cached) return cached;
+      const wrapped = function(...args) {
+        try {
+          const result = action.apply(this, args);
+          if (options.onError && isPromise(result)) result.catch(reportError2);
+          return result;
+        } catch (error) {
+          if (options.onError) reportError2(error);
+          throw error;
+        }
+      };
+      actions.set(action, wrapped);
+      return wrapped;
+    }
+    function setSource(partial) {
+      const patched = patchSource(sourceState, partial);
+      if (!patched) return;
+      const nextDerived = derive(patched.next);
+      sourceState = patched.next;
+      state.replace(publish(sourceState, nextDerived));
+    }
+    function attach(newTarget) {
+      var _a23, _b;
+      if (destroyed) throwDestroyedError();
+      signals.reset();
+      target = newTarget;
+      const attachContext = {
+        target: newTarget,
+        signal: signals.base,
+        get: () => sourceState,
+        set: (partial) => {
+          try {
+            setSource(partial);
+          } catch (error) {
+            reportError2(error);
+          }
+        },
+        reportError: reportError2,
+        store: {
+          get state() {
+            return state.current;
+          },
+          subscribe
+        }
+      };
+      try {
+        (_a23 = slice.attach) == null ? void 0 : _a23.call(slice, attachContext);
+      } catch (error) {
+        reportError2(error);
+      }
+      try {
+        (_b = options.onAttach) == null ? void 0 : _b.call(options, {
+          store,
+          target: newTarget,
+          signal: signals.base
+        });
+      } catch (error) {
+        reportError2(error);
+      }
+      return detach;
+    }
+    function detach() {
+      if (isNull(target)) return;
+      signals.reset();
+      target = null;
+      const resetState = { ...initialSourceState };
+      for (const key of slice.preserve ?? []) resetState[key] = sourceState[key];
+      setSource(resetState);
+    }
+    function destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      detach();
+      setupAbort.abort();
+    }
+    function subscribe(callback, options2) {
+      return state.subscribe(callback, options2);
+    }
+    function reportError2(error) {
+      if (isObject(error)) {
+        if (reportedErrors.has(error)) return;
+        reportedErrors.add(error);
+      }
+      if (options.onError) options.onError({
+        store,
+        error
+      });
+      else console.error("[vjs-store]", error);
+    }
+  });
+}
+function freezeCopy(value) {
+  return Object.freeze({ ...value });
+}
+function patchSource(current, partial) {
+  const next = { ...current };
+  let changed = false;
+  for (const key of Reflect.ownKeys(partial)) {
+    if (!hasOwnProp2.call(partial, key)) continue;
+    const value = partial[key];
+    if (Object.is(current[key], value)) continue;
+    next[key] = value;
+    changed = true;
+  }
+  return changed ? { next: Object.freeze(next) } : null;
+}
+
+// src/node_modules/@videojs/utils/dist/dom/animation-frame.js
+function animationFrame(callback) {
+  const id = requestAnimationFrame(callback);
+  return () => cancelAnimationFrame(id);
+}
+
+// src/node_modules/@videojs/utils/dist/dom/listen.js
+function listen(target, type, listener, options) {
+  target.addEventListener(type, listener, options);
+  return () => target.removeEventListener(type, listener, options);
+}
+
+// src/node_modules/@videojs/utils/dist/dom/event.js
+function resolveEventTarget(event) {
+  const path = event.composedPath();
+  return path.length > 0 ? path[0] : event.target;
+}
+function onEvent(target, type, options) {
+  return new Promise((resolve, reject) => {
+    var _a22, _b;
+    const handleAbort = () => {
+      var _a23;
+      reject(((_a23 = options == null ? void 0 : options.signal) == null ? void 0 : _a23.reason) ?? "Aborted");
+    };
+    if ((_a22 = options == null ? void 0 : options.signal) == null ? void 0 : _a22.aborted) {
+      handleAbort();
+      return;
+    }
+    (_b = options == null ? void 0 : options.signal) == null ? void 0 : _b.addEventListener("abort", handleAbort, { once: true });
+    target.addEventListener(type, (event) => {
+      var _a23;
+      (_a23 = options == null ? void 0 : options.signal) == null ? void 0 : _a23.removeEventListener("abort", handleAbort);
+      resolve(event);
+    }, {
+      ...options,
+      once: true
+    });
+  });
+}
+
+// src/node_modules/@videojs/utils/dist/dom/predicates.js
+function isDocument(value) {
+  return value instanceof Node && value.nodeType === 9;
+}
+function isShadowRoot(value) {
+  return value instanceof Node && value.nodeType === 11 && "host" in value;
+}
+
+// src/node_modules/@videojs/utils/dist/dom/walk-ancestors.js
+function walkAncestors(start2, callback, options = {}) {
+  if (!start2 || typeof document === "undefined") return;
+  let node = start2;
+  while (node) {
+    const value = callback(node);
+    if (!isUndefined(value)) return value;
+    node = options.composed ? getComposedParent(node) : node.parentElement;
+  }
+}
+function getComposedParent(element) {
+  if (element.assignedSlot) return element.assignedSlot;
+  if (element.parentElement) return element.parentElement;
+  const root = element.getRootNode();
+  return isShadowRoot(root) ? root.host : null;
+}
+
+// src/node_modules/@videojs/utils/dist/dom/focus.js
+var TABBABLE_SELECTOR = [
+  "a[href]",
+  "button:not([disabled])",
+  "input:not([disabled])",
+  "select:not([disabled])",
+  "textarea:not([disabled])",
+  "audio[controls]",
+  "video[controls]",
+  "iframe",
+  '[contenteditable]:not([contenteditable="false"])',
+  '[tabindex]:not([tabindex="-1"])'
+].join(",");
+function getDeepActiveElement(root = document) {
+  var _a22;
+  let active = root.activeElement;
+  while ((_a22 = active == null ? void 0 : active.shadowRoot) == null ? void 0 : _a22.activeElement) active = active.shadowRoot.activeElement;
+  return active;
+}
+function getTabbableElements(root) {
+  const tabbable = [];
+  const visited = /* @__PURE__ */ new Set();
+  visitChildren(root);
+  return tabbable;
+  function visitChildren(parent) {
+    for (const child of parent.children) visitElement(child);
+  }
+  function visitElement(element) {
+    if (visited.has(element)) return;
+    visited.add(element);
+    if (element instanceof HTMLElement && isTabbableElement(element)) tabbable.push(element);
+    if (element instanceof HTMLSlotElement) {
+      const assigned = element.assignedElements({ flatten: true });
+      if (assigned.length > 0) for (const child of assigned) visitElement(child);
+      else visitChildren(element);
+      return;
+    }
+    if (element.shadowRoot) visitChildren(element.shadowRoot);
+    else visitChildren(element);
+  }
+}
+function isTabbableElement(element) {
+  if (!element.matches(TABBABLE_SELECTOR) || element.tabIndex < 0 || element.matches(":disabled")) return false;
+  return !walkAncestors(element, (ancestor) => {
+    if (ancestor instanceof HTMLElement && (ancestor.hidden || ancestor.hasAttribute("inert") || ancestor.getAttribute("aria-hidden") === "true")) return true;
+  }, { composed: true });
+}
+
+// src/node_modules/@videojs/utils/dist/dom/interactive.js
+var INTERACTIVE_SELECTOR = [
+  "button",
+  "input",
+  "select",
+  "textarea",
+  "a[href]",
+  '[role="button"]',
+  '[role="menu"]',
+  '[role="menuitem"]',
+  '[role="menuitemcheckbox"]',
+  '[role="menuitemradio"]',
+  '[role="slider"]',
+  "[data-interactive]"
+].join(",");
+var EDITABLE_SELECTOR = [
+  "textarea",
+  "select",
+  "input:not([type])",
+  ...[
+    "text",
+    "search",
+    "url",
+    "tel",
+    "email",
+    "password",
+    "number"
+  ].map((type) => `input[type="${type}"]`),
+  '[contenteditable]:not([contenteditable="false"])'
+].join(",");
+function isEditableElement(el) {
+  return el.matches(EDITABLE_SELECTOR);
+}
+function isEditableTarget(event) {
+  const target = resolveEventTarget(event);
+  return target instanceof Element && isEditableElement(target);
+}
+function isInteractiveTarget(event) {
+  const target = resolveEventTarget(event);
+  if (!(target instanceof Element)) return false;
+  return target.closest(INTERACTIVE_SELECTOR) !== null;
+}
+var ACTIVATION_KEYS = /* @__PURE__ */ new Set([" ", "Enter"]);
+var ACTIVATABLE_SELECTOR = 'button,a[href],[role="slider"],[role="button"]';
+function isInteractiveActivation(event) {
+  if (!ACTIVATION_KEYS.has(event.key)) return false;
+  const target = resolveEventTarget(event);
+  return target instanceof Element && target.matches(ACTIVATABLE_SELECTOR);
+}
+
+// src/node_modules/@videojs/utils/dist/string/casing.js
+function kebabCase(str2) {
+  return str2.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
+}
+
+// src/node_modules/@videojs/utils/dist/dom/style.js
+function normalizeStyleProperty(property) {
+  return property.startsWith("--") ? property : kebabCase(property);
+}
+function applyStyles(element, styles) {
+  for (const [prop, value] of Object.entries(styles)) if (typeof value === "string") element.style.setProperty(normalizeStyleProperty(prop), value);
+}
+
+// src/node_modules/@videojs/utils/dist/dom/layout.js
+function isPointInElement(element, point) {
+  const rect = element.getBoundingClientRect();
+  return rect.width > 0 && rect.height > 0 && point.clientX >= rect.left && point.clientX < rect.right && point.clientY >= rect.top && point.clientY < rect.bottom;
+}
+
+// src/node_modules/@videojs/utils/dist/dom/locale/effective-locale.js
+function effectiveLocale(explicitLocale, ambientLang, fallback = "en") {
+  if (!isUndefined(explicitLocale) && explicitLocale.trim() !== "") return explicitLocale;
+  if (!isUndefined(ambientLang) && ambientLang.trim() !== "") return ambientLang;
+  return fallback;
+}
+
+// src/node_modules/@videojs/utils/dist/dom/locale/find-nearest-lang.js
+function getElementLang(node) {
+  var _a22;
+  const fromAttribute = (_a22 = node.getAttribute("lang")) == null ? void 0 : _a22.trim();
+  if (fromAttribute) return fromAttribute;
+  if ("lang" in node && typeof node.lang === "string") {
+    const fromProperty = node.lang.trim();
+    if (fromProperty) return fromProperty;
+  }
+}
+function findNearestLang(start2) {
+  return walkAncestors(start2, getElementLang);
+}
+
+// src/node_modules/@videojs/utils/dist/dom/locale/merge-locale-overlays.js
+async function mergeLocaleOverlays(locale, load, findKeys) {
+  const chain = findKeys(locale);
+  const layers = await Promise.all(chain.map((tag) => load(tag)));
+  const loadedTags = [];
+  const merged = {};
+  for (let i = 0; i < chain.length; i++) {
+    const layer = layers[i];
+    if (layer && Object.keys(layer).length > 0) loadedTags.push(chain[i]);
+  }
+  for (let i = chain.length - 1; i >= 0; i--) {
+    const layer = layers[i];
+    if (layer) Object.assign(merged, layer);
+  }
+  return {
+    merged,
+    loadedTags
+  };
+}
+
+// src/node_modules/@videojs/utils/dist/dom/locale/resolve-lang-attr.js
+function resolveLangAttr(raw) {
+  if (isUndefined(raw) || raw.trim() === "") return;
+  return raw.trim();
+}
+
+// src/node_modules/@videojs/utils/dist/dom/locale/subscribe-ambient-lang.js
+var subscribers = /* @__PURE__ */ new Set();
+var observer;
+var queued = false;
+var flush2 = () => {
+  queued = false;
+  for (const cb of subscribers) cb();
+};
+var schedule = () => {
+  if (!queued) {
+    queued = true;
+    queueMicrotask(flush2);
+  }
+};
+function start() {
+  if (observer || typeof document === "undefined") return;
+  observer = new MutationObserver(schedule);
+  observer.observe(document.documentElement, {
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["lang"],
+    childList: true
+  });
+}
+function stop() {
+  if (subscribers.size || !observer) return;
+  observer.disconnect();
+  observer = void 0;
+  queued = false;
+}
+function subscribeAmbientLang(onStoreChange) {
+  if (typeof document === "undefined") return () => {
+  };
+  subscribers.add(onStoreChange);
+  start();
+  return () => {
+    subscribers.delete(onStoreChange);
+    stop();
+  };
+}
+
+// src/node_modules/@videojs/utils/dist/dom/observe-elements.js
+function observeResize(elements, callback) {
+  if (typeof ResizeObserver === "undefined") return noop;
+  const observer2 = new ResizeObserver(callback);
+  const targets = Symbol.iterator in Object(elements) ? elements : [elements];
+  for (const element of targets) observer2.observe(element);
+  return () => observer2.disconnect();
+}
+
+// src/node_modules/@videojs/utils/dist/dom/platform.js
+function isMacOS() {
+  return typeof navigator !== "undefined" && /mac/i.test(navigator.userAgent);
+}
+
+// src/node_modules/@videojs/utils/dist/dom/popover.js
+function tryHidePopover(el) {
+  var _a22;
+  try {
+    (_a22 = el == null ? void 0 : el.hidePopover) == null ? void 0 : _a22.call(el);
+  } catch {
+  }
+}
+function hideOpenPopovers(root) {
+  if (root instanceof Element && root.shadowRoot) hideOpenPopovers(root.shadowRoot);
+  for (const el of root.querySelectorAll("*")) {
+    if (isOpenPopover(el)) tryHidePopover(el);
+    if (el.shadowRoot) hideOpenPopovers(el.shadowRoot);
+  }
+}
+function isOpenPopover(el) {
+  try {
+    return el.matches(":popover-open");
+  } catch {
+    return false;
+  }
+}
+
+// src/node_modules/@videojs/utils/dist/dom/text-track.js
+function isCaptionOrSubtitleTrack(track) {
+  return track.kind === "captions" || track.kind === "subtitles";
+}
+function getCaptionOrSubtitleTracks(tracks) {
+  return Array.from(tracks).filter(isCaptionOrSubtitleTrack).sort(sortByKind);
+}
+function findTrackElement(media, track) {
+  if (!(media instanceof HTMLElement)) return null;
+  for (const el of media.querySelectorAll("track")) if (el.track === track) return el;
+  return null;
+}
+function sortByKind(a, b) {
+  return a.kind > b.kind ? 1 : a.kind < b.kind ? -1 : 0;
+}
+
+// src/node_modules/@videojs/utils/dist/dom/time-ranges.js
+function serializeTimeRanges(ranges) {
+  const result = [];
+  for (let i = 0; i < ranges.length; i++) result.push([ranges.start(i), ranges.end(i)]);
+  return result;
+}
+
+// src/node_modules/@videojs/utils/dist/dom/tree.js
+function containsComposed(root, element) {
+  let current = element;
+  while (current) {
+    if (current === root || root.contains(current)) return true;
+    const nodeRoot = current.getRootNode();
+    current = current.assignedSlot ?? current.parentElement ?? (isShadowRoot(nodeRoot) ? nodeRoot.host : null);
+  }
+  return false;
+}
+
+// src/node_modules/@videojs/utils/dist/dom/webkit.js
+function supportsWebKitAirPlay() {
+  return "WebKitPlaybackTargetAvailabilityEvent" in globalThis;
+}
+function isWebKitAirPlayCapable(media) {
+  return supportsWebKitAirPlay() && "webkitCurrentPlaybackTargetIsWireless" in media;
+}
+
+// src/node_modules/@videojs/core/dist/default/core/ui/transition.js
+function getTransitionFlags(status) {
+  return {
+    transitionStarting: status === "starting",
+    transitionEnding: status === "ending"
+  };
+}
+
+// src/node_modules/@videojs/core/dist/default/core/ui/dialog/core.js
+var _a3, _role, _input, _titleId, _descriptionId, _documentModal;
+var DialogCore = (_a3 = class {
+  constructor(role = "dialog") {
+    __privateAdd(this, _role);
+    __privateAdd(this, _input, null);
+    __privateAdd(this, _titleId);
+    __privateAdd(this, _descriptionId);
+    __privateAdd(this, _documentModal, true);
+    __privateSet(this, _role, role);
+  }
+  /** Accept props for API consistency. Props are consumed by platform layers. */
+  setProps(_props11) {
+  }
+  setInput(input) {
+    __privateSet(this, _input, input);
+  }
+  setTitleId(id) {
+    __privateSet(this, _titleId, id);
+  }
+  setDescriptionId(id) {
+    __privateSet(this, _descriptionId, id);
+  }
+  setDocumentModal(documentModal) {
+    __privateSet(this, _documentModal, documentModal);
+  }
+  getState() {
+    const input = __privateGet(this, _input);
+    return {
+      open: input.active,
+      status: input.status,
+      titleId: __privateGet(this, _titleId),
+      descriptionId: __privateGet(this, _descriptionId),
+      scope: __privateGet(this, _documentModal) ? "document" : "player",
+      ...getTransitionFlags(input.status)
+    };
+  }
+  getTriggerAttrs(state, popupId) {
+    return {
+      "aria-expanded": state.open && state.status !== "ending" ? "true" : "false",
+      "aria-haspopup": "dialog",
+      "aria-controls": popupId
+    };
+  }
+  getPopupAttrs(state) {
+    return {
+      role: __privateGet(this, _role),
+      "aria-modal": __privateGet(this, _documentModal) ? "true" : void 0,
+      "aria-labelledby": state.titleId,
+      "aria-describedby": state.descriptionId
+    };
+  }
+}, _role = new WeakMap(), _input = new WeakMap(), _titleId = new WeakMap(), _descriptionId = new WeakMap(), _documentModal = new WeakMap(), __publicField(_a3, "defaultProps", {
+  open: false,
+  defaultOpen: false,
+  closeOnEscape: true
+}), _a3);
+
+// src/node_modules/@videojs/core/dist/default/core/ui/alert-dialog/core.js
+var AlertDialogCore = class extends DialogCore {
+  constructor() {
+    super("alertdialog");
+  }
+};
+
+// src/node_modules/@videojs/core/dist/default/core/ui/dialog/data.js
+var DialogDataAttrs = {
+  /** Present when the dialog is open. */
+  open: "data-open",
+  /** Present during the open transition. */
+  transitionStarting: "data-starting-style",
+  /** Present during the close transition. */
+  transitionEnding: "data-ending-style",
+  /** `player` when the dialog is confined to its player, otherwise `document`. */
+  scope: "data-scope"
+};
+
+// src/node_modules/@videojs/core/dist/default/core/ui/buffering-indicator/core.js
+var _a4, _props, _timer, _BufferingIndicatorCore_instances, clearTimer_fn;
+var BufferingIndicatorCore = (_a4 = class {
+  constructor() {
+    __privateAdd(this, _BufferingIndicatorCore_instances);
+    __publicField(this, "state", createState({ visible: false }));
+    __privateAdd(this, _props, { ..._a4.defaultProps });
+    __privateAdd(this, _timer, null);
+  }
+  setProps(props) {
+    __privateSet(this, _props, defaults(props, _a4.defaultProps));
+  }
+  destroy() {
+    __privateMethod(this, _BufferingIndicatorCore_instances, clearTimer_fn).call(this);
+  }
+  update(media) {
+    const buffering = media.waiting && !media.paused || media.autoplaying;
+    if (buffering && !this.state.current.visible && !__privateGet(this, _timer)) __privateSet(this, _timer, setTimeout(() => {
+      __privateSet(this, _timer, null);
+      this.state.patch({ visible: true });
+    }, __privateGet(this, _props).delay));
+    else if (!buffering) {
+      __privateMethod(this, _BufferingIndicatorCore_instances, clearTimer_fn).call(this);
+      this.state.patch({ visible: false });
+    }
+  }
+}, _props = new WeakMap(), _timer = new WeakMap(), _BufferingIndicatorCore_instances = new WeakSet(), clearTimer_fn = function() {
+  if (__privateGet(this, _timer) !== null) {
+    clearTimeout(__privateGet(this, _timer));
+    __privateSet(this, _timer, null);
+  }
+}, __publicField(_a4, "defaultProps", { delay: 500 }), _a4);
+
+// src/node_modules/@videojs/core/dist/default/core/ui/buffering-indicator/data.js
+var BufferingIndicatorDataAttrs = {
+  /** Present when the buffering indicator is visible (after delay). */
+  visible: "data-visible"
+};
+
+// src/node_modules/@videojs/core/dist/default/core/ui/container/core.js
+var _media, _a5;
+var ContainerCore = (_a5 = class {
+  constructor() {
+    __privateAdd(this, _media, null);
+  }
+  setMedia(media) {
+    __privateSet(this, _media, media);
+  }
+  getState() {
+    return { controlsVisible: __privateGet(this, _media).controlsVisible };
+  }
+}, _media = new WeakMap(), _a5);
+
+// src/node_modules/@videojs/core/dist/default/core/ui/container/data.js
+var ContainerDataAttrs = {
+  /** Present when player controls are visible. */
+  controlsVisible: "data-controls-visible"
+};
+
+// src/node_modules/@videojs/core/dist/default/core/ui/controls/core.js
+var _a6, _props2, _media2;
+var ControlsCore = (_a6 = class {
+  constructor(props) {
+    __privateAdd(this, _props2, { ..._a6.defaultProps });
+    __privateAdd(this, _media2, null);
+    if (props) this.setProps(props);
+  }
+  setProps(props) {
+    __privateSet(this, _props2, defaults(props, _a6.defaultProps));
+  }
+  setMedia(media) {
+    __privateSet(this, _media2, media);
+  }
+  getState() {
+    const media = __privateGet(this, _media2);
+    if (!media) return __privateGet(this, _props2).visibility === "always" ? {
+      visible: true,
+      userActive: true
+    } : null;
+    return {
+      visible: __privateGet(this, _props2).visibility === "always" || media.controlsVisible,
+      userActive: media.userActive
+    };
+  }
+}, _props2 = new WeakMap(), _media2 = new WeakMap(), __publicField(_a6, "defaultProps", { visibility: "auto" }), _a6);
+
+// src/node_modules/@videojs/core/dist/default/core/ui/controls/data.js
+var ControlsDataAttrs = {
+  /** Present when controls are visible. */
+  visible: "data-visible",
+  /** Present when the user has recently interacted. */
+  userActive: "data-user-active"
+};
+
+// src/node_modules/@videojs/core/dist/default/core/ui/error-dialog/core.js
+var ErrorDialogCore = class extends AlertDialogCore {
+  setProps() {
+  }
+};
+
+// src/node_modules/@videojs/core/dist/default/core/ui/error-dialog/data.js
+var ErrorDialogDataAttrs = { ...DialogDataAttrs };
+
+// src/node_modules/@videojs/core/dist/default/i18n/text/common.js
+var prefix = "common.";
+var emptyText = {
+  key: `${prefix}empty`,
+  text: ""
+};
+var okText = {
+  key: `${prefix}ok`,
+  text: "OK"
+};
+
+// src/node_modules/@videojs/core/dist/default/i18n/text/errors.js
+var prefix2 = "errors.";
+var abortedText = {
+  key: `${prefix2}aborted`,
+  text: "You stopped media playback before it finished."
+};
+var networkText = {
+  key: `${prefix2}network`,
+  text: "This media could not be loaded due to a network or server issue."
+};
+var decodeText = {
+  key: `${prefix2}decode`,
+  text: "This media could not be played. It may be corrupted, or your browser may not support its format."
+};
+var sourceText = {
+  key: `${prefix2}source`,
+  text: "This media could not be loaded. It may be unavailable, or your browser may not support its format."
+};
+var encryptedText = {
+  key: `${prefix2}encrypted`,
+  text: "This media could not be played because it could not be decrypted."
+};
+var unplayableText = {
+  key: `${prefix2}unplayable`,
+  text: "This media is unsupported by the player."
+};
+var titleText = {
+  key: `${prefix2}title`,
+  text: "Something went wrong."
+};
+var unexpectedText = {
+  key: `${prefix2}unexpected`,
+  text: "An unexpected error occurred."
+};
+
+// src/node_modules/@videojs/media/dist/default/core/constants.js
+var EMPTY_TIME_RANGES = Object.freeze({
+  length: 0,
+  start: () => 0,
+  end: () => 0
+});
+var NO_TIME_RANGES_YET = Object.freeze({
+  length: 0,
+  start: () => 0,
+  end: () => 0
+});
+var EMPTY_TEXT_TRACKS = Object.assign(new EventTarget(), {
+  length: 0,
+  *[Symbol.iterator]() {
+  },
+  getTrackById: () => null
+});
+var EMPTY_REMOTE = new EventTarget();
+
+// src/node_modules/@videojs/media/dist/default/core/media-error.js
+var MediaError = class MediaError2 extends Error {
+  static MEDIA_ERR_ABORTED = 1;
+  static MEDIA_ERR_NETWORK = 2;
+  static MEDIA_ERR_DECODE = 3;
+  static MEDIA_ERR_SRC_NOT_SUPPORTED = 4;
+  static MEDIA_ERR_ENCRYPTED = 5;
+  static MEDIA_ERR_CUSTOM = 100;
+  static defaultMessages = {
+    1: "You stopped media playback before it finished.",
+    2: "This media could not be loaded due to a network or server issue.",
+    3: "This media could not be played. It may be corrupted, or your browser may not support its format.",
+    4: "This media could not be loaded. It may be unavailable, or your browser may not support its format.",
+    5: "This media could not be played because it could not be decrypted."
+  };
+  name;
+  code;
+  context;
+  fatal;
+  data;
+  constructor(message, code = MediaError2.MEDIA_ERR_CUSTOM, fatal, context) {
+    super(message);
+    this.name = "MediaError";
+    this.code = code;
+    this.context = context;
+    this.fatal = fatal ?? (code >= MediaError2.MEDIA_ERR_NETWORK && code <= MediaError2.MEDIA_ERR_ENCRYPTED);
+    if (!this.message) this.message = MediaError2.defaultMessages[this.code] ?? "";
+  }
+};
+
+// src/node_modules/@videojs/media/dist/default/core/registered-media.js
+var REGISTERED_MEDIA = Symbol.for("@videojs/media/registered");
+function getRegisteredMedia(media) {
+  return (media == null ? void 0 : media[REGISTERED_MEDIA]) ?? media;
+}
+
+// src/node_modules/@videojs/media/dist/default/core/types.js
+function toMediaCrossOrigin(value) {
+  if (isNil(value)) return null;
+  return value.toLowerCase() === "use-credentials" ? "use-credentials" : "anonymous";
+}
+var MediaReadyState = {
+  HAVE_NOTHING: 0,
+  HAVE_METADATA: 1,
+  HAVE_CURRENT_DATA: 2,
+  HAVE_FUTURE_DATA: 3,
+  HAVE_ENOUGH_DATA: 4
+};
+var MediaStreamTypes = {
+  ON_DEMAND: "on-demand",
+  LIVE: "live",
+  UNKNOWN: "unknown"
+};
+
+// src/node_modules/@videojs/media/dist/default/core/predicate.js
+function hasMetadata2(media) {
+  return media.readyState >= MediaReadyState.HAVE_METADATA;
+}
+function getTimeRangeEnd(media) {
+  var _a22;
+  if (Number.isFinite(media.duration) && media.duration > 0) return media.duration;
+  const end = (_a22 = media.seekable.at(-1)) == null ? void 0 : _a22[1];
+  if (end === void 0 || !Number.isFinite(end) || end <= 0) return 0;
+  return end;
+}
+function hasTimeRange(media) {
+  return getTimeRangeEnd(media) > 0;
+}
+function isMediaPlaying(media) {
+  return !!media && !media.paused && !media.ended && !media.waiting;
+}
+function isMediaAutoplayCapable(value) {
+  return isObject(value) && isBoolean(value.autoplay);
+}
+function isMediaPauseCapable(value) {
+  if (!isObject(value)) return false;
+  const media = value;
+  return !isUndefined(media.paused) && !isUndefined(media.ended) && isFunction(media.pause);
+}
+function isMediaSeekCapable(value) {
+  if (!isObject(value)) return false;
+  const media = value;
+  return !isUndefined(media.currentTime) && !isUndefined(media.duration) && !isUndefined(media.seeking);
+}
+function isMediaSourceCapable(value) {
+  if (!isObject(value)) return false;
+  const media = value;
+  return !isUndefined(media.src) && !isUndefined(media.currentSrc) && !isUndefined(media.readyState) && isFunction(media.load);
+}
+function isMediaVolumeCapable(value) {
+  if (!isObject(value)) return false;
+  const media = value;
+  return !isUndefined(media.volume) && !isUndefined(media.muted);
+}
+function isMediaMutedCapable(value) {
+  if (!isObject(value)) return false;
+  return !isUndefined(value.muted);
+}
+function isMediaPlaybackRateCapable(value) {
+  if (!isObject(value)) return false;
+  return !isUndefined(value.playbackRate);
+}
+function isMediaPictureInPictureCapable(value) {
+  if (!isObject(value)) return false;
+  return isFunction(value.requestPictureInPicture);
+}
+function isMediaBufferCapable(value) {
+  if (!isObject(value)) return false;
+  const media = value;
+  return !isUndefined(media.buffered) && media.buffered !== EMPTY_TIME_RANGES && !isUndefined(media.seekable) && media.seekable !== EMPTY_TIME_RANGES;
+}
+function isMediaErrorCapable(value) {
+  if (!isObject(value)) return false;
+  return !isUndefined(value.error);
+}
+function isMediaTextTrackCapable(value) {
+  if (!isObject(value)) return false;
+  const media = value;
+  return !isUndefined(media.textTracks) && media.textTracks !== EMPTY_TEXT_TRACKS;
+}
+function isMediaVideoRenditionCapable(value) {
+  if (!isObject(value)) return false;
+  return !isUndefined(value.videoRenditions);
+}
+function isMediaAudioTrackCapable(value) {
+  if (!isObject(value)) return false;
+  return !isUndefined(value.audioTracks);
+}
+function isMediaVideoDimensionsCapable(value) {
+  if (!isObject(value)) return false;
+  const media = value;
+  return !isUndefined(media.videoWidth) && !isUndefined(media.videoHeight);
+}
+function isMediaRemotePlaybackCapable(value) {
+  if (!isObject(value)) return false;
+  const media = value;
+  return isObject(media.remote) && media.remote !== EMPTY_REMOTE;
+}
+function isMediaStreamTypeCapable(value) {
+  if (!isObject(value)) return false;
+  return !isUndefined(value.streamType);
+}
+function isMediaContentDataCapable(value) {
+  if (!isObject(value)) return false;
+  return !isUndefined(value.contentData);
+}
+function isMediaLiveCapable(value) {
+  if (!isObject(value)) return false;
+  const media = value;
+  return !isUndefined(media.liveEdgeStart) && !isUndefined(media.targetLiveWindow);
+}
+function isQuerySelectorAllCapable(value) {
+  return isObject(value) && "querySelectorAll" in value && isFunction(value.querySelectorAll);
+}
+
+// src/node_modules/@videojs/core/dist/default/core/ui/error-dialog/i18n.js
+var SVTA_UNSUPPORTED_PLAYBACK_FEATURE = 99001;
+var MEDIA_ERROR_TRANSLATIONS = {
+  [MediaError.MEDIA_ERR_ABORTED]: abortedText,
+  [MediaError.MEDIA_ERR_NETWORK]: networkText,
+  [MediaError.MEDIA_ERR_DECODE]: decodeText,
+  [MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED]: sourceText,
+  [MediaError.MEDIA_ERR_ENCRYPTED]: encryptedText,
+  [MediaError.MEDIA_ERR_CUSTOM]: emptyText,
+  [SVTA_UNSUPPORTED_PLAYBACK_FEATURE]: unplayableText
+};
+var STANDARD_CODE_UA_MESSAGES = { [MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED]: ["Failed to open media"] };
+function isStandardMediaErrorCode(code) {
+  return code >= MediaError.MEDIA_ERR_ABORTED && code <= MediaError.MEDIA_ERR_ENCRYPTED;
+}
+function getErrorDialogTitleText() {
+  return titleText;
+}
+function getErrorDialogDismissText() {
+  return okText;
+}
+function resolveErrorDialogDescription(error, cachedMessage) {
+  var _a22;
+  if (error) {
+    const text = MEDIA_ERROR_TRANSLATIONS[error.code];
+    const message = (_a22 = error.message) == null ? void 0 : _a22.trim();
+    if (message) {
+      const defaultForCode = MediaError.defaultMessages[error.code];
+      if (text && defaultForCode && message === defaultForCode) return text;
+      const uaVariants = STANDARD_CODE_UA_MESSAGES[error.code];
+      if (text && isStandardMediaErrorCode(error.code) && !error.context && (uaVariants == null ? void 0 : uaVariants.includes(message))) return text;
+      return message;
+    }
+    if (text) return text;
+  }
+  const cached = cachedMessage == null ? void 0 : cachedMessage.trim();
+  if (cached) return cached;
+  return unexpectedText;
+}
+
+// src/node_modules/@videojs/core/dist/default/i18n/text/fullscreen.js
+var prefix3 = "fullscreen.";
+var enterText = {
+  key: `${prefix3}enter`,
+  text: "Enter fullscreen"
+};
+var exitText = {
+  key: `${prefix3}exit`,
+  text: "Exit fullscreen"
+};
+
+// src/node_modules/@videojs/core/dist/default/core/ui/fullscreen-button/core.js
+var _a7, _props3, _media3;
+var FullscreenButtonCore = (_a7 = class {
+  constructor(props) {
+    __publicField(this, "state", createState({
+      fullscreen: false,
+      availability: "unavailable",
+      disabled: true,
+      hidden: true,
+      label: ""
+    }));
+    __privateAdd(this, _props3, { ..._a7.defaultProps });
+    __privateAdd(this, _media3, null);
+    if (props) this.setProps(props);
+  }
+  setProps(props) {
+    __privateSet(this, _props3, defaults(props, _a7.defaultProps));
+  }
+  getLabel(state) {
+    const label = resolveLabel(__privateGet(this, _props3).label, state);
+    if (label) return label;
+    return state.fullscreen ? exitText : enterText;
+  }
+  getAttrs(state) {
+    return {
+      "aria-label": this.getLabel(state),
+      "aria-disabled": state.disabled ? "true" : void 0,
+      hidden: state.hidden ? "" : void 0
+    };
+  }
+  setMedia(media) {
+    __privateSet(this, _media3, media);
+  }
+  getState() {
+    const media = __privateGet(this, _media3);
+    const availability = media.fullscreenAvailability;
+    this.state.patch({
+      fullscreen: media.isFullscreen,
+      availability,
+      disabled: __privateGet(this, _props3).disabled || availability !== "available",
+      hidden: availability !== "available"
+    });
+    this.state.patch({ label: resolveText(this.getLabel(this.state.current)) });
+    return this.state.current;
+  }
+  async toggle(media) {
+    this.setMedia(media);
+    if (this.getState().disabled) return;
+    return media.isFullscreen ? media.exitFullscreen() : media.requestFullscreen();
+  }
+}, _props3 = new WeakMap(), _media3 = new WeakMap(), __publicField(_a7, "defaultProps", {
+  label: "",
+  disabled: false
+}), _a7);
+
+// src/node_modules/@videojs/core/dist/default/core/ui/fullscreen-button/data.js
+var FullscreenButtonDataAttrs = {
+  /** Present when fullscreen mode is active. */
+  fullscreen: "data-fullscreen",
+  /** Indicates fullscreen availability (`available`, `unavailable`, `unsupported`). */
+  availability: "data-availability",
+  /** Present when the button is non-interactive (mirrors `aria-disabled`). */
+  disabled: "data-disabled",
+  /** Present when the button is hidden because fullscreen is not available. */
+  hidden: "data-hidden"
+};
+
+// src/node_modules/@videojs/core/dist/default/i18n/text/status.js
+var prefix4 = "status.";
+var captionsOnText = {
+  key: `${prefix4}captionsOn`,
+  text: "Captions on"
+};
+var captionsOffText = {
+  key: `${prefix4}captionsOff`,
+  text: "Captions off"
+};
+var pausedText = {
+  key: `${prefix4}paused`,
+  text: "Paused"
+};
+var playingText = {
+  key: `${prefix4}playing`,
+  text: "Playing"
+};
+var fullscreenText = {
+  key: `${prefix4}fullscreen`,
+  text: "Fullscreen"
+};
+var pipText = {
+  key: `${prefix4}pip`,
+  text: "Picture in picture"
+};
+var exitPipText = {
+  key: `${prefix4}exitPip`,
+  text: "Exit picture in picture"
+};
+var seekedToText = {
+  key: `${prefix4}seekedTo`,
+  text: "Seeked to {time}"
+};
+
+// src/node_modules/@videojs/core/dist/default/i18n/text/volume.js
+var prefix5 = "volume.";
+var mutedValueText = {
+  key: `${prefix5}mutedValue`,
+  text: "{percent}, muted"
+};
+var mutedText = {
+  key: `${prefix5}muted`,
+  text: "Muted"
+};
+var labelText = {
+  key: `${prefix5}label`,
+  text: "Volume"
+};
+var valueText = {
+  key: `${prefix5}value`,
+  text: "Volume {value}"
+};
+
+// src/node_modules/@videojs/core/dist/default/core/ui/indicator/labels.js
+var DEFAULT_INPUT_INDICATOR_LABELS = {
+  muted: translateText(mutedText),
+  volume: translateText(labelText),
+  captionsOn: translateText(captionsOnText),
+  captionsOff: translateText(captionsOffText),
+  paused: translateText(pausedText),
+  playing: translateText(playingText),
+  fullscreen: translateText(fullscreenText),
+  exitFullscreen: translateText(exitText),
+  pictureInPicture: translateText(pipText),
+  exitPictureInPicture: translateText(exitPipText)
+};
+function createInputIndicatorLabels(translator) {
+  return {
+    muted: translator(mutedText),
+    volume: translator(labelText),
+    captionsOn: translator(captionsOnText),
+    captionsOff: translator(captionsOffText),
+    paused: translator(pausedText),
+    playing: translator(playingText),
+    fullscreen: translator(fullscreenText),
+    exitFullscreen: translator(exitText),
+    pictureInPicture: translator(pipText),
+    exitPictureInPicture: translator(exitPipText)
+  };
+}
+
+// src/node_modules/@videojs/core/dist/default/core/ui/indicator/lifecycle.js
+var _timer2, _close, _getDelay, _a8;
+var IndicatorCloseController = (_a8 = class {
+  constructor(close, getDelay) {
+    __privateAdd(this, _timer2, null);
+    __privateAdd(this, _close);
+    __privateAdd(this, _getDelay);
+    __privateSet(this, _close, close);
+    __privateSet(this, _getDelay, getDelay);
+  }
+  arm() {
+    this.clear();
+    __privateSet(this, _timer2, setTimeout(() => {
+      __privateSet(this, _timer2, null);
+      __privateGet(this, _close).call(this);
+    }, __privateGet(this, _getDelay).call(this)));
+  }
+  clear() {
+    if (__privateGet(this, _timer2) === null) return;
+    clearTimeout(__privateGet(this, _timer2));
+    __privateSet(this, _timer2, null);
+  }
+  close() {
+    this.clear();
+    __privateGet(this, _close).call(this);
+  }
+  destroy() {
+    this.clear();
+  }
+}, _timer2 = new WeakMap(), _close = new WeakMap(), _getDelay = new WeakMap(), _a8);
+function getIndicatorCloseDelay(props) {
+  return props.closeDelay ?? 800;
+}
+
+// src/node_modules/@videojs/core/dist/default/i18n/text/buttons.js
+var prefix6 = "buttons.";
+var playText = {
+  key: `${prefix6}play`,
+  text: "Play"
+};
+var pauseText = {
+  key: `${prefix6}pause`,
+  text: "Pause"
+};
+var replayText = {
+  key: `${prefix6}replay`,
+  text: "Replay"
+};
+var muteText = {
+  key: `${prefix6}mute`,
+  text: "Mute"
+};
+var unmuteText = {
+  key: `${prefix6}unmute`,
+  text: "Unmute"
+};
+
+// src/node_modules/@videojs/core/dist/default/core/ui/mute-button/core.js
+var _a9, _props4, _media4;
+var MuteButtonCore = (_a9 = class {
+  constructor(props) {
+    __publicField(this, "state", createState({
+      muted: false,
+      volumeLevel: "off",
+      availability: "unavailable",
+      hidden: true,
+      label: ""
+    }));
+    __privateAdd(this, _props4, { ..._a9.defaultProps });
+    __privateAdd(this, _media4, null);
+    if (props) this.setProps(props);
+  }
+  setProps(props) {
+    __privateSet(this, _props4, defaults(props, _a9.defaultProps));
+  }
+  getLabel(state) {
+    const label = resolveLabel(__privateGet(this, _props4).label, state);
+    if (label) return label;
+    return state.muted ? unmuteText : muteText;
+  }
+  getAttrs(state) {
+    return {
+      "aria-label": this.getLabel(state),
+      "aria-disabled": __privateGet(this, _props4).disabled ? "true" : void 0
+    };
+  }
+  setMedia(media) {
+    __privateSet(this, _media4, media);
+  }
+  getState() {
+    const media = __privateGet(this, _media4);
+    const availability = media.mutedAvailability;
+    this.state.patch({
+      muted: media.muted || media.volume === 0,
+      volumeLevel: getVolumeLevel(media),
+      availability,
+      hidden: availability !== "available"
+    });
+    this.state.patch({ label: resolveText(this.getLabel(this.state.current)) });
+    return this.state.current;
+  }
+  toggle(media) {
+    if (__privateGet(this, _props4).disabled || media.mutedAvailability !== "available") return;
+    media.setMuted(!(media.muted || media.volume === 0));
+  }
+}, _props4 = new WeakMap(), _media4 = new WeakMap(), __publicField(_a9, "defaultProps", {
+  label: "",
+  disabled: false
+}), _a9);
+function getVolumeLevel(media) {
+  if (media.muted || media.volume === 0) return "off";
+  if (media.volume < 0.5) return "low";
+  if (media.volume < 0.75) return "medium";
+  return "high";
+}
+
+// src/node_modules/@videojs/core/dist/default/core/ui/mute-button/data.js
+var MuteButtonDataAttrs = {
+  /** Present when the media is muted. */
+  muted: "data-muted",
+  /** Indicates the volume level. */
+  volumeLevel: "data-volume-level",
+  /** Indicates mute availability (`available`, `unavailable`, `unsupported`). */
+  availability: "data-availability",
+  /** Present when the button is hidden because the media has no mute to toggle. */
+  hidden: "data-hidden"
+};
+
+// src/node_modules/@videojs/core/dist/default/core/ui/play-button/core.js
+var _a10, _props5, _media5;
+var PlayButtonCore = (_a10 = class {
+  constructor(props) {
+    __publicField(this, "state", createState({
+      paused: true,
+      ended: false,
+      started: false,
+      label: ""
+    }));
+    __privateAdd(this, _props5, { ..._a10.defaultProps });
+    __privateAdd(this, _media5, null);
+    if (props) this.setProps(props);
+  }
+  setProps(props) {
+    __privateSet(this, _props5, defaults(props, _a10.defaultProps));
+  }
+  getLabel(state) {
+    const label = resolveLabel(__privateGet(this, _props5).label, state);
+    if (label) return label;
+    if (state.ended) return replayText;
+    return state.paused ? playText : pauseText;
+  }
+  getAttrs(state) {
+    return {
+      "aria-label": this.getLabel(state),
+      "aria-disabled": __privateGet(this, _props5).disabled ? "true" : void 0
+    };
+  }
+  setMedia(media) {
+    __privateSet(this, _media5, media);
+  }
+  getState() {
+    const media = __privateGet(this, _media5);
+    this.state.patch({
+      paused: media.paused && !media.autoplaying,
+      ended: media.ended,
+      started: media.started || media.autoplaying
+    });
+    this.state.patch({ label: resolveText(this.getLabel(this.state.current)) });
+    return this.state.current;
+  }
+  async toggle(media) {
+    if (__privateGet(this, _props5).disabled) return;
+    if (media.paused && !media.autoplaying || media.ended) return media.play();
+    media.pause();
+  }
+}, _props5 = new WeakMap(), _media5 = new WeakMap(), __publicField(_a10, "defaultProps", {
+  label: "",
+  disabled: false
+}), _a10);
+
+// src/node_modules/@videojs/core/dist/default/core/ui/play-button/data.js
+var PlayButtonDataAttrs = {
+  /** Present when the media is paused and not trying to autoplay. */
+  paused: "data-paused",
+  /** Present when the media has ended. */
+  ended: "data-ended",
+  /** Present when playback has started or the media is trying to autoplay. */
+  started: "data-started"
+};
+
+// src/node_modules/@videojs/core/dist/default/i18n/text/playback.js
+var rateText = {
+  key: `playback.rate`,
+  text: "Playback rate, {rate}"
+};
+
+// src/node_modules/@videojs/core/dist/default/core/ui/utils/playback-rates.js
+var NATIVE_PLAYBACK_RATE_RANGE = {
+  min: 0.0625,
+  max: 16
+};
+function getPlaybackRateRange(media) {
+  return (media == null ? void 0 : media.playbackRateRange) ?? NATIVE_PLAYBACK_RATE_RANGE;
+}
+function parsePlaybackRates(value) {
+  const candidates = isString(value) ? value.trim().split(/\s+/).map(Number) : value ?? [];
+  const rates = [...new Set(candidates.filter((rate) => Number.isFinite(rate) && rate > 0))];
+  return rates.length > 0 ? rates : void 0;
+}
+function filterPlaybackRates(rates, { min, max }) {
+  return rates.filter((rate) => rate >= min && rate <= max);
+}
+function roundPlaybackRate(rate) {
+  return Math.round(rate * 1e5) / 1e5;
+}
+
+// src/node_modules/@videojs/core/dist/default/i18n/text/seek.js
+var prefix7 = "seek.";
+var forwardText = {
+  key: `${prefix7}forward`,
+  text: "Seek forward {seconds} seconds"
+};
+var backwardText = {
+  key: `${prefix7}backward`,
+  text: "Seek backward {seconds} seconds"
+};
+
+// src/node_modules/@videojs/core/dist/default/core/ui/seek-button/core.js
+var _a11, _props6, _media6;
+var SeekButtonCore = (_a11 = class {
+  constructor(props) {
+    __publicField(this, "state", createState({
+      seeking: false,
+      direction: "forward",
+      label: ""
+    }));
+    __privateAdd(this, _props6, { ..._a11.defaultProps });
+    __privateAdd(this, _media6, null);
+    if (props) this.setProps(props);
+  }
+  setProps(props) {
+    __privateSet(this, _props6, defaults(props, _a11.defaultProps));
+  }
+  getLabel(state) {
+    const custom = resolveLabel(__privateGet(this, _props6).label, state);
+    if (custom !== void 0) return custom;
+    return state.direction === "backward" ? backwardText : forwardText;
+  }
+  getLabelParams(state) {
+    if (resolveLabel(__privateGet(this, _props6).label, state) !== void 0) return void 0;
+    return { seconds: Math.abs(__privateGet(this, _props6).seconds) };
+  }
+  getAttrs(state) {
+    return {
+      "aria-label": this.getLabel(state),
+      "aria-disabled": __privateGet(this, _props6).disabled ? "true" : void 0
+    };
+  }
+  setMedia(media) {
+    __privateSet(this, _media6, media);
+  }
+  getState() {
+    const media = __privateGet(this, _media6);
+    const direction = __privateGet(this, _props6).seconds < 0 ? "backward" : "forward";
+    this.state.patch({
+      seeking: media.seeking,
+      direction
+    });
+    this.state.patch({ label: resolveText(this.getLabel(this.state.current)) });
+    return this.state.current;
+  }
+  async seek(media) {
+    if (__privateGet(this, _props6).disabled) return;
+    await media.seek(media.currentTime + __privateGet(this, _props6).seconds);
+  }
+}, _props6 = new WeakMap(), _media6 = new WeakMap(), __publicField(_a11, "defaultProps", {
+  seconds: 30,
+  label: "",
+  disabled: false
+}), _a11);
+
+// src/node_modules/@videojs/core/dist/default/core/ui/seek-button/data.js
+var SeekButtonDataAttrs = {
+  /** Present when a seek is in progress. */
+  seeking: "data-seeking",
+  /** Indicates the seek direction: `"forward"` or `"backward"`. */
+  direction: "data-direction"
+};
+
+// src/node_modules/@videojs/utils/dist/number/number.js
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+function toPercent(value, min, max) {
+  const range = max - min;
+  if (!Number.isFinite(range) || range <= 0) return 0;
+  return clamp((value - min) / range * 100, 0, 100);
+}
+function roundToStep(value, step, min) {
+  const nearest = Math.round((value - min) / step) * step + min;
+  const dot = `${step}`.indexOf(".");
+  return dot === -1 ? nearest : Number(nearest.toFixed(`${step}`.length - dot - 1));
+}
+
+// src/node_modules/@videojs/utils/dist/time/format.js
+var durationFormatters = /* @__PURE__ */ new Map();
+function createDurationFormatter(style, hoursDisplay, locale) {
+  if (style === "digital") {
+    const number = new Intl.NumberFormat(locale, { useGrouping: false });
+    const padded = new Intl.NumberFormat(locale, {
+      minimumIntegerDigits: 2,
+      useGrouping: false
+    });
+    return { format: (duration) => {
+      const body = `${padded.format(duration.minutes ?? 0)}:${padded.format(duration.seconds ?? 0)}`;
+      return hoursDisplay === "always" || duration.hours !== void 0 ? `${number.format(duration.hours ?? 0)}:${body}` : body;
+    } };
+  }
+  const units = [
+    ["hours", new Intl.NumberFormat(locale, {
+      style: "unit",
+      unit: "hour",
+      unitDisplay: style
+    })],
+    ["minutes", new Intl.NumberFormat(locale, {
+      style: "unit",
+      unit: "minute",
+      unitDisplay: style
+    })],
+    ["seconds", new Intl.NumberFormat(locale, {
+      style: "unit",
+      unit: "second",
+      unitDisplay: style
+    })]
+  ];
+  const list = typeof Intl.ListFormat === "function" ? new Intl.ListFormat(locale, {
+    type: "unit",
+    style
+  }) : { format: (parts) => [...parts].join(style === "narrow" ? " " : ", ") };
+  return { format: (duration) => list.format(units.filter(([unit]) => duration[unit] !== void 0).map(([unit, formatter]) => formatter.format(duration[unit] ?? 0))) };
+}
+function localeCacheKey(locale) {
+  if (locale === void 0) return "";
+  return Array.isArray(locale) ? locale.join(":") : locale;
+}
+function getDurationFormatter(locale, style = "long", hoursDisplay) {
+  const key = `${localeCacheKey(locale)}:${style}:${hoursDisplay ?? ""}`;
+  let formatter = durationFormatters.get(key);
+  if (!formatter) {
+    formatter = createDurationFormatter(style, hoursDisplay, locale);
+    durationFormatters.set(key, formatter);
+  }
+  return formatter;
+}
+function isValidTime(value) {
+  return isNumber(value) && Number.isFinite(value);
+}
+function formatTime(seconds, guide, options) {
+  if (!isValidTime(seconds)) return "0:00";
+  const negative = seconds < 0;
+  const totalSeconds = Math.floor(Math.abs(seconds));
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor(totalSeconds % 3600 / 60);
+  const secondsPart = totalSeconds % 60;
+  const guideSeconds = isValidTime(guide ?? 0) ? Math.abs(guide ?? 0) : 0;
+  const guideHours = Math.floor(guideSeconds / 3600);
+  const guideMinutes = Math.floor(guideSeconds / 60 % 60);
+  const showHours = hours > 0 || guideHours > 0;
+  const padMinutes = showHours || guideMinutes >= 10;
+  const duration = showHours ? {
+    hours,
+    minutes,
+    seconds: secondsPart
+  } : {
+    minutes,
+    seconds: secondsPart
+  };
+  const { locale = "en" } = options ?? {};
+  let body = getDurationFormatter(locale, "digital", showHours ? "always" : "auto").format(duration);
+  if (!padMinutes) {
+    const zero = new Intl.NumberFormat(locale, { useGrouping: false }).format(0);
+    body = body.replace(new RegExp(`^${zero}(?=\\p{Nd}\\D)`, "u"), "");
+  }
+  return `${negative ? "-" : ""}${body}`;
+}
+function secondsToIsoDuration(seconds) {
+  if (!isValidTime(seconds)) return "PT0S";
+  const positiveSeconds = Math.abs(seconds);
+  const h = Math.floor(positiveSeconds / 3600);
+  const m = Math.floor(positiveSeconds / 60 % 60);
+  const s = Math.floor(positiveSeconds % 60);
+  let duration = "PT";
+  if (h > 0) duration += `${h}H`;
+  if (m > 0) duration += `${m}M`;
+  if (s > 0 || duration === "PT") duration += `${s}S`;
+  return duration;
+}
+function formatTimeAsPhrase(seconds, options) {
+  if (!isValidTime(seconds)) return "";
+  const { locale = "en", style = "long", formatRemaining } = options ?? {};
+  const negative = seconds < 0;
+  const totalSeconds = Math.floor(Math.abs(seconds));
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor(totalSeconds % 3600 / 60);
+  const secondsPart = totalSeconds % 60;
+  const record = {};
+  if (hours > 0) record.hours = hours;
+  if (minutes > 0) record.minutes = minutes;
+  if (secondsPart > 0 || hours === 0 && minutes === 0) record.seconds = secondsPart;
+  const body = getDurationFormatter(locale, style).format(record);
+  if (negative) {
+    if (formatRemaining) return formatRemaining(body);
+    if (isDefaultLocale(locale)) return `${body} remaining`;
+    return body;
+  }
+  return body;
+}
+
+// src/node_modules/@videojs/core/dist/default/core/ui/slider/core.js
+var _a12, _props7, _input2;
+var SliderCore = (_a12 = class {
+  constructor(props) {
+    __privateAdd(this, _props7, { ..._a12.defaultProps });
+    __privateAdd(this, _input2, { ..._a12.defaultInput });
+    if (props) this.setProps(props);
+  }
+  get props() {
+    return __privateGet(this, _props7);
+  }
+  get input() {
+    return __privateGet(this, _input2);
+  }
+  setProps(props) {
+    __privateSet(this, _props7, defaults(props, _a12.defaultProps));
+  }
+  setInput(input) {
+    __privateSet(this, _input2, input);
+  }
+  getSliderState(value) {
+    const { orientation, disabled, thumbAlignment } = __privateGet(this, _props7);
+    const { pointerPercent, dragging, pointing, focused } = __privateGet(this, _input2);
+    return {
+      value,
+      fillPercent: this.percentFromValue(value),
+      pointerPercent,
+      dragging,
+      pointing,
+      interactive: dragging || pointing || focused,
+      orientation,
+      disabled,
+      thumbAlignment
+    };
+  }
+  getLabel(state) {
+    return resolveLabel(__privateGet(this, _props7).label, state) || "";
+  }
+  getAttrs(state) {
+    return {
+      role: "slider",
+      tabIndex: state.disabled ? -1 : 0,
+      autoComplete: "off",
+      "aria-label": this.getLabel(state),
+      "aria-valuemin": __privateGet(this, _props7).min,
+      "aria-valuemax": __privateGet(this, _props7).max,
+      "aria-valuenow": state.value,
+      "aria-orientation": state.orientation,
+      "aria-disabled": state.disabled ? "true" : void 0
+    };
+  }
+  valueFromPercent(percent) {
+    const { min, max, step } = __privateGet(this, _props7);
+    const raw = min + percent / 100 * (max - min);
+    return roundToStep(clamp(raw, min, max), step, min);
+  }
+  /** Convert percent to a clamped value without applying step rounding. */
+  rawValueFromPercent(percent) {
+    const { min, max } = __privateGet(this, _props7);
+    return clamp(min + percent / 100 * (max - min), min, max);
+  }
+  percentFromValue(value) {
+    const { min, max } = __privateGet(this, _props7);
+    return toPercent(value, min, max);
+  }
+  /** Step as a percentage of the slider range. */
+  getStepPercent() {
+    const { step, min, max } = __privateGet(this, _props7);
+    const range = max - min;
+    return range > 0 ? step / range * 100 : 0;
+  }
+  /** Large step as a percentage of the slider range. */
+  getLargeStepPercent() {
+    const { largeStep, min, max } = __privateGet(this, _props7);
+    const range = max - min;
+    return range > 0 ? largeStep / range * 100 : 0;
+  }
+  adjustPercentForAlignment(rawPercent, thumbSize, trackSize) {
+    if (__privateGet(this, _props7).thumbAlignment === "center" || trackSize === 0) return rawPercent;
+    const thumbHalf = thumbSize / trackSize * 100 / 2;
+    const minPercent = thumbHalf;
+    const maxPercent = 100 - thumbHalf;
+    return minPercent + rawPercent / 100 * (maxPercent - minPercent);
+  }
+}, _props7 = new WeakMap(), _input2 = new WeakMap(), __publicField(_a12, "defaultProps", {
+  label: "",
+  step: 1,
+  largeStep: 10,
+  orientation: "horizontal",
+  disabled: false,
+  thumbAlignment: "center",
+  value: 0,
+  min: 0,
+  max: 100
+}), __publicField(_a12, "defaultInput", {
+  pointerPercent: 0,
+  dragPercent: 0,
+  dragging: false,
+  pointing: false,
+  focused: false
+}), _a12);
+
+// src/node_modules/@videojs/core/dist/default/core/ui/slider/data.js
+var SliderDataAttrs = {
+  /** Present when the user is actively dragging. */
+  dragging: "data-dragging",
+  /** Present when the pointer is over the slider. */
+  pointing: "data-pointing",
+  /** Present when dragging, pointing, or focus is active. */
+  interactive: "data-interactive",
+  /** Current axis of slider movement (`horizontal` or `vertical`). */
+  orientation: "data-orientation",
+  /** Present when the slider is non-interactive. */
+  disabled: "data-disabled"
+};
+
+// src/node_modules/@videojs/core/dist/default/core/ui/slider/segments.js
+var SliderSegmentsCore = class {
+  getGeometry(input) {
+    const { ranges, min, max, orientation } = input;
+    const domain = max - min;
+    if (!Number.isFinite(domain) || domain <= 0) return [];
+    const valid = ranges.filter((segment) => {
+      const size = (segment.end - segment.start) / domain;
+      const offset = (segment.start - min) / domain;
+      return Number.isFinite(size) && Number.isFinite(offset) && size > 0;
+    });
+    return valid.map((segment, index) => {
+      const offset = (segment.start - min) / domain;
+      const size = (segment.end - segment.start) / domain;
+      const segmentSize = `${size * 100}%`;
+      return {
+        ...segment,
+        index,
+        last: index === valid.length - 1,
+        orientation,
+        width: orientation === "horizontal" ? segmentSize : void 0,
+        height: orientation === "vertical" ? segmentSize : void 0,
+        startPercent: `${offset * 100}%`,
+        endPercent: `${(offset + size) * 100}%`
+      };
+    });
+  }
+  getState(segment, slider, pointerValue) {
+    const { last, ...geometry } = segment;
+    const contains = (value) => value >= segment.start && (value < segment.end || last && value === segment.end);
+    const active = contains(slider.value);
+    const pointing = slider.pointing && contains(pointerValue);
+    const dragging = slider.dragging && contains(pointerValue);
+    const focused = slider.interactive && !slider.pointing && !slider.dragging;
+    return {
+      ...geometry,
+      fillPercent: toPercent(slider.value, segment.start, segment.end),
+      active,
+      pointing,
+      dragging,
+      highlighted: segment.highlight !== false && pointing,
+      interactive: pointing || dragging || focused && active
+    };
+  }
+};
+
+// src/node_modules/@videojs/core/dist/default/core/ui/slider/vars.js
+var SliderCSSVars = {
+  /** Fill level percentage (0–100). */
+  fill: "--media-slider-fill",
+  /** Pointer position percentage (0–100). */
+  pointer: "--media-slider-pointer",
+  /** Buffer level percentage (0–100). */
+  buffer: "--media-slider-buffer"
+};
+
+// src/node_modules/@videojs/core/dist/default/core/ui/status-announcer/labels.js
+var DEFAULT_STATUS_ANNOUNCER_LABELS = {
+  ...DEFAULT_INPUT_INDICATOR_LABELS,
+  volumeWithValue: (value) => translateText(valueText, { value }),
+  seekedTo: (time) => translateText(seekedToText, { time: formatTimeAsPhrase(time) }),
+  playbackRate: (rate) => translateText(rateText, { rate })
+};
+function createStatusAnnouncerLabels(translator, locale = DEFAULT_LOCALE) {
+  return {
+    ...createInputIndicatorLabels(translator),
+    volumeWithValue: (value) => translator(valueText, { value }),
+    seekedTo: (time) => translator(seekedToText, { time: formatTimeAsPhrase(time, { locale }) }),
+    playbackRate: (rate) => translator(rateText, { rate })
+  };
+}
+
+// src/node_modules/@videojs/core/dist/default/core/ui/volume-indicator/status.js
+function formatVolumeValue(volume) {
+  return `${Math.round(clamp(volume, 0, 1) * 100)}%`;
+}
+
+// src/node_modules/@videojs/core/dist/default/core/ui/status-announcer/status.js
+function deriveStatusAnnouncement(previous, snapshot, labels = DEFAULT_STATUS_ANNOUNCER_LABELS) {
+  const announcements = [];
+  if (hasChanged(previous.paused, snapshot.paused)) announcements.push(snapshot.paused ? labels.paused : labels.playing);
+  if (hasChanged(previous.subtitlesShowing, snapshot.subtitlesShowing) && snapshot.subtitlesAvailable !== false) announcements.push(snapshot.subtitlesShowing ? labels.captionsOn : labels.captionsOff);
+  if (hasChanged(previous.isFullscreen, snapshot.isFullscreen)) announcements.push(snapshot.isFullscreen ? labels.fullscreen : labels.exitFullscreen);
+  if (hasChanged(previous.isPictureInPicture, snapshot.isPictureInPicture)) announcements.push(snapshot.isPictureInPicture ? labels.pictureInPicture : labels.exitPictureInPicture);
+  if (hasChanged(previous.playbackRate, snapshot.playbackRate)) announcements.push(labels.playbackRate(`${snapshot.playbackRate}\xD7`));
+  return announcements.length > 0 ? announcements.join(". ") : null;
+}
+function deriveVolumeAnnouncement(previous, snapshot, labels = DEFAULT_STATUS_ANNOUNCER_LABELS) {
+  if (!hasChanged(previous.volume, snapshot.volume) && !hasChanged(previous.muted, snapshot.muted)) return null;
+  const volume = snapshot.volume ?? previous.volume;
+  const muted = snapshot.muted ?? previous.muted;
+  if (volume === void 0 && muted === void 0) return null;
+  return muted || (volume ?? 0) <= 0 ? labels.muted : labels.volumeWithValue(formatVolumeValue(volume ?? 0));
+}
+function hasChanged(previous, next) {
+  return previous !== void 0 && next !== void 0 && !Object.is(previous, next);
+}
+
+// src/node_modules/@videojs/core/dist/default/core/ui/status-announcer/core.js
+var ANNOUNCEMENT_DEBOUNCE = 200;
+var _props8, _snapshot, _seekStartTime, _seekTargetTime, _timer3, _close2, _StatusAnnouncerCore_instances, getLabels_fn, announce_fn, processVolumeSnapshot_fn, processSeekSnapshot_fn, schedule_fn, shouldAnnounce_fn, clearTimer_fn2, _a13;
+var StatusAnnouncerCore = (_a13 = class {
+  constructor() {
+    __privateAdd(this, _StatusAnnouncerCore_instances);
+    __publicField(this, "state", createState({
+      generation: 0,
+      label: null
+    }));
+    __privateAdd(this, _props8, {});
+    __privateAdd(this, _snapshot, null);
+    __privateAdd(this, _seekStartTime, null);
+    __privateAdd(this, _seekTargetTime, null);
+    __privateAdd(this, _timer3, null);
+    __privateAdd(this, _close2, new IndicatorCloseController(() => this.state.patch({ label: null }), () => getIndicatorCloseDelay(__privateGet(this, _props8))));
+  }
+  setProps(props) {
+    __privateSet(this, _props8, props);
+  }
+  resetSnapshot() {
+    __privateSet(this, _snapshot, null);
+    __privateSet(this, _seekStartTime, null);
+    __privateSet(this, _seekTargetTime, null);
+    __privateMethod(this, _StatusAnnouncerCore_instances, clearTimer_fn2).call(this);
+    __privateGet(this, _close2).close();
+  }
+  destroy() {
+    __privateMethod(this, _StatusAnnouncerCore_instances, clearTimer_fn2).call(this);
+    __privateGet(this, _close2).destroy();
+  }
+  processSnapshot(snapshot) {
+    const previous = __privateGet(this, _snapshot);
+    __privateSet(this, _snapshot, snapshot);
+    if (!previous) return false;
+    const labels = __privateMethod(this, _StatusAnnouncerCore_instances, getLabels_fn).call(this);
+    const statusLabel = deriveStatusAnnouncement(previous, snapshot, labels);
+    const statusHandled = statusLabel !== null && __privateMethod(this, _StatusAnnouncerCore_instances, announce_fn).call(this, statusLabel);
+    const seekHandled = __privateMethod(this, _StatusAnnouncerCore_instances, processSeekSnapshot_fn).call(this, previous, snapshot, labels, statusHandled);
+    const volumeHandled = __privateMethod(this, _StatusAnnouncerCore_instances, processVolumeSnapshot_fn).call(this, previous, snapshot, labels, statusHandled || seekHandled);
+    return statusHandled || seekHandled || volumeHandled;
+  }
+}, _props8 = new WeakMap(), _snapshot = new WeakMap(), _seekStartTime = new WeakMap(), _seekTargetTime = new WeakMap(), _timer3 = new WeakMap(), _close2 = new WeakMap(), _StatusAnnouncerCore_instances = new WeakSet(), getLabels_fn = function() {
+  return {
+    ...DEFAULT_STATUS_ANNOUNCER_LABELS,
+    ...__privateGet(this, _props8).labels
+  };
+}, announce_fn = function(label) {
+  __privateMethod(this, _StatusAnnouncerCore_instances, clearTimer_fn2).call(this);
+  this.state.patch({
+    generation: this.state.current.generation + 1,
+    label
+  });
+  __privateGet(this, _close2).arm();
+  return true;
+}, processVolumeSnapshot_fn = function(previous, snapshot, labels, alreadyHandled) {
+  const label = deriveVolumeAnnouncement(previous, snapshot, labels);
+  if (label === null || alreadyHandled || !__privateMethod(this, _StatusAnnouncerCore_instances, shouldAnnounce_fn).call(this)) return false;
+  __privateMethod(this, _StatusAnnouncerCore_instances, schedule_fn).call(this, label);
+  return true;
+}, processSeekSnapshot_fn = function(previous, snapshot, labels, alreadyHandled) {
+  if (previous.seeking !== true && snapshot.seeking === true) {
+    __privateSet(this, _seekStartTime, previous.currentTime ?? null);
+    __privateSet(this, _seekTargetTime, snapshot.currentTime ?? null);
+    __privateMethod(this, _StatusAnnouncerCore_instances, clearTimer_fn2).call(this);
+    return false;
+  }
+  if (snapshot.seeking === true) {
+    __privateSet(this, _seekTargetTime, snapshot.currentTime ?? __privateGet(this, _seekTargetTime));
+    return false;
+  }
+  if (previous.seeking !== true || snapshot.seeking !== false) return false;
+  const targetTime = snapshot.currentTime ?? __privateGet(this, _seekTargetTime);
+  const startTime = __privateGet(this, _seekStartTime);
+  __privateSet(this, _seekStartTime, null);
+  __privateSet(this, _seekTargetTime, null);
+  if (targetTime === void 0 || targetTime === null || Object.is(targetTime, startTime)) return false;
+  if (alreadyHandled || !__privateMethod(this, _StatusAnnouncerCore_instances, shouldAnnounce_fn).call(this)) return false;
+  __privateMethod(this, _StatusAnnouncerCore_instances, schedule_fn).call(this, labels.seekedTo(targetTime));
+  return true;
+}, schedule_fn = function(label) {
+  __privateMethod(this, _StatusAnnouncerCore_instances, clearTimer_fn2).call(this);
+  __privateSet(this, _timer3, setTimeout(() => {
+    __privateSet(this, _timer3, null);
+    if (!__privateMethod(this, _StatusAnnouncerCore_instances, shouldAnnounce_fn).call(this)) return;
+    __privateMethod(this, _StatusAnnouncerCore_instances, announce_fn).call(this, label);
+  }, ANNOUNCEMENT_DEBOUNCE));
+}, shouldAnnounce_fn = function() {
+  var _a22, _b;
+  return ((_b = (_a22 = __privateGet(this, _props8)).shouldAnnounce) == null ? void 0 : _b.call(_a22)) !== false;
+}, clearTimer_fn2 = function() {
+  if (__privateGet(this, _timer3) === null) return;
+  clearTimeout(__privateGet(this, _timer3));
+  __privateSet(this, _timer3, null);
+}, _a13);
+
+// src/node_modules/@videojs/utils/dist/array/find-last-at-or-before.js
+function findLastIndexAtOrBefore(items, value, getValue) {
+  let low = 0;
+  let high = items.length - 1;
+  let index = -1;
+  while (low <= high) {
+    const mid = low + high >>> 1;
+    if (getValue(items[mid]) <= value) {
+      index = mid;
+      low = mid + 1;
+    } else high = mid - 1;
+  }
+  return index;
+}
+
+// src/node_modules/@videojs/utils/dist/array/find-range-at.js
+function findRangeAt(ranges, value, getStart, getEnd) {
+  const index = findLastIndexAtOrBefore(ranges, value, getStart);
+  if (index < 0) return void 0;
+  const range = ranges[index];
+  const end = getEnd(range);
+  const last = index === ranges.length - 1;
+  return value < end || last && value === end ? range : void 0;
+}
+
+// src/node_modules/@videojs/core/dist/default/i18n/text/time.js
+var prefix8 = "time.";
+var currentText = {
+  key: `${prefix8}current`,
+  text: "Current time"
+};
+var durationText = {
+  key: `${prefix8}duration`,
+  text: "Duration"
+};
+var remainingText = {
+  key: `${prefix8}remaining`,
+  text: "Remaining"
+};
+var elapsedSuffixText = {
+  key: `${prefix8}elapsedSuffix`,
+  text: "{duration} elapsed"
+};
+var durationSuffixText = {
+  key: `${prefix8}durationSuffix`,
+  text: "{duration} duration"
+};
+var remainingSuffixText = {
+  key: `${prefix8}remainingSuffix`,
+  text: "{duration} remaining"
+};
+var showElapsedText = {
+  key: `${prefix8}showElapsed`,
+  text: "Show elapsed time, {duration}."
+};
+var showDurationText = {
+  key: `${prefix8}showDuration`,
+  text: "Show duration, {duration}."
+};
+var showRemainingText = {
+  key: `${prefix8}showRemaining`,
+  text: "Show remaining time, {duration}."
+};
+var toggleElapsedText = {
+  key: `${prefix8}toggleElapsed`,
+  text: "Toggle between elapsed and remaining time."
+};
+var toggleDurationText = {
+  key: `${prefix8}toggleDuration`,
+  text: "Toggle between duration and remaining time."
+};
+var positionText = {
+  key: `${prefix8}position`,
+  text: "{current} of {duration}"
+};
+var unknownText = {
+  key: `${prefix8}unknown`,
+  text: "Media not loaded, unknown time."
+};
+
+// src/node_modules/@videojs/core/dist/default/core/ui/time/core.js
+var TOGGLE_LABELS = {
+  current: showElapsedText,
+  duration: showDurationText,
+  remaining: showRemainingText
+};
+var DEFAULT_LABELS = {
+  current: currentText,
+  duration: durationText,
+  remaining: remainingText
+};
+var TOGGLE_DESCRIPTIONS = {
+  current: toggleElapsedText,
+  duration: toggleDurationText,
+  remaining: toggleDurationText
+};
+var _a14, _props9, _media7, _formatLocale, _TimeCore_instances, getSeconds_fn, getText_fn, getPhrase_fn, getDatetime_fn, getToggleType_fn;
+var TimeCore = (_a14 = class {
+  constructor(props) {
+    __privateAdd(this, _TimeCore_instances);
+    __privateAdd(this, _props9, { ..._a14.defaultProps });
+    __privateAdd(this, _media7, null);
+    __privateAdd(this, _formatLocale);
+    if (props) this.setProps(props);
+  }
+  setProps(props) {
+    __privateSet(this, _props9, defaults(props, _a14.defaultProps));
+  }
+  setMedia(media) {
+    __privateSet(this, _media7, media);
+  }
+  /** @internal Platform adapters set the active i18n locale for digital time formatting. */
+  setFormatLocale(locale) {
+    __privateSet(this, _formatLocale, locale);
+  }
+  getLabel(state, type = __privateGet(this, _props9).type) {
+    const custom = resolveLabel(__privateGet(this, _props9).label, state);
+    if (custom !== void 0) return custom;
+    if (state.disabled || state.unavailable) return unknownText;
+    if (!__privateGet(this, _props9).toggle) return DEFAULT_LABELS[__privateGet(this, _props9).type];
+    const toggleType = __privateMethod(this, _TimeCore_instances, getToggleType_fn).call(this, type, state.type);
+    return TOGGLE_LABELS[toggleType];
+  }
+  getLabelParams(state) {
+    if (resolveLabel(__privateGet(this, _props9).label, state) !== void 0 || state.disabled || !__privateGet(this, _props9).toggle) return void 0;
+    const options = __privateGet(this, _formatLocale) === void 0 ? void 0 : { locale: __privateGet(this, _formatLocale) };
+    const duration = formatTimeAsPhrase(Math.abs(state.seconds), options);
+    switch (state.type) {
+      case "current":
+        return { duration: `${duration} elapsed` };
+      case "duration":
+        return { duration: `${duration} duration` };
+      case "remaining":
+        return { duration: `${duration} remaining` };
+    }
+  }
+  getDescription(state, type = __privateGet(this, _props9).type) {
+    return __privateGet(this, _props9).toggle && !state.disabled ? TOGGLE_DESCRIPTIONS[type] : void 0;
+  }
+  getAttrs(state, type = __privateGet(this, _props9).type) {
+    return {
+      "aria-label": this.getLabel(state, type),
+      "aria-description": this.getDescription(state, type),
+      "aria-disabled": __privateGet(this, _props9).toggle && state.disabled ? "true" : void 0,
+      role: __privateGet(this, _props9).toggle ? "button" : void 0,
+      tabIndex: __privateGet(this, _props9).toggle ? state.disabled ? -1 : 0 : void 0
+    };
+  }
+  getState() {
+    const seconds = __privateMethod(this, _TimeCore_instances, getSeconds_fn).call(this);
+    const unavailable = !hasTimeRange(__privateGet(this, _media7));
+    return {
+      type: __privateGet(this, _props9).type,
+      disabled: __privateGet(this, _props9).toggle && unavailable,
+      unavailable: !__privateGet(this, _props9).toggle && unavailable,
+      seconds,
+      negative: __privateGet(this, _props9).type === "remaining" && seconds < 0,
+      text: __privateMethod(this, _TimeCore_instances, getText_fn).call(this),
+      phrase: __privateMethod(this, _TimeCore_instances, getPhrase_fn).call(this),
+      datetime: __privateMethod(this, _TimeCore_instances, getDatetime_fn).call(this)
+    };
+  }
+}, _props9 = new WeakMap(), _media7 = new WeakMap(), _formatLocale = new WeakMap(), _TimeCore_instances = new WeakSet(), getSeconds_fn = function() {
+  const media = __privateGet(this, _media7);
+  const duration = getTimeRangeEnd(media);
+  const { type } = __privateGet(this, _props9);
+  switch (type) {
+    case "current":
+      return media.currentTime;
+    case "duration":
+      return duration;
+    case "remaining":
+      return media.currentTime - duration;
+    default:
+      return 0;
+  }
+}, getText_fn = function() {
+  const media = __privateGet(this, _media7);
+  const seconds = __privateMethod(this, _TimeCore_instances, getSeconds_fn).call(this);
+  const duration = getTimeRangeEnd(media);
+  const options = __privateGet(this, _formatLocale) === void 0 ? void 0 : { locale: __privateGet(this, _formatLocale) };
+  return formatTime(Math.abs(seconds), duration, options);
+}, getPhrase_fn = function() {
+  const { type } = __privateGet(this, _props9);
+  const seconds = __privateMethod(this, _TimeCore_instances, getSeconds_fn).call(this);
+  if (type === "remaining") return formatTimeAsPhrase(seconds < 0 ? seconds : -Math.abs(seconds));
+  return formatTimeAsPhrase(seconds);
+}, getDatetime_fn = function() {
+  const seconds = __privateMethod(this, _TimeCore_instances, getSeconds_fn).call(this);
+  return secondsToIsoDuration(Math.abs(seconds));
+}, getToggleType_fn = function(type, currentType) {
+  if (type === "current") return currentType === "remaining" ? "current" : "remaining";
+  return currentType === "duration" ? "remaining" : "duration";
+}, __publicField(_a14, "defaultProps", {
+  type: "current",
+  negativeSign: "-",
+  label: "",
+  toggle: false
+}), _a14);
+
+// src/node_modules/@videojs/core/dist/default/core/ui/time/data.js
+var TimeDataAttrs = {
+  /** The type of time being displayed. */
+  type: "data-type",
+  /** Present when the time toggle is disabled. */
+  disabled: "data-disabled",
+  /** Present when the non-interactive time value is unavailable. */
+  unavailable: "data-unavailable"
+};
+
+// src/node_modules/@videojs/core/dist/default/i18n/text/slider.js
+var seekText = {
+  key: `slider.seek`,
+  text: "Seek"
+};
+
+// src/node_modules/@videojs/core/dist/default/core/ui/time-slider/core.js
+var _a15, _props10, _media8, _formatLocale2, _wasPlayingBeforeDrag, _text, _TimeSliderCore_instances, announceValue_fn, formatTimeAsPhrase_fn;
+var TimeSliderCore = (_a15 = class extends SliderCore {
+  constructor(props) {
+    super();
+    __privateAdd(this, _TimeSliderCore_instances);
+    __privateAdd(this, _props10, { ..._a15.defaultProps });
+    __privateAdd(this, _media8, null);
+    __privateAdd(this, _formatLocale2);
+    __privateAdd(this, _wasPlayingBeforeDrag, false);
+    __privateAdd(this, _text);
+    if (props) this.setProps(props);
+  }
+  setProps(props) {
+    __privateSet(this, _props10, defaults(props, _a15.defaultProps));
+    super.setProps({
+      ...props,
+      min: 0
+    });
+  }
+  setMedia(media) {
+    __privateSet(this, _media8, media);
+  }
+  /** @internal Platform adapters set the active i18n locale for `aria-valuetext` time formatting. */
+  setFormatLocale(locale) {
+    if (__privateGet(this, _formatLocale2) !== locale) __privateSet(this, _text, void 0);
+    __privateSet(this, _formatLocale2, locale);
+  }
+  getState() {
+    const media = __privateGet(this, _media8);
+    const { currentTime, seeking, buffered } = media;
+    const duration = getTimeRangeEnd(media);
+    super.setProps({
+      ...__privateGet(this, _props10),
+      disabled: __privateGet(this, _props10).disabled || !hasTimeRange(media),
+      min: 0,
+      max: duration
+    });
+    const base = super.getSliderState(currentTime);
+    const bufferedEnd = buffered.length > 0 ? buffered[buffered.length - 1][1] : 0;
+    const bufferPercent = toPercent(bufferedEnd, 0, duration);
+    return {
+      ...base,
+      currentTime,
+      duration,
+      seeking,
+      bufferPercent
+    };
+  }
+  getLabel(state) {
+    return super.getLabel(state) || seekText;
+  }
+  getValueText(state) {
+    if (state.duration <= 0) return unknownText;
+    return Number.isFinite(state.duration) ? positionText : this.getValueTextParams(state).current;
+  }
+  getValueTextParams(state) {
+    const current = Math.floor(__privateMethod(this, _TimeSliderCore_instances, announceValue_fn).call(this, state));
+    const duration = Math.floor(state.duration);
+    if (__privateGet(this, _text) && __privateGet(this, _text).current === current && __privateGet(this, _text).duration === duration) return __privateGet(this, _text).params;
+    const params = Number.isFinite(duration) ? {
+      current: __privateMethod(this, _TimeSliderCore_instances, formatTimeAsPhrase_fn).call(this, current),
+      duration: __privateMethod(this, _TimeSliderCore_instances, formatTimeAsPhrase_fn).call(this, duration)
+    } : { current: __privateMethod(this, _TimeSliderCore_instances, formatTimeAsPhrase_fn).call(this, current) };
+    __privateSet(this, _text, {
+      current,
+      duration,
+      params
+    });
+    return params;
+  }
+  /**
+  * Pause playback when a drag begins if `pauseOnDrag` is enabled, remembering whether media was playing so `endDrag`
+  * can resume it.
+  */
+  startDrag(playback) {
+    __privateSet(this, _wasPlayingBeforeDrag, false);
+    if (__privateGet(this, _props10).pauseOnDrag && playback && !playback.paused) {
+      __privateSet(this, _wasPlayingBeforeDrag, true);
+      playback.pause();
+    }
+  }
+  /**
+  * Resume playback if `startDrag` paused it. Resume depends only on the intent captured at drag start, so it survives
+  * `pauseOnDrag` being toggled mid-drag. Safe to call on teardown — a no-op unless a drag paused playback.
+  */
+  endDrag(playback) {
+    if (__privateGet(this, _wasPlayingBeforeDrag)) playback == null ? void 0 : playback.play().catch(() => {
+    });
+    __privateSet(this, _wasPlayingBeforeDrag, false);
+  }
+  getAttrs(state) {
+    const base = super.getAttrs(state);
+    const announceValue = __privateMethod(this, _TimeSliderCore_instances, announceValue_fn).call(this, state);
+    return {
+      ...base,
+      "aria-valuenow": announceValue,
+      "aria-valuetext": this.getValueText(state)
+    };
+  }
+}, _props10 = new WeakMap(), _media8 = new WeakMap(), _formatLocale2 = new WeakMap(), _wasPlayingBeforeDrag = new WeakMap(), _text = new WeakMap(), _TimeSliderCore_instances = new WeakSet(), announceValue_fn = function(state) {
+  return state.dragging ? this.rawValueFromPercent(state.pointerPercent) : state.value;
+}, formatTimeAsPhrase_fn = function(seconds) {
+  return __privateGet(this, _formatLocale2) === void 0 ? formatTimeAsPhrase(seconds) : formatTimeAsPhrase(seconds, { locale: __privateGet(this, _formatLocale2) });
+}, __publicField(_a15, "defaultProps", {
+  ...SliderCore.defaultProps,
+  label: "",
+  changeThrottle: 100,
+  pauseOnDrag: false
+}), _a15);
+
+// src/node_modules/@videojs/core/dist/default/core/ui/time-slider/data.js
+var TimeSliderDataAttrs = {
+  ...SliderDataAttrs,
+  /** Present when a seek operation is in progress. */
+  seeking: "data-seeking"
+};
+
+// src/node_modules/@videojs/core/dist/default/core/ui/time-slider/chapters/core.js
+function getCueKey(cue, seen) {
+  const id = cue.id;
+  const base = `cue-${typeof id === "string" && id ? `${id}-` : ""}${cue.startTime}-${cue.text}`;
+  const count = seen.get(base) ?? 0;
+  seen.set(base, count + 1);
+  return count ? `${base}-${count}` : base;
+}
+function normalizeChapterCues(cues, min, max) {
+  if (!Number.isFinite(min) || !Number.isFinite(max) || max <= min) return [];
+  const seen = /* @__PURE__ */ new Map();
+  const sorted = cues.map((cue, index) => ({
+    cue,
+    index,
+    key: getCueKey(cue, seen)
+  })).filter(({ cue }) => Number.isFinite(cue.startTime) && Number.isFinite(cue.endTime)).sort((a, b) => a.cue.startTime - b.cue.startTime || a.index - b.index);
+  const chapters = [];
+  let end = min;
+  let previousKey = "start";
+  for (const { cue, key } of sorted) {
+    const start2 = Math.max(min, cue.startTime);
+    const cueEnd = Math.min(max, cue.endTime);
+    if (cueEnd <= start2) continue;
+    if (start2 > end) chapters.push({
+      key: `gap-${previousKey}-${key}`,
+      start: end,
+      end: start2,
+      cue: null
+    });
+    const segmentStart = Math.max(start2, end);
+    if (cueEnd <= segmentStart) continue;
+    chapters.push({
+      key,
+      start: segmentStart,
+      end: cueEnd,
+      cue
+    });
+    end = cueEnd;
+    previousKey = key;
+  }
+  if (chapters.length === 0) return [{
+    key: "gap-start-end",
+    start: min,
+    end: max,
+    cue: null
+  }];
+  if (end < max) chapters.push({
+    key: `gap-${previousKey}-end`,
+    start: end,
+    end: max,
+    cue: null
+  });
+  return chapters;
+}
+var _cues, _min, _max, _result, _a16;
+var TimeSliderChaptersCore = (_a16 = class {
+  constructor() {
+    __privateAdd(this, _cues, null);
+    __privateAdd(this, _min, 0);
+    __privateAdd(this, _max, 0);
+    __privateAdd(this, _result, null);
+  }
+  getRanges(cues, min, max) {
+    var _a22;
+    if (__privateGet(this, _result) && (__privateGet(this, _cues) === cues || ((_a22 = __privateGet(this, _cues)) == null ? void 0 : _a22.length) === 0 && cues.length === 0) && __privateGet(this, _min) === min && __privateGet(this, _max) === max) return __privateGet(this, _result);
+    const hasRange = max > min;
+    const rangeMax = hasRange ? max : min + 1;
+    const chapters = normalizeChapterCues(hasRange ? cues : [], min, rangeMax);
+    const ranges = chapters.map(({ key, start: start2, end, cue }) => ({
+      key,
+      start: start2,
+      end,
+      highlight: cue !== null
+    }));
+    __privateSet(this, _cues, cues);
+    __privateSet(this, _min, min);
+    __privateSet(this, _max, max);
+    __privateSet(this, _result, {
+      chapters,
+      ranges,
+      max: rangeMax
+    });
+    return __privateGet(this, _result);
+  }
+  findChapter(chapters, value) {
+    return findRangeAt(chapters, value, (chapter) => chapter.start, (chapter) => chapter.end);
+  }
+  getState(segment, chapters, bufferedEnd) {
+    var _a22;
+    return {
+      ...segment,
+      cue: ((_a22 = chapters[segment.index]) == null ? void 0 : _a22.cue) ?? null,
+      bufferPercent: toPercent(bufferedEnd, segment.start, segment.end)
+    };
+  }
+}, _cues = new WeakMap(), _min = new WeakMap(), _max = new WeakMap(), _result = new WeakMap(), _a16);
+
+// src/node_modules/@videojs/core/dist/default/core/ui/time-slider/chapters/data.js
+var TimeSliderChapterDataAttrs = {
+  /** Present when playback is within the chapter. */
+  active: "data-active",
+  /** Present when pointer interaction highlights the chapter. */
+  highlighted: "data-highlighted"
+};
+
+// src/node_modules/@videojs/core/dist/default/core/ui/time-slider/chapters/vars.js
+var TimeSliderChapterCSSVars = {
+  start: "--media-slider-chapter-start",
+  end: "--media-slider-chapter-end",
+  width: "--media-slider-chapter-width",
+  fill: "--media-slider-chapter-fill",
+  buffer: "--media-slider-chapter-buffer"
+};
+
+// src/node_modules/@videojs/utils/dist/percent/percent.js
+var formatters = /* @__PURE__ */ new Map();
+function localeCacheKey2(locale) {
+  if (locale === void 0) return "";
+  return Array.isArray(locale) ? locale.join(":") : locale;
+}
+function getFormatter(locale) {
+  const key = localeCacheKey2(locale);
+  let formatter = formatters.get(key);
+  if (!formatter) try {
+    formatter = new Intl.NumberFormat(locale, {
+      style: "percent",
+      maximumFractionDigits: 0
+    });
+    formatters.set(key, formatter);
+  } catch {
+    return;
+  }
+  return formatter;
+}
+function formatFallback(fraction) {
+  return `${Math.round(Math.min(1, Math.max(0, fraction)) * 100)}%`;
+}
+function formatPercent(fraction, locale) {
+  const value = !isNumber(fraction) || !Number.isFinite(fraction) ? 0 : Math.min(1, Math.max(0, fraction));
+  try {
+    const formatter = getFormatter(locale) ?? getFormatter(void 0);
+    if (formatter) return formatter.format(value);
+  } catch {
+  }
+  return formatFallback(value);
+}
+
+// src/node_modules/@videojs/core/dist/default/core/ui/volume-slider/core.js
+var _a17, _wheelStep, _media9, _formatLocale3;
+var VolumeSliderCore = (_a17 = class extends SliderCore {
+  constructor(props) {
+    super();
+    __privateAdd(this, _wheelStep, _a17.defaultProps.wheelStep);
+    __privateAdd(this, _media9, null);
+    __privateAdd(this, _formatLocale3);
+    if (props) this.setProps(props);
+  }
+  setProps(props) {
+    const resolvedProps = defaults(props, _a17.defaultProps);
+    __privateSet(this, _wheelStep, resolvedProps.wheelStep);
+    super.setProps(resolvedProps);
+  }
+  setMedia(media) {
+    __privateSet(this, _media9, media);
+  }
+  /** @internal Platform adapters set the active i18n locale for `aria-valuetext` percent formatting. */
+  setFormatLocale(locale) {
+    __privateSet(this, _formatLocale3, locale);
+  }
+  getState() {
+    const media = __privateGet(this, _media9);
+    const { volume, muted } = media;
+    const effectivelyMuted = muted || volume === 0;
+    const { dragging, dragPercent } = this.input;
+    const volumePercent = volume * 100;
+    const value = dragging ? this.valueFromPercent(dragPercent) : volumePercent;
+    const base = super.getSliderState(value);
+    const availability = media.volumeAvailability;
+    return {
+      ...base,
+      disabled: base.disabled || availability !== "available",
+      fillPercent: effectivelyMuted ? 0 : base.fillPercent,
+      volume,
+      muted: effectivelyMuted,
+      availability,
+      hidden: availability !== "available"
+    };
+  }
+  /** Wheel step as a percentage of the slider range. */
+  getWheelStepPercent() {
+    const { min, max } = this.props;
+    const range = max - min;
+    return range > 0 ? __privateGet(this, _wheelStep) / range * 100 : 0;
+  }
+  getLabel(state) {
+    return super.getLabel(state) || labelText;
+  }
+  getValueText(state) {
+    return state.muted ? mutedValueText : this.getValueTextParams(state).percent;
+  }
+  getValueTextParams(state) {
+    return { percent: formatPercent(state.value / 100, __privateGet(this, _formatLocale3)) };
+  }
+  getAttrs(state) {
+    return {
+      ...super.getAttrs(state),
+      "aria-valuetext": this.getValueText(state)
+    };
+  }
+}, _wheelStep = new WeakMap(), _media9 = new WeakMap(), _formatLocale3 = new WeakMap(), __publicField(_a17, "defaultProps", {
+  ...SliderCore.defaultProps,
+  label: "",
+  step: 5,
+  wheelStep: 5
+}), _a17);
+
+// src/node_modules/@videojs/core/dist/default/core/ui/volume-slider/data.js
+var VolumeSliderDataAttrs = {
+  ...SliderDataAttrs,
+  availability: "data-availability",
+  hidden: "data-hidden"
+};
+
+// src/node_modules/@videojs/core/dist/default/dom/extensions/media.js
+function createMediaFacade(media, sources) {
+  return new Proxy(media, {
+    get(target, prop) {
+      if (prop === REGISTERED_MEDIA) return target;
+      const owner = findOverride(sources, prop) ?? target;
+      const value = owner[prop];
+      return isFunction(value) && prop !== "constructor" ? value.bind(owner) : value;
+    },
+    set(target, prop, value) {
+      const owner = findOverride(sources, prop) ?? target;
+      return Reflect.set(owner, prop, value);
+    },
+    has(target, prop) {
+      return !isNil(findOverride(sources, prop)) || prop in target;
+    }
+  });
+}
+function findOverride(sources, prop) {
+  if (Object.hasOwn(Object.prototype, prop)) return null;
+  for (const { mediaOverride } of sources()) if (!isNil(mediaOverride) && !isUndefined(mediaOverride[prop])) return mediaOverride;
+  return null;
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/extensions/coordinator.js
+function overridesMedia(extension) {
+  return !!extension && "mediaOverride" in extension;
+}
+var _extensions, _facades, _player, _onChange, _target, _PlayerExtensionCoordinator_instances, hasMediaOverrides_fn, release_fn, leave_fn, _a18;
+var PlayerExtensionCoordinator = (_a18 = class {
+  /** @param onChange - Called after an extension that overrides media members is registered or released. */
+  constructor(onChange) {
+    __privateAdd(this, _PlayerExtensionCoordinator_instances);
+    __privateAdd(this, _extensions, /* @__PURE__ */ new Map());
+    __privateAdd(this, _facades, /* @__PURE__ */ new WeakMap());
+    __privateAdd(this, _player, { initTime: Date.now() });
+    __privateAdd(this, _onChange);
+    __privateAdd(this, _target, null);
+    __privateSet(this, _onChange, onChange);
+  }
+  get size() {
+    return __privateGet(this, _extensions).size;
+  }
+  get(Extension) {
+    return __privateGet(this, _extensions).get(Extension);
+  }
+  /**
+  * Register `extension`, replacing any earlier instance of the same class: connect it to the player and attach it to
+  * the current target. Returns a release callback that only removes this exact instance.
+  */
+  register(extension) {
+    var _a22, _b;
+    const Extension = extension.constructor;
+    const previous = __privateGet(this, _extensions).get(Extension);
+    if (previous !== extension) {
+      if (previous) __privateMethod(this, _PlayerExtensionCoordinator_instances, leave_fn).call(this, previous);
+      __privateGet(this, _extensions).set(Extension, extension);
+      (_a22 = extension.connect) == null ? void 0 : _a22.call(extension, __privateGet(this, _player));
+      if (__privateGet(this, _target)) (_b = extension.attach) == null ? void 0 : _b.call(extension, __privateGet(this, _target));
+      if (overridesMedia(previous) || overridesMedia(extension)) __privateGet(this, _onChange).call(this);
+    }
+    return () => __privateMethod(this, _PlayerExtensionCoordinator_instances, release_fn).call(this, extension);
+  }
+  /**
+  * Attach every extension to `target`. Extensions follow the media: a target with the same media is recorded without
+  * re-attaching them, so a container change never restarts an extension's session.
+  */
+  attach(target) {
+    var _a22, _b;
+    if (((_a22 = __privateGet(this, _target)) == null ? void 0 : _a22.media) === target.media) {
+      __privateSet(this, _target, target);
+      return;
+    }
+    this.detach();
+    __privateSet(this, _target, target);
+    for (const extension of __privateGet(this, _extensions).values()) (_b = extension.attach) == null ? void 0 : _b.call(extension, target);
+  }
+  detach() {
+    var _a22;
+    if (!__privateGet(this, _target)) return;
+    for (const extension of __privateGet(this, _extensions).values()) (_a22 = extension.detach) == null ? void 0 : _a22.call(extension);
+    __privateSet(this, _target, null);
+  }
+  /** Detach, disconnect, and drop every registration. Extensions are destroyed by their owners, not here. */
+  destroy() {
+    var _a22;
+    this.detach();
+    for (const extension of __privateGet(this, _extensions).values()) (_a22 = extension.disconnect) == null ? void 0 : _a22.call(extension);
+    __privateGet(this, _extensions).clear();
+  }
+  /**
+  * The media as the store should see it: `media` itself unless a registered extension can override media members,
+  * otherwise a facade that routes each member through the extensions' overrides first.
+  */
+  getStoreMedia(media) {
+    if (!__privateMethod(this, _PlayerExtensionCoordinator_instances, hasMediaOverrides_fn).call(this)) return media;
+    let facade = __privateGet(this, _facades).get(media);
+    if (!facade) {
+      facade = createMediaFacade(media, () => __privateGet(this, _extensions).values());
+      __privateGet(this, _facades).set(media, facade);
+    }
+    return facade;
+  }
+}, _extensions = new WeakMap(), _facades = new WeakMap(), _player = new WeakMap(), _onChange = new WeakMap(), _target = new WeakMap(), _PlayerExtensionCoordinator_instances = new WeakSet(), hasMediaOverrides_fn = function() {
+  for (const extension of __privateGet(this, _extensions).values()) if (overridesMedia(extension)) return true;
+  return false;
+}, release_fn = function(extension) {
+  const Extension = extension.constructor;
+  if (__privateGet(this, _extensions).get(Extension) !== extension) return;
+  __privateGet(this, _extensions).delete(Extension);
+  __privateMethod(this, _PlayerExtensionCoordinator_instances, leave_fn).call(this, extension);
+  if (overridesMedia(extension)) __privateGet(this, _onChange).call(this);
+}, /** Undo `register` for an extension that is no longer registered: detach it from the media, then disconnect it. */
+leave_fn = function(extension) {
+  var _a22, _b;
+  if (__privateGet(this, _target)) (_a22 = extension.detach) == null ? void 0 : _a22.call(extension);
+  (_b = extension.disconnect) == null ? void 0 : _b.call(extension);
+}, _a18);
+
+// src/node_modules/@videojs/core/dist/default/dom/feature.js
+function definePlayerFeature(definition) {
+  const preserved = Object.values(definition.config ?? {}).map((entry) => entry.state);
+  return {
+    ...definition,
+    ...preserved.length > 0 ? { preserve: preserved } : {}
+  };
+}
+function combinePlayerFeatureConfigs(features) {
+  const definitions = features.map((feature) => feature.config ?? {});
+  return Object.assign({}, ...definitions);
+}
+function setPlayerConfigValue(store, entry, value) {
+  const action = store[entry.action];
+  if (typeof action !== "function") throw new TypeError(`Missing config action "${String(entry.action)}"`);
+  action(value);
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/media-action-value.js
+function getMediaInputActionValue(action, key, value) {
+  if (!isUndefined(value)) return value;
+  const normalizedKey = key == null ? void 0 : key.toLowerCase();
+  if (action === "seekStep") return normalizedKey === "arrowleft" || normalizedKey === "j" ? -10 : 10;
+  if (action === "volumeStep") return normalizedKey === "arrowdown" ? -0.05 : 5 / 100;
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/gesture/action-value.js
+function getGestureActionValue(action, region, value) {
+  if (action === "seekStep" && isUndefined(value) && region === "left") return -10;
+  return getMediaInputActionValue(action, void 0, value);
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/store/features/audio-track.js
+function getTrackValue(track, index) {
+  return track.id || String(index);
+}
+function toMediaTrack(track, index) {
+  return {
+    id: getTrackValue(track, index),
+    ...track.kind !== void 0 && { kind: track.kind },
+    label: track.label,
+    language: track.language,
+    enabled: track.enabled
+  };
+}
+var audioTrackFeature = definePlayerFeature({
+  name: "audioTrack",
+  state: ({ target }) => ({
+    audioTrackList: [],
+    selectAudioTrack(value) {
+      const { media } = target();
+      if (!isMediaAudioTrackCapable(media)) return;
+      const tracks = [...media.audioTracks];
+      const track = tracks.find((candidate, index) => getTrackValue(candidate, index) === value);
+      if (!track) return;
+      for (const candidate of tracks) candidate.enabled = candidate === track;
+    }
+  }),
+  attach({ target, signal, set }) {
+    const { media } = target;
+    let audioTracks = null;
+    let cleanup = null;
+    const getAudioTracks = () => isMediaAudioTrackCapable(media) ? media.audioTracks : null;
+    const sync = (list = getAudioTracks()) => {
+      set({ audioTrackList: list ? [...list].map(toMediaTrack) : [] });
+    };
+    const bind = () => {
+      const nextAudioTracks = getAudioTracks();
+      if (nextAudioTracks === audioTracks) {
+        sync(nextAudioTracks);
+        return;
+      }
+      cleanup == null ? void 0 : cleanup.abort();
+      cleanup = new AbortController();
+      audioTracks = nextAudioTracks;
+      if (audioTracks) {
+        listen(audioTracks, "addtrack", () => sync(audioTracks), { signal: cleanup.signal });
+        listen(audioTracks, "removetrack", () => sync(audioTracks), { signal: cleanup.signal });
+        listen(audioTracks, "change", () => sync(audioTracks), { signal: cleanup.signal });
+      }
+      sync(audioTracks);
+    };
+    bind();
+    listen(media, "loadstart", bind, { signal });
+    signal.addEventListener("abort", () => cleanup == null ? void 0 : cleanup.abort(), { once: true });
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/dom/store/features/buffer.js
+var bufferFeature = definePlayerFeature({
+  name: "buffer",
+  state: () => ({
+    buffered: [],
+    seekable: []
+  }),
+  attach({ target, signal, set }) {
+    const { media } = target;
+    if (!isMediaBufferCapable(media)) return;
+    const sync = () => set({
+      buffered: serializeTimeRanges(media.buffered),
+      seekable: serializeTimeRanges(media.seekable)
+    });
+    sync();
+    listen(media, "loadedmetadata", sync, { signal });
+    listen(media, "durationchange", sync, { signal });
+    listen(media, "progress", sync, { signal });
+    listen(media, "emptied", sync, { signal });
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/dom/ui/interaction-lock.js
+var locks = /* @__PURE__ */ new WeakMap();
+function lockInteractions(element) {
+  locks.set(element, (locks.get(element) ?? 0) + 1);
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    const count = locks.get(element) ?? 0;
+    if (count <= 1) locks.delete(element);
+    else locks.set(element, count - 1);
+  };
+}
+function isInteractionLocked(element) {
+  return (locks.get(element) ?? 0) > 0;
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/gesture/region.js
+function resolveRegion(clientX, containerRect, activeRegions) {
+  const relativeX = clientX - containerRect.left;
+  const width = containerRect.width;
+  if (width === 0) return null;
+  const ratio = relativeX / width;
+  if (activeRegions.size === 2 && activeRegions.has("left") && activeRegions.has("right")) return ratio < 0.5 ? "left" : "right";
+  if (activeRegions.size === 3) {
+    if (ratio < 1 / 3) return "left";
+    if (ratio < 2 / 3) return "center";
+    return "right";
+  }
+  if (activeRegions.has("left") && ratio < 0.5) return "left";
+  if (activeRegions.has("right") && ratio >= 0.5) return "right";
+  if (activeRegions.has("center")) {
+    if (activeRegions.size === 1) return "center";
+    if (ratio >= 1 / 3 && ratio < 2 / 3) return "center";
+  }
+  return null;
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/gesture/coordinator.js
+var TAP_THRESHOLD = 250;
+var _target2, _bindings, _recognizers, _disconnect, _subscribers, _GestureCoordinator_instances, connect_fn, maybeDisconnect_fn, _a19;
+var GestureCoordinator = (_a19 = class {
+  constructor(target) {
+    __privateAdd(this, _GestureCoordinator_instances);
+    __privateAdd(this, _target2);
+    __privateAdd(this, _bindings, []);
+    __privateAdd(this, _recognizers, /* @__PURE__ */ new Set());
+    __privateAdd(this, _disconnect, null);
+    __privateAdd(this, _subscribers, /* @__PURE__ */ new Set());
+    __privateSet(this, _target2, target);
+  }
+  get bindings() {
+    return __privateGet(this, _bindings);
+  }
+  subscribe(callback) {
+    __privateGet(this, _subscribers).add(callback);
+    return () => __privateGet(this, _subscribers).delete(callback);
+  }
+  /**
+  * Whether a registered binding claims this tap for the given action. A claimed tap belongs to the gesture layer, so
+  * callers should leave it alone. Taps on interactive targets (buttons, sliders) are never claimed — the same
+  * filtering the pointerup listener applies. A disabled binding still claims: disabling a gesture opts out of the
+  * action, it doesn't hand the tap back to a fallback handler.
+  */
+  claimsTap(event, action) {
+    if (isInteractionLocked(__privateGet(this, _target2))) return true;
+    if (isInteractiveTarget(event)) return false;
+    return __privateGet(this, _bindings).some((b) => b.type === "tap" && b.action === action && (!b.pointer || b.pointer === event.pointerType));
+  }
+  add(binding) {
+    const value = getGestureActionValue(binding.action ?? "", binding.region, binding.value);
+    const wrapped = {
+      ...binding,
+      value,
+      onActivate: (event) => {
+        if (__privateGet(this, _subscribers).size > 0) {
+          const activateEvent = {
+            type: binding.type,
+            source: "gesture",
+            action: binding.action,
+            value,
+            region: binding.region,
+            pointer: binding.pointer,
+            event
+          };
+          for (const cb of __privateGet(this, _subscribers)) try {
+            cb(activateEvent);
+          } catch (error) {
+          }
+        }
+        binding.onActivate(event);
+      }
+    };
+    __privateGet(this, _bindings).push(wrapped);
+    __privateGet(this, _recognizers).add(wrapped.recognizer);
+    __privateMethod(this, _GestureCoordinator_instances, connect_fn).call(this);
+    let removed = false;
+    return () => {
+      if (removed) return;
+      removed = true;
+      const idx = __privateGet(this, _bindings).indexOf(wrapped);
+      if (idx !== -1) __privateGet(this, _bindings).splice(idx, 1);
+      __privateMethod(this, _GestureCoordinator_instances, maybeDisconnect_fn).call(this);
+    };
+  }
+}, _target2 = new WeakMap(), _bindings = new WeakMap(), _recognizers = new WeakMap(), _disconnect = new WeakMap(), _subscribers = new WeakMap(), _GestureCoordinator_instances = new WeakSet(), connect_fn = function() {
+  if (__privateGet(this, _disconnect)) return;
+  __privateSet(this, _disconnect, new AbortController());
+  const { signal } = __privateGet(this, _disconnect);
+  let pointerDownTime = 0;
+  listen(__privateGet(this, _target2), "pointerdown", (event) => {
+    var _a22;
+    if (isInteractionLocked(__privateGet(this, _target2))) {
+      pointerDownTime = 0;
+      return;
+    }
+    if (event.button !== 0) return;
+    pointerDownTime = Date.now();
+    for (const binding of __privateGet(this, _bindings)) (_a22 = binding.onPointerDown) == null ? void 0 : _a22.call(binding);
+  }, { signal });
+  listen(__privateGet(this, _target2), "pointerup", (event) => {
+    if (isInteractionLocked(__privateGet(this, _target2))) {
+      pointerDownTime = 0;
+      return;
+    }
+    if (event.button !== 0) return;
+    if (Date.now() - pointerDownTime > TAP_THRESHOLD) return;
+    if (isInteractiveTarget(event)) return;
+    const pointerType = event.pointerType;
+    const clientX = event.clientX;
+    const target = __privateGet(this, _target2);
+    const bindings = __privateGet(this, _bindings);
+    const matches = { resolve: (type) => matchBindings(bindings, type, pointerType, clientX, target) };
+    for (const recognizer of __privateGet(this, _recognizers)) recognizer.handleUp(matches, event);
+  }, { signal });
+}, maybeDisconnect_fn = function() {
+  var _a22;
+  if (__privateGet(this, _bindings).length > 0) return;
+  for (const recognizer of __privateGet(this, _recognizers)) recognizer.reset();
+  __privateGet(this, _recognizers).clear();
+  (_a22 = __privateGet(this, _disconnect)) == null ? void 0 : _a22.abort();
+  __privateSet(this, _disconnect, null);
+}, _a19);
+var coordinators = /* @__PURE__ */ new WeakMap();
+function findGestureCoordinator(target) {
+  return coordinators.get(target);
+}
+function getGestureCoordinator(target) {
+  let coordinator = coordinators.get(target);
+  if (!coordinator) {
+    coordinator = new GestureCoordinator(target);
+    coordinators.set(target, coordinator);
+  }
+  return coordinator;
+}
+function matchBindings(bindings, type, pointerType, clientX, target) {
+  const rect = target.getBoundingClientRect();
+  const activeRegions = getActiveRegions(bindings, type, pointerType);
+  const region = activeRegions.size > 0 ? resolveRegion(clientX, rect, activeRegions) : null;
+  const matches = [];
+  for (const binding of bindings) {
+    if (binding.disabled) continue;
+    if (binding.type !== type) continue;
+    if (binding.pointer && binding.pointer !== pointerType) continue;
+    if (binding.region) {
+      if (binding.region !== region) continue;
+    } else if (region !== null) continue;
+    matches.push(binding);
+  }
+  return matches;
+}
+function getActiveRegions(bindings, type, pointerType) {
+  const regions = /* @__PURE__ */ new Set();
+  for (const binding of bindings) {
+    if (binding.disabled) continue;
+    if (binding.type !== type) continue;
+    if (binding.pointer && binding.pointer !== pointerType) continue;
+    if (binding.region) regions.add(binding.region);
+  }
+  return regions;
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/presentation/remote-playback.js
+function resolveRemote(media) {
+  const target = media;
+  if (isObject(target.remote) && "state" in target.remote && "prompt" in target.remote) return target.remote;
+}
+function isRemotePlaybackConnected(media) {
+  var _a22;
+  return ((_a22 = resolveRemote(media)) == null ? void 0 : _a22.state) === "connected";
+}
+function isRemotePlaybackConnecting(media) {
+  var _a22;
+  return ((_a22 = resolveRemote(media)) == null ? void 0 : _a22.state) === "connecting";
+}
+async function requestRemotePlayback(media) {
+  const remote = resolveRemote(media);
+  if (!remote) throw new DOMException("Remote playback not supported", "NotSupportedError");
+  return remote.prompt();
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/store/features/controls.js
+var IDLE_DELAY = 2e3;
+var TAP_THRESHOLD2 = 250;
+var TOUCH_SETTLE_DELAY = 500;
+var CAPTURE_RELEASE_DELAY = 100;
+var controlsActionsByRequest = /* @__PURE__ */ new WeakMap();
+var controlsFeature = definePlayerFeature({
+  name: "controls",
+  state: ({ get, set }) => {
+    const fallbackRequestControlsLock = () => {
+      set({ controlsVisible: true });
+      return () => {
+      };
+    };
+    const fallbackToggleControls = (forceShow) => {
+      const next = forceShow ?? !get().userActive;
+      set({
+        userActive: next,
+        controlsVisible: next
+      });
+      return next;
+    };
+    const actions = createControlsActions(fallbackRequestControlsLock, fallbackToggleControls);
+    controlsActionsByRequest.set(actions.requestControlsLock, actions);
+    return {
+      userActive: true,
+      controlsVisible: true,
+      requestControlsLock: actions.requestControlsLock,
+      toggleControls: actions.toggleControls
+    };
+  },
+  attach({ target, signal, get, set }) {
+    const { media, container } = target;
+    if (!isMediaPauseCapable(media) || isNull(container)) return;
+    let idleTimer;
+    let controlsLockCount = 0;
+    const computeVisible = (userActive) => {
+      return controlsLockCount > 0 || userActive || media.paused || isRemotePlaybackConnected(media) || isRemotePlaybackConnecting(media);
+    };
+    function clearIdle() {
+      clearTimeout(idleTimer);
+      idleTimer = void 0;
+    }
+    function scheduleIdle() {
+      clearIdle();
+      if (controlsLockCount > 0) return;
+      idleTimer = setTimeout(setInactive, IDLE_DELAY);
+    }
+    function setActive() {
+      if (!get().userActive) set({
+        userActive: true,
+        controlsVisible: true
+      });
+      scheduleIdle();
+    }
+    function setInactive() {
+      clearIdle();
+      set({
+        userActive: false,
+        controlsVisible: computeVisible(false)
+      });
+    }
+    function requestControlsLock() {
+      controlsLockCount++;
+      clearIdle();
+      if (!get().controlsVisible) set({ controlsVisible: true });
+      let released = false;
+      return () => {
+        if (released || signal.aborted) return;
+        released = true;
+        controlsLockCount--;
+        if (controlsLockCount === 0) setActive();
+      };
+    }
+    function toggleControls(forceShow) {
+      if (forceShow ?? !get().controlsVisible) setActive();
+      else setInactive();
+      return get().controlsVisible;
+    }
+    const actions = controlsActionsByRequest.get(get().requestControlsLock);
+    actions.setDelegates(requestControlsLock, toggleControls);
+    let pointerDownTime = 0;
+    let lastTouchAt = 0;
+    const isRecentTouch = () => lastTouchAt > 0 && Date.now() - lastTouchAt < TOUCH_SETTLE_DELAY;
+    let lastCaptureReleaseAt = 0;
+    const isRecentCaptureRelease = () => lastCaptureReleaseAt > 0 && Date.now() - lastCaptureReleaseAt < CAPTURE_RELEASE_DELAY;
+    function onPointerDown(event) {
+      pointerDownTime = Date.now();
+      if (event.pointerType === "touch") lastTouchAt = pointerDownTime;
+    }
+    function onPointerUp(event) {
+      var _a22;
+      if (event.pointerType === "touch") lastTouchAt = Date.now();
+      if (event.pointerType === "touch" && Date.now() - pointerDownTime < TAP_THRESHOLD2) {
+        if ((_a22 = findGestureCoordinator(container)) == null ? void 0 : _a22.claimsTap(event, "toggleControls")) return;
+        const isMediaOrContainer = [getRegisteredMedia(media), container].includes(event.target);
+        if (get().controlsVisible && isMediaOrContainer) setInactive();
+        else setActive();
+      } else setActive();
+    }
+    const onPlaybackChange = () => {
+      const { userActive } = get();
+      set({ controlsVisible: computeVisible(userActive) });
+      if (!media.paused && userActive) scheduleIdle();
+    };
+    function onPointerMove(event) {
+      if (event.pointerType === "touch") {
+        if (get().userActive) scheduleIdle();
+        return;
+      }
+      setActive();
+    }
+    listen(container, "pointermove", onPointerMove, { signal });
+    listen(container, "pointerdown", onPointerDown, { signal });
+    listen(container, "pointerup", onPointerUp, { signal });
+    listen(container, "lostpointercapture", () => {
+      lastCaptureReleaseAt = Date.now();
+    }, { signal });
+    listen(container, "keydown", setActive, { signal });
+    listen(container, "keyup", setActive, { signal });
+    listen(container, "focusin", () => {
+      if (isRecentTouch()) return;
+      setActive();
+    }, { signal });
+    listen(container, "mouseleave", (event) => {
+      if (isRecentTouch()) return;
+      if (isRecentCaptureRelease() && event instanceof MouseEvent && isPointInElement(container, event)) return;
+      setInactive();
+    }, { signal });
+    listen(media, "play", onPlaybackChange, { signal });
+    listen(media, "pause", onPlaybackChange, { signal });
+    listen(media, "ended", onPlaybackChange, { signal });
+    if (isMediaRemotePlaybackCapable(media)) {
+      const onCastChange = () => {
+        const { userActive } = get();
+        set({ controlsVisible: computeVisible(userActive) });
+      };
+      listen(media.remote, "connect", onCastChange, { signal });
+      listen(media.remote, "connecting", onCastChange, { signal });
+      listen(media.remote, "disconnect", onCastChange, { signal });
+    }
+    signal.addEventListener("abort", () => {
+      actions.reset();
+      controlsLockCount = 0;
+      clearIdle();
+    }, { once: true });
+    scheduleIdle();
+  }
+});
+function createControlsActions(fallbackRequestControlsLock, fallbackToggleControls) {
+  let requestControlsLockDelegate = fallbackRequestControlsLock;
+  let toggleControlsDelegate = fallbackToggleControls;
+  const locks2 = /* @__PURE__ */ new Set();
+  const requestControlsLock = () => {
+    const lock = { release: requestControlsLockDelegate() };
+    let released = false;
+    locks2.add(lock);
+    return () => {
+      if (released) return;
+      released = true;
+      locks2.delete(lock);
+      lock.release();
+    };
+  };
+  const toggleControls = (forceShow) => toggleControlsDelegate(forceShow);
+  const actions = {
+    requestControlsLock,
+    toggleControls,
+    setDelegates(nextRequestControlsLock, nextToggleControls) {
+      if (nextRequestControlsLock !== requestControlsLockDelegate) {
+        requestControlsLockDelegate = nextRequestControlsLock;
+        for (const lock of locks2) {
+          lock.release();
+          lock.release = nextRequestControlsLock();
+        }
+      }
+      toggleControlsDelegate = nextToggleControls;
+    },
+    reset() {
+      actions.setDelegates(fallbackRequestControlsLock, fallbackToggleControls);
+    }
+  };
+  return actions;
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/store/features/error.js
+var errorFeature = definePlayerFeature({
+  name: "error",
+  state: ({ set }) => ({
+    error: null,
+    dismissError() {
+      set({ error: null });
+    }
+  }),
+  attach({ target, signal, set }) {
+    const { media } = target;
+    if (!isMediaErrorCapable(media)) return;
+    const syncError = () => set({ error: media.error });
+    listen(media, "error", syncError, { signal });
+    listen(media, "emptied", () => set({ error: null }), { signal });
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/dom/presentation/fullscreen.js
+function isFullscreenEnabled() {
+  const doc = document;
+  if (doc.fullscreenEnabled || doc.webkitFullscreenEnabled) return true;
+  const video = document.createElement("video");
+  return isFunction(video.webkitSetPresentationMode);
+}
+function getFullscreenElement() {
+  const doc = document;
+  return doc.fullscreenElement ?? doc.webkitFullscreenElement ?? null;
+}
+function matchesFullscreen(element) {
+  if (!(element instanceof Element)) return false;
+  try {
+    return element.matches(":fullscreen");
+  } catch {
+    return false;
+  }
+}
+function isFullscreen(container, media) {
+  if (media.webkitPresentationMode === "fullscreen") return true;
+  const fullscreenElement = getFullscreenElement();
+  if (fullscreenElement && (fullscreenElement === container || fullscreenElement === getRegisteredMedia(media))) return true;
+  if (matchesFullscreen(container) || matchesFullscreen(media)) return true;
+  return media.isFullscreen ?? false;
+}
+async function requestFullscreen(container, media) {
+  const doc = document;
+  if (container && (doc.fullscreenEnabled || doc.webkitFullscreenEnabled)) {
+    const el = container;
+    hideOpenPopovers(container);
+    if (isFunction(el.requestFullscreen)) return el.requestFullscreen();
+    if (isFunction(el.webkitRequestFullscreen)) return el.webkitRequestFullscreen();
+  }
+  const webkitVideo = media;
+  if (isFunction(webkitVideo.webkitSetPresentationMode)) {
+    webkitVideo.webkitSetPresentationMode("fullscreen");
+    return;
+  }
+  const video = media;
+  if (isFunction(video.requestFullscreen)) return video.requestFullscreen();
+}
+async function exitFullscreen(media) {
+  const doc = document;
+  const webkitVideo = media;
+  if (webkitVideo.webkitPresentationMode === "fullscreen" && isFunction(webkitVideo.webkitSetPresentationMode)) {
+    webkitVideo.webkitSetPresentationMode("inline");
+    return;
+  }
+  if (isFunction(doc.exitFullscreen)) return doc.exitFullscreen();
+  if (isFunction(doc.webkitExitFullscreen)) return doc.webkitExitFullscreen();
+  const video = media;
+  if (isFunction(video.exitFullscreen)) return video.exitFullscreen();
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/presentation/pip.js
+function isPictureInPictureEnabled() {
+  if (document.pictureInPictureEnabled) {
+    const isSafari = /.*Version\/.*Safari\/.*/.test(navigator.userAgent);
+    const isPWA = typeof matchMedia === "function" && matchMedia("(display-mode: standalone)").matches;
+    return !isSafari || !isPWA;
+  }
+  const video = document.createElement("video");
+  return isFunction(video.webkitSetPresentationMode);
+}
+function isPictureInPictureCapable(media) {
+  if (isFunction(media.webkitSetPresentationMode)) return true;
+  return isMediaPictureInPictureCapable(media);
+}
+function isPictureInPicture(media) {
+  if (media.webkitPresentationMode === "picture-in-picture") return true;
+  if (document.pictureInPictureElement === getRegisteredMedia(media)) return true;
+  return media.isPictureInPicture ?? false;
+}
+async function requestPictureInPicture(media) {
+  const webkitVideo = media;
+  if (isFunction(webkitVideo.webkitSetPresentationMode)) {
+    webkitVideo.webkitSetPresentationMode("picture-in-picture");
+    return;
+  }
+  const video = media;
+  if (isFunction(video.requestPictureInPicture)) return video.requestPictureInPicture();
+}
+async function exitPictureInPicture(media) {
+  const webkitVideo = media;
+  if (webkitVideo.webkitPresentationMode === "picture-in-picture" && isFunction(webkitVideo.webkitSetPresentationMode)) {
+    webkitVideo.webkitSetPresentationMode("inline");
+    return;
+  }
+  if (isFunction(document.exitPictureInPicture)) return document.exitPictureInPicture();
+  const video = media;
+  if (isFunction(video.exitPictureInPicture)) return video.exitPictureInPicture();
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/store/features/fullscreen.js
+var fullscreenFeature = definePlayerFeature({
+  name: "fullscreen",
+  state: ({ target }) => ({
+    isFullscreen: false,
+    fullscreenAvailability: "unavailable",
+    async requestFullscreen() {
+      const { media, container } = target();
+      if (isPictureInPicture(media)) await exitPictureInPicture(media);
+      return requestFullscreen(container, media);
+    },
+    async exitFullscreen() {
+      const { media } = target();
+      return exitFullscreen(media);
+    }
+  }),
+  attach({ target, signal, set }) {
+    const { media, container } = target;
+    set({ fullscreenAvailability: isFullscreenEnabled() ? "available" : "unsupported" });
+    const sync = () => set({ isFullscreen: isFullscreen(container, media) });
+    sync();
+    listen(document, "fullscreenchange", sync, { signal });
+    listen(document, "webkitfullscreenchange", sync, { signal });
+    if ("webkitPresentationMode" in media) listen(media, "webkitpresentationmodechanged", sync, { signal });
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/dom/store/features/live.js
+var liveFeature = definePlayerFeature({
+  name: "live",
+  state: () => ({
+    liveEdgeStart: NaN,
+    targetLiveWindow: NaN
+  }),
+  attach({ target, signal, set }) {
+    const { media } = target;
+    if (!isMediaLiveCapable(media)) return;
+    const sync = () => set({
+      liveEdgeStart: media.liveEdgeStart,
+      targetLiveWindow: media.targetLiveWindow
+    });
+    sync();
+    listen(media, "targetlivewindowchange", sync, { signal });
+    listen(media, "streamtypechange", sync, { signal });
+    listen(media, "loadedmetadata", sync, { signal });
+    listen(media, "canplay", sync, { signal });
+    listen(media, "progress", sync, { signal });
+    listen(media, "durationchange", sync, { signal });
+    listen(media, "timeupdate", sync, { signal });
+    listen(media, "emptied", sync, { signal });
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/dom/store/features/metadata.js
+var MEDIA_TITLE = Symbol("@videojs/media-title");
+var USER_TITLE = Symbol("@videojs/user-title");
+var SET_USER_TITLE = Symbol("@videojs/set-user-title");
+var DEFAULT_TITLE = "";
+var MEDIA_POSTER = Symbol("@videojs/media-poster");
+var USER_POSTER = Symbol("@videojs/user-poster");
+var SET_USER_POSTER = Symbol("@videojs/set-user-poster");
+var DEFAULT_POSTER = "";
+var metadataFeature = definePlayerFeature({
+  name: "metadata",
+  config: {
+    /** The title to display. Takes precedence over the title the media carries. */
+    title: {
+      action: SET_USER_TITLE,
+      state: USER_TITLE,
+      html: { attribute: "content-title" }
+    },
+    /** The poster to display. Takes precedence over the poster the media carries. */
+    poster: {
+      action: SET_USER_POSTER,
+      state: USER_POSTER
+    }
+  },
+  state: ({ set }) => ({
+    [MEDIA_TITLE]: void 0,
+    [USER_TITLE]: void 0,
+    [SET_USER_TITLE]: (value) => set({ [USER_TITLE]: value }),
+    [MEDIA_POSTER]: void 0,
+    [USER_POSTER]: void 0,
+    [SET_USER_POSTER]: (value) => set({ [USER_POSTER]: value })
+  }),
+  derived: {
+    /** The resolved content title. Set it through the player, not through the store. */
+    title: ({ get }) => get()[USER_TITLE] ?? get()[MEDIA_TITLE] ?? DEFAULT_TITLE,
+    /**
+    * The resolved poster URL, independent of the media component's own `poster`. Set it through the player, not
+    * through the store.
+    */
+    poster: ({ get }) => get()[USER_POSTER] ?? get()[MEDIA_POSTER] ?? DEFAULT_POSTER
+  },
+  attach({ target, signal, set }) {
+    const { media } = target;
+    const sync = () => {
+      const contentData = isMediaContentDataCapable(media) ? media.contentData : void 0;
+      set({
+        [MEDIA_TITLE]: contentData == null ? void 0 : contentData.title,
+        [MEDIA_POSTER]: contentData == null ? void 0 : contentData.poster
+      });
+    };
+    const bind = () => {
+      sync();
+      if (!isMediaContentDataCapable(media)) return;
+      listen(media, "contentdatachange", sync, { signal });
+    };
+    bind();
+    listen(media, "loadstart", bind, { signal });
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/dom/store/features/pip.js
+var pipFeature = definePlayerFeature({
+  name: "pip",
+  state: ({ target }) => ({
+    isPictureInPicture: false,
+    pictureInPictureAvailability: "unavailable",
+    async requestPictureInPicture() {
+      const { media, container } = target();
+      if (!isPictureInPictureCapable(media)) return;
+      if (!isMediaSourceCapable(media) || !hasMetadata2(media)) throw new DOMException("The media has no video data yet.", "InvalidStateError");
+      if (isFullscreen(container, media)) await exitFullscreen(media);
+      return requestPictureInPicture(media);
+    },
+    async exitPictureInPicture() {
+      const { media } = target();
+      return exitPictureInPicture(media);
+    }
+  }),
+  attach({ target, signal, set }) {
+    const { media } = target;
+    const supported = isPictureInPictureEnabled() && isPictureInPictureCapable(media);
+    const sync = () => set({
+      isPictureInPicture: isPictureInPicture(media),
+      pictureInPictureAvailability: supported ? isMediaSourceCapable(media) && hasMetadata2(media) ? "available" : "unavailable" : "unsupported"
+    });
+    sync();
+    listen(media, "enterpictureinpicture", sync, { signal });
+    listen(media, "leavepictureinpicture", sync, { signal });
+    listen(media, "loadstart", sync, { signal });
+    listen(media, "loadedmetadata", sync, { signal });
+    listen(media, "emptied", sync, { signal });
+    if ("webkitPresentationMode" in media) listen(media, "webkitpresentationmodechanged", sync, { signal });
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/dom/store/features/playback.js
+var playbackFeature = definePlayerFeature({
+  name: "playback",
+  state: ({ target, set }) => ({
+    paused: true,
+    ended: false,
+    started: false,
+    waiting: false,
+    autoplay: false,
+    autoplaying: false,
+    play() {
+      const { media } = target();
+      const playing = media.play();
+      if (isMediaPauseCapable(media) && !media.paused) set({
+        paused: false,
+        ended: false,
+        started: true
+      });
+      return playing;
+    },
+    pause() {
+      const { media } = target();
+      if (isMediaPauseCapable(media)) {
+        media.pause();
+        set({
+          paused: media.paused,
+          autoplaying: false
+        });
+      }
+    }
+  }),
+  attach({ target, signal, get, set }) {
+    const { media } = target;
+    if (!isMediaPauseCapable(media) || !isMediaSeekCapable(media) || !isMediaSourceCapable(media)) return;
+    const autoplayEnabled = () => isMediaAutoplayCapable(media) && media.autoplay;
+    let autoplayCheck;
+    const cancelAutoplayCheck = () => {
+      if (autoplayCheck !== void 0) cancelAnimationFrame(autoplayCheck);
+      autoplayCheck = void 0;
+    };
+    const startAutoplay = () => {
+      cancelAutoplayCheck();
+      const autoplaying = autoplayEnabled() && !!(media.currentSrc || media.src) && media.paused && !media.ended && media.currentTime === 0 && media.readyState < HTMLMediaElement.HAVE_ENOUGH_DATA;
+      set({
+        autoplay: autoplayEnabled(),
+        autoplaying
+      });
+    };
+    const refuseAutoplay = () => {
+      if (get().autoplaying) set({ autoplaying: false });
+    };
+    const checkAutoplay = () => {
+      if (!get().autoplaying) return;
+      cancelAutoplayCheck();
+      autoplayCheck = requestAnimationFrame(() => {
+        autoplayCheck = requestAnimationFrame(() => {
+          autoplayCheck = void 0;
+          if (media.paused) refuseAutoplay();
+        });
+      });
+    };
+    signal.addEventListener("abort", cancelAutoplayCheck);
+    let starvedAt = null;
+    const sync = () => {
+      const starved = media.readyState < HTMLMediaElement.HAVE_FUTURE_DATA && !media.paused;
+      if (!starved) starvedAt = null;
+      else starvedAt ?? (starvedAt = media.currentTime);
+      const started = !media.paused || media.currentTime > 0;
+      set({
+        paused: media.paused,
+        ended: media.ended,
+        started,
+        waiting: starved && starvedAt === media.currentTime,
+        autoplay: autoplayEnabled(),
+        autoplaying: get().autoplaying && !started && !media.ended
+      });
+    };
+    const starve = () => {
+      starvedAt = media.currentTime;
+      sync();
+    };
+    startAutoplay();
+    sync();
+    listen(media, "emptied", startAutoplay, { signal });
+    listen(media, "loadstart", startAutoplay, { signal });
+    listen(media, "canplaythrough", checkAutoplay, { signal });
+    listen(media, "pause", refuseAutoplay, { signal });
+    listen(media, "error", refuseAutoplay, { signal });
+    listen(media, "emptied", starve, { signal });
+    listen(media, "play", starve, { signal });
+    listen(media, "pause", sync, { signal });
+    listen(media, "ended", sync, { signal });
+    listen(media, "playing", sync, { signal });
+    listen(media, "waiting", starve, { signal });
+    listen(media, "seeking", starve, { signal });
+    listen(media, "seeked", sync, { signal });
+    listen(media, "canplay", sync, { signal });
+    listen(media, "timeupdate", sync, { signal });
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/dom/store/features/playback-rate.js
+var DEFAULT_RATES = [
+  0.5,
+  0.75,
+  1,
+  1.25,
+  1.5,
+  1.75,
+  2
+];
+var DEFAULT_PLAYBACK_RATES = Symbol("@videojs/default-playback-rates");
+var SET_DEFAULT_PLAYBACK_RATES = Symbol("@videojs/set-default-playback-rates");
+var PLAYBACK_RATE_RANGE = Symbol("@videojs/playback-rate-range");
+function fitPlaybackRates(rates, range) {
+  const fitted = filterPlaybackRates(rates, range);
+  if (fitted.length > 0) return fitted;
+  const defaults2 = filterPlaybackRates(DEFAULT_RATES, range);
+  if (defaults2.length > 0) return defaults2;
+  return [clamp(1, range.min, range.max)];
+}
+var playbackRateFeature = definePlayerFeature({
+  name: "playbackRate",
+  config: {
+    /**
+    * Rates the player's controls offer, in the order they cycle through them, unless a control sets its own `rates`.
+    * HTML takes a space-separated list, such as `default-playback-rates="0.5 1 1.5 2"`. Missing or empty input
+    * restores the defaults. Rates outside the media's range are left out, so YouTube, which plays up to `2`, may offer
+    * fewer.
+    */
+    defaultPlaybackRates: {
+      action: SET_DEFAULT_PLAYBACK_RATES,
+      state: DEFAULT_PLAYBACK_RATES
+    }
+  },
+  state: ({ target, get, set }) => ({
+    [DEFAULT_PLAYBACK_RATES]: DEFAULT_RATES,
+    [SET_DEFAULT_PLAYBACK_RATES]: (value) => {
+      const rates = parsePlaybackRates(value) ?? DEFAULT_RATES;
+      set({ [DEFAULT_PLAYBACK_RATES]: rates });
+    },
+    [PLAYBACK_RATE_RANGE]: NATIVE_PLAYBACK_RATE_RANGE,
+    playbackRate: 1,
+    playbackRateAvailability: "unavailable",
+    setPlaybackRate(rate) {
+      const { media } = target();
+      if (!isMediaPlaybackRateCapable(media)) return;
+      const { min, max } = getPlaybackRateRange(media);
+      media.playbackRate = clamp(rate, min, max);
+    }
+  }),
+  derived: {
+    /**
+    * The default rates that fit the media's range. Set them through the player, not through the store. They are listed
+    * even when the media cannot change its rate, so check `playbackRateAvailability` before offering them.
+    */
+    playbackRates: ({ get }) => fitPlaybackRates(get()[DEFAULT_PLAYBACK_RATES], get()[PLAYBACK_RATE_RANGE])
+  },
+  attach({ target, signal, get, set }) {
+    const { media } = target;
+    const syncRange = () => {
+      const range = getPlaybackRateRange(media);
+      const current = get()[PLAYBACK_RATE_RANGE];
+      if (range.min === current.min && range.max === current.max) return;
+      set({ [PLAYBACK_RATE_RANGE]: range });
+    };
+    syncRange();
+    listen(media, "loadstart", syncRange, { signal });
+    if (!isMediaPlaybackRateCapable(media)) {
+      set({
+        playbackRate: 1,
+        playbackRateAvailability: "unsupported"
+      });
+      return;
+    }
+    const sync = () => set({ playbackRate: roundPlaybackRate(media.playbackRate) });
+    set({ playbackRateAvailability: "available" });
+    sync();
+    listen(media, "ratechange", sync, { signal });
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/dom/store/features/quality.js
+var QUALITY_AUTO_VALUE = "auto";
+function getRenditionValue(rendition, index) {
+  return rendition.id || String(index);
+}
+function toMediaRendition(rendition, index) {
+  return {
+    id: getRenditionValue(rendition, index),
+    ...rendition.width !== void 0 && { width: rendition.width },
+    ...rendition.height !== void 0 && { height: rendition.height },
+    ...rendition.bitrate !== void 0 && { bitrate: rendition.bitrate },
+    ...rendition.frameRate !== void 0 && { frameRate: rendition.frameRate },
+    ...rendition.codec !== void 0 && { codec: rendition.codec },
+    selected: rendition.selected
+  };
+}
+function getSize(rendition) {
+  if (rendition.width && rendition.height) return Math.min(rendition.width, rendition.height);
+  return rendition.height ?? rendition.width;
+}
+var qualityFeature = definePlayerFeature({
+  name: "quality",
+  state: ({ target }) => ({
+    videoRenditionList: [],
+    activeVideoRendition: null,
+    selectVideoRendition(value) {
+      const { media } = target();
+      if (!isMediaVideoRenditionCapable(media)) return;
+      if (value === QUALITY_AUTO_VALUE) {
+        media.videoRenditions.selectedIndex = -1;
+        return;
+      }
+      const index = [...media.videoRenditions].findIndex((rendition, renditionIndex) => getRenditionValue(rendition, renditionIndex) === value);
+      if (index !== -1) media.videoRenditions.selectedIndex = index;
+    }
+  }),
+  attach({ target, signal, set }) {
+    const { media } = target;
+    let videoRenditions = null;
+    let cleanup = null;
+    const getVideoRenditions = () => isMediaVideoRenditionCapable(media) ? media.videoRenditions : null;
+    const getActiveRendition = (list) => {
+      if (!list) return null;
+      const renditions = [...list];
+      const active = renditions.find((rendition) => rendition.active);
+      if (active) return active;
+      if (!isMediaVideoDimensionsCapable(media) || !media.videoWidth && !media.videoHeight) return null;
+      const size = getSize({
+        width: media.videoWidth || void 0,
+        height: media.videoHeight || void 0
+      });
+      const matches = renditions.filter((rendition) => getSize(rendition) === size);
+      return matches.length === 1 ? matches[0] : null;
+    };
+    const sync = (list = getVideoRenditions()) => {
+      const renditions = list ? [...list] : [];
+      const active = getActiveRendition(list);
+      set({
+        videoRenditionList: renditions.map(toMediaRendition),
+        activeVideoRendition: active ? toMediaRendition(active, renditions.indexOf(active)) : null
+      });
+    };
+    const bind = () => {
+      const nextVideoRenditions = getVideoRenditions();
+      if (nextVideoRenditions === videoRenditions) {
+        sync(nextVideoRenditions);
+        return;
+      }
+      cleanup == null ? void 0 : cleanup.abort();
+      cleanup = new AbortController();
+      videoRenditions = nextVideoRenditions;
+      if (videoRenditions) {
+        listen(videoRenditions, "addrendition", () => sync(videoRenditions), { signal: cleanup.signal });
+        listen(videoRenditions, "removerendition", () => sync(videoRenditions), { signal: cleanup.signal });
+        listen(videoRenditions, "change", () => sync(videoRenditions), { signal: cleanup.signal });
+        listen(videoRenditions, "activechange", () => sync(videoRenditions), { signal: cleanup.signal });
+      }
+      sync(videoRenditions);
+    };
+    bind();
+    listen(media, "loadstart", bind, { signal });
+    listen(media, "resize", () => sync(videoRenditions), { signal });
+    signal.addEventListener("abort", () => cleanup == null ? void 0 : cleanup.abort(), { once: true });
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/dom/store/features/remote-playback.js
+var remotePlaybackFeature = definePlayerFeature({
+  name: "remotePlayback",
+  state: ({ target }) => ({
+    remotePlaybackState: "disconnected",
+    remotePlaybackAvailability: "unsupported",
+    async promptRemotePlayback() {
+      const { media, container } = target();
+      if (isRemotePlaybackConnected(media)) return requestRemotePlayback(media);
+      if (isFullscreen(container, media)) await exitFullscreen(media);
+      return await requestRemotePlayback(media);
+    }
+  }),
+  attach({ target, signal, set }) {
+    const { media } = target;
+    if (!isMediaRemotePlaybackCapable(media)) return;
+    if (isWebKitAirPlayCapable(media)) {
+      const syncConnection = () => {
+        set({ remotePlaybackState: media.webkitCurrentPlaybackTargetIsWireless ? "connected" : "disconnected" });
+      };
+      const syncAvailability = (event) => {
+        const { availability } = event;
+        set({ remotePlaybackAvailability: availability === "available" ? "available" : "unavailable" });
+      };
+      listen(media, "webkitplaybacktargetavailabilitychanged", syncAvailability, { signal });
+      listen(media, "webkitcurrentplaybacktargetiswirelesschanged", syncConnection, { signal });
+      syncConnection();
+      return;
+    }
+    const syncState = () => set({ remotePlaybackState: media.remote.state });
+    syncState();
+    listen(media.remote, "connect", syncState, { signal });
+    listen(media.remote, "connecting", syncState, { signal });
+    listen(media.remote, "disconnect", syncState, { signal });
+    media.remote.watchAvailability((available) => {
+      set({ remotePlaybackAvailability: available ? "available" : "unavailable" });
+    }).catch(() => {
+      set({ remotePlaybackAvailability: "unsupported" });
+    });
+    signal.addEventListener("abort", () => {
+      var _a22, _b, _c;
+      (_c = (_b = (_a22 = media.remote) == null ? void 0 : _a22.cancelWatchAvailability) == null ? void 0 : _b.call(_a22)) == null ? void 0 : _c.catch(noop);
+    });
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/dom/store/features/source.js
+var sourceFeature = definePlayerFeature({
+  name: "source",
+  state: () => ({
+    currentSrc: "",
+    canPlay: false
+  }),
+  attach({ target, signal, set }) {
+    const { media } = target;
+    if (!isMediaSourceCapable(media)) return;
+    const sync = () => set({
+      currentSrc: media.currentSrc,
+      canPlay: media.readyState >= MediaReadyState.HAVE_FUTURE_DATA
+    });
+    sync();
+    listen(media, "canplay", sync, { signal });
+    listen(media, "canplaythrough", sync, { signal });
+    listen(media, "loadstart", sync, { signal });
+    listen(media, "emptied", sync, { signal });
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/dom/store/features/stream-type.js
+var streamTypeFeature = definePlayerFeature({
+  name: "streamType",
+  state: () => ({ streamType: MediaStreamTypes.UNKNOWN }),
+  attach({ target, signal, set }) {
+    const { media } = target;
+    if (isMediaStreamTypeCapable(media)) {
+      const sync2 = () => set({ streamType: media.streamType });
+      sync2();
+      listen(media, "streamtypechange", sync2, { signal });
+      return;
+    }
+    if (!isMediaSeekCapable(media)) return;
+    const detect = () => {
+      const { duration } = media;
+      if (duration === Number.POSITIVE_INFINITY) return MediaStreamTypes.LIVE;
+      if (Number.isFinite(duration) && duration > 0) return MediaStreamTypes.ON_DEMAND;
+      return MediaStreamTypes.UNKNOWN;
+    };
+    const sync = () => set({ streamType: detect() });
+    sync();
+    listen(media, "durationchange", sync, { signal });
+    listen(media, "loadedmetadata", sync, { signal });
+    listen(media, "emptied", sync, { signal });
+    if (isMediaBufferCapable(media)) listen(media, "progress", sync, { signal });
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/dom/store/text-cues.js
+function clampCuesToDuration(cues, duration) {
+  if (!cues) return [];
+  const max = Number.isFinite(duration) && duration > 0 ? duration : Number.POSITIVE_INFINITY;
+  return Array.from(cues, (cue) => ({
+    startTime: cue.startTime,
+    endTime: Math.min(cue.endTime, max),
+    text: cue.text ?? ""
+  }));
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/store/features/text-track.js
+function getTrackId(track, index) {
+  return track.id || `track:${index}:${track.kind}:${track.language}:${track.label}`;
+}
+function getSubtitlesTracks(media) {
+  return getCaptionOrSubtitleTracks(Array.from(media.textTracks, (track, index) => ({
+    id: getTrackId(track, index),
+    kind: track.kind,
+    track
+  })));
+}
+function showOnly(tracks, active) {
+  for (const { track } of tracks) {
+    const mode = track === active ? "showing" : "disabled";
+    if (track.mode !== mode) track.mode = mode;
+  }
+}
+function findLocaleTrack(tracks, locale) {
+  const localeKey = getLocaleKey(locale);
+  const keys = findLocaleKeys(locale);
+  if (localeKey !== DEFAULT_LOCALE && !localeKey.startsWith(`${DEFAULT_LOCALE}-`)) keys.pop();
+  for (const key of keys) {
+    const exact = tracks.find(({ track }) => getLocaleKey(track.language) === key);
+    if (exact) return exact;
+    const regional = tracks.find(({ track }) => getLocaleKey(track.language).startsWith(`${key}-`));
+    if (regional) return regional;
+  }
+}
+var textTrackFeature = definePlayerFeature({
+  name: "textTrack",
+  state: ({ target }) => {
+    let lastShownId = null;
+    return {
+      textTrackList: [],
+      subtitlesShowing: false,
+      toggleSubtitles(forceShow) {
+        var _a22;
+        const { media } = target();
+        if (!isMediaTextTrackCapable(media)) return false;
+        const subtitlesTracks = getSubtitlesTracks(media);
+        if (!subtitlesTracks.length) return false;
+        const showing = subtitlesTracks.find(({ track }) => track.mode === "showing");
+        const nextShowing = forceShow ?? !showing;
+        if (showing) lastShownId = showing.id;
+        if (!nextShowing) {
+          showOnly(subtitlesTracks, null);
+          return false;
+        }
+        const next = showing ?? subtitlesTracks.find(({ id }) => id === lastShownId) ?? findLocaleTrack(subtitlesTracks, ((_a22 = globalThis.navigator) == null ? void 0 : _a22.language) ?? "") ?? subtitlesTracks[0];
+        lastShownId = next.id;
+        showOnly(subtitlesTracks, next.track);
+        return true;
+      },
+      selectSubtitlesTrack(id) {
+        const { media } = target();
+        if (!isMediaTextTrackCapable(media)) return;
+        const subtitlesTracks = getSubtitlesTracks(media);
+        if (!subtitlesTracks.length) return;
+        if (isNull(id)) {
+          const showing = subtitlesTracks.find(({ track }) => track.mode === "showing");
+          if (showing) lastShownId = showing.id;
+          showOnly(subtitlesTracks, null);
+          return;
+        }
+        const active = subtitlesTracks.find((entry) => entry.id === id);
+        if (!active) return;
+        lastShownId = active.id;
+        showOnly(subtitlesTracks, active.track);
+      },
+      chaptersCues: [],
+      thumbnailsTrack: null
+    };
+  },
+  attach({ target, signal, set }) {
+    const { media } = target;
+    if (!isMediaTextTrackCapable(media)) return;
+    let trackCleanup = null;
+    const sync = () => {
+      var _a22, _b, _c, _d;
+      trackCleanup == null ? void 0 : trackCleanup.abort();
+      trackCleanup = new AbortController();
+      let chaptersTrack = null;
+      let thumbnailsTextTrack = null;
+      const textTrackList = [];
+      let subtitlesShowing = false;
+      for (let i = 0; i < media.textTracks.length; i++) {
+        const track = media.textTracks[i];
+        if (!chaptersTrack && track.kind === "chapters") chaptersTrack = track;
+        if (!thumbnailsTextTrack && track.kind === "metadata" && track.label === "thumbnails") thumbnailsTextTrack = track;
+        textTrackList.push({
+          id: getTrackId(track, i),
+          kind: track.kind,
+          label: track.label,
+          language: track.language,
+          mode: track.mode
+        });
+        if (isCaptionOrSubtitleTrack(track) && track.mode === "showing") subtitlesShowing = true;
+      }
+      const chaptersCues = clampCuesToDuration(chaptersTrack == null ? void 0 : chaptersTrack.cues, isMediaSeekCapable(media) ? media.duration : NaN);
+      let thumbnailsTrack = null;
+      if (thumbnailsTextTrack) thumbnailsTrack = {
+        cues: thumbnailsTextTrack.cues ? Array.from(thumbnailsTextTrack.cues) : [],
+        src: ((_a22 = findTrackElement(media, thumbnailsTextTrack)) == null ? void 0 : _a22.src) ?? null,
+        crossOrigin: isMediaSourceCapable(media) ? toMediaCrossOrigin(media.crossOrigin) : null
+      };
+      const tracks = isQuerySelectorAllCapable(media) && media.querySelectorAll("track") || [];
+      const shadowTracks = media instanceof HTMLElement && ((_b = media.shadowRoot) == null ? void 0 : _b.querySelectorAll("track")) || [];
+      for (const trackEl of [...tracks, ...shadowTracks]) if (!((_d = (_c = trackEl.track) == null ? void 0 : _c.cues) == null ? void 0 : _d.length)) listen(trackEl, "load", sync, { signal: trackCleanup.signal });
+      set({
+        textTrackList,
+        subtitlesShowing,
+        chaptersCues,
+        thumbnailsTrack
+      });
+    };
+    sync();
+    const textTracks = media.textTracks;
+    if (textTracks instanceof EventTarget) {
+      listen(textTracks, "addtrack", sync, { signal });
+      listen(textTracks, "removetrack", sync, { signal });
+      listen(textTracks, "change", sync, { signal });
+    }
+    listen(media, "loadstart", sync, { signal });
+    listen(media, "durationchange", sync, { signal });
+    signal.addEventListener("abort", () => trackCleanup == null ? void 0 : trackCleanup.abort(), { once: true });
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/dom/store/signal-keys.js
+var signalKeys = { seek: Symbol.for("@videojs/seek") };
+
+// src/node_modules/@videojs/core/dist/default/dom/store/features/time.js
+var timeFeature = definePlayerFeature({
+  name: "time",
+  state: ({ target, signals, set }) => ({
+    currentTime: 0,
+    duration: 0,
+    seeking: false,
+    async seek(time) {
+      const { media } = target(), signal = signals.supersede(signalKeys.seek);
+      if (!isMediaSeekCapable(media) || !isMediaSourceCapable(media)) return 0;
+      listen(media, "emptied", () => signals.supersede(signalKeys.seek), {
+        signal,
+        once: true
+      });
+      if (!hasMetadata2(media)) {
+        if (!await onEvent(media, "loadedmetadata", { signal }).catch(() => false)) return media.currentTime;
+      }
+      const clampedTime = Math.max(0, Math.min(time, media.duration || Infinity));
+      set({
+        currentTime: clampedTime,
+        seeking: true
+      });
+      media.currentTime = clampedTime;
+      await onEvent(media, "seeked", { signal }).catch(noop);
+      return media.currentTime;
+    }
+  }),
+  attach({ target, signal, set, get }) {
+    const { media } = target;
+    if (!isMediaSeekCapable(media)) return;
+    const resolveDuration = () => {
+      const { duration } = media;
+      if (duration === Number.POSITIVE_INFINITY && isMediaBufferCapable(media)) {
+        const { seekable } = media;
+        return seekable.length > 0 ? seekable.end(seekable.length - 1) : 0;
+      }
+      return Number.isFinite(duration) ? duration : 0;
+    };
+    const sync = () => set({
+      currentTime: media.currentTime,
+      duration: resolveDuration(),
+      seeking: media.seeking
+    });
+    const syncUnlessSeeking = () => {
+      if (get().seeking) return;
+      sync();
+    };
+    let cancel;
+    const stop2 = () => {
+      cancel == null ? void 0 : cancel();
+      cancel = void 0;
+    };
+    const frame = () => {
+      if (!isMediaPauseCapable(media) || media.paused || media.ended) {
+        stop2();
+        return;
+      }
+      const state = get();
+      const currentTime = media.currentTime;
+      if (!state.seeking && currentTime !== state.currentTime) set({ currentTime });
+      cancel = animationFrame(frame);
+    };
+    const start2 = () => {
+      if (!cancel && isMediaPauseCapable(media) && !media.paused && !media.ended) cancel = animationFrame(frame);
+    };
+    const finish = () => {
+      stop2();
+      syncUnlessSeeking();
+    };
+    sync();
+    start2();
+    signal.addEventListener("abort", stop2, { once: true });
+    listen(media, "play", start2, { signal });
+    listen(media, "playing", start2, { signal });
+    listen(media, "pause", finish, { signal });
+    listen(media, "ended", finish, { signal });
+    listen(media, "timeupdate", () => {
+      if (!cancel || document.hidden) syncUnlessSeeking();
+    }, { signal });
+    listen(media, "durationchange", sync, { signal });
+    listen(media, "seeking", sync, { signal });
+    listen(media, "seeked", sync, { signal });
+    listen(media, "loadedmetadata", sync, { signal });
+    listen(media, "emptied", () => {
+      stop2();
+      sync();
+    }, { signal });
+    listen(media, "progress", syncUnlessSeeking, { signal });
+  }
+});
+
+// src/node_modules/@videojs/core/dist/default/dom/store/features/volume.js
+var UNMUTE_VOLUME = 0.25;
+var volumeFeature = definePlayerFeature({
+  name: "volume",
+  state: ({ target, get, set }) => {
+    const isVolumeLocked = () => get().volumeAvailability === "unsupported";
+    return {
+      volume: 1,
+      muted: false,
+      volumeAvailability: "unavailable",
+      mutedAvailability: "unavailable",
+      setVolume(volume) {
+        const { media } = target();
+        if (!isMediaVolumeCapable(media)) return 0;
+        const clamped = Math.max(0, Math.min(1, volume));
+        if (clamped > 0 && media.muted) media.muted = false;
+        if (!isVolumeLocked()) media.volume = clamped;
+        set({
+          volume: media.volume,
+          muted: media.muted
+        });
+        return media.volume;
+      },
+      setMuted(muted) {
+        const { media } = target();
+        if (!isMediaMutedCapable(media)) return false;
+        media.muted = muted;
+        const volumeCapable = isMediaVolumeCapable(media);
+        if (!muted && volumeCapable && !isVolumeLocked() && media.volume === 0) media.volume = UNMUTE_VOLUME;
+        set({
+          volume: volumeCapable ? media.volume : 1,
+          muted: media.muted
+        });
+        return media.muted;
+      }
+    };
+  },
+  attach({ target, signal, set }) {
+    const { media } = target;
+    const volumeCapable = isMediaVolumeCapable(media);
+    const mutedCapable = isMediaMutedCapable(media);
+    if (!volumeCapable && !mutedCapable) return;
+    set({
+      volumeAvailability: volumeCapable ? canSetVolume() : "unavailable",
+      mutedAvailability: mutedCapable ? "available" : "unavailable"
+    });
+    const sync = () => set({
+      volume: volumeCapable ? media.volume : 1,
+      muted: mutedCapable ? media.muted : false
+    });
+    sync();
+    listen(media, "volumechange", sync, { signal });
+  }
+});
+function canSetVolume() {
+  const video = document.createElement("video");
+  try {
+    video.volume = 0.5;
+    return video.volume === 0.5 ? "available" : "unsupported";
+  } catch {
+    return "unsupported";
+  }
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/store/selectors.js
+var selectAudioTrack = createSelector(audioTrackFeature);
+var selectBuffer = createSelector(bufferFeature);
+var selectControls = createSelector(controlsFeature);
+var selectError = createSelector(errorFeature);
+var selectFullscreen = createSelector(fullscreenFeature);
+var selectLive = createSelector(liveFeature);
+var selectMetadata = createSelector(metadataFeature);
+var selectPiP = createSelector(pipFeature);
+var selectPlayback = createSelector(playbackFeature);
+var selectPlaybackRate = createSelector(playbackRateFeature);
+var selectQuality = createSelector(qualityFeature);
+var selectRemotePlayback = createSelector(remotePlaybackFeature);
+var selectSource = createSelector(sourceFeature);
+var selectStreamType = createSelector(streamTypeFeature);
+var selectTextTrack = createSelector(textTrackFeature);
+var selectTime = createSelector(timeFeature);
+var selectVolume = createSelector(volumeFeature);
+
+// src/node_modules/@videojs/core/dist/default/dom/media-actions.js
+function ignoreRejection(result) {
+  if (isPromise(result)) result.catch(noop);
+}
+var MEDIA_INPUT_ACTION_OVERRIDES = {
+  togglePaused({ store, state = store.state }) {
+    const playback = selectPlayback(state);
+    if (!playback) return;
+    ignoreRejection(playback.paused && !playback.autoplaying ? playback.play() : playback.pause());
+  },
+  toggleMuted({ store }) {
+    const volume = selectVolume(store.state);
+    if (!volume) return;
+    volume.setMuted(!(volume.muted || volume.volume === 0));
+  },
+  toggleFullscreen({ store }) {
+    const fullscreen = selectFullscreen(store.state);
+    if (!fullscreen) return;
+    ignoreRejection(fullscreen.isFullscreen ? fullscreen.exitFullscreen() : fullscreen.requestFullscreen());
+  },
+  togglePictureInPicture({ store }) {
+    const pip = selectPiP(store.state);
+    if (!pip) return;
+    ignoreRejection(pip.isPictureInPicture ? pip.exitPictureInPicture() : pip.requestPictureInPicture());
+  },
+  seekStep({ store, value, key }) {
+    const step = getMediaInputActionValue("seekStep", key, value);
+    const time = selectTime(store.state);
+    if (!time) return;
+    time.seek(time.currentTime + step);
+  },
+  volumeStep({ store, value, key }) {
+    const step = getMediaInputActionValue("volumeStep", key, value);
+    const vol = selectVolume(store.state);
+    if (!vol) return;
+    vol.setVolume(vol.volume + step);
+  },
+  speedUp({ store, value }) {
+    const rate = selectPlaybackRate(store.state);
+    if (!rate) return;
+    if (!isUndefined(value)) {
+      rate.setPlaybackRate(roundPlaybackRate(rate.playbackRate + value));
+      return;
+    }
+    const { playbackRates, playbackRate } = rate;
+    const faster = playbackRates.filter((candidate) => candidate > playbackRate);
+    if (faster.length === 0) return;
+    rate.setPlaybackRate(Math.min(...faster));
+  },
+  speedDown({ store, value }) {
+    const rate = selectPlaybackRate(store.state);
+    if (!rate) return;
+    if (!isUndefined(value)) {
+      rate.setPlaybackRate(roundPlaybackRate(rate.playbackRate - value));
+      return;
+    }
+    const { playbackRates, playbackRate } = rate;
+    const slower = playbackRates.filter((candidate) => candidate < playbackRate);
+    if (slower.length === 0) return;
+    rate.setPlaybackRate(Math.max(...slower));
+  }
+};
+
+// src/node_modules/@videojs/core/dist/default/dom/gesture/actions.js
+var GESTURE_ACTION_OVERRIDES = {
+  togglePaused: MEDIA_INPUT_ACTION_OVERRIDES.togglePaused,
+  toggleMuted: MEDIA_INPUT_ACTION_OVERRIDES.toggleMuted,
+  toggleFullscreen: MEDIA_INPUT_ACTION_OVERRIDES.toggleFullscreen,
+  togglePictureInPicture: MEDIA_INPUT_ACTION_OVERRIDES.togglePictureInPicture,
+  seekStep: MEDIA_INPUT_ACTION_OVERRIDES.seekStep,
+  volumeStep: MEDIA_INPUT_ACTION_OVERRIDES.volumeStep,
+  speedUp: MEDIA_INPUT_ACTION_OVERRIDES.speedUp,
+  speedDown: MEDIA_INPUT_ACTION_OVERRIDES.speedDown
+};
+function resolveGestureAction(name) {
+  const override = GESTURE_ACTION_OVERRIDES[name];
+  if (override) return override;
+  return ({ store }) => {
+    const method = store.state[name];
+    if (isFunction(method)) ignoreRejection(method());
+  };
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/gesture/tap.js
+var DOUBLETAP_WINDOW = 200;
+var _lastTapTime, _tapTimer, _TapRecognizer_instances, clearTimer_fn3, _a20;
+var TapRecognizer = (_a20 = class {
+  constructor() {
+    __privateAdd(this, _TapRecognizer_instances);
+    __privateAdd(this, _lastTapTime, 0);
+    __privateAdd(this, _tapTimer, null);
+  }
+  handleUp(matches, event) {
+    var _a22, _b;
+    if (matches.resolve("doubletap").length > 0) {
+      const now = Date.now();
+      if (now - __privateGet(this, _lastTapTime) < DOUBLETAP_WINDOW) {
+        __privateMethod(this, _TapRecognizer_instances, clearTimer_fn3).call(this);
+        __privateSet(this, _lastTapTime, 0);
+        (_a22 = matches.resolve("doubletap")[0]) == null ? void 0 : _a22.onActivate(event);
+        return;
+      }
+      __privateSet(this, _lastTapTime, now);
+      __privateMethod(this, _TapRecognizer_instances, clearTimer_fn3).call(this);
+      __privateSet(this, _tapTimer, setTimeout(() => {
+        var _a23;
+        __privateSet(this, _tapTimer, null);
+        __privateSet(this, _lastTapTime, 0);
+        (_a23 = matches.resolve("tap")[0]) == null ? void 0 : _a23.onActivate(event);
+      }, DOUBLETAP_WINDOW));
+      return;
+    }
+    (_b = matches.resolve("tap")[0]) == null ? void 0 : _b.onActivate(event);
+  }
+  reset() {
+    __privateMethod(this, _TapRecognizer_instances, clearTimer_fn3).call(this);
+    __privateSet(this, _lastTapTime, 0);
+  }
+}, _lastTapTime = new WeakMap(), _tapTimer = new WeakMap(), _TapRecognizer_instances = new WeakSet(), clearTimer_fn3 = function() {
+  if (__privateGet(this, _tapTimer) !== null) {
+    clearTimeout(__privateGet(this, _tapTimer));
+    __privateSet(this, _tapTimer, null);
+  }
+}, _a20);
+
+// src/node_modules/@videojs/core/dist/default/dom/gesture/create-tap-gesture.js
+var recognizers = /* @__PURE__ */ new WeakMap();
+function getRecognizer(target) {
+  let recognizer = recognizers.get(target);
+  if (recognizer) return recognizer;
+  recognizer = new TapRecognizer();
+  recognizers.set(target, recognizer);
+  return recognizer;
+}
+function createTapGesture(target, onActivate, options) {
+  return getGestureCoordinator(target).add({
+    type: "tap",
+    recognizer: getRecognizer(target),
+    onActivate,
+    onPointerDown: options == null ? void 0 : options.onPointerDown,
+    pointer: options == null ? void 0 : options.pointer,
+    region: options == null ? void 0 : options.region,
+    disabled: options == null ? void 0 : options.disabled,
+    action: options == null ? void 0 : options.action,
+    value: options == null ? void 0 : options.value
+  });
+}
+function createDoubleTapGesture(target, onActivate, options) {
+  return getGestureCoordinator(target).add({
+    type: "doubletap",
+    recognizer: getRecognizer(target),
+    onActivate,
+    pointer: options == null ? void 0 : options.pointer,
+    region: options == null ? void 0 : options.region,
+    disabled: options == null ? void 0 : options.disabled,
+    action: options == null ? void 0 : options.action,
+    value: options == null ? void 0 : options.value
+  });
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/hotkey/actions.js
+function isHotkeyToggleAction(action) {
+  return action.startsWith("toggle");
+}
+var HOTKEY_ACTIONS = {
+  togglePaused: MEDIA_INPUT_ACTION_OVERRIDES.togglePaused,
+  toggleMuted: MEDIA_INPUT_ACTION_OVERRIDES.toggleMuted,
+  toggleFullscreen: MEDIA_INPUT_ACTION_OVERRIDES.toggleFullscreen,
+  toggleSubtitles({ store }) {
+    var _a22;
+    (_a22 = selectTextTrack(store.state)) == null ? void 0 : _a22.toggleSubtitles();
+  },
+  togglePictureInPicture: MEDIA_INPUT_ACTION_OVERRIDES.togglePictureInPicture,
+  seekStep: MEDIA_INPUT_ACTION_OVERRIDES.seekStep,
+  volumeStep: MEDIA_INPUT_ACTION_OVERRIDES.volumeStep,
+  speedUp: MEDIA_INPUT_ACTION_OVERRIDES.speedUp,
+  speedDown: MEDIA_INPUT_ACTION_OVERRIDES.speedDown,
+  seekToPercent({ store, value, key }) {
+    const time = selectTime(store.state);
+    if (!time) return;
+    const buffer = selectBuffer(store.state);
+    const duration = getTimeRangeEnd({
+      duration: time.duration,
+      seekable: (buffer == null ? void 0 : buffer.seekable) ?? []
+    });
+    if (duration <= 0) return;
+    let percent;
+    if (!isUndefined(value)) percent = value;
+    else if (key >= "0" && key <= "9") percent = Number(key) * 10;
+    else return;
+    time.seek(percent / 100 * duration);
+  }
+};
+function resolveHotkeyAction(name) {
+  return HOTKEY_ACTIONS[name];
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/hotkey/aria.js
+var ARIA_MODIFIER_MAP = {
+  shift: "Shift",
+  ctrl: "Control",
+  alt: "Alt",
+  meta: "Meta"
+};
+var DISPLAY_MODIFIER_MAP = {
+  shift: "Shift",
+  ctrl: "Ctrl",
+  alt: "Alt",
+  meta: "Meta"
+};
+var MODIFIER_ORDER = [
+  "ctrl",
+  "shift",
+  "alt",
+  "meta"
+];
+function toAriaKeyShortcut(bindings) {
+  return bindings.map((b) => {
+    const parts = [];
+    for (const mod of MODIFIER_ORDER) if (b.modifiers.has(mod)) parts.push(ARIA_MODIFIER_MAP[mod]);
+    parts.push(b.originalKey);
+    return parts.join("+");
+  }).join(" ");
+}
+function toDisplayKeyShortcut(binding) {
+  const parts = [];
+  for (const mod of MODIFIER_ORDER) if (binding.modifiers.has(mod)) parts.push(DISPLAY_MODIFIER_MAP[mod]);
+  parts.push(toDisplayKey(binding.originalKey));
+  return parts.join("+");
+}
+function toDisplayKey(key) {
+  return key.length === 1 ? key.toUpperCase() : key;
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/hotkey/coordinator.js
+var _target3, _bindings2, _nextId, _disconnect2, _docDisconnect, _activationSubscribers, _shortcutSubscribers, _destroyed, _HotkeyCoordinator_instances, sortBindings_fn, connect_fn2, connectDocument_fn, maybeDisconnect_fn2, _handleEvent, getActionBindings_fn, formatDisplayShortcut_fn, notify_fn, _a21;
+var HotkeyCoordinator = (_a21 = class {
+  constructor(target) {
+    __privateAdd(this, _HotkeyCoordinator_instances);
+    __privateAdd(this, _target3);
+    __privateAdd(this, _bindings2, []);
+    __privateAdd(this, _nextId, 0);
+    __privateAdd(this, _disconnect2, null);
+    __privateAdd(this, _docDisconnect, null);
+    __privateAdd(this, _activationSubscribers, /* @__PURE__ */ new Set());
+    __privateAdd(this, _shortcutSubscribers, /* @__PURE__ */ new Set());
+    __privateAdd(this, _destroyed, false);
+    __privateAdd(this, _handleEvent, (event) => {
+      if (isInteractionLocked(__privateGet(this, _target3))) return;
+      if (event.key === "Unidentified") return;
+      if (isInteractiveActivation(event)) return;
+      if (event.defaultPrevented) return;
+      const editable = isEditableTarget(event);
+      for (const binding of __privateGet(this, _bindings2)) {
+        const { options, parsed } = binding;
+        if (options.disabled) continue;
+        if (event.repeat && options.repeatable === false) continue;
+        if (options.target === "document" !== (event.currentTarget === document)) continue;
+        for (const p of parsed) {
+          if (!matchesHotkeyEvent(p, event)) continue;
+          if (editable && p.modifiers.size === 0) continue;
+          if (__privateGet(this, _activationSubscribers).size > 0) {
+            const activateEvent = {
+              source: "hotkey",
+              action: options.action,
+              value: options.value,
+              event
+            };
+            for (const cb of __privateGet(this, _activationSubscribers)) try {
+              cb(activateEvent);
+            } catch (error) {
+            }
+          }
+          event.preventDefault();
+          options.onActivate(event, p.originalKey);
+          return;
+        }
+      }
+    });
+    __privateSet(this, _target3, target);
+  }
+  subscribe(callback) {
+    __privateGet(this, _activationSubscribers).add(callback);
+    return () => __privateGet(this, _activationSubscribers).delete(callback);
+  }
+  subscribeShortcutChanges(callback) {
+    __privateGet(this, _shortcutSubscribers).add(callback);
+    return () => __privateGet(this, _shortcutSubscribers).delete(callback);
+  }
+  add(options) {
+    const binding = {
+      parsed: parseHotkeyPattern(options.keys),
+      options,
+      id: __privateWrapper(this, _nextId)._++
+    };
+    __privateGet(this, _bindings2).push(binding);
+    __privateMethod(this, _HotkeyCoordinator_instances, sortBindings_fn).call(this);
+    if (options.target === "document") __privateMethod(this, _HotkeyCoordinator_instances, connectDocument_fn).call(this);
+    else __privateMethod(this, _HotkeyCoordinator_instances, connect_fn2).call(this);
+    __privateMethod(this, _HotkeyCoordinator_instances, notify_fn).call(this);
+    let removed = false;
+    return () => {
+      if (removed) return;
+      removed = true;
+      const idx = __privateGet(this, _bindings2).indexOf(binding);
+      if (idx !== -1) __privateGet(this, _bindings2).splice(idx, 1);
+      __privateMethod(this, _HotkeyCoordinator_instances, maybeDisconnect_fn2).call(this);
+      __privateMethod(this, _HotkeyCoordinator_instances, notify_fn).call(this);
+    };
+  }
+  getAriaKeys(action) {
+    return this.getShortcut(action).aria;
+  }
+  getShortcut(action, value) {
+    const bindings = __privateMethod(this, _HotkeyCoordinator_instances, getActionBindings_fn).call(this, action, value);
+    if (!bindings.length) return {};
+    const parsed = bindings.flatMap((binding) => binding.parsed);
+    const preferred = bindings[bindings.length - 1];
+    return {
+      aria: toAriaKeyShortcut(parsed),
+      shortcut: __privateMethod(this, _HotkeyCoordinator_instances, formatDisplayShortcut_fn).call(this, preferred)
+    };
+  }
+  destroy() {
+    var _a22, _b;
+    if (__privateGet(this, _destroyed)) return;
+    __privateSet(this, _destroyed, true);
+    (_a22 = __privateGet(this, _disconnect2)) == null ? void 0 : _a22.abort();
+    __privateSet(this, _disconnect2, null);
+    (_b = __privateGet(this, _docDisconnect)) == null ? void 0 : _b.abort();
+    __privateSet(this, _docDisconnect, null);
+    __privateSet(this, _bindings2, []);
+    __privateMethod(this, _HotkeyCoordinator_instances, notify_fn).call(this);
+    __privateGet(this, _activationSubscribers).clear();
+    __privateGet(this, _shortcutSubscribers).clear();
+  }
+}, _target3 = new WeakMap(), _bindings2 = new WeakMap(), _nextId = new WeakMap(), _disconnect2 = new WeakMap(), _docDisconnect = new WeakMap(), _activationSubscribers = new WeakMap(), _shortcutSubscribers = new WeakMap(), _destroyed = new WeakMap(), _HotkeyCoordinator_instances = new WeakSet(), sortBindings_fn = function() {
+  __privateGet(this, _bindings2).sort((a, b) => {
+    const specDiff = b.parsed[0].modifiers.size - a.parsed[0].modifiers.size;
+    if (specDiff !== 0) return specDiff;
+    return a.id - b.id;
+  });
+}, connect_fn2 = function() {
+  if (__privateGet(this, _disconnect2)) return;
+  __privateSet(this, _disconnect2, new AbortController());
+  listen(__privateGet(this, _target3), "keydown", __privateGet(this, _handleEvent), { signal: __privateGet(this, _disconnect2).signal });
+}, connectDocument_fn = function() {
+  if (__privateGet(this, _docDisconnect)) return;
+  __privateSet(this, _docDisconnect, new AbortController());
+  listen(document, "keydown", __privateGet(this, _handleEvent), { signal: __privateGet(this, _docDisconnect).signal });
+}, maybeDisconnect_fn2 = function() {
+  var _a22, _b;
+  const hasPlayer = __privateGet(this, _bindings2).some((b) => b.options.target !== "document");
+  const hasDoc = __privateGet(this, _bindings2).some((b) => b.options.target === "document");
+  if (!hasPlayer) {
+    (_a22 = __privateGet(this, _disconnect2)) == null ? void 0 : _a22.abort();
+    __privateSet(this, _disconnect2, null);
+  }
+  if (!hasDoc) {
+    (_b = __privateGet(this, _docDisconnect)) == null ? void 0 : _b.abort();
+    __privateSet(this, _docDisconnect, null);
+  }
+}, _handleEvent = new WeakMap(), getActionBindings_fn = function(action, value) {
+  return __privateGet(this, _bindings2).filter((binding) => {
+    if (binding.options.disabled) return false;
+    if (binding.options.action !== action) return false;
+    if (isUndefined(value)) return true;
+    return binding.options.value === value;
+  }).sort((a, b) => a.id - b.id);
+}, formatDisplayShortcut_fn = function(binding) {
+  if (binding.options.keys === "0-9") return binding.options.keys;
+  return toDisplayKeyShortcut(binding.parsed[0]);
+}, notify_fn = function() {
+  for (const subscriber of __privateGet(this, _shortcutSubscribers)) subscriber();
+}, _a21);
+
+// src/node_modules/@videojs/core/dist/default/dom/hotkey/hotkey.js
+var MODIFIER_KEYS = /* @__PURE__ */ new Set([
+  "shift",
+  "ctrl",
+  "alt",
+  "meta"
+]);
+function parseHotkeyPattern(pattern) {
+  if (pattern === "0-9") return Array.from({ length: 10 }, (_, i) => ({
+    modifiers: /* @__PURE__ */ new Set(),
+    key: String(i),
+    originalKey: String(i)
+  }));
+  const segments = pattern.split("+");
+  const rawKey = segments.pop();
+  const modifiers = /* @__PURE__ */ new Set();
+  for (const seg of segments) {
+    const lower = seg.toLowerCase();
+    if (lower === "mod") modifiers.add(isMacOS() ? "meta" : "ctrl");
+    else if (MODIFIER_KEYS.has(lower)) modifiers.add(lower);
+  }
+  return [{
+    modifiers,
+    key: rawKey === "Space" ? " " : rawKey.toLowerCase(),
+    originalKey: rawKey
+  }];
+}
+function isImplicitModifierKey(key) {
+  return key.length === 1 && !/[a-z]/i.test(key);
+}
+function matchesHotkeyEvent(binding, event) {
+  if (event.key === "Unidentified") return false;
+  if (event.key.toLowerCase() !== binding.key) return false;
+  const implicit = isImplicitModifierKey(event.key);
+  const shiftKey = implicit ? event.shiftKey && binding.modifiers.has("shift") : event.shiftKey;
+  const altKey = implicit ? event.altKey && binding.modifiers.has("alt") : event.altKey;
+  if (shiftKey !== binding.modifiers.has("shift")) return false;
+  if (event.ctrlKey !== binding.modifiers.has("ctrl")) return false;
+  if (altKey !== binding.modifiers.has("alt")) return false;
+  if (event.metaKey !== binding.modifiers.has("meta")) return false;
+  return true;
+}
+var coordinators2 = /* @__PURE__ */ new WeakMap();
+function getHotkeyCoordinator(target) {
+  let coordinator = coordinators2.get(target);
+  if (!coordinator) {
+    coordinator = new HotkeyCoordinator(target);
+    coordinators2.set(target, coordinator);
+  }
+  return coordinator;
+}
+function createHotkey(target, options) {
+  var _a22;
+  const coordinator = getHotkeyCoordinator(target);
+  const key = (_a22 = parseHotkeyPattern(options.keys)[0]) == null ? void 0 : _a22.originalKey;
+  return coordinator.add({
+    ...options,
+    value: getMediaInputActionValue(options.action ?? "", key, options.value)
+  });
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/store/features/presets.js
+var videoFeatures = [
+  playbackFeature,
+  playbackRateFeature,
+  qualityFeature,
+  audioTrackFeature,
+  volumeFeature,
+  timeFeature,
+  sourceFeature,
+  bufferFeature,
+  fullscreenFeature,
+  pipFeature,
+  remotePlaybackFeature,
+  controlsFeature,
+  textTrackFeature,
+  errorFeature,
+  metadataFeature
+];
+
+// src/node_modules/@videojs/core/dist/default/dom/ui/button.js
+function createButton(options) {
+  const { onActivate, isDisabled } = options;
+  return {
+    role: "button",
+    tabIndex: 0,
+    onClick(event) {
+      if (isDisabled()) {
+        event.preventDefault();
+        return;
+      }
+      onActivate(event, (event.detail ?? 0) > 0 ? "pointer" : "virtual");
+    },
+    onPointerDown(event) {
+      if (isDisabled()) event.preventDefault();
+    },
+    onMouseDown(event) {
+      if (isDisabled()) event.preventDefault();
+    },
+    onKeyDown(event) {
+      if (event.target !== event.currentTarget) return;
+      if (isDisabled()) {
+        if (event.key !== "Tab") event.preventDefault();
+        return;
+      }
+      if (event.key === "Enter") {
+        event.preventDefault();
+        onActivate(event, "keyboard");
+      } else if (event.key === " ") event.preventDefault();
+    },
+    onKeyUp(event) {
+      if (event.target !== event.currentTarget) return;
+      if (isDisabled()) return;
+      if (event.key === " ") onActivate(event, "keyboard");
+    }
+  };
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/ui/container.js
+var DEFAULT_CONTAINER_ROLE = "group";
+var DEFAULT_CONTAINER_TAB_INDEX = 0;
+function focusContainer(element) {
+  const active = getDeepActiveElement(element.ownerDocument);
+  if (!active || active === element.ownerDocument.body || !containsComposed(element, active)) element.focus({ preventScroll: true });
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/ui/dismiss-layer.js
+function createDismissLayer(options) {
+  const { transition } = options;
+  const state = transition.state;
+  const abort = new AbortController();
+  let docAbort = null;
+  function open(element) {
+    if (abort.signal.aborted) return null;
+    const { active, status } = state.current;
+    if (active && status !== "ending") return null;
+    if (status === "ending") transition.cancel();
+    return transition.open(element);
+  }
+  function close(element) {
+    const { active, status } = state.current;
+    if (abort.signal.aborted || !active || status === "ending") return null;
+    return transition.close(element);
+  }
+  function setupDocumentListeners() {
+    var _a22;
+    cleanupDocumentListeners();
+    if (typeof document === "undefined") return;
+    docAbort = new AbortController();
+    const { signal } = docAbort;
+    listen(document, "keydown", handleKeydown, { signal });
+    (_a22 = options.onDocumentActive) == null ? void 0 : _a22.call(options, signal);
+  }
+  function cleanupDocumentListeners() {
+    docAbort == null ? void 0 : docAbort.abort();
+    docAbort = null;
+  }
+  function handleKeydown(event) {
+    var _a22;
+    if (event.key !== "Escape") return;
+    if (event.defaultPrevented) return;
+    if (!state.current.active) return;
+    if (!(((_a22 = options.closeOnEscape) == null ? void 0 : _a22.call(options)) ?? true)) return;
+    options.onEscapeDismiss(event);
+  }
+  const unsubscribe = state.subscribe(() => {
+    if (state.current.active && state.current.status !== "ending") setupDocumentListeners();
+    else cleanupDocumentListeners();
+  });
+  abort.signal.addEventListener("abort", () => {
+    unsubscribe();
+    transition.destroy();
+    cleanupDocumentListeners();
+  });
+  function destroy() {
+    if (abort.signal.aborted) return;
+    abort.abort();
+  }
+  return {
+    input: state,
+    open,
+    close,
+    signal: abort.signal,
+    destroy
+  };
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/ui/dialog.js
+function createDialog(options) {
+  let popupElement = null;
+  let triggerElement = null;
+  let previousFocus = null;
+  let requestedInteractionRoot = null;
+  let activeInteractionRoot = null;
+  let releaseInteractionLock = null;
+  let focusFrame = 0;
+  const isolatedElements = /* @__PURE__ */ new Map();
+  const modality = createState({ documentModal: true });
+  const layer = createDismissLayer({
+    transition: options.transition,
+    closeOnEscape: options.closeOnEscape,
+    onEscapeDismiss(event) {
+      if (!shouldHandleScopedEvent(event)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      applyClose();
+    },
+    onDocumentActive(signal) {
+      listen(document, "keydown", handleDocumentKeydown, {
+        capture: true,
+        signal
+      });
+      listen(document, "focusin", handleDocumentFocusin, { signal });
+    }
+  });
+  const state = layer.input;
+  function applyOpen() {
+    previousFocus = getDeepActiveElement();
+    const opening = layer.open(() => popupElement);
+    if (!opening) return;
+    resolveInteractionRoot();
+    isolateBackground();
+    options.onOpenChange(true);
+    scheduleInitialFocus();
+    opening.then(() => {
+      var _a22;
+      if (layer.signal.aborted || !state.current.active || state.current.status !== "idle") return;
+      (_a22 = options.onOpenChangeComplete) == null ? void 0 : _a22.call(options, true);
+    });
+  }
+  function applyClose() {
+    const closing = layer.close(popupElement);
+    if (!closing) return;
+    cancelAnimationFrame(focusFrame);
+    focusFrame = 0;
+    options.onOpenChange(false);
+    closing.then(() => {
+      var _a22;
+      if (layer.signal.aborted || state.current.active) return;
+      const active = getDeepActiveElement();
+      const focusLeftScope = activeInteractionRoot && active instanceof Element && !containsComposed(activeInteractionRoot, active);
+      restoreBackground();
+      const restoreTarget = (triggerElement == null ? void 0 : triggerElement.isConnected) ? triggerElement : previousFocus;
+      if (!focusLeftScope && (restoreTarget == null ? void 0 : restoreTarget.isConnected)) restoreTarget.focus();
+      previousFocus = null;
+      (_a22 = options.onOpenChangeComplete) == null ? void 0 : _a22.call(options, false);
+    });
+  }
+  function scheduleInitialFocus() {
+    cancelAnimationFrame(focusFrame);
+    focusFrame = requestAnimationFrame(() => {
+      focusFrame = 0;
+      if (layer.signal.aborted || !state.current.active || !popupElement) return;
+      (popupElement.querySelector("[autofocus]") ?? getTabbableElements(popupElement)[0] ?? popupElement).focus();
+    });
+  }
+  function handleDocumentKeydown(event) {
+    if (event.key !== "Tab" || !state.current.active || !popupElement || !modality.current.documentModal) return;
+    const tabbable = getTabbableElements(popupElement);
+    if (tabbable.length === 0) {
+      event.preventDefault();
+      popupElement.focus();
+      return;
+    }
+    const active = getDeepActiveElement();
+    const first = tabbable[0];
+    const last = tabbable[tabbable.length - 1];
+    if (event.shiftKey && (active === first || !active || !containsComposed(popupElement, active))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (active === last || !active || !containsComposed(popupElement, active))) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+  function handleDocumentFocusin(event) {
+    if (!state.current.active || !popupElement) return;
+    if (event.target instanceof Element && containsComposed(popupElement, event.target)) return;
+    if (activeInteractionRoot && event.target instanceof Element && !containsComposed(activeInteractionRoot, event.target)) return;
+    (getTabbableElements(popupElement)[0] ?? popupElement).focus();
+  }
+  function setTriggerElement(el) {
+    triggerElement = el;
+  }
+  function setPopupElement(el) {
+    if (popupElement !== el) restoreBackground();
+    popupElement = el;
+    resolveInteractionRoot();
+    if (el && state.current.active) isolateBackground();
+    const active = getDeepActiveElement();
+    if (el && state.current.active && (!active || !containsComposed(el, active))) scheduleInitialFocus();
+  }
+  function setInteractionRoot(el) {
+    if (requestedInteractionRoot === el) return;
+    restoreBackground();
+    requestedInteractionRoot = el;
+    resolveInteractionRoot();
+    if (popupElement && state.current.active) isolateBackground();
+  }
+  layer.signal.addEventListener("abort", () => {
+    cancelAnimationFrame(focusFrame);
+    focusFrame = 0;
+    restoreBackground();
+    popupElement = null;
+    triggerElement = null;
+    previousFocus = null;
+    requestedInteractionRoot = null;
+    activeInteractionRoot = null;
+  });
+  return {
+    input: state,
+    modality,
+    triggerProps: { onClick() {
+      applyOpen();
+    } },
+    open: applyOpen,
+    close: applyClose,
+    setTriggerElement,
+    setPopupElement,
+    setInteractionRoot,
+    destroy: layer.destroy
+  };
+  function isolateBackground() {
+    if (!(popupElement == null ? void 0 : popupElement.isConnected) || isolatedElements.size > 0 || releaseInteractionLock) return;
+    resolveInteractionRoot();
+    walkAncestors(popupElement, (current) => {
+      if (current === activeInteractionRoot || current === (popupElement == null ? void 0 : popupElement.ownerDocument.body)) return true;
+      if (current.assignedSlot) {
+        for (const sibling of current.assignedSlot.assignedElements({ flatten: true })) if (sibling !== current && sibling instanceof HTMLElement) makeInert(sibling);
+        return;
+      }
+      const parent = current.parentElement;
+      if (parent) {
+        for (const sibling of parent.children) if (sibling !== current && sibling instanceof HTMLElement) makeInert(sibling);
+        return;
+      }
+      const root = current.getRootNode();
+      if (!(root instanceof ShadowRoot)) return void 0;
+      for (const sibling of root.children) if (sibling !== current && sibling instanceof HTMLElement) makeInert(sibling);
+    }, { composed: true });
+    if (activeInteractionRoot) releaseInteractionLock = lockInteractions(activeInteractionRoot);
+  }
+  function makeInert(element) {
+    isolatedElements.set(element, element.hasAttribute("inert"));
+    element.setAttribute("inert", "");
+  }
+  function restoreBackground() {
+    for (const [element, wasInert] of isolatedElements) if (!wasInert) element.removeAttribute("inert");
+    isolatedElements.clear();
+    releaseInteractionLock == null ? void 0 : releaseInteractionLock();
+    releaseInteractionLock = null;
+  }
+  function resolveInteractionRoot() {
+    activeInteractionRoot = requestedInteractionRoot && popupElement && containsComposed(requestedInteractionRoot, popupElement) ? requestedInteractionRoot : null;
+    modality.patch({ documentModal: !activeInteractionRoot });
+  }
+  function shouldHandleScopedEvent(event) {
+    if (!activeInteractionRoot) return true;
+    const target = event.target instanceof Element ? event.target : getDeepActiveElement();
+    return target instanceof Element && containsComposed(activeInteractionRoot, target);
+  }
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/ui/input-action.js
+function getMediaSnapshot(store) {
+  var _a22, _b, _c, _d, _e;
+  if (!store) return {};
+  const state = store.state;
+  const time = selectTime(state);
+  const playback = selectPlayback(state);
+  const textTrack = selectTextTrack(state);
+  return {
+    paused: playback && playback.paused && !playback.autoplaying,
+    volume: (_a22 = selectVolume(state)) == null ? void 0 : _a22.volume,
+    muted: (_b = selectVolume(state)) == null ? void 0 : _b.muted,
+    playbackRate: (_c = selectPlaybackRate(state)) == null ? void 0 : _c.playbackRate,
+    isFullscreen: (_d = selectFullscreen(state)) == null ? void 0 : _d.isFullscreen,
+    subtitlesShowing: textTrack == null ? void 0 : textTrack.subtitlesShowing,
+    subtitlesAvailable: textTrack ? (textTrack.textTrackList ?? []).some(isCaptionOrSubtitleTrack) : void 0,
+    isPictureInPicture: (_e = selectPiP(state)) == null ? void 0 : _e.isPictureInPicture,
+    currentTime: time == null ? void 0 : time.currentTime,
+    duration: time == null ? void 0 : time.duration,
+    seeking: time == null ? void 0 : time.seeking
+  };
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/ui/popover/group.js
+function createPopupGroup() {
+  let current = null;
+  const listeners = /* @__PURE__ */ new Set();
+  function notify2() {
+    for (const listener of listeners) listener();
+  }
+  return {
+    open(member) {
+      if (current === member) return;
+      const previous = current;
+      current = member;
+      previous == null ? void 0 : previous.close("group-open");
+      notify2();
+    },
+    close(member) {
+      if (current !== member) return;
+      current = null;
+      notify2();
+    },
+    isOpenFor(trigger) {
+      return trigger !== null && (current == null ? void 0 : current.triggerElement) === trigger;
+    },
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    }
+  };
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/utils/pointer.js
+function getPercentFromPointerEvent(event, rect, orientation) {
+  let ratio;
+  if (orientation === "vertical") ratio = 1 - (event.clientY - rect.top) / rect.height;
+  else ratio = (event.clientX - rect.left) / rect.width;
+  if (!Number.isFinite(ratio)) return 0;
+  return clamp(ratio * 100, 0, 100);
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/ui/slider/slider.js
+var DRAG_THRESHOLD = 3;
+function createSlider(options) {
+  const input = createState({
+    pointerPercent: 0,
+    dragPercent: 0,
+    dragging: false,
+    pointing: false,
+    focused: false
+  });
+  const abort = new AbortController();
+  const changeThrottleMs = options.changeThrottle ?? 0;
+  let isPointerDown = false, cachedRect = null, capturedPointerId = null, pointerDownX = 0, pointerDownY = 0, lastDragPercent = 0, lastKeyPercent = null, committedOnRelease = false, pointingOnRelease = false;
+  const throttledChange = changeThrottleMs > 0 ? throttle((percent) => {
+    var _a22;
+    return (_a22 = options.onValueChange) == null ? void 0 : _a22.call(options, percent);
+  }, changeThrottleMs, { leading: true }) : null;
+  function fireChange(percent, duringDrag) {
+    var _a22;
+    if (duringDrag && throttledChange) throttledChange(percent);
+    else (_a22 = options.onValueChange) == null ? void 0 : _a22.call(options, percent);
+  }
+  function releaseCapture() {
+    if (isNull(capturedPointerId)) return;
+    const id = capturedPointerId;
+    capturedPointerId = null;
+    try {
+      options.getElement().releasePointerCapture(id);
+    } catch {
+    }
+  }
+  function endDrag() {
+    var _a22, _b, _c;
+    if (!isPointerDown) return;
+    const pointing = committedOnRelease && pointingOnRelease;
+    const wasDragging = input.current.dragging;
+    if (!committedOnRelease) (_a22 = options.onValueCommit) == null ? void 0 : _a22.call(options, lastDragPercent);
+    isPointerDown = false;
+    input.patch({
+      dragging: false,
+      pointing
+    });
+    if (wasDragging) (_b = options.onDragEnd) == null ? void 0 : _b.call(options);
+    (_c = options.onPressEnd) == null ? void 0 : _c.call(options);
+    committedOnRelease = false;
+    pointingOnRelease = false;
+    cleanup();
+  }
+  function cleanup() {
+    throttledChange == null ? void 0 : throttledChange.cancel();
+    capturedPointerId = null;
+    cachedRect = null;
+  }
+  const rootProps = {
+    onPointerDown(event) {
+      var _a22, _b, _c, _d;
+      if (options.isDisabled()) return;
+      event.stopPropagation();
+      event.preventDefault();
+      const el = options.getElement();
+      cachedRect = el.getBoundingClientRect();
+      committedOnRelease = false;
+      pointingOnRelease = false;
+      releaseCapture();
+      capturedPointerId = event.pointerId;
+      el.setPointerCapture(event.pointerId);
+      const percent = getPercentFromPointerEvent(event, cachedRect, options.getOrientation());
+      isPointerDown = true;
+      pointerDownX = event.clientX;
+      pointerDownY = event.clientY;
+      lastDragPercent = percent;
+      lastKeyPercent = percent;
+      input.patch({
+        pointing: true,
+        pointerPercent: percent,
+        dragPercent: percent
+      });
+      (_a22 = options.onPressStart) == null ? void 0 : _a22.call(options);
+      (_b = options.onValueChange) == null ? void 0 : _b.call(options, percent);
+      (_d = (_c = options.getThumbElement) == null ? void 0 : _c.call(options)) == null ? void 0 : _d.focus({
+        preventScroll: true,
+        focusVisible: false
+      });
+    },
+    onPointerMove(event) {
+      var _a22;
+      if (options.isDisabled()) return;
+      if (!isNull(capturedPointerId)) {
+        if (event.pointerType !== "touch" && event.buttons === 0) {
+          endDrag();
+          return;
+        }
+        const percent2 = getPercentFromPointerEvent(event, cachedRect, options.getOrientation());
+        const startingDrag = !input.current.dragging;
+        if (startingDrag) {
+          if (Math.hypot(event.clientX - pointerDownX, event.clientY - pointerDownY) < DRAG_THRESHOLD) return;
+        }
+        lastDragPercent = percent2;
+        lastKeyPercent = percent2;
+        input.patch({
+          dragging: true,
+          dragPercent: percent2,
+          pointerPercent: percent2
+        });
+        if (startingDrag) (_a22 = options.onDragStart) == null ? void 0 : _a22.call(options);
+        fireChange(percent2, true);
+        return;
+      }
+      const rect = options.getElement().getBoundingClientRect();
+      const percent = getPercentFromPointerEvent(event, rect, options.getOrientation());
+      input.patch({
+        pointing: true,
+        pointerPercent: percent
+      });
+    },
+    onPointerUp(event) {
+      var _a22, _b;
+      if (options.isDisabled()) return;
+      event.stopPropagation();
+      if (isNull(capturedPointerId)) return;
+      const percent = getPercentFromPointerEvent(event, cachedRect, options.getOrientation());
+      pointingOnRelease = event.pointerType !== "touch" && isPointInElement(options.getElement(), event);
+      throttledChange == null ? void 0 : throttledChange.cancel();
+      (_a22 = options.onValueChange) == null ? void 0 : _a22.call(options, percent);
+      (_b = options.onValueCommit) == null ? void 0 : _b.call(options, percent);
+      committedOnRelease = true;
+    },
+    onPointerLeave() {
+      if (!isNull(capturedPointerId)) return;
+      input.patch({ pointing: false });
+    },
+    onLostPointerCapture() {
+      endDrag();
+    }
+  };
+  const thumbProps = {
+    onKeyDownCapture(event) {
+      var _a22, _b;
+      if (options.isDisabled()) {
+        if (event.key !== "Tab") event.preventDefault();
+        return;
+      }
+      const stepPercent = options.getStepPercent();
+      const largeStepPercent = options.getLargeStepPercent();
+      const currentPercent = event.repeat && !isNull(lastKeyPercent) ? lastKeyPercent : options.getPercent();
+      const rounded = roundToStep(currentPercent, stepPercent, 0);
+      const step = event.shiftKey ? largeStepPercent : stepPercent;
+      let newPercent = null;
+      switch (event.key) {
+        case "ArrowRight":
+          newPercent = rounded + step;
+          break;
+        case "ArrowLeft":
+          newPercent = rounded - step;
+          break;
+        case "ArrowUp":
+          newPercent = rounded + step;
+          break;
+        case "ArrowDown":
+          newPercent = rounded - step;
+          break;
+        case "PageUp":
+          newPercent = rounded + largeStepPercent;
+          break;
+        case "PageDown":
+          newPercent = rounded - largeStepPercent;
+          break;
+        case "Home":
+          newPercent = 0;
+          break;
+        case "End":
+          newPercent = 100;
+      }
+      if (newPercent !== null) {
+        event.preventDefault();
+        newPercent = clamp(newPercent, 0, 100);
+        lastKeyPercent = newPercent;
+        input.patch({
+          pointerPercent: newPercent,
+          dragPercent: newPercent,
+          pointing: false
+        });
+        (_a22 = options.onValueChange) == null ? void 0 : _a22.call(options, newPercent);
+        (_b = options.onValueCommit) == null ? void 0 : _b.call(options, newPercent);
+      }
+    },
+    onFocus() {
+      input.patch({ focused: true });
+    },
+    onBlur() {
+      input.patch({ focused: false });
+    }
+  };
+  function adjustForAlignment(state) {
+    var _a22;
+    if (!options.adjustPercent || state.thumbAlignment !== "edge") return state;
+    const rootEl = options.getElement();
+    const thumbEl = (_a22 = options.getThumbElement) == null ? void 0 : _a22.call(options);
+    if (!thumbEl) return state;
+    const isHorizontal = state.orientation === "horizontal";
+    const thumbSize = isHorizontal ? thumbEl.offsetWidth : thumbEl.offsetHeight;
+    const trackSize = isHorizontal ? rootEl.offsetWidth : rootEl.offsetHeight;
+    return {
+      ...state,
+      fillPercent: options.adjustPercent(state.fillPercent, thumbSize, trackSize),
+      pointerPercent: options.adjustPercent(state.pointerPercent, thumbSize, trackSize)
+    };
+  }
+  let stopObservingResize = null;
+  if (options.onResize) stopObservingResize = observeResize(options.getElement(), () => options.onResize());
+  return {
+    input,
+    rootProps,
+    rootStyle: {
+      touchAction: "none",
+      userSelect: "none"
+    },
+    thumbProps,
+    adjustForAlignment,
+    destroy() {
+      if (abort.signal.aborted) return;
+      abort.abort();
+      stopObservingResize == null ? void 0 : stopObservingResize();
+      releaseCapture();
+      cleanup();
+    }
+  };
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/ui/slider/css-vars.js
+function getSliderCSSVars(state) {
+  return {
+    [SliderCSSVars.fill]: `${state.fillPercent.toFixed(3)}%`,
+    [SliderCSSVars.pointer]: `${state.pointerPercent.toFixed(3)}%`
+  };
+}
+function getTimeSliderCSSVars(state) {
+  return {
+    ...getSliderCSSVars(state),
+    [SliderCSSVars.buffer]: `${state.bufferPercent.toFixed(3)}%`
+  };
+}
+function getSliderPreviewStyle(width, overflow) {
+  const halfWidth = width / 2;
+  return {
+    position: "absolute",
+    left: overflow === "visible" ? `calc(var(${SliderCSSVars.pointer}) - ${halfWidth}px)` : `min(max(0px, calc(var(${SliderCSSVars.pointer}) - ${halfWidth}px)), calc(100% - ${width}px))`,
+    width: "max-content",
+    pointerEvents: "none"
+  };
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/ui/slider/focus.js
+function isSliderFocused(root = document) {
+  const doc = isDocument(root) ? root : root.ownerDocument;
+  const active = getDeepActiveElement(doc);
+  if ((active == null ? void 0 : active.getAttribute("role")) !== "slider") return false;
+  return isDocument(root) || containsComposed(root, active);
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/ui/time-slider/seek.js
+function createTimeSliderSeek(property) {
+  const state = createState({ percent: void 0 });
+  let cancel;
+  let seeking = false;
+  let element = null;
+  function frame() {
+    var _a22;
+    const transitioning = (_a22 = element == null ? void 0 : element.getAnimations) == null ? void 0 : _a22.call(element).some((animation) => "transitionProperty" in animation && animation.transitionProperty === property && animation.playState !== "finished");
+    if (seeking || transitioning) {
+      cancel = animationFrame(frame);
+      return;
+    }
+    cancel = void 0;
+    state.patch({ percent: void 0 });
+  }
+  function seek(percent) {
+    cancel == null ? void 0 : cancel();
+    state.patch({ percent });
+    cancel = animationFrame(frame);
+  }
+  return {
+    state,
+    seek,
+    update(next, percent, el) {
+      element = el;
+      if (next && !seeking && state.current.percent === void 0) seek(percent);
+      seeking = next;
+    },
+    destroy() {
+      cancel == null ? void 0 : cancel();
+      cancel = void 0;
+      seeking = false;
+      element = null;
+      state.patch({ percent: void 0 });
+    }
+  };
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/ui/status-announcer.js
+function subscribeToStatusAnnouncer(store, core) {
+  let active = true;
+  let pending = false;
+  let target = store.target;
+  let revision = 0;
+  const baseline = () => {
+    target = store.target;
+    pending = true;
+    const current = ++revision;
+    core.resetSnapshot();
+    queueMicrotask(() => {
+      if (!active || current !== revision) return;
+      pending = false;
+      target = store.target;
+      if (target) core.processSnapshot(getMediaSnapshot(store));
+    });
+  };
+  const unsubscribe = store.subscribe(() => {
+    const nextTarget = store.target;
+    if (nextTarget !== target) {
+      baseline();
+      return;
+    }
+    if (!nextTarget || pending) return;
+    core.processSnapshot(getMediaSnapshot(store));
+  });
+  baseline();
+  return () => {
+    active = false;
+    unsubscribe();
+  };
+}
+function shouldAnnounceStatusChange(container) {
+  return !container || !isSliderFocused(container);
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/ui/transition.js
+function createTransition() {
+  const state = createState({
+    active: false,
+    status: "idle"
+  });
+  let destroyed = false;
+  let rafId1 = 0;
+  let rafId2 = 0;
+  let operationId = 0;
+  let resolvePending = null;
+  function cancelFrames() {
+    cancelAnimationFrame(rafId1);
+    cancelAnimationFrame(rafId2);
+    rafId1 = 0;
+    rafId2 = 0;
+  }
+  function beginOperation() {
+    operationId++;
+    cancelFrames();
+    resolvePending == null ? void 0 : resolvePending();
+    resolvePending = null;
+    return operationId;
+  }
+  function finishOperation(id) {
+    if (id !== operationId) return;
+    const resolve = resolvePending;
+    resolvePending = null;
+    resolve == null ? void 0 : resolve();
+  }
+  function open(el = null) {
+    if (destroyed) return Promise.resolve();
+    const id = beginOperation();
+    const restarting = state.current.active;
+    if (restarting) state.patch({ status: "idle" });
+    state.patch({
+      active: true,
+      status: "starting"
+    });
+    return new Promise((resolve) => {
+      resolvePending = resolve;
+      rafId1 = requestAnimationFrame(() => {
+        rafId1 = 0;
+        if (restarting) {
+          const element = resolveElement(el);
+          cancelAnimations(element);
+          flushStyles(element);
+        }
+        rafId2 = requestAnimationFrame(() => {
+          rafId2 = 0;
+          if (destroyed || id !== operationId || !state.current.active) return finishOperation(id);
+          state.patch({ status: "idle" });
+          rafId1 = requestAnimationFrame(() => {
+            rafId1 = 0;
+            if (destroyed || id !== operationId || !state.current.active) return finishOperation(id);
+            waitForAnimations(resolveElement(el)).finally(() => finishOperation(id));
+          });
+        });
+      });
+    });
+  }
+  function close(el) {
+    if (destroyed) return Promise.resolve();
+    const id = beginOperation();
+    state.patch({ status: "ending" });
+    return new Promise((resolve) => {
+      resolvePending = resolve;
+      rafId1 = requestAnimationFrame(() => {
+        rafId1 = 0;
+        rafId2 = requestAnimationFrame(() => {
+          rafId2 = 0;
+          if (destroyed || id !== operationId) return finishOperation(id);
+          waitForAnimations(el).finally(() => {
+            if (destroyed || id !== operationId || state.current.status !== "ending") return finishOperation(id);
+            state.patch({
+              active: false,
+              status: "idle"
+            });
+            finishOperation(id);
+          });
+        });
+      });
+    });
+  }
+  function cancel() {
+    operationId++;
+    cancelFrames();
+    resolvePending == null ? void 0 : resolvePending();
+    resolvePending = null;
+    if (state.current.status !== "idle") state.patch({ status: "idle" });
+  }
+  return {
+    state,
+    open,
+    close,
+    cancel,
+    destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      cancel();
+    }
+  };
+}
+function resolveElement(element) {
+  return typeof element === "function" ? element() : element;
+}
+function flushStyles(el) {
+  if (!el) return;
+  el.offsetHeight;
+}
+function cancelAnimations(el) {
+  var _a22;
+  const animations = ((_a22 = el == null ? void 0 : el.getAnimations) == null ? void 0 : _a22.call(el, { subtree: true })) ?? [];
+  for (const animation of animations) animation.cancel();
+}
+function waitForAnimations(el) {
+  var _a22;
+  if (!el) return Promise.resolve();
+  const animations = ((_a22 = el.getAnimations) == null ? void 0 : _a22.call(el)) ?? [];
+  if (animations.length === 0) return Promise.resolve();
+  return Promise.all(animations.map((a) => a.finished)).then(noop, noop);
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/ui/wheel-step.js
+function createWheelStep(options) {
+  return { onWheel(event) {
+    var _a22;
+    if (options.isDisabled()) return;
+    const direction = Math.sign(event.deltaY);
+    if (direction === 0) return;
+    event.preventDefault();
+    const stepPercent = options.getStepPercent();
+    const currentPercent = options.getPercent();
+    const newPercent = clamp(currentPercent - direction * stepPercent, 0, 100);
+    (_a22 = options.onValueChange) == null ? void 0 : _a22.call(options, newPercent);
+  } };
+}
+
+// src/node_modules/@videojs/core/dist/default/dom/utils/state-data-attrs.js
+function getStateDataAttrs(state, map) {
+  const attrs = {};
+  for (const key in state) {
+    if (map && !(key in map)) continue;
+    const name = (map == null ? void 0 : map[key]) ?? toDataAttrName(key), value = state[key];
+    if (value === true) attrs[name] = "";
+    else if (value) attrs[name] = String(value);
+  }
+  return attrs;
+}
+function toDataAttrName(key) {
+  return `data-${key.toLowerCase()}`;
+}
+
+// src/node_modules/@videojs/react/dist/default/player/container.js
+var import_react_compiler_runtime7 = __toESM(require_dist(), 1);
+var import_react12 = __toESM(require_react(), 1);
+var import_jsx_runtime6 = __toESM(require_jsx_runtime(), 1);
+
+// src/node_modules/@videojs/core/dist/default/i18n/text/container.js
+var labelText2 = {
+  key: `container.label`,
+  text: "Media player"
+};
+
+// src/node_modules/@videojs/react/dist/default/player/container.js
+var Container = (0, import_react12.forwardRef)(function Container2(t0, ref) {
+  const $ = (0, import_react_compiler_runtime7.c)(40);
+  let ariaLabel;
+  let ariaLabelledBy;
+  let children;
+  let dirProp;
+  let langProp;
+  let props;
+  let t1;
+  let t2;
+  if ($[0] !== t0) {
+    ({ children, tabIndex: t1, role: t2, "aria-label": ariaLabel, "aria-labelledby": ariaLabelledBy, lang: langProp, dir: dirProp, ...props } = t0);
+    $[0] = t0;
+    $[1] = ariaLabel;
+    $[2] = ariaLabelledBy;
+    $[3] = children;
+    $[4] = dirProp;
+    $[5] = langProp;
+    $[6] = props;
+    $[7] = t1;
+    $[8] = t2;
+  } else {
+    ariaLabel = $[1];
+    ariaLabelledBy = $[2];
+    children = $[3];
+    dirProp = $[4];
+    langProp = $[5];
+    props = $[6];
+    t1 = $[7];
+    t2 = $[8];
+  }
+  const tabIndex = t1 === void 0 ? DEFAULT_CONTAINER_TAB_INDEX : t1;
+  const role = t2 === void 0 ? DEFAULT_CONTAINER_ROLE : t2;
+  const setContainer = useContainerAttach();
+  const translator = useTranslator();
+  const i18n = (0, import_react12.useContext)(I18nContext);
+  const controls = usePlayer(selectControls);
+  const [core] = (0, import_react12.useState)(_temp2);
+  const [popupGroup] = (0, import_react12.useState)(_temp22);
+  const internalRef = (0, import_react12.useRef)(null);
+  const composedRef = useComposedRefs(ref, internalRef);
+  let t3;
+  let t4;
+  if ($[9] !== setContainer) {
+    t3 = () => {
+      setContainer == null ? void 0 : setContainer(internalRef.current);
+      return () => setContainer == null ? void 0 : setContainer(null);
+    };
+    t4 = [setContainer];
+    $[9] = setContainer;
+    $[10] = t3;
+    $[11] = t4;
+  } else {
+    t3 = $[10];
+    t4 = $[11];
+  }
+  (0, import_react12.useEffect)(t3, t4);
+  let t5;
+  if ($[12] !== props) {
+    t5 = (event) => {
+      var _a22;
+      (_a22 = props.onPointerUp) == null ? void 0 : _a22.call(props, event);
+      const el = internalRef.current;
+      if (!el) return;
+      focusContainer(el);
+    };
+    $[12] = props;
+    $[13] = t5;
+  } else t5 = $[13];
+  const handlePointerUp = t5;
+  let t6;
+  if ($[14] !== ariaLabel || $[15] !== ariaLabelledBy || $[16] !== translator) {
+    t6 = ariaLabel !== void 0 || ariaLabelledBy !== void 0 ? {
+      "aria-label": ariaLabel,
+      "aria-labelledby": ariaLabelledBy
+    } : { "aria-label": translator(labelText2) };
+    $[14] = ariaLabel;
+    $[15] = ariaLabelledBy;
+    $[16] = translator;
+    $[17] = t6;
+  } else t6 = $[17];
+  const accessibleNameProps = t6;
+  const lang = langProp ?? ((i18n == null ? void 0 : i18n.localeFromProp) ? i18n.locale : void 0);
+  let t7;
+  if ($[18] !== dirProp || $[19] !== lang) {
+    t7 = dirProp ?? (lang ? getTextDirection(lang) : void 0);
+    $[18] = dirProp;
+    $[19] = lang;
+    $[20] = t7;
+  } else t7 = $[20];
+  let t8;
+  if ($[21] !== lang || $[22] !== t7) {
+    t8 = {
+      lang,
+      dir: t7
+    };
+    $[21] = lang;
+    $[22] = t7;
+    $[23] = t8;
+  } else t8 = $[23];
+  const localeProps = t8;
+  if (controls) core.setMedia(controls);
+  let t9;
+  if ($[24] !== controls || $[25] !== core) {
+    t9 = controls ? getStateDataAttrs(core.getState(), ContainerDataAttrs) : void 0;
+    $[24] = controls;
+    $[25] = core;
+    $[26] = t9;
+  } else t9 = $[26];
+  const stateAttrs = t9;
+  let t10;
+  if ($[27] !== children || $[28] !== popupGroup) {
+    t10 = /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(PopupGroupProvider, {
+      value: popupGroup,
+      children
+    });
+    $[27] = children;
+    $[28] = popupGroup;
+    $[29] = t10;
+  } else t10 = $[29];
+  let t11;
+  if ($[30] !== accessibleNameProps || $[31] !== composedRef || $[32] !== handlePointerUp || $[33] !== localeProps || $[34] !== props || $[35] !== role || $[36] !== stateAttrs || $[37] !== t10 || $[38] !== tabIndex) {
+    t11 = /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", {
+      ref: composedRef,
+      role,
+      tabIndex,
+      ...accessibleNameProps,
+      ...localeProps,
+      ...props,
+      ...stateAttrs,
+      onPointerUp: handlePointerUp,
+      children: t10
+    });
+    $[30] = accessibleNameProps;
+    $[31] = composedRef;
+    $[32] = handlePointerUp;
+    $[33] = localeProps;
+    $[34] = props;
+    $[35] = role;
+    $[36] = stateAttrs;
+    $[37] = t10;
+    $[38] = tabIndex;
+    $[39] = t11;
+  } else t11 = $[39];
+  return t11;
+});
+function _temp2() {
+  return new ContainerCore();
+}
+function _temp22() {
+  return createPopupGroup();
+}
+
+// src/node_modules/@videojs/react/dist/default/utils/merge-props.js
+function isEventHandlerKey(key) {
+  return key.charCodeAt(0) === 111 && key.charCodeAt(1) === 110 && key.charCodeAt(2) >= 65 && key.charCodeAt(2) <= 90;
+}
+function isEventHandler(key, value) {
+  return isEventHandlerKey(key) && (typeof value === "function" || typeof value === "undefined");
+}
+function mergeEventHandlers(ours, theirs) {
+  if (!theirs) return ours;
+  if (!ours) return theirs;
+  return (event) => {
+    theirs(event);
+    ours(event);
+  };
+}
+function mergeClassNames(ours, theirs) {
+  if (theirs && ours) return `${theirs} ${ours}`;
+  return theirs || ours;
+}
+function mergeStyles(ours, theirs) {
+  if (!theirs) return ours;
+  if (!ours) return theirs;
+  return {
+    ...ours,
+    ...theirs
+  };
+}
+function mergeOne(merged, props) {
+  if (!props) return merged;
+  for (const key in props) {
+    const value = props[key];
+    if (key === "className") merged.className = mergeClassNames(merged.className, value);
+    else if (key === "style") merged.style = mergeStyles(merged.style, value);
+    else if (isEventHandler(key, value)) merged[key] = mergeEventHandlers(merged[key], value);
+    else merged[key] = value;
+  }
+  return merged;
+}
+function mergeProps(...propSets) {
+  let merged = {};
+  for (const props of propSets) merged = mergeOne(merged, props);
+  return merged;
+}
+
+// src/node_modules/@videojs/react/dist/default/utils/use-render.js
+var import_react13 = __toESM(require_react(), 1);
+
+// src/node_modules/@videojs/utils/dist/style/cn.js
+function resolveClassName(className, state) {
+  return typeof className === "function" ? className(state) : className;
+}
+
+// src/node_modules/@videojs/react/dist/default/utils/use-render.js
+function resolveStyle(style, state) {
+  return isFunction(style) ? style(state) : style;
+}
+function getElementRef(element) {
+  var _a22;
+  const elementAny = element;
+  return elementAny.ref ?? ((_a22 = elementAny.props) == null ? void 0 : _a22.ref);
+}
+var REF_AS_PROP = Number.parseInt(import_react13.version, 10) >= 19;
+var REACT_MEMO_TYPE = Symbol.for("react.memo");
+var refForwardingCache = /* @__PURE__ */ new WeakMap();
+function isPlainFunctionComponent(type) {
+  if (!isFunction(type) || "$$typeof" in type) return false;
+  const prototype = type.prototype;
+  return !(isObject(prototype) && "isReactComponent" in prototype);
+}
+function isMemoComponent(type) {
+  return isObject(type) && "$$typeof" in type && type.$$typeof === REACT_MEMO_TYPE;
+}
+function withForwardedRef(component) {
+  const cached = refForwardingCache.get(component);
+  if (cached) return cached;
+  const ForwardedComponent = (0, import_react13.forwardRef)((props, ref) => {
+    return component({
+      ...props,
+      ref
+    });
+  });
+  refForwardingCache.set(component, ForwardedComponent);
+  return ForwardedComponent;
+}
+function ensureRefForwarding(type) {
+  if (REF_AS_PROP) return type;
+  if (isPlainFunctionComponent(type)) return withForwardedRef(type);
+  if (!isMemoComponent(type) || !isPlainFunctionComponent(type.type)) return type;
+  const cached = refForwardingCache.get(type);
+  if (cached) return cached;
+  const forwarded = (0, import_react13.memo)(withForwardedRef(type.type), type.compare);
+  refForwardingCache.set(type, forwarded);
+  return forwarded;
+}
+function mergeRefs(...refs) {
+  const flatRefs = refs.flat().filter((ref) => ref !== null && ref !== void 0);
+  if (flatRefs.length === 0) return void 0;
+  if (flatRefs.length === 1) return flatRefs[0];
+  return composeRefs(...flatRefs);
+}
+function renderElement(element, componentProps, params) {
+  const { className: classNameProp, style: styleProp, render } = componentProps;
+  const { state, ref, props, stateAttrMap } = params;
+  const className = resolveClassName(classNameProp, state);
+  const style = resolveStyle(styleProp, state);
+  const stateDataAttrs = stateAttrMap ? getStateDataAttrs(state, stateAttrMap) : {};
+  const mergedProps = mergeProps(stateDataAttrs, ...Array.isArray(props) ? props : props ? [props] : []);
+  if (className !== void 0) mergedProps.className = mergedProps.className ? `${mergedProps.className} ${className}` : className;
+  if (style !== void 0) mergedProps.style = mergedProps.style ? {
+    ...mergedProps.style,
+    ...style
+  } : style;
+  if (isFunction(render)) {
+    const mergedRef = mergeRefs(ref, mergedProps.ref);
+    return render({
+      ...mergedProps,
+      ref: mergedRef
+    }, state);
+  }
+  if ((0, import_react13.isValidElement)(render)) {
+    const elementRef = getElementRef(render);
+    const mergedRef = mergeRefs(ref, mergedProps.ref, elementRef);
+    const elementProps = mergeProps(mergedProps, render.props);
+    elementProps.ref = mergedRef;
+    const type = ensureRefForwarding(render.type);
+    if (type === render.type) return (0, import_react13.cloneElement)(render, elementProps);
+    if (render.key != null) elementProps.key = render.key;
+    return (0, import_react13.createElement)(type, elementProps);
+  }
+  mergedProps.ref = mergeRefs(ref, mergedProps.ref);
+  return (0, import_react13.createElement)(element, mergedProps);
+}
+
+// src/node_modules/@videojs/react/dist/default/ui/dialog/context.js
+var import_react14 = __toESM(require_react(), 1);
+var DialogContext = (0, import_react14.createContext)(null);
+var DialogContextProvider = DialogContext.Provider;
+function useDialogContext() {
+  return useDialogContextFor("Dialog");
+}
+function useDialogContextFor(componentName) {
+  const ctx = (0, import_react14.useContext)(DialogContext);
+  if (!ctx) throw new Error(`${componentName} compound components must be used within a ${componentName}.Root`);
+  return ctx;
+}
+
+// src/node_modules/@videojs/react/dist/default/ui/dialog/backdrop.js
+var import_react15 = __toESM(require_react(), 1);
+var DialogBackdrop = (0, import_react15.forwardRef)(function DialogBackdrop2({ render, className, style, ...elementProps }, forwardedRef) {
+  const { state, stateAttrMap } = useDialogContext();
+  if (!state.open) return null;
+  return renderElement("div", {
+    render,
+    className,
+    style
+  }, {
+    state,
+    stateAttrMap,
+    ref: [forwardedRef],
+    props: [{
+      role: "presentation",
+      "aria-hidden": true
+    }, elementProps]
+  });
+});
+
+// src/node_modules/@videojs/react/dist/default/ui/dialog/popup.js
+var import_react16 = __toESM(require_react(), 1);
+var DialogPopup = (0, import_react16.forwardRef)(function DialogPopup2({ render, className, style, ...elementProps }, forwardedRef) {
+  const { core, dialog, state, stateAttrMap, popupId } = useDialogContext();
+  const popupRef = (0, import_react16.useCallback)((element) => dialog.setPopupElement(element), [dialog]);
+  if (!state.open) return null;
+  return renderElement("div", {
+    render,
+    className,
+    style
+  }, {
+    state,
+    stateAttrMap,
+    ref: [forwardedRef, popupRef],
+    props: [{
+      id: popupId,
+      tabIndex: -1,
+      ...core.getPopupAttrs(state)
+    }, elementProps]
+  });
+});
+
+// src/node_modules/@videojs/react/dist/default/ui/error-dialog/close.js
+var import_react17 = __toESM(require_react(), 1);
+var ErrorDialogClose = (0, import_react17.forwardRef)(function ErrorDialogClose2({ render, className, style, disabled, children, ...elementProps }, forwardedRef) {
+  const t = useTranslator();
+  const { dialog, state, stateAttrMap } = useDialogContext();
+  const handleClick = (0, import_react17.useCallback)(() => {
+    if (disabled) return;
+    dialog.close();
+  }, [dialog, disabled]);
+  const content = children ?? translateText(getErrorDialogDismissText(), t);
+  return renderElement("button", {
+    render,
+    className,
+    style
+  }, {
+    state,
+    stateAttrMap,
+    ref: forwardedRef,
+    props: [{
+      type: "button",
+      disabled,
+      onClick: handleClick,
+      children: content
+    }, elementProps]
+  });
+});
+
+// src/node_modules/@videojs/react/dist/default/ui/error-dialog/context.js
+var import_react18 = __toESM(require_react(), 1);
+var ErrorDialogContext = (0, import_react18.createContext)(null);
+var ErrorDialogContextProvider = ErrorDialogContext.Provider;
+function useErrorDialogContext() {
+  const ctx = (0, import_react18.useContext)(ErrorDialogContext);
+  if (!ctx) throw new Error("ErrorDialog compound components must be used within an ErrorDialog.Root");
+  return ctx;
+}
+
+// src/node_modules/@videojs/react/dist/default/ui/error-dialog/description.js
+var import_react19 = __toESM(require_react(), 1);
+var ErrorDialogDescription = (0, import_react19.forwardRef)(function ErrorDialogDescription2({ render, className, style, children, ...elementProps }, forwardedRef) {
+  const t = useTranslator();
+  const { state, stateAttrMap } = useDialogContext();
+  const { lastError } = useErrorDialogContext();
+  const description = resolveErrorDialogDescription(lastError);
+  const content = children ?? translateText(description, t);
+  return renderElement("p", {
+    render,
+    className,
+    style
+  }, {
+    state,
+    stateAttrMap,
+    ref: forwardedRef,
+    props: [{
+      id: state.descriptionId,
+      children: content
+    }, elementProps]
+  });
+});
+
+// src/node_modules/@videojs/react/dist/default/utils/use-latest-ref.js
+var import_react20 = __toESM(require_react(), 1);
+function useLatestRef(value) {
+  const ref = (0, import_react20.useRef)(value);
+  ref.current = value;
+  return ref;
+}
+
+// src/node_modules/@videojs/react/dist/default/utils/use-destroy.js
+var import_react_compiler_runtime8 = __toESM(require_dist(), 1);
+var import_react21 = __toESM(require_react(), 1);
+function useDestroy(instance, setup, teardown) {
+  const $ = (0, import_react_compiler_runtime8.c)(6);
+  const pendingRef = (0, import_react21.useRef)(null);
+  const setupRef = useLatestRef(setup);
+  const teardownRef = useLatestRef(teardown);
+  let t0;
+  if ($[0] !== instance || $[1] !== setupRef || $[2] !== teardownRef) {
+    t0 = () => {
+      var _a22;
+      if (pendingRef.current !== null) {
+        clearTimeout(pendingRef.current);
+        pendingRef.current = null;
+      } else (_a22 = setupRef.current) == null ? void 0 : _a22.call(setupRef);
+      return () => {
+        pendingRef.current = setTimeout(() => {
+          var _a23;
+          (_a23 = teardownRef.current) == null ? void 0 : _a23.call(teardownRef);
+          instance.destroy();
+        }, 0);
+      };
+    };
+    $[0] = instance;
+    $[1] = setupRef;
+    $[2] = teardownRef;
+    $[3] = t0;
+  } else t0 = $[3];
+  let t1;
+  if ($[4] !== instance) {
+    t1 = [instance];
+    $[4] = instance;
+    $[5] = t1;
+  } else t1 = $[5];
+  (0, import_react21.useEffect)(t0, t1);
+}
+
+// src/node_modules/@videojs/react/dist/default/utils/use-safe-id.js
+var import_react_compiler_runtime9 = __toESM(require_dist(), 1);
+var import_react22 = __toESM(require_react(), 1);
+var UNSAFE_CHARS = /[^a-zA-Z0-9_-]/g;
+function useSafeId(prefix9) {
+  const $ = (0, import_react_compiler_runtime9.c)(2);
+  const t0 = (0, import_react22.useId)();
+  let t1;
+  if ($[0] !== t0) {
+    t1 = t0.replace(UNSAFE_CHARS, "");
+    $[0] = t0;
+    $[1] = t1;
+  } else t1 = $[1];
+  const raw = t1;
+  return prefix9 ? `${prefix9}-${raw}` : raw;
+}
+
+// src/node_modules/@videojs/react/dist/default/ui/dialog/use-dialog-root.js
+var import_react24 = __toESM(require_react(), 1);
+function useDialogRoot({ open: controlledOpen, defaultOpen = DialogCore.defaultProps.defaultOpen, closeOnEscape = DialogCore.defaultProps.closeOnEscape, onOpenChange: onOpenChangeProp, onOpenChangeComplete: onOpenChangeCompleteProp, coreFactory = createDialogCore, stateAttrMap = DialogDataAttrs, idPrefix = "dialog" }) {
+  const [core] = (0, import_react24.useState)(coreFactory);
+  const interactionRoot = useOptionalContainer();
+  core.setProps({
+    open: controlledOpen,
+    defaultOpen,
+    closeOnEscape
+  });
+  const isControlled = controlledOpen !== void 0;
+  const onOpenChangeRef = useLatestRef(onOpenChangeProp);
+  const onOpenChangeCompleteRef = useLatestRef(onOpenChangeCompleteProp);
+  const closeOnEscapeRef = useLatestRef(closeOnEscape);
+  const [dialog] = (0, import_react24.useState)(() => {
+    const instance = createDialog({
+      transition: createTransition(),
+      onOpenChange: (nextOpen) => {
+        var _a22;
+        return (_a22 = onOpenChangeRef.current) == null ? void 0 : _a22.call(onOpenChangeRef, nextOpen);
+      },
+      onOpenChangeComplete: (nextOpen) => {
+        var _a22;
+        return (_a22 = onOpenChangeCompleteRef.current) == null ? void 0 : _a22.call(onOpenChangeCompleteRef, nextOpen);
+      },
+      closeOnEscape: () => closeOnEscapeRef.current
+    });
+    if (!isControlled && defaultOpen) instance.open();
+    return instance;
+  });
+  const popupId = useSafeId(`${idPrefix}-popup`);
+  const titleId = useSafeId(`${idPrefix}-title`);
+  const descriptionId = useSafeId(`${idPrefix}-desc`);
+  core.setTitleId(titleId);
+  core.setDescriptionId(descriptionId);
+  (0, import_react24.useEffect)(() => {
+    if (controlledOpen === void 0) return;
+    const { active: inputOpen } = dialog.input.current;
+    if (controlledOpen === inputOpen) return;
+    if (controlledOpen) dialog.open();
+    else dialog.close();
+  }, [controlledOpen, dialog]);
+  (0, import_react24.useLayoutEffect)(() => {
+    dialog.setInteractionRoot(interactionRoot);
+  }, [dialog, interactionRoot]);
+  useDestroy(dialog);
+  const input = useSnapshot(dialog.input);
+  const modality = useSnapshot(dialog.modality);
+  core.setInput(input);
+  core.setDocumentModal(modality.documentModal);
+  return {
+    core,
+    dialog,
+    state: core.getState(),
+    stateAttrMap,
+    popupId
+  };
+}
+function createDialogCore() {
+  return new DialogCore();
+}
+
+// src/node_modules/@videojs/react/dist/default/ui/error-dialog/root.js
+var import_react_compiler_runtime10 = __toESM(require_dist(), 1);
+var import_react25 = __toESM(require_react(), 1);
+var import_jsx_runtime7 = __toESM(require_jsx_runtime(), 1);
+function ErrorDialogRoot(t0) {
+  const $ = (0, import_react_compiler_runtime10.c)(11);
+  const { children } = t0;
+  const errorState = usePlayer(selectError);
+  const [lastError, setLastError] = (0, import_react25.useState)((errorState == null ? void 0 : errorState.error) ?? null);
+  if ((errorState == null ? void 0 : errorState.error) && errorState.error !== lastError) setLastError(errorState.error);
+  const errorStateRef = useLatestRef(errorState);
+  const t1 = Boolean(errorState == null ? void 0 : errorState.error);
+  let t2;
+  if ($[0] !== errorStateRef || $[1] !== t1) {
+    t2 = {
+      open: t1,
+      onOpenChange(nextOpen) {
+        var _a22;
+        if (!nextOpen) (_a22 = errorStateRef.current) == null ? void 0 : _a22.dismissError();
+      },
+      coreFactory: createErrorDialogCore,
+      stateAttrMap: ErrorDialogDataAttrs,
+      idPrefix: "error-dialog"
+    };
+    $[0] = errorStateRef;
+    $[1] = t1;
+    $[2] = t2;
+  } else t2 = $[2];
+  const dialogContext = useDialogRoot(t2);
+  if (!errorState) return null;
+  let t3;
+  if ($[3] !== lastError) {
+    t3 = { lastError };
+    $[3] = lastError;
+    $[4] = t3;
+  } else t3 = $[4];
+  let t4;
+  if ($[5] !== children || $[6] !== dialogContext) {
+    t4 = /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(DialogContextProvider, {
+      value: dialogContext,
+      children
+    });
+    $[5] = children;
+    $[6] = dialogContext;
+    $[7] = t4;
+  } else t4 = $[7];
+  let t5;
+  if ($[8] !== t3 || $[9] !== t4) {
+    t5 = /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ErrorDialogContextProvider, {
+      value: t3,
+      children: t4
+    });
+    $[8] = t3;
+    $[9] = t4;
+    $[10] = t5;
+  } else t5 = $[10];
+  return t5;
+}
+function createErrorDialogCore() {
+  return new ErrorDialogCore();
+}
+
+// src/node_modules/@videojs/react/dist/default/ui/error-dialog/title.js
+var import_react26 = __toESM(require_react(), 1);
+var ErrorDialogTitle = (0, import_react26.forwardRef)(function ErrorDialogTitle2({ render, className, style, children, ...elementProps }, forwardedRef) {
+  const t = useTranslator();
+  const { state, stateAttrMap } = useDialogContext();
+  const content = children ?? translateText(getErrorDialogTitleText(), t);
+  return renderElement("h2", {
+    render,
+    className,
+    style
+  }, {
+    state,
+    stateAttrMap,
+    ref: forwardedRef,
+    props: [{
+      id: state.titleId,
+      children: content
+    }, elementProps]
+  });
+});
+
+// src/node_modules/@videojs/react/dist/default/ui/status-announcer/component.js
+var import_react27 = __toESM(require_react(), 1);
+var import_jsx_runtime8 = __toESM(require_jsx_runtime(), 1);
+var StatusAnnouncer = (0, import_react27.forwardRef)(function StatusAnnouncer2(componentProps, forwardedRef) {
+  const { render, className, style, closeDelay, labels, ...elementProps } = componentProps;
+  const translator = useTranslator();
+  const locale = useLocale();
+  const [core] = (0, import_react27.useState)(() => new StatusAnnouncerCore());
+  const store = usePlayer();
+  const container = useContainer();
+  useDestroy(core);
+  core.setProps({
+    closeDelay,
+    labels: {
+      ...createStatusAnnouncerLabels(translator, locale),
+      ...labels
+    },
+    shouldAnnounce: () => shouldAnnounceStatusChange(container)
+  });
+  (0, import_react27.useEffect)(() => subscribeToStatusAnnouncer(store, core), [core, store]);
+  const state = (0, import_react27.useSyncExternalStore)((callback) => core.state.subscribe(callback), () => core.state.current, () => core.state.current);
+  return renderElement("div", {
+    render,
+    className,
+    style
+  }, {
+    state,
+    ref: forwardedRef,
+    props: [elementProps, {
+      role: "status",
+      children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", {
+        "data-status-announcer-content": "",
+        children: state.label ?? ""
+      }, state.generation)
+    }]
+  });
+});
+
+// src/node_modules/@videojs/react/dist/default/ui/buffering-indicator/component.js
+var import_react28 = __toESM(require_react(), 1);
+var BufferingIndicator = (0, import_react28.forwardRef)(function BufferingIndicator2(componentProps, forwardedRef) {
+  const { render, className, style, delay, ...elementProps } = componentProps;
+  const playback = usePlayer(selectPlayback);
+  const [core] = (0, import_react28.useState)(() => new BufferingIndicatorCore());
+  useDestroy(core);
+  core.setProps({ delay });
+  if (playback) core.update(playback);
+  const state = (0, import_react28.useSyncExternalStore)((cb) => core.state.subscribe(cb), () => core.state.current, () => core.state.current);
+  if (!playback) return null;
+  return renderElement("div", {
+    render,
+    className,
+    style
+  }, {
+    state,
+    stateAttrMap: BufferingIndicatorDataAttrs,
+    ref: [forwardedRef],
+    props: [elementProps]
+  });
+});
+
+// src/node_modules/@videojs/react/dist/default/ui/gesture/component.js
+var import_react_compiler_runtime11 = __toESM(require_dist(), 1);
+var import_react29 = __toESM(require_react(), 1);
+function Gesture(t0) {
+  const $ = (0, import_react_compiler_runtime11.c)(10);
+  const { type, action, value, pointer, region, disabled } = t0;
+  const store = usePlayer();
+  const container = useContainer();
+  let t1;
+  let t2;
+  if ($[0] !== action || $[1] !== container || $[2] !== disabled || $[3] !== pointer || $[4] !== region || $[5] !== store || $[6] !== type || $[7] !== value) {
+    t1 = () => {
+      if (!container || !type || !action) return;
+      const resolver = resolveGestureAction(action);
+      if (!resolver) return;
+      const actionValue = getGestureActionValue(action, region, value);
+      let state;
+      const onActivate = (event) => {
+        resolver({
+          store,
+          state,
+          value: actionValue,
+          event
+        });
+      };
+      const onPointerDown = () => state = store.state;
+      const options = {
+        onPointerDown,
+        pointer,
+        region,
+        disabled,
+        action,
+        value: actionValue
+      };
+      if (type === "doubletap") return createDoubleTapGesture(container, onActivate, options);
+      if (type === "tap") return createTapGesture(container, onActivate, options);
+    };
+    t2 = [
+      container,
+      store,
+      type,
+      action,
+      value,
+      pointer,
+      region,
+      disabled
+    ];
+    $[0] = action;
+    $[1] = container;
+    $[2] = disabled;
+    $[3] = pointer;
+    $[4] = region;
+    $[5] = store;
+    $[6] = type;
+    $[7] = value;
+    $[8] = t1;
+    $[9] = t2;
+  } else {
+    t1 = $[8];
+    t2 = $[9];
+  }
+  (0, import_react29.useEffect)(t1, t2);
+  return null;
+}
+
+// src/node_modules/@videojs/react/dist/default/ui/hotkey/component.js
+var import_react_compiler_runtime12 = __toESM(require_dist(), 1);
+var import_react30 = __toESM(require_react(), 1);
+function Hotkey(t0) {
+  const $ = (0, import_react_compiler_runtime12.c)(9);
+  const { keys, action, value, disabled, target } = t0;
+  const store = usePlayer();
+  const container = useContainer();
+  let t1;
+  let t2;
+  if ($[0] !== action || $[1] !== container || $[2] !== disabled || $[3] !== keys || $[4] !== store || $[5] !== target || $[6] !== value) {
+    t1 = () => {
+      if (!container || !keys || !action || disabled) return;
+      const resolver = resolveHotkeyAction(action);
+      if (!resolver) return;
+      return createHotkey(container, {
+        keys,
+        action,
+        value,
+        target,
+        disabled,
+        repeatable: !isHotkeyToggleAction(action),
+        onActivate: (_event, key) => {
+          resolver({
+            store,
+            key,
+            value
+          });
+        }
+      });
+    };
+    t2 = [
+      container,
+      store,
+      keys,
+      action,
+      value,
+      disabled,
+      target
+    ];
+    $[0] = action;
+    $[1] = container;
+    $[2] = disabled;
+    $[3] = keys;
+    $[4] = store;
+    $[5] = target;
+    $[6] = value;
+    $[7] = t1;
+    $[8] = t2;
+  } else {
+    t1 = $[7];
+    t2 = $[8];
+  }
+  (0, import_react30.useEffect)(t1, t2);
+  return null;
+}
+
+// src/node_modules/@videojs/react/dist/default/ui/controls/context.js
+var import_react31 = __toESM(require_react(), 1);
+var ControlsContext = (0, import_react31.createContext)(null);
+var ControlsContextProvider = ControlsContext.Provider;
+function useControlsContext() {
+  const ctx = (0, import_react31.useContext)(ControlsContext);
+  if (!ctx) throw new Error("Controls compound components must be used within a Controls.Root");
+  return ctx;
+}
+
+// src/node_modules/@videojs/react/dist/default/ui/controls/root.js
+var import_react32 = __toESM(require_react(), 1);
+var import_jsx_runtime9 = __toESM(require_jsx_runtime(), 1);
+function ControlsRoot({ children, visibility = ControlsCore.defaultProps.visibility }) {
+  "use no memo";
+  const controls = usePlayer(selectControls);
+  const [core] = (0, import_react32.useState)(() => new ControlsCore());
+  core.setProps({ visibility });
+  core.setMedia(controls ?? null);
+  const state = core.getState();
+  if (!state) return null;
+  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(ControlsContextProvider, {
+    value: {
+      state,
+      stateAttrMap: ControlsDataAttrs
+    },
+    children
+  });
+}
+
+// src/node_modules/@videojs/react/dist/default/ui/hooks/use-button.js
+var import_react_compiler_runtime13 = __toESM(require_dist(), 1);
+function useButton(params) {
+  const $ = (0, import_react_compiler_runtime13.c)(8);
+  const { displayName, onActivate, isDisabled } = params;
+  let t0;
+  if ($[0] !== displayName) {
+    t0 = (element) => {
+    };
+    $[0] = displayName;
+    $[1] = t0;
+  } else t0 = $[1];
+  const buttonRef = t0;
+  let t1;
+  if ($[2] !== isDisabled || $[3] !== onActivate) {
+    t1 = (externalProps) => {
+      const buttonProps = createButton({
+        onActivate,
+        isDisabled
+      });
+      return mergeProps(buttonProps, externalProps);
+    };
+    $[2] = isDisabled;
+    $[3] = onActivate;
+    $[4] = t1;
+  } else t1 = $[4];
+  const getButtonProps = t1;
+  let t2;
+  if ($[5] !== buttonRef || $[6] !== getButtonProps) {
+    t2 = {
+      getButtonProps,
+      buttonRef
+    };
+    $[5] = buttonRef;
+    $[6] = getButtonProps;
+    $[7] = t2;
+  } else t2 = $[7];
+  return t2;
+}
+
+// src/node_modules/@videojs/react/dist/default/ui/hotkey/use-hotkey-shortcut.js
+var import_react_compiler_runtime14 = __toESM(require_dist(), 1);
+var import_react33 = __toESM(require_react(), 1);
+function useHotkeyShortcut(action, value) {
+  const $ = (0, import_react_compiler_runtime14.c)(6);
+  const container = useContainer();
+  let t0;
+  if ($[0] === Symbol.for("react.memo_cache_sentinel")) {
+    t0 = {};
+    $[0] = t0;
+  } else t0 = $[0];
+  const [shortcut, setShortcut] = (0, import_react33.useState)(t0);
+  let t1;
+  let t2;
+  if ($[1] !== action || $[2] !== container || $[3] !== value) {
+    t1 = () => {
+      if (!container || !action) {
+        setShortcut({});
+        return;
+      }
+      const coordinator = getHotkeyCoordinator(container);
+      const update = () => setShortcut(coordinator.getShortcut(action, value));
+      update();
+      return coordinator.subscribeShortcutChanges(update);
+    };
+    t2 = [
+      container,
+      action,
+      value
+    ];
+    $[1] = action;
+    $[2] = container;
+    $[3] = value;
+    $[4] = t1;
+    $[5] = t2;
+  } else {
+    t1 = $[4];
+    t2 = $[5];
+  }
+  (0, import_react33.useEffect)(t1, t2);
+  return shortcut;
+}
+
+// src/node_modules/@videojs/react/dist/default/ui/menu/context.js
+var import_react_compiler_runtime15 = __toESM(require_dist(), 1);
+var import_react34 = __toESM(require_react(), 1);
+var MenuContext = (0, import_react34.createContext)(null);
+var MenuContextProvider = MenuContext.Provider;
+var MenuPopupContext = (0, import_react34.createContext)(null);
+var MenuPopupContextProvider = MenuPopupContext.Provider;
+var MenuGroupContext = (0, import_react34.createContext)(null);
+var MenuGroupContextProvider = MenuGroupContext.Provider;
+var MenuRadioGroupContext = (0, import_react34.createContext)(null);
+var MenuRadioGroupContextProvider = MenuRadioGroupContext.Provider;
+var MenuRadioItemContext = (0, import_react34.createContext)(false);
+var MenuRadioItemContextProvider = MenuRadioItemContext.Provider;
+var MenuTriggerChildContext = (0, import_react34.createContext)(false);
+var MenuTriggerChildContextProvider = MenuTriggerChildContext.Provider;
+function useOptionalMenuTriggerChildContext() {
+  return (0, import_react34.useContext)(MenuTriggerChildContext);
+}
+
+// src/node_modules/@videojs/react/dist/default/ui/tooltip/context.js
+var import_react35 = __toESM(require_react(), 1);
+var TooltipContext = (0, import_react35.createContext)(null);
+var TooltipContextProvider = TooltipContext.Provider;
+function useOptionalTooltipContext() {
+  return (0, import_react35.useContext)(TooltipContext);
+}
+
+// src/node_modules/@videojs/react/dist/default/ui/create-media-button.js
+var import_react36 = __toESM(require_react(), 1);
+function getLabelParams(core, state) {
+  var _a22;
+  return (_a22 = core.getLabelParams) == null ? void 0 : _a22.call(core, state);
+}
+function getTooltipLabel(core, state) {
+  var _a22;
+  return (_a22 = core.getTooltipLabel) == null ? void 0 : _a22.call(core, state);
+}
+function withCSSVars(core, state, style) {
+  var _a22;
+  const vars = (_a22 = core.getCSSVars) == null ? void 0 : _a22.call(core, state);
+  if (!vars) return style;
+  if (isFunction(style)) return (nextState) => ({
+    ...style(nextState),
+    ...vars
+  });
+  return {
+    ...style,
+    ...vars
+  };
+}
+function createMediaButton(config) {
+  const { displayName, core: CoreClass, stateAttrMap, selector, action, hotkeyAction, hotkeyValue, isSupported, focusContainerOnPointerActivation } = config;
+  const corePropKeys = new Set(Object.keys(CoreClass.defaultProps));
+  const Component = (0, import_react36.forwardRef)(function MediaButton(componentProps, forwardedRef) {
+    const { render, className, style, ...rest } = componentProps;
+    const coreProps = {};
+    const elementProps = {};
+    for (const key of Object.keys(rest)) if (corePropKeys.has(key)) coreProps[key] = rest[key];
+    else elementProps[key] = rest[key];
+    const tooltipCtx = useOptionalTooltipContext();
+    const menuTriggerChild = useOptionalMenuTriggerChildContext();
+    const setTooltipContent = tooltipCtx == null ? void 0 : tooltipCtx.setContent;
+    const feature = usePlayer(selector);
+    const container = useContainer();
+    const shortcut = useHotkeyShortcut(hotkeyAction, hotkeyValue == null ? void 0 : hotkeyValue(coreProps));
+    const translator = useTranslator();
+    const [core] = (0, import_react36.useState)(() => new CoreClass());
+    if (corePropKeys.has("menuTrigger") && isUndefined(coreProps.menuTrigger)) coreProps.menuTrigger = menuTriggerChild;
+    core.setProps(coreProps);
+    const { getButtonProps, buttonRef } = useButton({
+      displayName,
+      onActivate: (_event, source) => {
+        if (focusContainerOnPointerActivation && source === "pointer") container == null ? void 0 : container.focus({ preventScroll: true });
+        Promise.resolve(action(core, feature)).catch((error) => {
+        });
+      },
+      isDisabled: () => !!coreProps.disabled || !feature
+    });
+    if (feature) core.setMedia(feature);
+    const state = feature ? core.getState() : null;
+    const supported = state ? (isSupported == null ? void 0 : isSupported(state)) ?? true : false;
+    const label = state && supported ? translateText(core.getLabel(state), translator, getLabelParams(core, state)) : void 0;
+    const tooltipLabel = state && supported ? getTooltipLabel(core, state) : void 0;
+    const tooltipText = isUndefined(tooltipLabel) ? label : translateText(tooltipLabel, translator);
+    (0, import_react36.useLayoutEffect)(() => {
+      if (!setTooltipContent) return;
+      setTooltipContent(tooltipText ? {
+        label: tooltipText,
+        shortcut: shortcut.shortcut
+      } : void 0);
+      return () => setTooltipContent(void 0);
+    }, [
+      setTooltipContent,
+      tooltipText,
+      shortcut.shortcut
+    ]);
+    if (!feature || !state) return null;
+    if (!supported) return null;
+    const attrs = core.getAttrs(state);
+    const ariaLabel = attrs["aria-label"];
+    const resolvedAttrs = {
+      ...attrs,
+      ...isText(ariaLabel) ? { "aria-label": translateText(ariaLabel, translator, getLabelParams(core, state)) } : void 0,
+      "aria-keyshortcuts": shortcut.aria
+    };
+    return renderElement("button", {
+      render,
+      className,
+      style: withCSSVars(core, state, style)
+    }, {
+      state,
+      stateAttrMap,
+      ref: [forwardedRef, buttonRef],
+      props: [
+        getButtonProps(),
+        resolvedAttrs,
+        elementProps
+      ]
+    });
+  });
+  Component.displayName = displayName;
+  return Component;
+}
+
+// src/node_modules/@videojs/react/dist/default/ui/seek-button/component.js
+var SeekButton = createMediaButton({
+  displayName: "SeekButton",
+  core: SeekButtonCore,
+  stateAttrMap: SeekButtonDataAttrs,
+  selector: selectTime,
+  action: (core, state) => core.seek(state),
+  hotkeyAction: "seekStep",
+  hotkeyValue: (props) => typeof props.seconds === "number" ? props.seconds : SeekButtonCore.defaultProps.seconds
+});
+
+// src/node_modules/@videojs/react/dist/default/ui/controls/backdrop.js
+var import_react37 = __toESM(require_react(), 1);
+var ControlsBackdrop = (0, import_react37.forwardRef)(function ControlsBackdrop2({ render, className, style, ...elementProps }, forwardedRef) {
+  const { state, stateAttrMap } = useControlsContext();
+  return renderElement("div", {
+    render,
+    className,
+    style
+  }, {
+    state,
+    stateAttrMap,
+    ref: [forwardedRef],
+    props: [{
+      role: "presentation",
+      "aria-hidden": true
+    }, elementProps]
+  });
+});
+
+// src/node_modules/@videojs/react/dist/default/ui/controls/content.js
+var import_react38 = __toESM(require_react(), 1);
+var ControlsContent = (0, import_react38.forwardRef)(function ControlsContent2(componentProps, forwardedRef) {
+  const { render, className, style, children, ...elementProps } = componentProps;
+  const { state, stateAttrMap } = useControlsContext();
+  return renderElement("div", {
+    render,
+    className,
+    style
+  }, {
+    state,
+    stateAttrMap,
+    ref: [forwardedRef],
+    props: [
+      { children },
+      elementProps,
+      { "data-interactive": "" }
+    ]
+  });
+});
+
+// src/node_modules/@videojs/react/dist/default/ui/controls/group.js
+var import_react39 = __toESM(require_react(), 1);
+var ControlsGroup = (0, import_react39.forwardRef)(function ControlsGroup2(componentProps, forwardedRef) {
+  const { render, className, style, children, ...elementProps } = componentProps;
+  const { state, stateAttrMap } = useControlsContext();
+  const role = elementProps["aria-label"] || elementProps["aria-labelledby"] ? "group" : void 0;
+  return renderElement("div", {
+    render,
+    className,
+    style
+  }, {
+    state,
+    stateAttrMap,
+    ref: [forwardedRef],
+    props: [{
+      role,
+      children
+    }, elementProps]
+  });
+});
+
+// src/node_modules/@videojs/react/dist/default/ui/time/group.js
+var import_react40 = __toESM(require_react(), 1);
+var Group = (0, import_react40.forwardRef)(function Group2(componentProps, forwardedRef) {
+  const { render, className, style, children, ...elementProps } = componentProps;
+  return renderElement("span", {
+    render,
+    className,
+    style
+  }, {
+    state: {},
+    ref: [forwardedRef],
+    props: [{ children }, elementProps]
+  });
+});
+
+// src/node_modules/@videojs/react/dist/default/ui/time/separator.js
+var import_react41 = __toESM(require_react(), 1);
+var Separator = (0, import_react41.forwardRef)(function Separator2(componentProps, forwardedRef) {
+  const { render, className, style, children = "/", ...elementProps } = componentProps;
+  return renderElement("span", {
+    render,
+    className,
+    style
+  }, {
+    state: {},
+    ref: [forwardedRef],
+    props: [{
+      "aria-hidden": "true",
+      children
+    }, elementProps]
+  });
+});
+
+// src/node_modules/@videojs/react/dist/default/ui/time/value.js
+var import_react42 = __toESM(require_react(), 1);
+var import_jsx_runtime10 = __toESM(require_jsx_runtime(), 1);
+var Value = (0, import_react42.forwardRef)(function Value2(componentProps, forwardedRef) {
+  const { render, className, style, type, negativeSign, label, toggle = false, ...elementProps } = componentProps;
+  const time = usePlayer(selectTime);
+  const buffer = usePlayer(selectBuffer);
+  const translator = useTranslator();
+  const locale = useLocale();
+  const [core] = (0, import_react42.useState)(() => new TimeCore());
+  const defaultType = type ?? TimeCore.defaultProps.type;
+  const [activeType, setActiveType] = (0, import_react42.useState)(defaultType);
+  (0, import_react42.useEffect)(() => {
+    setActiveType(defaultType);
+  }, [defaultType, toggle]);
+  core.setProps({
+    type: activeType,
+    negativeSign,
+    label,
+    toggle
+  });
+  if (!time) return null;
+  core.setMedia({
+    ...time,
+    seekable: (buffer == null ? void 0 : buffer.seekable) ?? []
+  });
+  core.setFormatLocale(locale);
+  const state = core.getState();
+  const attrs = core.getAttrs(state, defaultType);
+  const labelParams = core.getLabelParams(state);
+  const suffixText = {
+    current: elapsedSuffixText,
+    duration: durationSuffixText,
+    remaining: remainingSuffixText
+  }[state.type];
+  const resolvedLabelParams = labelParams ? { duration: translateText(suffixText, translator, { duration: formatTimeAsPhrase(Math.abs(state.seconds), { locale }) }) } : void 0;
+  const content = state.negative ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", {
+    "aria-hidden": "true",
+    children: negativeSign ?? TimeCore.defaultProps.negativeSign
+  }), state.text] }) : state.text;
+  const toggleType = () => {
+    setActiveType((value) => {
+      if (defaultType === "current") return value === "remaining" ? "current" : "remaining";
+      return value === "duration" ? "remaining" : "duration";
+    });
+  };
+  const handleClick = (event) => {
+    if (event.defaultPrevented || state.disabled) return;
+    toggleType();
+  };
+  const handleKeyDown = (event) => {
+    if (event.defaultPrevented || state.disabled || !isInteractiveActivation(event.nativeEvent)) return;
+    event.preventDefault();
+    if (event.repeat) return;
+    toggleType();
+  };
+  return renderElement("time", {
+    render,
+    className,
+    style
+  }, {
+    state,
+    stateAttrMap: TimeDataAttrs,
+    ref: [forwardedRef],
+    props: [{
+      dateTime: toggle || state.unavailable ? void 0 : state.datetime,
+      children: content,
+      ...attrs,
+      "aria-label": translateText(attrs["aria-label"], translator, resolvedLabelParams),
+      "aria-description": attrs["aria-description"] ? translateText(attrs["aria-description"], translator) : void 0,
+      ...toggle ? {
+        onClick: handleClick,
+        onKeyDown: handleKeyDown
+      } : void 0
+    }, elementProps]
+  });
+});
+
+// src/node_modules/@videojs/react/dist/default/ui/play-button/component.js
+var PlayButton = createMediaButton({
+  displayName: "PlayButton",
+  core: PlayButtonCore,
+  stateAttrMap: PlayButtonDataAttrs,
+  selector: selectPlayback,
+  action: (core, state) => core.toggle(state),
+  hotkeyAction: "togglePaused"
+});
+
+// src/node_modules/@videojs/react/dist/default/ui/create-context-part.js
+var import_react43 = __toESM(require_react(), 1);
+function createContextPart(config) {
+  const { displayName, tag, useContext: useContext13, staticProps, getProps } = config;
+  const Component = (0, import_react43.forwardRef)(function ContextPart(componentProps, forwardedRef) {
+    const { render, className, style, ...elementProps } = componentProps;
+    const context = useContext13();
+    const dynamicProps = getProps == null ? void 0 : getProps(context.state);
+    return renderElement(tag, {
+      render,
+      className,
+      style
+    }, {
+      state: context.state,
+      stateAttrMap: context.stateAttrMap,
+      ref: forwardedRef,
+      props: [
+        staticProps,
+        dynamicProps,
+        elementProps
+      ].filter(Boolean)
+    });
+  });
+  Component.displayName = displayName;
+  return Component;
+}
+
+// src/node_modules/@videojs/react/dist/default/ui/slider/context.js
+var import_react_compiler_runtime16 = __toESM(require_dist(), 1);
+var import_react44 = __toESM(require_react(), 1);
+var import_jsx_runtime11 = __toESM(require_jsx_runtime(), 1);
+var SliderContext = (0, import_react44.createContext)(null);
+function SliderProvider(t0) {
+  const $ = (0, import_react_compiler_runtime16.c)(3);
+  const { value, children } = t0;
+  let t1;
+  if ($[0] !== children || $[1] !== value) {
+    t1 = /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(SliderContext.Provider, {
+      value,
+      children
+    });
+    $[0] = children;
+    $[1] = value;
+    $[2] = t1;
+  } else t1 = $[2];
+  return t1;
+}
+function useSliderContext() {
+  const ctx = (0, import_react44.useContext)(SliderContext);
+  if (!ctx) throw new Error("Slider compound components must be used within a Slider.Root");
+  return ctx;
+}
+function useSliderPointerValue(t0) {
+  var _a22, _b, _c;
+  const $ = (0, import_react_compiler_runtime16.c)(9);
+  const enabled = t0 === void 0 ? true : t0;
+  const context = useSliderContext();
+  let t1;
+  if ($[0] !== context.input) {
+    t1 = (onChange) => {
+      var _a23;
+      return ((_a23 = context.input) == null ? void 0 : _a23.subscribe(onChange)) ?? _temp3;
+    };
+    $[0] = context.input;
+    $[1] = t1;
+  } else t1 = $[1];
+  let t2;
+  let t3;
+  if ($[2] !== ((_a22 = context.input) == null ? void 0 : _a22.current) || $[3] !== enabled) {
+    t2 = () => {
+      var _a23;
+      return enabled ? ((_a23 = context.input) == null ? void 0 : _a23.current.pointerPercent) ?? null : null;
+    };
+    t3 = () => {
+      var _a23;
+      return enabled ? ((_a23 = context.input) == null ? void 0 : _a23.current.pointerPercent) ?? null : null;
+    };
+    $[2] = (_b = context.input) == null ? void 0 : _b.current;
+    $[3] = enabled;
+    $[4] = t2;
+    $[5] = t3;
+  } else {
+    t2 = $[4];
+    t3 = $[5];
+  }
+  const percent = (0, import_react44.useSyncExternalStore)(t1, t2, t3);
+  let t4;
+  if ($[6] !== context || $[7] !== percent) {
+    t4 = percent === null ? context.pointerValue : ((_c = context.getPointerValue) == null ? void 0 : _c.call(context, percent)) ?? context.pointerValue;
+    $[6] = context;
+    $[7] = percent;
+    $[8] = t4;
+  } else t4 = $[8];
+  return t4;
+}
+function _temp3() {
+}
+
+// src/node_modules/@videojs/react/dist/default/ui/slider/buffer.js
+var SliderBuffer = createContextPart({
+  displayName: "SliderBuffer",
+  tag: "div",
+  useContext: useSliderContext
+});
+
+// src/node_modules/@videojs/react/dist/default/ui/slider/fill.js
+var SliderFill = createContextPart({
+  displayName: "SliderFill",
+  tag: "div",
+  useContext: useSliderContext
+});
+
+// src/node_modules/@videojs/react/dist/default/ui/slider/preview.js
+var import_react45 = __toESM(require_react(), 1);
+var SliderPreview = (0, import_react45.forwardRef)(function SliderPreview2(componentProps, forwardedRef) {
+  const { render, className, style, overflow = "clamp", ...elementProps } = componentProps;
+  const context = useSliderContext();
+  const { state } = context;
+  const measureRef = (0, import_react45.useRef)(null);
+  const [width, setWidth] = (0, import_react45.useState)(0);
+  (0, import_react45.useEffect)(() => {
+    const el = measureRef.current;
+    if (!el) return;
+    return observeResize(el, ([entry]) => {
+      setWidth(entry.contentRect.width);
+    });
+  }, []);
+  const positionStyle = getSliderPreviewStyle(width, overflow);
+  return renderElement("div", {
+    render,
+    className,
+    style
+  }, {
+    state,
+    stateAttrMap: context.stateAttrMap,
+    ref: [forwardedRef, measureRef],
+    props: [{ style: positionStyle }, elementProps]
+  });
+});
+
+// src/node_modules/@videojs/react/dist/default/ui/slider/thumb.js
+var import_react46 = __toESM(require_react(), 1);
+var SliderThumb = (0, import_react46.forwardRef)(function SliderThumb2(componentProps, forwardedRef) {
+  const { render, className, style, ...elementProps } = componentProps;
+  const context = useSliderContext();
+  const { state, thumbRef, thumbProps, getAttrs } = context;
+  const attrs = getAttrs(state);
+  return renderElement("div", {
+    render,
+    className,
+    style
+  }, {
+    state,
+    stateAttrMap: context.stateAttrMap,
+    ref: [forwardedRef, thumbRef],
+    props: [
+      attrs,
+      thumbProps,
+      elementProps
+    ]
+  });
+});
+
+// src/node_modules/@videojs/react/dist/default/ui/slider/track.js
+var SliderTrack = createContextPart({
+  displayName: "SliderTrack",
+  tag: "div",
+  useContext: useSliderContext
+});
+
+// src/node_modules/@videojs/react/dist/default/ui/slider/value.js
+var import_react47 = __toESM(require_react(), 1);
+var SliderValue = (0, import_react47.forwardRef)(function SliderValue2(componentProps, forwardedRef) {
+  const { render, className, style, type = "current", format, ...elementProps } = componentProps;
+  const context = useSliderContext();
+  const { state, formatValue } = context;
+  const pointerValue = useSliderPointerValue(type === "pointer");
+  const rawValue = type === "pointer" ? pointerValue : state.value;
+  const text = format ? format(rawValue) : formatValue ? formatValue(rawValue, type) : String(Math.round(rawValue));
+  return renderElement("output", {
+    render,
+    className,
+    style
+  }, {
+    state,
+    stateAttrMap: context.stateAttrMap,
+    ref: forwardedRef,
+    props: [{
+      "aria-live": "off",
+      children: text
+    }, elementProps]
+  });
+});
+
+// src/node_modules/@videojs/react/dist/default/ui/time-slider/chapter-title.js
+var import_react48 = __toESM(require_react(), 1);
+var TimeSliderChapterTitle = (0, import_react48.forwardRef)(function TimeSliderChapterTitle2(componentProps, ref) {
+  var _a22;
+  const { render, className, style, ...elementProps } = componentProps;
+  const slider = useSliderContext();
+  const pointerValue = useSliderPointerValue();
+  const textTrack = usePlayer(selectTextTrack);
+  const time = usePlayer(selectTime);
+  const [core] = (0, import_react48.useState)(() => new TimeSliderChaptersCore());
+  const { chapters } = (0, import_react48.useMemo)(() => core.getRanges((textTrack == null ? void 0 : textTrack.chaptersCues) ?? [], 0, (time == null ? void 0 : time.duration) ?? 0), [
+    core,
+    textTrack == null ? void 0 : textTrack.chaptersCues,
+    time == null ? void 0 : time.duration
+  ]);
+  const keyboard = slider.state.interactive && !slider.state.pointing && !slider.state.dragging;
+  const value = slider.state.pointing || slider.state.dragging ? pointerValue : slider.state.value;
+  const cue = ((_a22 = core.findChapter(chapters, value)) == null ? void 0 : _a22.cue) ?? null;
+  const state = {
+    cue,
+    text: (cue == null ? void 0 : cue.text) ?? ""
+  };
+  return renderElement("span", {
+    render,
+    className,
+    style
+  }, {
+    state,
+    ref,
+    props: [{
+      "aria-hidden": keyboard ? void 0 : true,
+      "aria-live": keyboard ? "polite" : void 0,
+      children: state.text
+    }, elementProps]
+  });
+});
+
+// src/node_modules/@videojs/react/dist/default/ui/time-slider/segments.js
+var import_react49 = __toESM(require_react(), 1);
+var import_jsx_runtime12 = __toESM(require_jsx_runtime(), 1);
+var SliderSegments = (0, import_react49.forwardRef)(function SliderSegments2(componentProps, ref) {
+  const { ranges, min, max, renderSegment, render, className, style, ...elementProps } = componentProps;
+  const slider = useSliderContext();
+  const pointerValue = useSliderPointerValue();
+  const [core] = (0, import_react49.useState)(() => new SliderSegmentsCore());
+  const geometry = (0, import_react49.useMemo)(() => core.getGeometry({
+    ranges,
+    min,
+    max,
+    orientation: slider.state.orientation
+  }), [
+    core,
+    ranges,
+    min,
+    max,
+    slider.state.orientation
+  ]);
+  const sliderAttrs = getStateDataAttrs(slider.state, slider.stateAttrMap);
+  const segments = geometry.map((segment) => {
+    const state2 = core.getState(segment, slider.state, pointerValue);
+    const segmentStyle = {
+      [TimeSliderChapterCSSVars.start]: state2.startPercent,
+      [TimeSliderChapterCSSVars.end]: state2.endPercent,
+      [TimeSliderChapterCSSVars.width]: state2.width ?? state2.height,
+      [TimeSliderChapterCSSVars.fill]: `${state2.fillPercent}%`
+    };
+    return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_react49.Fragment, { children: renderSegment({
+      ...sliderAttrs,
+      style: segmentStyle
+    }, state2) }, state2.key);
+  });
+  const state = geometry.length > 0 ? core.getState(geometry[0], slider.state, pointerValue) : null;
+  if (!state) return null;
+  return renderElement("div", {
+    render,
+    className,
+    style
+  }, {
+    state,
+    ref,
+    props: [
+      { "aria-hidden": "true" },
+      sliderAttrs,
+      elementProps,
+      { children: segments }
+    ]
+  });
+});
+
+// src/node_modules/@videojs/react/dist/default/ui/time-slider/chapters.js
+var import_react_compiler_runtime17 = __toESM(require_dist(), 1);
+var import_react50 = __toESM(require_react(), 1);
+var import_jsx_runtime13 = __toESM(require_jsx_runtime(), 1);
+var TimeSliderChapters = (0, import_react50.forwardRef)(function TimeSliderChapters2(componentProps, ref) {
+  var _a22;
+  const $ = (0, import_react_compiler_runtime17.c)(39);
+  let className;
+  let props;
+  let render;
+  let renderChapter;
+  let style;
+  if ($[0] !== componentProps) {
+    ({ renderChapter, className, style, render, ...props } = componentProps);
+    $[0] = componentProps;
+    $[1] = className;
+    $[2] = props;
+    $[3] = render;
+    $[4] = renderChapter;
+    $[5] = style;
+  } else {
+    className = $[1];
+    props = $[2];
+    render = $[3];
+    renderChapter = $[4];
+    style = $[5];
+  }
+  const textTrack = usePlayer(selectTextTrack);
+  const buffer = usePlayer(selectBuffer);
+  const duration = ((_a22 = usePlayer(selectTime)) == null ? void 0 : _a22.duration) ?? 0;
+  const [core] = (0, import_react50.useState)(_temp4);
+  textTrack == null ? void 0 : textTrack.chaptersCues;
+  let t0;
+  if ($[6] !== core || $[7] !== duration || $[8] !== (textTrack == null ? void 0 : textTrack.chaptersCues)) {
+    let t12;
+    if ($[10] !== (textTrack == null ? void 0 : textTrack.chaptersCues)) {
+      t12 = (textTrack == null ? void 0 : textTrack.chaptersCues) ?? [];
+      $[10] = textTrack == null ? void 0 : textTrack.chaptersCues;
+      $[11] = t12;
+    } else t12 = $[11];
+    t0 = core.getRanges(t12, 0, duration);
+    $[6] = core;
+    $[7] = duration;
+    $[8] = textTrack == null ? void 0 : textTrack.chaptersCues;
+    $[9] = t0;
+  } else t0 = $[9];
+  const { chapters, ranges, max } = t0;
+  const bufferedEnd = (buffer == null ? void 0 : buffer.buffered.length) ? buffer.buffered[buffer.buffered.length - 1][1] : 0;
+  let t1;
+  if ($[12] !== bufferedEnd || $[13] !== chapters || $[14] !== core) {
+    t1 = (segment) => core.getState(segment, chapters, bufferedEnd);
+    $[12] = bufferedEnd;
+    $[13] = chapters;
+    $[14] = core;
+    $[15] = t1;
+  } else t1 = $[15];
+  const getChapterState = t1;
+  let t2;
+  if ($[16] !== chapters) {
+    t2 = { chapters };
+    $[16] = chapters;
+    $[17] = t2;
+  } else t2 = $[17];
+  const state = t2;
+  let t3;
+  if ($[18] !== className || $[19] !== state) {
+    t3 = isFunction(className) ? className(state) : className;
+    $[18] = className;
+    $[19] = state;
+    $[20] = t3;
+  } else t3 = $[20];
+  let t4;
+  if ($[21] !== state || $[22] !== style) {
+    t4 = isFunction(style) ? style(state) : style;
+    $[21] = state;
+    $[22] = style;
+    $[23] = t4;
+  } else t4 = $[23];
+  let t5;
+  if ($[24] !== render || $[25] !== state) {
+    t5 = isFunction(render) ? (renderProps) => render(renderProps, state) : render;
+    $[24] = render;
+    $[25] = state;
+    $[26] = t5;
+  } else t5 = $[26];
+  let t6;
+  if ($[27] !== getChapterState || $[28] !== renderChapter) {
+    t6 = (segmentProps, segment_0) => {
+      const state_0 = getChapterState(segment_0);
+      const chapterProps = {
+        ...segmentProps,
+        ...getStateDataAttrs(state_0, TimeSliderChapterDataAttrs),
+        style: {
+          ...segmentProps.style,
+          pointerEvents: state_0.cue ? void 0 : "none",
+          [TimeSliderChapterCSSVars.buffer]: `${state_0.bufferPercent}%`
+        }
+      };
+      return renderChapter(chapterProps, state_0);
+    };
+    $[27] = getChapterState;
+    $[28] = renderChapter;
+    $[29] = t6;
+  } else t6 = $[29];
+  let t7;
+  if ($[30] !== max || $[31] !== props || $[32] !== ranges || $[33] !== ref || $[34] !== t3 || $[35] !== t4 || $[36] !== t5 || $[37] !== t6) {
+    t7 = /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(SliderSegments, {
+      ref,
+      ...props,
+      className: t3,
+      style: t4,
+      render: t5,
+      ranges,
+      min: 0,
+      max,
+      renderSegment: t6
+    });
+    $[30] = max;
+    $[31] = props;
+    $[32] = ranges;
+    $[33] = ref;
+    $[34] = t3;
+    $[35] = t4;
+    $[36] = t5;
+    $[37] = t6;
+    $[38] = t7;
+  } else t7 = $[38];
+  return t7;
+});
+function _temp4() {
+  return new TimeSliderChaptersCore();
+}
+
+// src/node_modules/@videojs/react/dist/default/utils/use-force-render.js
+var import_react51 = __toESM(require_react(), 1);
+function useForceRender() {
+  const [, forceRender] = (0, import_react51.useReducer)(_temp5, 0);
+  return forceRender;
+}
+function _temp5(c24) {
+  return c24 + 1;
+}
+
+// src/node_modules/@videojs/react/dist/default/ui/hooks/use-slider.js
+var import_react53 = __toESM(require_react(), 1);
+function useSlider(options) {
+  var _a22, _b;
+  const optionsRef = useLatestRef(options);
+  const requestControlsLock = (_a22 = useOptionalPlayer(selectControls)) == null ? void 0 : _a22.requestControlsLock;
+  const releaseControlsLockRef = (0, import_react53.useRef)(null);
+  const releaseControlsLock = (0, import_react53.useCallback)(() => {
+    var _a23;
+    (_a23 = releaseControlsLockRef.current) == null ? void 0 : _a23.call(releaseControlsLockRef);
+    releaseControlsLockRef.current = null;
+  }, []);
+  (0, import_react53.useEffect)(() => releaseControlsLock, [releaseControlsLock]);
+  const rootElementRef = (0, import_react53.useRef)(null);
+  const thumbElementRef = (0, import_react53.useRef)(null);
+  const forceRender = useForceRender();
+  const [slider] = (0, import_react53.useState)(() => {
+    const stableOptions = {
+      getElement: () => rootElementRef.current,
+      getThumbElement: () => thumbElementRef.current,
+      getOrientation: () => optionsRef.current.orientation ?? "horizontal",
+      isDisabled: () => optionsRef.current.disabled ?? false,
+      getPercent: () => optionsRef.current.getPercent(),
+      getStepPercent: () => optionsRef.current.getStepPercent(),
+      getLargeStepPercent: () => optionsRef.current.getLargeStepPercent(),
+      changeThrottle: optionsRef.current.changeThrottle,
+      adjustPercent: optionsRef.current.adjustPercent,
+      onValueChange: (percent) => {
+        var _a23, _b2;
+        return (_b2 = (_a23 = optionsRef.current).onValueChange) == null ? void 0 : _b2.call(_a23, percent);
+      },
+      onValueCommit: (percent) => {
+        var _a23, _b2;
+        return (_b2 = (_a23 = optionsRef.current).onValueCommit) == null ? void 0 : _b2.call(_a23, percent);
+      },
+      onPressStart: () => {
+        var _a23, _b2;
+        releaseControlsLockRef.current ?? (releaseControlsLockRef.current = (requestControlsLock == null ? void 0 : requestControlsLock()) ?? null);
+        (_b2 = (_a23 = optionsRef.current).onPressStart) == null ? void 0 : _b2.call(_a23);
+      },
+      onPressEnd: () => {
+        var _a23, _b2;
+        releaseControlsLock();
+        (_b2 = (_a23 = optionsRef.current).onPressEnd) == null ? void 0 : _b2.call(_a23);
+      },
+      onDragStart: () => {
+        var _a23, _b2;
+        return (_b2 = (_a23 = optionsRef.current).onDragStart) == null ? void 0 : _b2.call(_a23);
+      },
+      onDragEnd: () => {
+        var _a23, _b2;
+        return (_b2 = (_a23 = optionsRef.current).onDragEnd) == null ? void 0 : _b2.call(_a23);
+      }
+    };
+    return createSlider(stableOptions);
+  });
+  useDestroy(slider);
+  const interaction = useSnapshot(slider.input, ({ dragging, pointing, focused }) => ({
+    dragging,
+    pointing,
+    focused
+  }));
+  const input = {
+    ...slider.input.current,
+    ...interaction
+  };
+  const state = options.computeState(input);
+  (0, import_react53.useLayoutEffect)(() => {
+    if (state.thumbAlignment === "edge" && rootElementRef.current && thumbElementRef.current) forceRender();
+  }, [state.thumbAlignment]);
+  const styleState = ((_b = options.getStyleState) == null ? void 0 : _b.call(options, state)) ?? state;
+  const cssVars = options.getCSSVars(slider.adjustForAlignment(styleState));
+  const syncStyles = (0, import_react53.useCallback)((element = rootElementRef.current) => {
+    var _a23, _b2;
+    if (!element) return;
+    const { dragging, pointing } = slider.input.current;
+    if (!dragging && !pointing) return;
+    const next = optionsRef.current.computeState(slider.input.current);
+    const visual = ((_b2 = (_a23 = optionsRef.current).getStyleState) == null ? void 0 : _b2.call(_a23, next)) ?? next;
+    applyStyles(element, optionsRef.current.getCSSVars(slider.adjustForAlignment(visual)));
+  }, [slider]);
+  (0, import_react53.useLayoutEffect)(() => {
+    syncStyles();
+    return slider.input.subscribe(syncStyles);
+  }, [slider, syncStyles]);
+  const rootRef = (0, import_react53.useCallback)((element) => {
+    rootElementRef.current = element;
+    syncStyles(element);
+  }, [syncStyles]);
+  const thumbRef = (0, import_react53.useCallback)((element) => {
+    thumbElementRef.current = element;
+  }, []);
+  return {
+    state,
+    input: slider.input,
+    cssVars,
+    rootRef,
+    thumbRef,
+    rootProps: slider.rootProps,
+    rootStyle: slider.rootStyle,
+    thumbProps: slider.thumbProps
+  };
+}
+
+// src/node_modules/@videojs/react/dist/default/ui/time-slider/root.js
+var import_react_compiler_runtime18 = __toESM(require_dist(), 1);
+var import_react55 = __toESM(require_react(), 1);
+var import_jsx_runtime14 = __toESM(require_jsx_runtime(), 1);
+var noopSeek = () => Promise.resolve(0);
+var TimeSliderRoot = (0, import_react55.forwardRef)(function TimeSliderRoot2(componentProps, forwardedRef) {
+  const $ = (0, import_react_compiler_runtime18.c)(73);
+  const { render, className, style, label, changeThrottle: t0, step: t1, largeStep: t2, orientation, disabled, thumbAlignment, onDragStart, onDragEnd, pauseOnDrag, ...elementProps } = componentProps;
+  const changeThrottle = t0 === void 0 ? TimeSliderCore.defaultProps.changeThrottle : t0;
+  const step = t1 === void 0 ? TimeSliderCore.defaultProps.step : t1;
+  const largeStep = t2 === void 0 ? TimeSliderCore.defaultProps.largeStep : t2;
+  const time = usePlayer(selectTime);
+  const buffer = usePlayer(selectBuffer);
+  const playback = usePlayer(selectPlayback);
+  const [seek] = (0, import_react55.useState)(_temp6);
+  const target = useSnapshot(seek.state);
+  const element = (0, import_react55.useRef)(null);
+  const translator = useTranslator();
+  const locale = useLocale();
+  const [core] = (0, import_react55.useState)(_temp23);
+  core.setProps({
+    label,
+    step,
+    largeStep,
+    orientation,
+    disabled,
+    thumbAlignment,
+    pauseOnDrag,
+    changeThrottle
+  });
+  core.setFormatLocale(locale);
+  let t3;
+  if ($[0] !== buffer || $[1] !== time) {
+    t3 = time ? {
+      ...time,
+      ...buffer ?? {
+        buffered: [],
+        seekable: []
+      }
+    } : null;
+    $[0] = buffer;
+    $[1] = time;
+    $[2] = t3;
+  } else t3 = $[2];
+  const media = t3;
+  const mediaRef = useLatestRef(media);
+  const playbackRef = useLatestRef(playback);
+  let t4;
+  if ($[3] !== core || $[4] !== playbackRef) {
+    t4 = () => () => core.endDrag(playbackRef.current);
+    $[3] = core;
+    $[4] = playbackRef;
+    $[5] = t4;
+  } else t4 = $[5];
+  let t5;
+  if ($[6] !== core) {
+    t5 = [core];
+    $[6] = core;
+    $[7] = t5;
+  } else t5 = $[7];
+  (0, import_react55.useEffect)(t4, t5);
+  const dragSeekPercentRef = (0, import_react55.useRef)(void 0);
+  let t6;
+  if ($[8] !== core || $[9] !== mediaRef || $[10] !== seek) {
+    t6 = (percent) => {
+      const media_0 = mediaRef.current;
+      if (media_0) {
+        const time_0 = core.rawValueFromPercent(percent);
+        seek.seek(percent);
+        media_0.seek(time_0);
+      }
+    };
+    $[8] = core;
+    $[9] = mediaRef;
+    $[10] = seek;
+    $[11] = t6;
+  } else t6 = $[11];
+  const seekTo = t6;
+  let t7;
+  if ($[12] !== core || $[13] !== media) {
+    t7 = (input_0) => {
+      core.setInput(input_0);
+      core.setMedia(media ?? {
+        currentTime: 0,
+        duration: 0,
+        seeking: false,
+        seek: noopSeek,
+        buffered: [],
+        seekable: []
+      });
+      return core.getState();
+    };
+    $[12] = core;
+    $[13] = media;
+    $[14] = t7;
+  } else t7 = $[14];
+  let t8;
+  if ($[15] !== core || $[16] !== (time == null ? void 0 : time.currentTime)) {
+    t8 = () => core.percentFromValue((time == null ? void 0 : time.currentTime) ?? 0);
+    $[15] = core;
+    $[16] = time == null ? void 0 : time.currentTime;
+    $[17] = t8;
+  } else t8 = $[17];
+  let t10;
+  let t9;
+  if ($[18] !== core) {
+    t9 = () => core.getStepPercent();
+    t10 = () => core.getLargeStepPercent();
+    $[18] = core;
+    $[19] = t10;
+    $[20] = t9;
+  } else {
+    t10 = $[19];
+    t9 = $[20];
+  }
+  let t11;
+  if ($[21] !== disabled || $[22] !== media) {
+    t11 = disabled || !media || !hasTimeRange(media);
+    $[21] = disabled;
+    $[22] = media;
+    $[23] = t11;
+  } else t11 = $[23];
+  let t12;
+  if ($[24] !== core) {
+    t12 = (rawPercent, thumbSize, trackSize) => core.adjustPercentForAlignment(rawPercent, thumbSize, trackSize);
+    $[24] = core;
+    $[25] = t12;
+  } else t12 = $[25];
+  let t13;
+  if ($[26] !== target) {
+    t13 = (state) => target.percent === void 0 || state.dragging || state.disabled ? state : {
+      ...state,
+      fillPercent: target.percent
+    };
+    $[26] = target;
+    $[27] = t13;
+  } else t13 = $[27];
+  let t14;
+  if ($[28] !== seekTo) {
+    t14 = (percent_1) => {
+      if (percent_1 !== dragSeekPercentRef.current) seekTo(percent_1);
+      dragSeekPercentRef.current = void 0;
+    };
+    $[28] = seekTo;
+    $[29] = t14;
+  } else t14 = $[29];
+  let t15;
+  if ($[30] !== core || $[31] !== onDragStart || $[32] !== playbackRef) {
+    t15 = () => {
+      core.startDrag(playbackRef.current);
+      onDragStart == null ? void 0 : onDragStart();
+    };
+    $[30] = core;
+    $[31] = onDragStart;
+    $[32] = playbackRef;
+    $[33] = t15;
+  } else t15 = $[33];
+  let t16;
+  if ($[34] !== core || $[35] !== onDragEnd || $[36] !== playbackRef) {
+    t16 = () => {
+      core.endDrag(playbackRef.current);
+      onDragEnd == null ? void 0 : onDragEnd();
+    };
+    $[34] = core;
+    $[35] = onDragEnd;
+    $[36] = playbackRef;
+    $[37] = t16;
+  } else t16 = $[37];
+  const { state: state_0, input: t17, cssVars, rootRef, thumbRef, rootProps, rootStyle, thumbProps } = useSlider({
+    computeState: t7,
+    getPercent: t8,
+    getStepPercent: t9,
+    getLargeStepPercent: t10,
+    orientation,
+    disabled: t11,
+    changeThrottle,
+    adjustPercent: t12,
+    getStyleState: t13,
+    getCSSVars: getTimeSliderCSSVars,
+    onValueChange: (percent_0) => {
+      if (!input.current.dragging || percent_0 === dragSeekPercentRef.current) return;
+      dragSeekPercentRef.current = percent_0;
+      seekTo(percent_0);
+    },
+    onValueCommit: t14,
+    onDragStart: t15,
+    onDragEnd: t16
+  });
+  const input = t17;
+  let t18;
+  if ($[38] !== seek || $[39] !== state_0.fillPercent || $[40] !== (time == null ? void 0 : time.seeking)) {
+    t18 = () => {
+      seek.update(!!(time == null ? void 0 : time.seeking), state_0.fillPercent, element.current);
+    };
+    $[38] = seek;
+    $[39] = state_0.fillPercent;
+    $[40] = time == null ? void 0 : time.seeking;
+    $[41] = t18;
+  } else t18 = $[41];
+  const t19 = time == null ? void 0 : time.seeking;
+  let t20;
+  if ($[42] !== seek || $[43] !== state_0.fillPercent || $[44] !== t19) {
+    t20 = [
+      seek,
+      t19,
+      state_0.fillPercent
+    ];
+    $[42] = seek;
+    $[43] = state_0.fillPercent;
+    $[44] = t19;
+    $[45] = t20;
+  } else t20 = $[45];
+  (0, import_react55.useLayoutEffect)(t18, t20);
+  let t21;
+  let t22;
+  if ($[46] !== seek) {
+    t21 = () => () => seek.destroy();
+    t22 = [seek];
+    $[46] = seek;
+    $[47] = t21;
+    $[48] = t22;
+  } else {
+    t21 = $[47];
+    t22 = $[48];
+  }
+  (0, import_react55.useEffect)(t21, t22);
+  const playing = isMediaPlaying(playback) && !state_0.disabled && !state_0.dragging && !(time == null ? void 0 : time.seeking) && target.percent === void 0;
+  let t23;
+  if ($[49] !== core || $[50] !== state_0.pointerPercent) {
+    t23 = core.rawValueFromPercent(state_0.pointerPercent);
+    $[49] = core;
+    $[50] = state_0.pointerPercent;
+    $[51] = t23;
+  } else t23 = $[51];
+  let t24;
+  if ($[52] !== core) {
+    t24 = (percent_2) => core.rawValueFromPercent(percent_2);
+    $[52] = core;
+    $[53] = t24;
+  } else t24 = $[53];
+  let t25;
+  if ($[54] !== core || $[55] !== translator) {
+    t25 = (sliderState) => {
+      const attrs = core.getAttrs(sliderState);
+      return {
+        ...attrs,
+        "aria-label": translateText(attrs["aria-label"], translator),
+        "aria-valuetext": translateText(attrs["aria-valuetext"], translator, core.getValueTextParams(sliderState))
+      };
+    };
+    $[54] = core;
+    $[55] = translator;
+    $[56] = t25;
+  } else t25 = $[56];
+  let t26;
+  if ($[57] !== locale || $[58] !== state_0.duration) {
+    t26 = (value) => formatTime(value, state_0.duration, { locale });
+    $[57] = locale;
+    $[58] = state_0.duration;
+    $[59] = t26;
+  } else t26 = $[59];
+  let t27;
+  if ($[60] !== input || $[61] !== state_0 || $[62] !== t23 || $[63] !== t24 || $[64] !== t25 || $[65] !== t26 || $[66] !== thumbProps || $[67] !== thumbRef) {
+    t27 = {
+      state: state_0,
+      pointerValue: t23,
+      input,
+      getPointerValue: t24,
+      thumbRef,
+      thumbProps,
+      stateAttrMap: TimeSliderDataAttrs,
+      getAttrs: t25,
+      formatValue: t26
+    };
+    $[60] = input;
+    $[61] = state_0;
+    $[62] = t23;
+    $[63] = t24;
+    $[64] = t25;
+    $[65] = t26;
+    $[66] = thumbProps;
+    $[67] = thumbRef;
+    $[68] = t27;
+  } else t27 = $[68];
+  const context = t27;
+  if (!time) return null;
+  const T0 = SliderProvider;
+  const t28 = renderElement("div", {
+    render,
+    className,
+    style
+  }, {
+    state: state_0,
+    stateAttrMap: TimeSliderDataAttrs,
+    ref: [
+      forwardedRef,
+      rootRef,
+      element
+    ],
+    props: [
+      {
+        "data-playing": playing ? "" : void 0,
+        style: {
+          ...cssVars,
+          ...rootStyle
+        }
+      },
+      rootProps,
+      elementProps
+    ]
+  });
+  let t29;
+  if ($[69] !== T0 || $[70] !== context || $[71] !== t28) {
+    t29 = /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(T0, {
+      value: context,
+      children: t28
+    });
+    $[69] = T0;
+    $[70] = context;
+    $[71] = t28;
+    $[72] = t29;
+  } else t29 = $[72];
+  return t29;
+});
+function _temp6() {
+  return createTimeSliderSeek(SliderCSSVars.fill);
+}
+function _temp23() {
+  return new TimeSliderCore();
+}
+
+// src/node_modules/@videojs/react/dist/default/ui/volume-slider/root.js
+var import_react56 = __toESM(require_react(), 1);
+var import_jsx_runtime15 = __toESM(require_jsx_runtime(), 1);
+var noopVolume = {
+  volume: 0,
+  muted: false,
+  volumeAvailability: "unsupported",
+  mutedAvailability: "unsupported",
+  setVolume: () => 0,
+  setMuted: () => false
+};
+var VolumeSliderRoot = (0, import_react56.forwardRef)(function VolumeSliderRoot2(componentProps, forwardedRef) {
+  const { render, className, style, label, orientation, step = VolumeSliderCore.defaultProps.step, largeStep = VolumeSliderCore.defaultProps.largeStep, wheelStep = VolumeSliderCore.defaultProps.wheelStep, disabled, thumbAlignment, onDragStart, onDragEnd, ...elementProps } = componentProps;
+  const volume = usePlayer(selectVolume);
+  const translator = useTranslator();
+  const locale = useLocale();
+  const isUnavailable = (volume == null ? void 0 : volume.volumeAvailability) !== "available";
+  const isDisabled = Boolean(disabled) || isUnavailable;
+  const [core] = (0, import_react56.useState)(() => new VolumeSliderCore());
+  core.setProps({
+    label,
+    orientation,
+    step,
+    largeStep,
+    wheelStep,
+    disabled,
+    thumbAlignment
+  });
+  core.setFormatLocale(locale);
+  const volumeRef = useLatestRef(volume);
+  const disabledRef = useLatestRef(isDisabled);
+  const getPercent = () => {
+    var _a22;
+    return (((_a22 = volumeRef.current) == null ? void 0 : _a22.volume) ?? 0) * 100;
+  };
+  const getStepPercent = () => core.getStepPercent();
+  const setVolume = (percent) => {
+    var _a22;
+    return (_a22 = volumeRef.current) == null ? void 0 : _a22.setVolume(core.valueFromPercent(percent) / 100);
+  };
+  const { state, input, cssVars, rootRef, thumbRef, rootProps, rootStyle, thumbProps } = useSlider({
+    computeState: (input2) => {
+      core.setInput(input2);
+      core.setMedia(volume ?? noopVolume);
+      return core.getState();
+    },
+    getPercent,
+    getStepPercent,
+    getLargeStepPercent: () => core.getLargeStepPercent(),
+    orientation,
+    disabled: isDisabled,
+    adjustPercent: (rawPercent, thumbSize, trackSize) => core.adjustPercentForAlignment(rawPercent, thumbSize, trackSize),
+    getCSSVars: getSliderCSSVars,
+    onValueChange: setVolume,
+    onValueCommit: setVolume,
+    onDragStart,
+    onDragEnd
+  });
+  const [wheelHandler] = (0, import_react56.useState)(() => createWheelStep({
+    isDisabled: () => disabledRef.current,
+    getPercent: () => {
+      var _a22;
+      return (((_a22 = volumeRef.current) == null ? void 0 : _a22.volume) ?? 0) * 100;
+    },
+    getStepPercent: () => core.getWheelStepPercent(),
+    onValueChange: (percent) => {
+      var _a22;
+      return (_a22 = volumeRef.current) == null ? void 0 : _a22.setVolume(core.rawValueFromPercent(percent) / 100);
+    }
+  }));
+  const wheelCleanupRef = (0, import_react56.useRef)(null);
+  const wheelRef = (0, import_react56.useCallback)((element) => {
+    var _a22;
+    (_a22 = wheelCleanupRef.current) == null ? void 0 : _a22.call(wheelCleanupRef);
+    wheelCleanupRef.current = null;
+    if (element) wheelCleanupRef.current = listen(element, "wheel", wheelHandler.onWheel, { passive: false });
+  }, [wheelHandler]);
+  if (!volume) return null;
+  if (state.hidden) return null;
+  return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(SliderProvider, {
+    value: {
+      state,
+      pointerValue: core.valueFromPercent(state.pointerPercent),
+      input,
+      getPointerValue: (percent) => core.valueFromPercent(percent),
+      thumbRef,
+      thumbProps,
+      stateAttrMap: VolumeSliderDataAttrs,
+      getAttrs: (sliderState) => {
+        const attrs = core.getAttrs(sliderState);
+        return {
+          ...attrs,
+          "aria-label": translateText(attrs["aria-label"], translator),
+          "aria-valuetext": translateText(attrs["aria-valuetext"], translator, core.getValueTextParams(sliderState))
+        };
+      },
+      formatValue: (value) => `${Math.round(value)}%`
+    },
+    children: renderElement("div", {
+      render,
+      className,
+      style
+    }, {
+      state,
+      stateAttrMap: VolumeSliderDataAttrs,
+      ref: [
+        forwardedRef,
+        rootRef,
+        wheelRef
+      ],
+      props: [
+        { style: {
+          ...cssVars,
+          ...rootStyle
+        } },
+        rootProps,
+        elementProps
+      ]
+    })
+  });
+});
+
+// src/node_modules/@videojs/react/dist/default/ui/mute-button/component.js
+var MuteButton = createMediaButton({
+  displayName: "MuteButton",
+  core: MuteButtonCore,
+  stateAttrMap: MuteButtonDataAttrs,
+  selector: selectVolume,
+  action: (core, state) => core.toggle(state),
+  hotkeyAction: "toggleMuted",
+  isSupported: (state) => !state.hidden
+});
+
+// src/node_modules/@videojs/react/dist/default/ui/fullscreen-button/component.js
+var FullscreenButton = createMediaButton({
+  displayName: "FullscreenButton",
+  core: FullscreenButtonCore,
+  stateAttrMap: FullscreenButtonDataAttrs,
+  selector: selectFullscreen,
+  action: (core, state) => core.toggle(state),
+  hotkeyAction: "toggleFullscreen",
+  isSupported: (state) => !state.hidden,
+  focusContainerOnPointerActivation: true
+});
+
+// src/node_modules/@videojs/react/dist/default/player/create-player.js
+var import_react58 = __toESM(require_react(), 1);
+var import_jsx_runtime16 = __toESM(require_jsx_runtime(), 1);
+function createPlayer(config) {
+  const slice = combine(...config.features);
+  const featureConfig = combinePlayerFeatureConfigs(config.features);
+  const configKeys = Object.keys(featureConfig);
+  function createConfiguredStore(values) {
+    const store = createStore()(slice);
+    applyConfigValues(store, featureConfig, values);
+    return store;
+  }
+  function Player2(props) {
+    const { children } = props;
+    const configValues = pick(props, configKeys);
+    const [store, setStore] = (0, import_react58.useState)(() => createConfiguredStore(configValues));
+    const syncedValues = (0, import_react58.useRef)({
+      store,
+      values: configValues
+    });
+    const [media, setMedia] = (0, import_react58.useState)(null);
+    const [container, setContainer] = (0, import_react58.useState)(null);
+    const reattach = (0, import_react58.useRef)(null);
+    const [extensions] = (0, import_react58.useState)(() => new PlayerExtensionCoordinator(() => {
+      var _a22;
+      return (_a22 = reattach.current) == null ? void 0 : _a22.call(reattach);
+    }));
+    const registerExtension = (0, import_react58.useCallback)((extension) => extensions.register(extension), [extensions]);
+    useDestroy(store);
+    (0, import_react58.useLayoutEffect)(() => {
+      const previous = syncedValues.current;
+      if (previous.store !== store) {
+        syncedValues.current = {
+          store,
+          values: configValues
+        };
+        return;
+      }
+      for (const key of configKeys) {
+        if (Object.is(previous.values[key], configValues[key])) continue;
+        setPlayerConfigValue(store, featureConfig[key], configValues[key]);
+      }
+      syncedValues.current = {
+        store,
+        values: configValues
+      };
+    });
+    (0, import_react58.useEffect)(() => {
+      if (!media) return;
+      return () => extensions.detach();
+    }, [media, extensions]);
+    (0, import_react58.useEffect)(() => {
+      if (!media) return;
+      if (store.destroyed) {
+        setStore(createConfiguredStore(syncedValues.current.values));
+        return;
+      }
+      const target = {
+        media,
+        container
+      };
+      extensions.attach(target);
+      let detach = store.attach({
+        media: extensions.getStoreMedia(media),
+        container
+      });
+      reattach.current = () => {
+        detach();
+        detach = store.attach({
+          media: extensions.getStoreMedia(media),
+          container
+        });
+      };
+      return () => {
+        reattach.current = null;
+        detach();
+      };
+    }, [
+      media,
+      container,
+      store,
+      extensions
+    ]);
+    const value = (0, import_react58.useMemo)(() => ({
+      store,
+      media,
+      setMedia,
+      container,
+      setContainer,
+      registerExtension
+    }), [
+      store,
+      media,
+      container,
+      registerExtension
+    ]);
+    return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(PlayerContextProvider, {
+      value,
+      children
+    });
+  }
+  function usePlayer3(selector) {
+    const { store } = usePlayerContext();
+    return useStore(store, selector);
+  }
+  return {
+    Player: Player2,
+    usePlayer: usePlayer3,
+    useMedia
+  };
+}
+function applyConfigValues(store, config, values) {
+  for (const key of Object.keys(config)) setPlayerConfigValue(store, config[key], values[key]);
+}
+
+// src/node_modules/@videojs/react/dist/default/i18n/get-provider-root-props.js
+function isRecord(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+function mergeTranslations(parent, child) {
+  return {
+    ...parent,
+    ...child,
+    ...parent && child ? Object.fromEntries(Object.keys(parent).filter((key) => isRecord(parent[key]) && isRecord(child[key])).map((key) => {
+      const parentValue = parent[key];
+      const childValue = child[key];
+      return [key, isRecord(parentValue) && isRecord(childValue) ? {
+        ...parentValue,
+        ...childValue
+      } : childValue];
+    })) : {}
+  };
+}
+function getProviderRootProps(props, parent, parentAddLocaleRoot) {
+  const hasOverrides = props.locale !== void 0 || props.translations !== void 0 || props.onActiveLocaleChange !== void 0;
+  const langRootOnly = props.langRootRef !== void 0 && !hasOverrides;
+  if (parent && !hasOverrides && (!langRootOnly || (parent.localeFromOwnProp ?? parent.localeFromProp))) return;
+  const inheritedLocale = props.locale ?? (props.langRootRef === void 0 ? parent == null ? void 0 : parent.locale : void 0);
+  const parentLocale = props.langRootRef !== void 0 ? parent == null ? void 0 : parent.locale : void 0;
+  const inheritedTranslations = props.translations !== void 0 && (parent == null ? void 0 : parent.translations) !== void 0 ? mergeTranslations(parent.translations, props.translations) : props.translations ?? (langRootOnly ? parent == null ? void 0 : parent.translations : void 0);
+  const onActiveLocaleChange = props.onActiveLocaleChange ?? (parent == null ? void 0 : parent.onActiveLocaleChange);
+  const localeFromProp = props.locale !== void 0 || props.langRootRef === void 0 && (parent == null ? void 0 : parent.localeFromProp) === true;
+  return {
+    ...props,
+    ...inheritedLocale !== void 0 ? { locale: inheritedLocale } : {},
+    localeFromProp,
+    localeFromOwnProp: props.locale !== void 0,
+    ...parentLocale !== void 0 ? { parentLocale } : {},
+    ...inheritedTranslations !== void 0 ? { translations: inheritedTranslations } : {},
+    ...onActiveLocaleChange !== void 0 ? { onActiveLocaleChange } : {},
+    ...parentAddLocaleRoot !== void 0 ? { parentAddLocaleRoot } : {}
+  };
+}
+
+// src/node_modules/@videojs/react/dist/default/i18n/use-ambient-lang.js
+var import_react_compiler_runtime19 = __toESM(require_dist(), 1);
+var import_react59 = __toESM(require_react(), 1);
+function ambientLangServerSnapshot() {
+}
+function useAmbientLang(hasLangRoot, langRootElement) {
+  const $ = (0, import_react_compiler_runtime19.c)(3);
+  let t0;
+  if ($[0] !== hasLangRoot || $[1] !== langRootElement) {
+    t0 = () => {
+      const root = hasLangRoot || typeof document === "undefined" ? langRootElement : document.documentElement;
+      if (!root) return;
+      return resolveLangAttr(findNearestLang(root));
+    };
+    $[0] = hasLangRoot;
+    $[1] = langRootElement;
+    $[2] = t0;
+  } else t0 = $[2];
+  return (0, import_react59.useSyncExternalStore)(subscribeAmbientLang, t0, ambientLangServerSnapshot);
+}
+
+// src/node_modules/@videojs/react/dist/default/i18n/use-lang-root-element.js
+var import_react60 = __toESM(require_react(), 1);
+function useLangRootElement(langRootRef, parentAddLocaleRoot) {
+  const [, invalidateLangRoot] = (0, import_react60.useReducer)((epoch) => epoch + 1, 0);
+  const langRootElementRef = (0, import_react60.useRef)(null);
+  (0, import_react60.useLayoutEffect)(() => {
+    if (!langRootRef) return;
+    return parentAddLocaleRoot == null ? void 0 : parentAddLocaleRoot();
+  }, [langRootRef, parentAddLocaleRoot]);
+  (0, import_react60.useLayoutEffect)(() => {
+    if (!langRootRef) {
+      if (langRootElementRef.current !== null) {
+        langRootElementRef.current = null;
+        invalidateLangRoot();
+      }
+      return;
+    }
+    const node = langRootRef.current;
+    if (node === langRootElementRef.current) return;
+    langRootElementRef.current = node;
+    invalidateLangRoot();
+  });
+  return langRootElementRef.current ?? (langRootRef == null ? void 0 : langRootRef.current) ?? null;
+}
+
+// src/node_modules/@videojs/react/dist/default/i18n/use-lazy-translations.js
+var import_react_compiler_runtime20 = __toESM(require_dist(), 1);
+var import_react61 = __toESM(require_react(), 1);
+function useLazyTranslations(resolvedLocale, loader) {
+  const $ = (0, import_react_compiler_runtime20.c)(8);
+  let t0;
+  if ($[0] === Symbol.for("react.memo_cache_sentinel")) {
+    t0 = {};
+    $[0] = t0;
+  } else t0 = $[0];
+  const [lazyLayer, setLazyLayer] = (0, import_react61.useState)(t0);
+  const lazySeqRef = (0, import_react61.useRef)(0);
+  let t1;
+  if ($[1] === Symbol.for("react.memo_cache_sentinel")) {
+    t1 = () => {
+      lazySeqRef.current = lazySeqRef.current + 1;
+      setLazyLayer({});
+    };
+    $[1] = t1;
+  } else t1 = $[1];
+  let t2;
+  if ($[2] !== resolvedLocale) {
+    t2 = [resolvedLocale];
+    $[2] = resolvedLocale;
+    $[3] = t2;
+  } else t2 = $[3];
+  (0, import_react61.useLayoutEffect)(t1, t2);
+  let t3;
+  let t4;
+  if ($[4] !== loader || $[5] !== resolvedLocale) {
+    t3 = () => {
+      const seq = lazySeqRef.current;
+      const locale = resolvedLocale;
+      (async () => {
+        try {
+          const { merged, loadedTags } = await mergeLocaleOverlays(locale, loader, findLocaleKeys);
+          if (seq !== lazySeqRef.current) return;
+          if (shouldAttemptBrowserTranslation(locale, loadedTags, merged)) {
+            const browser = await getBrowserTranslations(locale);
+            if (seq !== lazySeqRef.current) return;
+            if (Object.keys(browser).length) registerI18n(locale, browser);
+          }
+          if (seq !== lazySeqRef.current) return;
+          setLazyLayer(merged);
+        } catch {
+        }
+      })();
+      return () => {
+        if (lazySeqRef.current === seq) lazySeqRef.current = lazySeqRef.current + 1;
+      };
+    };
+    t4 = [resolvedLocale, loader];
+    $[4] = loader;
+    $[5] = resolvedLocale;
+    $[6] = t3;
+    $[7] = t4;
+  } else {
+    t3 = $[6];
+    t4 = $[7];
+  }
+  (0, import_react61.useEffect)(t3, t4);
+  return lazyLayer;
+}
+
+// src/node_modules/@videojs/react/dist/default/i18n/use-locale-root-notifications.js
+var import_react62 = __toESM(require_react(), 1);
+function useLocaleRootNotifications(resolvedLocale, onActiveLocaleChange) {
+  const onActiveLocaleChangeRef = (0, import_react62.useRef)(onActiveLocaleChange);
+  onActiveLocaleChangeRef.current = onActiveLocaleChange;
+  const childLocaleRootCountRef = (0, import_react62.useRef)(0);
+  const [localeRootEpoch, invalidateLocaleRoots] = (0, import_react62.useReducer)((epoch) => epoch + 1, 0);
+  const addLocaleRoot = (0, import_react62.useCallback)(() => {
+    childLocaleRootCountRef.current += 1;
+    return () => {
+      childLocaleRootCountRef.current = Math.max(0, childLocaleRootCountRef.current - 1);
+      if (childLocaleRootCountRef.current === 0) invalidateLocaleRoots();
+    };
+  }, []);
+  (0, import_react62.useEffect)(() => {
+    const id = setTimeout(() => {
+      var _a22;
+      if (childLocaleRootCountRef.current > 0) return;
+      (_a22 = onActiveLocaleChangeRef.current) == null ? void 0 : _a22.call(onActiveLocaleChangeRef, resolvedLocale);
+    }, 0);
+    return () => clearTimeout(id);
+  }, [resolvedLocale, localeRootEpoch]);
+  return addLocaleRoot;
+}
+
+// src/node_modules/@videojs/react/dist/default/i18n/use-registry-epoch.js
+var import_react_compiler_runtime21 = __toESM(require_dist(), 1);
+var import_react63 = __toESM(require_react(), 1);
+function useRegistryEpoch() {
+  const $ = (0, import_react_compiler_runtime21.c)(2);
+  const [epoch, invalidate] = (0, import_react63.useReducer)(_temp7, 0);
+  let t0;
+  let t1;
+  if ($[0] === Symbol.for("react.memo_cache_sentinel")) {
+    t0 = () => onI18nRegistryChange(() => invalidate());
+    t1 = [];
+    $[0] = t0;
+    $[1] = t1;
+  } else {
+    t0 = $[0];
+    t1 = $[1];
+  }
+  (0, import_react63.useEffect)(t0, t1);
+  return epoch;
+}
+function _temp7(value) {
+  return value + 1;
+}
+
+// src/node_modules/@videojs/react/dist/default/i18n/use-merged-translations.js
+var import_react_compiler_runtime22 = __toESM(require_dist(), 1);
+function useMergedTranslations(resolvedLocale, lazyLayer, translationsProp) {
+  const $ = (0, import_react_compiler_runtime22.c)(10);
+  useRegistryEpoch();
+  let t0;
+  if ($[0] !== resolvedLocale) {
+    t0 = getI18nTranslations(resolvedLocale);
+    $[0] = resolvedLocale;
+    $[1] = t0;
+  } else t0 = $[1];
+  const registryLayer = t0;
+  let t1;
+  if ($[2] !== translationsProp) {
+    t1 = translationsProp ?? {};
+    $[2] = translationsProp;
+    $[3] = t1;
+  } else t1 = $[3];
+  let t2;
+  if ($[4] !== t1) {
+    t2 = flattenTranslations(t1);
+    $[4] = t1;
+    $[5] = t2;
+  } else t2 = $[5];
+  let t3;
+  if ($[6] !== lazyLayer || $[7] !== registryLayer || $[8] !== t2) {
+    t3 = {
+      ...lazyLayer,
+      ...registryLayer,
+      ...t2
+    };
+    $[6] = lazyLayer;
+    $[7] = registryLayer;
+    $[8] = t2;
+    $[9] = t3;
+  } else t3 = $[9];
+  return t3;
+}
+
+// src/node_modules/@videojs/react/dist/default/i18n/create-i18n.js
+var import_react_compiler_runtime23 = __toESM(require_dist(), 1);
+var import_react64 = __toESM(require_react(), 1);
+var import_jsx_runtime17 = __toESM(require_jsx_runtime(), 1);
+function createI18n(options) {
+  const loader = (options == null ? void 0 : options.loader) ?? loadLocale;
+  function I18nProviderRoot({ locale: localeProp, langRootRef, parentLocale, localeFromProp = localeProp !== void 0, localeFromOwnProp = localeProp !== void 0, translations: translationsProp, children, onActiveLocaleChange, parentAddLocaleRoot }) {
+    const langRootElement = useLangRootElement(langRootRef, parentAddLocaleRoot);
+    const ambientLang = useAmbientLang(langRootRef !== void 0, langRootElement);
+    const resolvedLocale = (0, import_react64.useMemo)(() => effectiveLocale(localeProp, ambientLang ?? parentLocale), [
+      localeProp,
+      ambientLang,
+      parentLocale
+    ]);
+    const addLocaleRoot = useLocaleRootNotifications(resolvedLocale, onActiveLocaleChange);
+    const lazyLayer = useLazyTranslations(resolvedLocale, loader);
+    const translations = useMergedTranslations(resolvedLocale, lazyLayer, translationsProp);
+    const translator = (0, import_react64.useMemo)(() => createTranslator(translations, resolvedLocale), [translations, resolvedLocale]);
+    const value = (0, import_react64.useMemo)(() => ({
+      translator,
+      locale: resolvedLocale,
+      localeFromProp,
+      localeFromOwnProp,
+      ...translationsProp !== void 0 ? { translations: translationsProp } : {},
+      ...onActiveLocaleChange !== void 0 ? { onActiveLocaleChange } : {}
+    }), [
+      translator,
+      resolvedLocale,
+      localeFromProp,
+      localeFromOwnProp,
+      translationsProp,
+      onActiveLocaleChange
+    ]);
+    return /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(LocaleRootContext.Provider, {
+      value: addLocaleRoot,
+      children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(I18nContext.Provider, {
+        value,
+        children
+      })
+    });
+  }
+  function I18nProvider2(props) {
+    const $ = (0, import_react_compiler_runtime23.c)(6);
+    const parent = (0, import_react64.useContext)(I18nContext);
+    const parentAddLocaleRoot = (0, import_react64.useContext)(LocaleRootContext);
+    let t0;
+    if ($[0] !== parent || $[1] !== parentAddLocaleRoot || $[2] !== props) {
+      t0 = getProviderRootProps(props, parent, parentAddLocaleRoot);
+      $[0] = parent;
+      $[1] = parentAddLocaleRoot;
+      $[2] = props;
+      $[3] = t0;
+    } else t0 = $[3];
+    const rootProps = t0;
+    if (!rootProps) return props.children;
+    let t1;
+    if ($[4] !== rootProps) {
+      t1 = /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(I18nProviderRoot, { ...rootProps });
+      $[4] = rootProps;
+      $[5] = t1;
+    } else t1 = $[5];
+    return t1;
+  }
+  return {
+    I18nContext,
+    I18nProvider: I18nProvider2,
+    useTranslator,
+    useLocale
+  };
+}
+var I18nProvider = createI18n().I18nProvider;
+
+// src/node_modules/@videojs/react/dist/default/_virtual/_rolldown/runtime.js
+var __defProp2 = Object.defineProperty;
+var __exportAll = (all, no_symbols) => {
+  let target = {};
+  for (var name in all) __defProp2(target, name, {
+    get: all[name],
+    enumerable: true
+  });
+  if (!no_symbols) __defProp2(target, Symbol.toStringTag, { value: "Module" });
+  return target;
+};
+
+// src/node_modules/@videojs/react/dist/default/ui/controls/index.parts.js
+var index_parts_exports = /* @__PURE__ */ __exportAll({
+  Backdrop: () => ControlsBackdrop,
+  Content: () => ControlsContent,
+  Group: () => ControlsGroup,
+  Root: () => ControlsRoot
+});
+
+// src/node_modules/@videojs/react/dist/default/ui/error-dialog/index.parts.js
+var index_parts_exports2 = /* @__PURE__ */ __exportAll({
+  Backdrop: () => DialogBackdrop,
+  Close: () => ErrorDialogClose,
+  Description: () => ErrorDialogDescription,
+  Popup: () => DialogPopup,
+  Root: () => ErrorDialogRoot,
+  Title: () => ErrorDialogTitle
+});
+
+// src/node_modules/@videojs/react/dist/default/ui/time/index.parts.js
+var index_parts_exports3 = /* @__PURE__ */ __exportAll({
+  Group: () => Group,
+  Separator: () => Separator,
+  Value: () => Value
+});
+
+// src/node_modules/@videojs/react/dist/default/ui/time-slider/index.parts.js
+var index_parts_exports4 = /* @__PURE__ */ __exportAll({
+  Buffer: () => SliderBuffer,
+  ChapterTitle: () => TimeSliderChapterTitle,
+  Chapters: () => TimeSliderChapters,
+  Fill: () => SliderFill,
+  Preview: () => SliderPreview,
+  Root: () => TimeSliderRoot,
+  Thumb: () => SliderThumb,
+  Track: () => SliderTrack,
+  Value: () => SliderValue
+});
+
+// src/node_modules/@videojs/react/dist/default/ui/volume-slider/index.parts.js
+var index_parts_exports5 = /* @__PURE__ */ __exportAll({
+  Fill: () => SliderFill,
+  Preview: () => SliderPreview,
+  Root: () => VolumeSliderRoot,
+  Thumb: () => SliderThumb,
+  Track: () => SliderTrack,
+  Value: () => SliderValue
+});
+
+// src/node_modules/lucide-react/dist/esm/createLucideIcon.mjs
+var import_react67 = __toESM(require_react(), 1);
+
+// src/node_modules/lucide-react/dist/esm/shared/src/utils/toKebabCase.mjs
+var toKebabCase = (string) => string == null ? void 0 : string.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+
+// src/node_modules/lucide-react/dist/esm/shared/src/utils/toLucideIconData.mjs
+function toLucideIconData(iconName, iconNode, aliases = []) {
+  if (iconNode == null) {
+    throw new Error("[lucide]: iconNode is required when icon name is used");
+  }
+  return {
+    name: toKebabCase(iconName),
+    size: 24,
+    node: iconNode,
+    ...aliases.length > 0 ? { aliases } : {}
+  };
+}
+
+// src/node_modules/lucide-react/dist/esm/shared/src/utils/toCamelCase.mjs
+var toCamelCase = (string) => {
+  let out = "";
+  let upperNext = false;
+  for (const ch of string) {
+    if (ch === "-" || ch === "_" || ch <= " ") {
+      upperNext = out.length > 0;
+      continue;
+    }
+    if (out.length === 0) {
+      out += ch.toLowerCase();
+    } else {
+      out += upperNext ? ch.toUpperCase() : ch;
+    }
+    upperNext = false;
+  }
+  return out;
+};
+
+// src/node_modules/lucide-react/dist/esm/shared/src/utils/toPascalCase.mjs
+var toPascalCase = (string) => {
+  const camelCase = toCamelCase(string);
+  return camelCase.charAt(0).toUpperCase() + camelCase.slice(1);
+};
+
+// src/node_modules/lucide-react/dist/esm/Icon.mjs
+var import_react66 = __toESM(require_react(), 1);
+
+// src/node_modules/lucide-react/dist/esm/shared/src/utils/mergeClasses.mjs
+var mergeClasses = (...classes) => classes.filter((className, index, array) => {
+  return Boolean(className) && className.trim() !== "" && array.indexOf(className) === index;
+}).join(" ").trim();
+
+// src/node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs
+var defaultAttributes = {
+  xmlns: "http://www.w3.org/2000/svg",
+  width: 24,
+  height: 24,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  "stroke-width": 2,
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round"
+};
+
+// src/node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs
+function isDefined(value) {
+  return value !== null && value !== void 0;
+}
+function buildLucideIconNode(icon, params = {}) {
+  var _a22, _b;
+  const attributeNames = params.attributeNames ?? {};
+  const getAttributeName = (attributeName) => attributeNames[attributeName] ?? attributeName;
+  const viewBoxWidth = icon.size ?? icon.width ?? defaultAttributes["width"];
+  const viewBoxHeight = icon.size ?? icon.height ?? defaultAttributes["height"];
+  const aliasClassNames = ((_a22 = icon.aliases) == null ? void 0 : _a22.filter((alias) => typeof alias === "string" && alias.trim() !== "").map((alias) => `lucide-${alias}`)) ?? [];
+  const iconClassNames = [...icon.name ? [`lucide-${icon.name}`] : [], ...aliasClassNames];
+  const classNamesFromClassName = ((_b = params.className) == null ? void 0 : _b.split(" ").filter(Boolean)) ?? [];
+  const className = params.includeDefaultClasses === false ? mergeClasses(...classNamesFromClassName) : mergeClasses("lucide", ...iconClassNames, ...classNamesFromClassName);
+  const calculatedStrokeWidth = params.absoluteStrokeWidth ? Number(params.strokeWidth ?? defaultAttributes["stroke-width"]) * Number(icon.size ?? icon.width ?? defaultAttributes["width"]) / Number(params.size ?? params.width ?? defaultAttributes["width"]) : params.strokeWidth ?? defaultAttributes["stroke-width"];
+  const attributes = {
+    ...Object.entries(defaultAttributes).reduce((attrs, [attrName, value]) => {
+      attrs[getAttributeName(attrName)] = value;
+      return attrs;
+    }, {}),
+    ..."color" in params && params.color && {
+      [getAttributeName("stroke")]: params.color
+    },
+    ..."size" in params && isDefined(params.size) && {
+      [getAttributeName("width")]: params.size,
+      [getAttributeName("height")]: params.size
+    },
+    ..."width" in params && isDefined(params.width) && {
+      [getAttributeName("width")]: params.width
+    },
+    ..."height" in params && isDefined(params.height) && {
+      [getAttributeName("height")]: params.height
+    },
+    [getAttributeName("stroke-width")]: calculatedStrokeWidth,
+    ...className && {
+      [getAttributeName("class")]: className
+    },
+    [getAttributeName("viewBox")]: `0 0 ${viewBoxWidth} ${viewBoxHeight}`,
+    ...params.hasA11yProp === false ? {
+      [getAttributeName("aria-hidden")]: "true"
+    } : {},
+    ..."attributes" in params && params.attributes
+  };
+  return [
+    "svg",
+    attributes,
+    icon.node.map((child) => {
+      const [name, attrs, children] = child;
+      const nextAttrs = params.nonScalingStroke ? { [getAttributeName("vector-effect")]: "non-scaling-stroke", ...attrs } : attrs;
+      return children ? [name, nextAttrs, children] : [name, nextAttrs];
+    })
+  ];
+}
+
+// src/node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconForReact.mjs
+function buildLucideIconForReact(icon, params = {}) {
+  return buildLucideIconNode(icon, {
+    ...params,
+    attributeNames: {
+      ...params.attributeNames,
+      class: "className",
+      "stroke-width": "strokeWidth",
+      "stroke-linecap": "strokeLinecap",
+      "stroke-linejoin": "strokeLinejoin",
+      "vector-effect": "vectorEffect"
+    }
+  });
+}
+
+// src/node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs
+var hasA11yProp = (props) => {
+  for (const prop in props) {
+    if (prop.startsWith("aria-") || prop === "role" || prop === "title") {
+      return true;
+    }
+  }
+  return false;
+};
+
+// src/node_modules/lucide-react/dist/esm/context.mjs
+var import_react65 = __toESM(require_react(), 1);
+var LucideContext = (0, import_react65.createContext)({});
+var useLucideContext = () => (0, import_react65.useContext)(LucideContext);
+
+// src/node_modules/lucide-react/dist/esm/Icon.mjs
+var Icon = (0, import_react66.forwardRef)(
+  ({
+    color,
+    size,
+    width,
+    height,
+    strokeWidth,
+    absoluteStrokeWidth,
+    nonScalingStroke,
+    className = "",
+    children,
+    iconNode = [],
+    icon = {
+      node: iconNode,
+      aliases: [],
+      size: 24
+    },
+    ...rest
+  }, ref) => {
+    const {
+      size: contextSize = 24,
+      strokeWidth: contextStrokeWidth = 2,
+      absoluteStrokeWidth: contextAbsoluteStrokeWidth = false,
+      nonScalingStroke: contextNonScalingStroke = false,
+      color: contextColor = "currentColor",
+      className: contextClass = ""
+    } = useLucideContext() ?? {};
+    const hasAccessibleProp = Boolean(children) || hasA11yProp(rest);
+    const [name, svgAttributes, builtIconNode = []] = buildLucideIconForReact(icon, {
+      color: color ?? contextColor,
+      width: width ?? size ?? contextSize,
+      height: height ?? size ?? contextSize,
+      strokeWidth: strokeWidth ?? contextStrokeWidth,
+      absoluteStrokeWidth: absoluteStrokeWidth ?? contextAbsoluteStrokeWidth,
+      nonScalingStroke: nonScalingStroke ?? contextNonScalingStroke,
+      className: mergeClasses(contextClass, className),
+      hasA11yProp: hasAccessibleProp,
+      attributes: rest
+    });
+    return (0, import_react66.createElement)(
+      name,
+      {
+        ref,
+        ...svgAttributes
+      },
+      [
+        ...builtIconNode.map(([tag, attrs]) => (0, import_react66.createElement)(tag, attrs)),
+        ...Array.isArray(children) ? children : [children]
+      ]
+    );
+  }
+);
+
+// src/node_modules/lucide-react/dist/esm/createLucideIcon.mjs
+function createLucideIcon(iconDataOrName, iconNode = [], aliases = []) {
+  const iconData = typeof iconDataOrName === "string" ? toLucideIconData(iconDataOrName, iconNode, aliases) : iconDataOrName;
+  const Component = (0, import_react67.forwardRef)(
+    ({ className, ...props }, ref) => (0, import_react67.createElement)(Icon, {
+      ref,
+      icon: iconData,
+      className,
+      ...props
+    })
+  );
+  if (iconData.name) {
+    Component.displayName = toPascalCase(iconData.name);
+  }
+  return Component;
+}
+
+// src/node_modules/lucide-react/dist/esm/icons/maximize.mjs
+var __iconData = {
+  name: "maximize",
+  size: 24,
+  node: [
+    ["path", { d: "M8 3H5a2 2 0 0 0-2 2v3", key: "1dcmit" }],
+    ["path", { d: "M21 8V5a2 2 0 0 0-2-2h-3", key: "1e4gt3" }],
+    ["path", { d: "M3 16v3a2 2 0 0 0 2 2h3", key: "wsl5sc" }],
+    ["path", { d: "M16 21h3a2 2 0 0 0 2-2v-3", key: "18trek" }]
+  ]
+};
+__iconData.node;
+var Maximize = createLucideIcon(__iconData);
+
+// src/node_modules/lucide-react/dist/esm/icons/minimize.mjs
+var __iconData2 = {
+  name: "minimize",
+  size: 24,
+  node: [
+    ["path", { d: "M8 3v3a2 2 0 0 1-2 2H3", key: "hohbtr" }],
+    ["path", { d: "M21 8h-3a2 2 0 0 1-2-2V3", key: "5jw1f3" }],
+    ["path", { d: "M3 16h3a2 2 0 0 1 2 2v3", key: "198tvr" }],
+    ["path", { d: "M16 21v-3a2 2 0 0 1 2-2h3", key: "ph8mxp" }]
+  ]
+};
+__iconData2.node;
+var Minimize = createLucideIcon(__iconData2);
+
+// src/node_modules/lucide-react/dist/esm/icons/pause.mjs
+var __iconData3 = {
+  name: "pause",
+  size: 24,
+  node: [
+    ["rect", { x: "14", y: "3", width: "5", height: "18", rx: "1", key: "kaeet6" }],
+    ["rect", { x: "5", y: "3", width: "5", height: "18", rx: "1", key: "1wsw3u" }]
+  ]
+};
+__iconData3.node;
+var Pause = createLucideIcon(__iconData3);
+
+// src/node_modules/lucide-react/dist/esm/icons/play.mjs
+var __iconData4 = {
+  name: "play",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z",
+        key: "10ikf1"
+      }
+    ]
+  ]
+};
+__iconData4.node;
+var Play = createLucideIcon(__iconData4);
+
+// src/node_modules/lucide-react/dist/esm/icons/rotate-ccw.mjs
+var __iconData5 = {
+  name: "rotate-ccw",
+  size: 24,
+  node: [
+    ["path", { d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8", key: "1357e3" }],
+    ["path", { d: "M3 3v5h5", key: "1xhq8a" }]
+  ]
+};
+__iconData5.node;
+var RotateCcw = createLucideIcon(__iconData5);
+
+// src/node_modules/lucide-react/dist/esm/icons/rotate-cw.mjs
+var __iconData6 = {
+  name: "rotate-cw",
+  size: 24,
+  node: [
+    ["path", { d: "M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8", key: "1p45f6" }],
+    ["path", { d: "M21 3v5h-5", key: "1q7to0" }]
+  ]
+};
+__iconData6.node;
+var RotateCw = createLucideIcon(__iconData6);
+
+// src/node_modules/lucide-react/dist/esm/icons/volume-2.mjs
+var __iconData7 = {
+  name: "volume-2",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z",
+        key: "uqj9uw"
+      }
+    ],
+    ["path", { d: "M16 9a5 5 0 0 1 0 6", key: "1q6k2b" }],
+    ["path", { d: "M19.364 18.364a9 9 0 0 0 0-12.728", key: "ijwkga" }]
+  ]
+};
+__iconData7.node;
+var Volume2 = createLucideIcon(__iconData7);
+
+// src/node_modules/lucide-react/dist/esm/icons/volume-x.mjs
+var __iconData8 = {
+  name: "volume-x",
+  size: 24,
+  node: [
+    [
+      "path",
+      {
+        d: "M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z",
+        key: "1p7khw"
+      }
+    ],
+    ["path", { d: "m16.5 14.5 5-5", key: "cul3yw" }],
+    ["path", { d: "m16.5 9.5 5 5", key: "1akey5" }]
+  ]
+};
+__iconData8.node;
+var VolumeX = createLucideIcon(__iconData8);
+
+// src/node_modules/lucide-react/dist/esm/icons/x.mjs
+var __iconData9 = {
+  name: "x",
+  size: 24,
+  node: [
+    ["path", { d: "M18 6 6 18", key: "1bl5f8" }],
+    ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
+  ]
+};
+__iconData9.node;
+var X = createLucideIcon(__iconData9);
+
+// src/web/media/PlaybackControls.tsx
+var import_jsx_runtime18 = __toESM(require_jsx_runtime(), 1);
+function PlaybackControls({ audioOnly, live }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(import_jsx_runtime18.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(index_parts_exports.Root, { visibility: audioOnly ? "always" : "auto", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(index_parts_exports.Content, { className: "wg-playback-controls", children: [
+      !live && /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(index_parts_exports4.Root, { className: "wg-playback-slider wg-playback-seek", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(index_parts_exports4.Track, { className: "wg-playback-track", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(index_parts_exports4.Buffer, { className: "wg-playback-buffer" }),
+          /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(index_parts_exports4.Fill, { className: "wg-playback-fill" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(index_parts_exports4.Thumb, { className: "wg-playback-thumb" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(index_parts_exports.Group, { className: "wg-playback-bar", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(PlayButton, { className: "media-play-button wg-playback-button", render: (props, state) => /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("button", { ...props, title: String(props["aria-label"] ?? ""), children: state.ended ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(RotateCcw, { "aria-hidden": true }) : state.paused ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Play, { "aria-hidden": true }) : /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Pause, { "aria-hidden": true }) }) }),
+        !live && /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(import_jsx_runtime18.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(SeekButton, { seconds: -10, className: "wg-playback-button", render: (props) => /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("button", { ...props, title: String(props["aria-label"] ?? ""), children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(RotateCcw, { "aria-hidden": true }) }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(SeekButton, { seconds: 10, className: "wg-playback-button", render: (props) => /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("button", { ...props, title: String(props["aria-label"] ?? ""), children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(RotateCw, { "aria-hidden": true }) }) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(MuteButton, { className: "wg-playback-button", render: (props, state) => /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("button", { ...props, title: String(props["aria-label"] ?? ""), children: state.muted ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(VolumeX, { "aria-hidden": true }) : /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Volume2, { "aria-hidden": true }) }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(index_parts_exports5.Root, { className: "wg-playback-slider wg-playback-volume", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(index_parts_exports5.Track, { className: "wg-playback-track", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(index_parts_exports5.Fill, { className: "wg-playback-fill" }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(index_parts_exports5.Thumb, { className: "wg-playback-thumb" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(index_parts_exports3.Group, { className: "wg-playback-time", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(index_parts_exports3.Value, { type: "current" }),
+          !live && /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(import_jsx_runtime18.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(index_parts_exports3.Separator, {}),
+            /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(index_parts_exports3.Value, { type: "duration" })
+          ] })
+        ] }),
+        !audioOnly && /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(FullscreenButton, { className: "wg-playback-button", render: (props, state) => /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("button", { ...props, children: state.fullscreen ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Minimize, { "aria-hidden": true }) : /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Maximize, { "aria-hidden": true }) }) })
+      ] })
+    ] }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(BufferingIndicator, { className: "wg-playback-buffering", render: (props, state) => /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { ...props, children: state.visible && /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { className: "wg-playback-spinner" }) }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(index_parts_exports2.Root, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(index_parts_exports2.Backdrop, { className: "wg-playback-error-backdrop" }),
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(index_parts_exports2.Popup, { className: "wg-playback-error", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(index_parts_exports2.Title, {}),
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(index_parts_exports2.Description, {}),
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(index_parts_exports2.Close, { className: "wg-playback-button", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(X, { "aria-hidden": true }) })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(StatusAnnouncer, { className: "wg-playback-sr" }),
+    !audioOnly && /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(import_jsx_runtime18.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Gesture, { type: "tap", action: "togglePaused", pointer: "mouse" }),
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Gesture, { type: "tap", action: "toggleControls", pointer: "touch" })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Hotkey, { keys: "Space", action: "togglePaused" }),
+    /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Hotkey, { keys: "k", action: "togglePaused" }),
+    /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Hotkey, { keys: "m", action: "toggleMuted" }),
+    /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Hotkey, { keys: "f", action: "toggleFullscreen" })
+  ] });
+}
+
+// src/node_modules/@videojs/react/dist/default/i18n/locales/de/register.js
+init_de();
+registerI18n("de", de_default);
+
+// src/web/media/playback-styles.ts
+var PLAYBACK_CSS = `
+.wg-playback-player{position:relative;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;color:#fff;background:#000;font:14px system-ui,sans-serif;box-sizing:border-box}
+.wg-playback-player>video,.wg-playback-player>iframe,.wg-playback-player>wistia-player,.wg-playback-player>audio,.wg-playback-player>.wg-playback-source{display:block;position:relative;min-height:0;width:100%;height:100%;border:0;object-fit:contain}
+.wg-playback-player[data-audio-only=true]:not([data-provider-controls=true]){display:flex;flex-direction:column}
+.wg-playback-player[data-audio-only=true]:not([data-provider-controls=true])>.wg-playback-source{flex:1 1 0;height:0}
+.wg-playback-controls{position:absolute;left:0;right:0;bottom:0;padding:12px 8px 0;background:linear-gradient(transparent,rgba(0,0,0,.92) 24px);box-sizing:border-box}
+.wg-playback-player[data-audio-only=true] .wg-playback-controls{position:relative;flex:none;padding-top:0;background:rgba(0,0,0,.92)}
+.wg-playback-controls:not([data-visible]){opacity:0;pointer-events:none;transition:opacity .15s}
+.wg-playback-controls:focus-within{opacity:1;pointer-events:auto;transition:none}
+@supports selector(:has(:focus-visible)){.wg-playback-controls:not([data-visible]):focus-within:not(:has(:focus-visible)){opacity:0;pointer-events:none;transition:opacity .15s}}
+.wg-playback-bar{display:flex;align-items:center;flex-wrap:wrap;min-width:0}
+.wg-playback-bar>*{margin:2px}
+.wg-playback-button{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;padding:6px;border:1px solid transparent;border-radius:8px;background:transparent;color:inherit;font:inherit;cursor:pointer;box-sizing:border-box}
+.wg-playback-button svg{width:24px;height:24px}
+.wg-playback-button[aria-disabled=true]{opacity:.4;cursor:default}
+.wg-playback-button:focus-visible,.wg-playback-thumb:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.wg-playback-button:focus,.wg-playback-thumb:focus{outline:2px solid #fff;outline-offset:2px}
+.wg-playback-slider{position:relative;display:flex;align-items:center;height:32px;min-width:0;cursor:pointer}
+.wg-playback-seek{width:100%}
+.wg-playback-volume{flex:0 1 90px;width:90px}
+.wg-playback-track{position:absolute;left:0;right:0;height:4px;border-radius:4px;background:rgba(255,255,255,.3)}
+.wg-playback-fill,.wg-playback-buffer{position:absolute;left:0;top:0;height:100%;border-radius:inherit}
+.wg-playback-fill{width:var(--media-slider-fill);background:#fff}
+.wg-playback-buffer{width:var(--media-slider-buffer);background:rgba(255,255,255,.3)}
+.wg-playback-thumb{position:absolute;left:var(--media-slider-fill);width:12px;height:12px;border-radius:50%;background:#fff;transform:translateX(-50%)}
+.wg-playback-time{display:flex;align-items:center;font-variant-numeric:tabular-nums;margin-right:auto;white-space:nowrap}
+.wg-playback-time>*{margin:0 3px}
+.wg-playback-error-backdrop{position:absolute;left:0;right:0;top:0;bottom:0;background:rgba(0,0,0,.9);z-index:20}
+.wg-playback-error{position:absolute;left:0;right:0;top:0;bottom:0;z-index:21;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box}
+.wg-playback-error>*{margin:8px}
+.wg-playback-error:not([data-open]),.wg-playback-error-backdrop:not([data-open]){display:none}
+.wg-playback-buffering{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);pointer-events:none}
+.wg-playback-spinner{display:block;width:32px;height:32px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:wg-playback-spin 1s linear infinite}
+.wg-playback-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@keyframes wg-playback-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.wg-playback-spinner{animation:none}.wg-playback-controls{transition:none!important}}
+@media(hover:hover){.wg-playback-button:hover{background:rgba(255,255,255,.15)}}
+@media(max-width:480px){.wg-playback-volume{flex-basis:60px;width:60px}.wg-playback-button{width:36px;height:36px}.wg-playback-time{font-size:12px}}
+`;
+
+// src/web/sandbox/sdk.ts
+function definePlugin(module) {
+  return module;
+}
+function injectStyle(id, css) {
+  if (document.getElementById(id)) return;
+  const style = document.createElement("style");
+  style.id = id;
+  style.textContent = css;
+  document.head.appendChild(style);
+}
+
+// src/web/media/PlaybackPlayer.tsx
+var import_react70 = __toESM(require_react(), 1);
+var import_jsx_runtime19 = __toESM(require_jsx_runtime(), 1);
+var { Player, usePlayer: usePlayer2, useMedia: useMedia2 } = createPlayer({ features: [...videoFeatures, liveFeature, streamTypeFeature] });
+function PlaybackPlayer({ children, audioOnly = false, live = false, providerControls = false, showControls = true, locale, className, style }) {
+  (0, import_react70.useLayoutEffect)(() => {
+    injectStyle("wg-playback-style", PLAYBACK_CSS);
+  }, []);
+  return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(I18nProvider, { ...locale ? { locale } : {}, children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Player, { children: /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(Container, { "data-provider-controls": providerControls, "data-audio-only": audioOnly, className: `wg-playback-player media-container${className ? ` ${className}` : ""}`, ...style ? { style } : {}, children: [
+    children,
+    showControls && !providerControls && /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(PlaybackControls, { audioOnly, live })
+  ] }) }) });
+}
+
+// src/web/sandbox/photoframe/view/AssetView.tsx
+var import_jsx_runtime20 = __toESM(require_jsx_runtime(), 1);
 function transitionClass(transition) {
   switch (transition) {
     case "kenburns":
@@ -24697,9 +40462,11 @@ function AssetView({
   fit,
   transition,
   durationSeconds,
-  intervalSeconds
+  intervalSeconds,
+  onReady,
+  locale = "en"
 }) {
-  var _a;
+  var _a22;
   const origin = slide.face ? `${(slide.face.cx * 100).toFixed(1)}% ${(slide.face.cy * 100).toFixed(1)}%` : "center";
   const motionClass = transitionClass(transition);
   const style = {
@@ -24707,8 +40474,8 @@ function AssetView({
     "--pf-motion-duration": `${intervalSeconds + durationSeconds}s`,
     "--pf-fade-duration": `${durationSeconds}s`
   };
-  const [blobUrl, setBlobUrl] = (0, import_react4.useState)(null);
-  (0, import_react4.useEffect)(() => {
+  const [blobUrl, setBlobUrl] = (0, import_react71.useState)(null);
+  (0, import_react71.useEffect)(() => {
     if (slide.source.kind === "direct") {
       setBlobUrl(null);
       return;
@@ -24718,18 +40485,26 @@ function AssetView({
     return () => URL.revokeObjectURL(url);
   }, [slide.source]);
   const assetUrl = slide.source.kind === "direct" ? slide.source.url : blobUrl;
-  const isVideo = ((_a = slide.asset.type) == null ? void 0 : _a.toUpperCase()) === "VIDEO";
-  const imgRef = (0, import_react4.useRef)(null);
-  const [loaded, setLoaded] = (0, import_react4.useState)(false);
-  (0, import_react4.useEffect)(() => {
-    var _a2;
+  const isVideo = ((_a22 = slide.asset.type) == null ? void 0 : _a22.toUpperCase()) === "VIDEO";
+  const imgRef = (0, import_react71.useRef)(null);
+  const [loaded, setLoaded] = (0, import_react71.useState)(false);
+  const reportedRef = (0, import_react71.useRef)(false);
+  const settle = (decoded) => {
+    if (decoded) setLoaded(true);
+    if (reportedRef.current) return;
+    reportedRef.current = true;
+    onReady == null ? void 0 : onReady();
+  };
+  (0, import_react71.useEffect)(() => {
+    var _a23;
     setLoaded(false);
-    if (!isVideo && ((_a2 = imgRef.current) == null ? void 0 : _a2.complete) && imgRef.current.naturalWidth > 0) setLoaded(true);
+    reportedRef.current = false;
+    if (!isVideo && ((_a23 = imgRef.current) == null ? void 0 : _a23.complete) && imgRef.current.naturalWidth > 0) settle(true);
   }, [assetUrl, isVideo]);
-  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pf-asset", style, children: [
-    slide.placeholder && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("img", { className: "pf-backdrop", src: slide.placeholder, alt: "", "aria-hidden": true }),
-    assetUrl && (isVideo ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-      "video",
+  return /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "pf-asset", style, children: [
+    slide.placeholder && /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("img", { className: "pf-backdrop", src: slide.placeholder, alt: "", "aria-hidden": true }),
+    assetUrl && (isVideo ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(PlaybackPlayer, { locale, className: "pf-video-player", showControls: false, children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
+      Video,
       {
         className: `pf-photo pf-fit-${fit} ${loaded ? motionClass : ""}`,
         "data-loaded": loaded,
@@ -24738,10 +40513,10 @@ function AssetView({
         loop: true,
         muted: true,
         playsInline: true,
-        onCanPlay: () => setLoaded(true)
-      },
-      slide.asset.id
-    ) : /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+        onCanPlay: () => settle(true),
+        onError: () => settle(false)
+      }
+    ) }, slide.asset.id) : /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
       "img",
       {
         ref: imgRef,
@@ -24750,31 +40525,32 @@ function AssetView({
         src: assetUrl,
         alt: "",
         "aria-hidden": true,
-        onLoad: () => setLoaded(true)
+        onLoad: () => settle(true),
+        onError: () => settle(false)
       },
       slide.asset.id
     ))
   ] });
 }
 
-// src/sandbox/photoframe/view/MetadataOverlay.tsx
-var import_jsx_runtime3 = __toESM(require_jsx_runtime(), 1);
+// src/web/sandbox/photoframe/view/MetadataOverlay.tsx
+var import_jsx_runtime21 = __toESM(require_jsx_runtime(), 1);
 function MetadataOverlay({ asset, position, options, locale }) {
   if (position === "none") return null;
   const meta = deriveMetadata(asset, options, locale);
   if (!hasMetadata(meta)) return null;
-  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: `pf-caption pf-caption-${position}`, children: [
-    meta.location && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pf-caption-primary", children: meta.location }),
-    meta.album && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pf-caption-primary", children: meta.album }),
-    meta.date && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pf-caption-secondary", children: meta.date }),
-    meta.people && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pf-caption-secondary", children: meta.people }),
-    meta.tags && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pf-caption-secondary", children: meta.tags }),
-    meta.description && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "pf-caption-desc", children: meta.description })
+  return /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: `pf-caption pf-caption-${position}`, children: [
+    meta.location && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "pf-caption-primary", children: meta.location }),
+    meta.album && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "pf-caption-primary", children: meta.album }),
+    meta.date && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "pf-caption-secondary", children: meta.date }),
+    meta.people && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "pf-caption-secondary", children: meta.people }),
+    meta.tags && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "pf-caption-secondary", children: meta.tags }),
+    meta.description && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "pf-caption-desc", children: meta.description })
   ] });
 }
 
-// src/sandbox/photoframe/view/ProgressBar.tsx
-var import_jsx_runtime4 = __toESM(require_jsx_runtime(), 1);
+// src/web/sandbox/photoframe/view/ProgressBar.tsx
+var import_jsx_runtime22 = __toESM(require_jsx_runtime(), 1);
 function ProgressBar({
   position,
   durationSeconds,
@@ -24786,12 +40562,12 @@ function ProgressBar({
     "--pf-progress-duration": `${durationSeconds}s`,
     animationPlayState: playing ? "running" : "paused"
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: `pf-progress pf-progress-${position}`, children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "pf-progress-fill", style }, cycleKey) });
+  return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: `pf-progress pf-progress-${position}`, children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { className: "pf-progress-fill", style }, cycleKey) });
 }
 
-// src/sandbox/photoframe/view/OverlayControls.tsx
-var import_react5 = __toESM(require_react(), 1);
-var import_jsx_runtime5 = __toESM(require_jsx_runtime(), 1);
+// src/web/sandbox/photoframe/view/OverlayControls.tsx
+var import_react72 = __toESM(require_react(), 1);
+var import_jsx_runtime23 = __toESM(require_jsx_runtime(), 1);
 var HIDE_DELAY_MS = 2500;
 function OverlayControls({
   playing,
@@ -24801,19 +40577,19 @@ function OverlayControls({
   active,
   labels
 }) {
-  const [visible, setVisible] = (0, import_react5.useState)(false);
-  const hideTimer = (0, import_react5.useRef)(null);
-  const reveal = (0, import_react5.useCallback)(() => {
+  const [visible, setVisible] = (0, import_react72.useState)(false);
+  const hideTimer = (0, import_react72.useRef)(null);
+  const reveal = (0, import_react72.useCallback)(() => {
     setVisible(true);
     if (hideTimer.current) clearTimeout(hideTimer.current);
     hideTimer.current = setTimeout(() => setVisible(false), HIDE_DELAY_MS);
   }, []);
-  (0, import_react5.useEffect)(() => {
+  (0, import_react72.useEffect)(() => {
     return () => {
       if (hideTimer.current) clearTimeout(hideTimer.current);
     };
   }, []);
-  (0, import_react5.useEffect)(() => {
+  (0, import_react72.useEffect)(() => {
     if (!active) return;
     const handler = (e) => {
       if (e.key === "ArrowRight") {
@@ -24835,7 +40611,7 @@ function OverlayControls({
     fn();
     reveal();
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)(
     "div",
     {
       className: "pf-controls",
@@ -24844,69 +40620,67 @@ function OverlayControls({
       onPointerMove: reveal,
       onPointerDown: reveal,
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pf-zone pf-zone-side", onClick: act(onBack), "aria-label": labels.previous, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pf-zone-btn", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ChevronLeft, {}) }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("button", { type: "button", className: "pf-zone pf-zone-side", onClick: act(onBack), "aria-label": labels.previous, children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { className: "pf-zone-btn", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(ChevronLeft, {}) }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
           "button",
           {
             type: "button",
             className: "pf-zone pf-zone-center",
             onClick: act(onTogglePlay),
             "aria-label": playing ? labels.pause : labels.play,
-            children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pf-zone-btn pf-zone-btn-lg", children: playing ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(PauseIcon, {}) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(PlayIcon, {}) })
+            children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { className: "pf-zone-btn pf-zone-btn-lg", children: playing ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(PauseIcon, {}) : /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(PlayIcon, {}) })
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "pf-zone pf-zone-side", onClick: act(onNext), "aria-label": labels.next, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "pf-zone-btn", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ChevronRight, {}) }) })
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("button", { type: "button", className: "pf-zone pf-zone-side", onClick: act(onNext), "aria-label": labels.next, children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { className: "pf-zone-btn", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(ChevronRight, {}) }) })
       ]
     }
   );
 }
 function ChevronLeft() {
-  return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("svg", { viewBox: "0 0 24 24", fill: "none", "aria-hidden": true, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("path", { d: "M15 6l-6 6 6 6", stroke: "currentColor", strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round" }) });
+  return /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("svg", { viewBox: "0 0 24 24", fill: "none", "aria-hidden": true, children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("path", { d: "M15 6l-6 6 6 6", stroke: "currentColor", strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round" }) });
 }
 function ChevronRight() {
-  return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("svg", { viewBox: "0 0 24 24", fill: "none", "aria-hidden": true, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("path", { d: "M9 6l6 6-6 6", stroke: "currentColor", strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round" }) });
+  return /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("svg", { viewBox: "0 0 24 24", fill: "none", "aria-hidden": true, children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("path", { d: "M9 6l6 6-6 6", stroke: "currentColor", strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round" }) });
 }
 function PlayIcon() {
-  return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("svg", { viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": true, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("path", { d: "M8 5v14l11-7z" }) });
+  return /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("svg", { viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": true, children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("path", { d: "M8 5v14l11-7z" }) });
 }
 function PauseIcon() {
-  return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("svg", { viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": true, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("path", { d: "M7 5h4v14H7zM13 5h4v14h-4z" }) });
+  return /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("svg", { viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": true, children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("path", { d: "M7 5h4v14H7zM13 5h4v14h-4z" }) });
 }
 
-// src/sandbox/photoframe/view/PhotoFrameWidget.tsx
-var import_react6 = __toESM(require_react(), 1);
-var import_jsx_runtime6 = __toESM(require_jsx_runtime(), 1);
-function PhotoFrameWidget({ context, backend, strings: strings2 }) {
-  const config = (0, import_react6.useMemo)(() => readFrameConfig(context.config), [context.config]);
-  const configured = backend.isConfigured();
-  const [tick, setTick] = (0, import_react6.useState)(0);
-  const show = useSlideshow(context, backend, config, tick);
-  const timerRef = (0, import_react6.useRef)(void 0);
-  const resetTimer = (0, import_react6.useCallback)(() => {
-    clearTimeout(timerRef.current);
-    if (!show.playing || !configured || document.hidden) return;
-    timerRef.current = window.setTimeout(
-      () => setTick((value) => value + 1),
-      Math.max(3, config.intervalSeconds) * 1e3
-    );
-  }, [show.playing, configured, config.intervalSeconds]);
-  (0, import_react6.useEffect)(() => {
-    resetTimer();
-    const onVisibility = () => resetTimer();
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => {
-      clearTimeout(timerRef.current);
-      document.removeEventListener("visibilitychange", onVisibility);
-    };
-  }, [resetTimer, show.progressKey]);
-  const handleNext = (0, import_react6.useCallback)(() => {
-    show.next();
-    resetTimer();
-  }, [show, resetTimer]);
-  const handleBack = (0, import_react6.useCallback)(() => {
-    show.back();
-    resetTimer();
-  }, [show, resetTimer]);
+// src/web/sandbox/photoframe/view/PhotoFrameWidget.tsx
+var import_react74 = __toESM(require_react(), 1);
+
+// src/web/sandbox/photoframe/view/PhotoStage.tsx
+var import_react73 = __toESM(require_react(), 1);
+var import_jsx_runtime24 = __toESM(require_jsx_runtime(), 1);
+function PhotoStage({ config, locale, slides, progressKey }) {
+  var _a22;
+  const [windows, setWindows] = (0, import_react73.useState)([]);
+  const lastKey = (0, import_react73.useRef)(-1);
+  const xfadeSeconds = config.transition === "none" ? 0 : Math.max(0, config.transitionSeconds);
+  (0, import_react73.useEffect)(() => {
+    if (slides.length === 0) {
+      lastKey.current = -1;
+      setWindows([]);
+      return;
+    }
+    if (progressKey === lastKey.current) return;
+    lastKey.current = progressKey;
+    setWindows((prev) => [...prev, { key: progressKey, slides }].slice(-2));
+  }, [progressKey, slides]);
+  const pruneToTop = (0, import_react73.useCallback)(
+    (key) => {
+      const collapse = () => setWindows((prev) => {
+        const top = prev[prev.length - 1];
+        return top && top.key === key ? [top] : prev;
+      });
+      if (xfadeSeconds === 0) collapse();
+      else window.setTimeout(collapse, xfadeSeconds * 1e3);
+    },
+    [xfadeSeconds]
+  );
   const metadataOptions = {
     showDate: config.metadataShowDate,
     showLocation: config.metadataShowLocation,
@@ -24915,35 +40689,121 @@ function PhotoFrameWidget({ context, backend, strings: strings2 }) {
     showAlbum: config.metadataShowAlbum,
     showTags: config.metadataShowTags
   };
+  const topKey = (_a22 = windows[windows.length - 1]) == null ? void 0 : _a22.key;
+  return /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "pf-panes-stack", children: windows.map((frameWindow) => /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
+    PhotoWindow,
+    {
+      frameWindow,
+      top: frameWindow.key === topKey,
+      xfadeSeconds,
+      config,
+      locale,
+      metadataOptions,
+      onReady: pruneToTop
+    },
+    frameWindow.key
+  )) });
+}
+function PhotoWindow({
+  frameWindow,
+  top,
+  xfadeSeconds,
+  config,
+  locale,
+  metadataOptions,
+  onReady
+}) {
+  const [settled, setSettled] = (0, import_react73.useState)(0);
+  const ready = settled >= frameWindow.slides.length;
+  const markSettled = (0, import_react73.useCallback)(() => setSettled((count) => count + 1), []);
+  const { key, slides } = frameWindow;
+  (0, import_react73.useEffect)(() => {
+    if (ready) onReady(key);
+  }, [ready, key, onReady]);
+  return /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
+    "div",
+    {
+      className: "pf-window",
+      "data-top": top,
+      "data-ready": ready,
+      style: { "--pf-xfade": `${xfadeSeconds}s` },
+      children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "pf-panes", children: slides.map((slide) => /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "pf-pane", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
+          AssetView,
+          {
+            slide,
+            fit: config.imageFit,
+            transition: config.transition,
+            durationSeconds: config.transitionSeconds,
+            intervalSeconds: config.intervalSeconds,
+            locale,
+            onReady: markSettled
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
+          MetadataOverlay,
+          {
+            asset: slide.asset,
+            position: config.metadataPosition,
+            options: metadataOptions,
+            locale
+          }
+        )
+      ] }, slide.asset.id)) })
+    }
+  );
+}
+
+// src/web/sandbox/photoframe/view/PhotoFrameWidget.tsx
+var import_jsx_runtime25 = __toESM(require_jsx_runtime(), 1);
+function PhotoFrameWidget({ context, backend, strings: strings2 }) {
+  const config = (0, import_react74.useMemo)(() => readFrameConfig(context.config), [context.config]);
+  const configured = backend.isConfigured();
+  const [tick, setTick] = (0, import_react74.useState)(0);
+  const show = useSlideshow(context, backend, config, tick);
+  const timerRef = (0, import_react74.useRef)(void 0);
+  const resetTimer = (0, import_react74.useCallback)(() => {
+    clearTimeout(timerRef.current);
+    if (!show.playing || !configured || document.hidden) return;
+    timerRef.current = window.setTimeout(
+      () => setTick((value) => value + 1),
+      Math.max(3, config.intervalSeconds) * 1e3
+    );
+  }, [show.playing, configured, config.intervalSeconds]);
+  (0, import_react74.useEffect)(() => {
+    resetTimer();
+    const onVisibility = () => resetTimer();
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      clearTimeout(timerRef.current);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [resetTimer, show.progressKey]);
+  const handleNext = (0, import_react74.useCallback)(() => {
+    show.next();
+    resetTimer();
+  }, [show, resetTimer]);
+  const handleBack = (0, import_react74.useCallback)(() => {
+    show.back();
+    resetTimer();
+  }, [show, resetTimer]);
   if (!configured) {
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "pf-frame pf-empty", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("strong", { children: strings2.title }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: strings2.configure })
+    return /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "pf-frame pf-empty", children: /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("strong", { children: strings2.title }),
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { children: strings2.configure })
     ] }) });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: `pf-frame pf-layout-${config.layout}`, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "pf-panes", children: show.slides.map((slide) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "pf-pane", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
-        AssetView,
-        {
-          slide,
-          fit: config.imageFit,
-          transition: config.transition,
-          durationSeconds: config.transitionSeconds,
-          intervalSeconds: config.intervalSeconds
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
-        MetadataOverlay,
-        {
-          asset: slide.asset,
-          position: config.metadataPosition,
-          options: metadataOptions,
-          locale: context.locale
-        }
-      )
-    ] }, slide.asset.id)) }),
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: `pf-frame pf-layout-${config.layout}`, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
+      PhotoStage,
+      {
+        config,
+        locale: context.locale,
+        slides: show.slides,
+        progressKey: show.progressKey
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
       ProgressBar,
       {
         position: config.progressBar,
@@ -24952,7 +40812,7 @@ function PhotoFrameWidget({ context, backend, strings: strings2 }) {
         cycleKey: show.progressKey
       }
     ),
-    config.showControls && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+    config.showControls && /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
       OverlayControls,
       {
         playing: show.playing,
@@ -24963,45 +40823,40 @@ function PhotoFrameWidget({ context, backend, strings: strings2 }) {
         labels: strings2
       }
     ),
-    show.isLoading && show.slides.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "pf-status", children: strings2.loading }),
-    show.error && show.slides.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "pf-status pf-error", role: "alert", children: show.error })
+    show.isLoading && show.slides.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "pf-status", children: strings2.loading }),
+    show.error && show.slides.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "pf-status pf-error", role: "alert", children: show.error })
   ] });
 }
 
-// src/sandbox/sdk.ts
-function definePlugin(module) {
-  return module;
-}
-function injectStyle(id, css) {
-  if (document.getElementById(id)) return;
-  const style = document.createElement("style");
-  style.id = id;
-  style.textContent = css;
-  document.head.appendChild(style);
-}
+// src/web/sandbox/photoframe/entry/define.tsx
+var import_react75 = __toESM(require_react(), 1);
 
-// src/sandbox/photoframe/entry/styles.ts
+// src/web/sandbox/photoframe/entry/styles.ts
 var PHOTOFRAME_SANDBOX_CSS = `
   html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
   body { width: 100%; height: 100%; }
   .wg-plugin-root { width: 100%; height: 100%; }
   .pf-frame { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000;
     font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  .pf-panes-stack { position: absolute; inset: 0; }
+  .pf-window { position: absolute; inset: 0; opacity: 1; }
+  .pf-window[data-top='true'][data-ready='false'] { opacity: 0; }
+  .pf-window[data-top='true'][data-ready='true'] { opacity: 1; transition: opacity var(--pf-xfade, 1s) ease; }
   .pf-panes { display: flex; width: 100%; height: 100%; }
   .pf-pane { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; container-type: size; }
   .pf-layout-split .pf-pane + .pf-pane { border-left: 2px solid rgba(255,255,255,0.12); }
   .pf-asset { position: absolute; inset: 0; overflow: hidden; }
+  .pf-video-player { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pf-video-player > video.pf-photo { position: relative; inset: auto; flex: 1 1 0; min-height: 0; height: 0; }
   .pf-backdrop, .pf-photo { position: absolute; inset: 0; width: 100%; height: 100%; }
   .pf-backdrop { filter: blur(14px); transform: scale(1.1); }
   .pf-fit-cover { object-fit: cover; }
   .pf-fit-contain { object-fit: contain; }
   .pf-photo { opacity: 0; transform-origin: var(--pf-origin, center); }
-  .pf-fadeonly, .pf-none { animation: pf-fade var(--pf-fade-duration, 1s) ease both; }
-  .pf-none { animation-duration: 0.01s; }
-  .pf-zoom { animation: pf-fade var(--pf-fade-duration,1s) ease both, pf-zoom var(--pf-motion-duration,16s) ease-out both; }
-  .pf-pan { animation: pf-fade var(--pf-fade-duration,1s) ease both, pf-pan var(--pf-motion-duration,16s) ease-in-out both; }
-  .pf-kenburns { animation: pf-fade var(--pf-fade-duration,1s) ease both, pf-kenburns var(--pf-motion-duration,16s) ease-in-out both; }
-  @keyframes pf-fade { from { opacity: 0; } to { opacity: 1; } }
+  .pf-photo[data-loaded='true'] { opacity: 1; }
+  .pf-zoom { animation: pf-zoom var(--pf-motion-duration,16s) ease-out both; }
+  .pf-pan { animation: pf-pan var(--pf-motion-duration,16s) ease-in-out both; }
+  .pf-kenburns { animation: pf-kenburns var(--pf-motion-duration,16s) ease-in-out both; }
   @keyframes pf-zoom { from { transform: scale(1); } to { transform: scale(1.18); } }
   @keyframes pf-pan { from { transform: scale(1.12) translateX(2%); } to { transform: scale(1.12) translateX(-2%); } }
   @keyframes pf-kenburns { from { transform: scale(1.02); } to { transform: scale(1.2); } }
@@ -25032,13 +40887,14 @@ var PHOTOFRAME_SANDBOX_CSS = `
   .pf-error { color: #ff8080; }
 `;
 
-// src/sandbox/photoframe/entry/define.tsx
-var import_jsx_runtime7 = __toESM(require_jsx_runtime(), 1);
+// src/web/sandbox/photoframe/entry/define.tsx
+var import_jsx_runtime26 = __toESM(require_jsx_runtime(), 1);
 function definePhotoFrameWidget(options) {
   injectStyle(options.styleId ?? "photoframe-style", PHOTOFRAME_SANDBOX_CSS);
   const renderer = defineReactWidget(({ context }) => {
-    const backend = options.createBackend(context, context.config);
-    return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(PhotoFrameWidget, { context, backend, strings: options.strings(context.locale) });
+    const config = context.config;
+    const backend = (0, import_react75.useMemo)(() => options.createBackend(context, config), [context, config]);
+    return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(PhotoFrameWidget, { context, backend, strings: options.strings(context.locale) });
   });
   const module = {
     widgets: { [options.widgetId]: renderer }
@@ -25050,14 +40906,14 @@ function definePhotoFrameWidget(options) {
   return definePlugin(module);
 }
 
-// src/core/net/secret-placeholder.ts
+// src/web/core/net/secret-placeholder.ts
 function basicAuthSentinel(usernameKey, secretKey) {
   return `{{basic:${usernameKey}:${secretKey}}}`;
 }
 
 // src/plugins/webdav-photos/propfind.ts
 function parsePropfind(xml, collectionUrl) {
-  var _a;
+  var _a22;
   const doc = new DOMParser().parseFromString(xml, "application/xml");
   if (doc.getElementsByTagName("parsererror").length > 0) return [];
   const origin = originOf(collectionUrl);
@@ -25065,7 +40921,7 @@ function parsePropfind(xml, collectionUrl) {
   const entries = [];
   for (const response of byLocalName(doc, "response")) {
     const hrefEl = firstByLocalName(response, "href");
-    const rawHref = (_a = hrefEl == null ? void 0 : hrefEl.textContent) == null ? void 0 : _a.trim();
+    const rawHref = (_a22 = hrefEl == null ? void 0 : hrefEl.textContent) == null ? void 0 : _a22.trim();
     if (!rawHref) continue;
     const href = resolveHref(rawHref, origin);
     if (pathOf(href) === selfPath) continue;
@@ -25081,9 +40937,9 @@ function parsePropfind(xml, collectionUrl) {
   return entries;
 }
 function findOkPropstat(response) {
-  var _a;
+  var _a22;
   for (const propstat of byLocalName(response, "propstat")) {
-    const status = ((_a = firstByLocalName(propstat, "status")) == null ? void 0 : _a.textContent) ?? "";
+    const status = ((_a22 = firstByLocalName(propstat, "status")) == null ? void 0 : _a22.textContent) ?? "";
     if (/\s2\d\d\s/.test(status)) return propstat;
   }
   return firstByLocalName(response, "propstat");
@@ -25106,9 +40962,9 @@ function firstByLocalName(root, local) {
   return byLocalName(root, local)[0] ?? null;
 }
 function textByLocalName(root, local) {
-  var _a;
+  var _a22;
   const el = firstByLocalName(root, local);
-  const text = (_a = el == null ? void 0 : el.textContent) == null ? void 0 : _a.trim();
+  const text = (_a22 = el == null ? void 0 : el.textContent) == null ? void 0 : _a22.trim();
   return text && text.length > 0 ? text : null;
 }
 function originOf(url) {
@@ -25130,10 +40986,10 @@ function resolveHref(href, origin) {
 var PROXY = "always";
 var IMAGE_EXTENSIONS = /* @__PURE__ */ new Set(["jpg", "jpeg", "png", "gif", "webp", "avif", "bmp", "heic", "heif"]);
 function isImageResource(href, contentType) {
-  var _a;
+  var _a22;
   if (contentType && contentType.toLowerCase().startsWith("image/")) return true;
   const path = href.split("?")[0] ?? href;
-  const ext = ((_a = path.split(".").pop()) == null ? void 0 : _a.toLowerCase()) ?? "";
+  const ext = ((_a22 = path.split(".").pop()) == null ? void 0 : _a22.toLowerCase()) ?? "";
   return IMAGE_EXTENSIONS.has(ext);
 }
 var WebDavService = class {
@@ -25266,7 +41122,7 @@ var WebDavBackend = class {
 };
 
 // src/plugins/webdav-photos/locales/de.json
-var de_default = {
+var de_default2 = {
   manifest: {
     "WebDAV Photo Frame": "WebDAV-Bilderrahmen",
     "Digital photo frame backed by a WebDAV folder (Nextcloud, ownCloud, \u2026), with offline caching": "Digitaler Bilderrahmen f\xFCr einen WebDAV-Ordner (Nextcloud, ownCloud, \u2026) mit Offline-Zwischenspeicher",
@@ -25344,7 +41200,7 @@ var EN = {
 };
 function strings(locale) {
   if (locale.split("-")[0] === "de") {
-    const r = de_default.runtime;
+    const r = de_default2.runtime;
     return {
       title: r.title,
       configure: r.configure,

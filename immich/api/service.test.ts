@@ -128,16 +128,25 @@ describe('ImmichService pool routing', () => {
 
   it('throws on a non-ok response so the data layer can fall back to cache', async () => {
     const { transport } = stubHttp(() => ({ ok: false, status: 500, data: null }));
-    await expect(service(transport).fetchAssets(5)).rejects.toThrow(/metadata search failed/);
+    await expect(service(transport).fetchAssets(5)).rejects.toMatchObject({ kind: 'response' });
   });
 
   it('distinguishes proxy-generated failures from upstream responses', async () => {
     const transport: ImmichTransport = { request: () => Promise.resolve({
       ok: false, status: 502, headers: { 'x-dash-proxy-error': 'upstream_unreachable', 'x-dash-request-id': 'request-123' }, data: { error: { code: 'upstream_unreachable' } },
     }) };
-    await expect(service(transport).fetchAssets(5)).rejects.toThrow('metadata search failed at proxy (502): upstream_unreachable [request request-123]');
+    await expect(service(transport).fetchAssets(5)).rejects.toMatchObject({ kind: 'unreachable' });
     const upstream = stubHttp(() => ({ ok: false, status: 502, data: 'upstream body' })).transport;
-    await expect(service(upstream).fetchAssets(5)).rejects.toThrow('metadata search failed at upstream (502)');
+    await expect(service(upstream).fetchAssets(5)).rejects.toMatchObject({ kind: 'response' });
+  });
+
+  it.each([
+    ['authentication_required', 'permission'], ['authorization_denied', 'permission'],
+    ['malformed_response', 'response'], ['request_failed', 'response'], ['dependency_transport', 'unreachable'],
+  ])('preserves host %s failures as %s', async (category, kind) => {
+    const transport: ImmichTransport = { request: () => Promise.resolve({ ok: false, status: 0,
+      headers: { 'x-plugin-request-error': category! }, data: null }) };
+    await expect(service(transport).fetchAssets(5)).rejects.toMatchObject({ kind });
   });
 
   it('derives a stable pool key that changes with the selection', () => {
@@ -151,10 +160,10 @@ describe('ImmichService pool routing', () => {
 });
 
 describe('ImmichService.imageRequest', () => {
-  it('builds an original-image request with the api-key header and proxy', () => {
+  it('builds an edited original-image request with the api-key header and proxy', () => {
     const req = service(stubHttp(() => ({ ok: true, status: 200, data: [] })).transport)
       .imageRequest('asset-1', 'preview');
-    expect(req.url).toBe('http://immich.local/api/assets/asset-1/original');
+    expect(req.url).toBe('http://immich.local/api/assets/asset-1/original?edited=true');
     expect(req.headers?.['x-api-key']).toBe('secret-key');
     expect(req.proxy).toBe('always');
     expect(req.method).toBe('GET');

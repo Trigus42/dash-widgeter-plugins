@@ -5,10 +5,13 @@ import type {
   PhotoAsset,
   PhotoBackend,
   PhotoImageSize,
+  PhotoMirror,
 } from '@/sandbox/photoframe';
 import { ImmichService, type ImmichTransport } from './api/service';
 import { readImmichConfig } from './model/config';
 import type { ImmichAsset } from './model/types';
+import { ImmichMirror, MirrorSyncError, mirrorSource, readMirrorConfig, readMirrorOptions, readMirrorStatus } from './mirror/sync';
+import { readMirrorCatalog, resolvedMirrorSource } from './mirror/metadata';
 
 /**
  * The Immich photo-source backend: a thin adapter over {@link ImmichService}
@@ -19,12 +22,34 @@ import type { ImmichAsset } from './model/types';
 export class ImmichBackend implements PhotoBackend {
   private readonly service: ImmichService;
   private readonly configured: boolean;
+  readonly mirror: PhotoMirror;
+  private readonly source: string;
 
   constructor(context: GuestWidgetContext, rawConfig: Record<string, unknown>) {
     const config = readImmichConfig(rawConfig);
-    this.configured = config.serverUrl !== '' && config.apiKey !== '';
+    this.source = mirrorSource(rawConfig);
+    this.configured = this.source !== '' && config.apiKey !== '';
     const transport: ImmichTransport = { request: (req) => context.http(req) };
     this.service = new ImmichService(transport, config);
+    const offline = new ImmichMirror(context, rawConfig);
+    const policy = readMirrorConfig(rawConfig);
+    const { apiKey: _apiKey, ...download } = policy.download;
+    this.mirror = {
+      enabled: policy.enabled,
+      warnOffline: rawConfig.mirrorWarnOffline !== false,
+      policyKey: JSON.stringify({ ...policy, download }),
+      readAssets: () => offline.readAssets(),
+      sync: async (signal) => {
+        try {
+          await offline.sync(signal);
+          return { error: null, unreachable: false };
+        } catch (error) {
+          if (signal?.aborted) return { error: null, unreachable: false };
+          return { error: error instanceof MirrorSyncError ? error.message : 'Offline mirror synchronization failed',
+            unreachable: error instanceof MirrorSyncError && error.kind === 'unreachable' };
+        }
+      },
+    };
   }
 
   isConfigured(): boolean {
@@ -34,12 +59,18 @@ export class ImmichBackend implements PhotoBackend {
   poolCacheKey(): string {
     return this.service.poolCacheKey();
   }
+  isUnreachable(error: unknown): boolean {
+    return error instanceof MirrorSyncError && error.kind === 'unreachable';
+  }
+
 
   async fetchAssets(count: number): Promise<PhotoAsset[]> {
     const assets = await this.service.fetchAssets(count);
-    return assets.map((asset) => asset.type.toUpperCase() === 'VIDEO'
-      ? { ...asset, directUrl: this.service.videoUrl(asset.id) }
-      : asset);
+    return assets.map((asset) => ({ ...asset,
+      imageCacheKey: `${this.source}:${asset.id}:${JSON.stringify([asset.checksum, asset.updatedAt,
+        asset.fileModifiedAt, asset.thumbhash, asset.isEdited])}`,
+      ...(asset.type.toUpperCase() === 'VIDEO' ? { directUrl: this.service.videoUrl(asset.id) } : {}),
+    }));
   }
 
   imageRequest(asset: PhotoAsset, size: PhotoImageSize): HttpRequest {
@@ -70,11 +101,23 @@ export async function loadImmichOptions(
   rawConfig: Record<string, unknown>,
 ): Promise<SettingOption[]> {
   const config = readImmichConfig(rawConfig);
-  if (!config.serverUrl || !config.apiKey) {
-    throw new Error('Enter the server URL and API key first.');
+  const source = mirrorSource(rawConfig);
+  if (fieldKey === 'mirrorStatus') {
+    const status = source ? await readMirrorStatus(context.mirror, source)
+      : { matching: 0, targeted: 0, downloaded: 0, bytes: 0, syncedAt: null };
+    const percent = status.targeted > 0 ? Math.min(100, Math.floor(status.downloaded / status.targeted * 100)) : 0;
+    return [
+      { label: 'Matching media', value: String(status.matching) },
+      { label: 'Downloaded / targeted', value: `${status.downloaded} / ${status.targeted} (${percent}%)` },
+      { label: 'Stored media', value: `${(status.bytes / 1024 ** 2).toFixed(1)} MB` },
+      { label: 'Last synchronization', value: status.syncedAt ? new Date(status.syncedAt).toLocaleString() : 'Not synchronized' },
+    ];
   }
+  if (!source || !config.apiKey) throw new Error('Enter the server URL and API key first.');
+  const catalog = await readMirrorCatalog(context.mirror, await resolvedMirrorSource(context.mirror, source));
+  if (catalog) return readMirrorOptions(context.mirror, source, fieldKey);
   const service = new ImmichService({ request: (req) => context.http(req) }, config);
-  if (fieldKey === 'albums') return service.listAlbums();
-  if (fieldKey === 'people') return service.listPeople();
+  if (fieldKey === 'albums' || fieldKey === 'mirrorAlbums') return service.listAlbums();
+  if (fieldKey === 'people' || fieldKey === 'mirrorPeople') return service.listPeople();
   return service.listTags();
 }

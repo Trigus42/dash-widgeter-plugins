@@ -2,6 +2,7 @@ import { BACKGROUND_Z, type PluginManifest, type WidgetSettingField } from '@/ty
 import { FRAME_SETTINGS, FRAME_DEFAULT_CONFIG } from '@/sandbox/photoframe';
 import { IMMICH_DEFAULT_CONFIG } from './model/types';
 import de from './locales/de.json';
+import { SOURCE_SETTINGS, MIRROR_SETTINGS, MIRROR_DEFAULT_CONFIG } from './settings';
 
 /**
  * Host-side manifest for the Immich photo frame. The server URL is user-
@@ -24,34 +25,17 @@ const settings: WidgetSettingField[] = [
     section: 'Connection',
   },
   { key: 'apiKey', label: 'API Key', type: 'password', secret: true, help: 'Immich → Account Settings → API Keys.', section: 'Connection' },
-  // Source pool
-  {
-    key: 'poolMode',
-    label: 'Photo source',
-    type: 'select',
-    section: 'Source',
-    options: [
-      { label: 'All photos', value: 'random' },
-      { label: 'Favorites', value: 'favorites' },
-      { label: 'Memories (on this day)', value: 'memories' },
-    ],
-  },
-  { key: 'albums', label: 'Albums', type: 'multiselect3', help: 'Tap once to include (✓), again to exclude (−). Albums, people and tags are combined.', section: 'Source', dynamicOptions: true, subpage: true },
-  { key: 'people', label: 'People', type: 'multiselect3', help: 'Tap once to include (✓), again to exclude (−). Albums, people and tags are combined.', section: 'Source', dynamicOptions: true, subpage: true },
-  { key: 'tags', label: 'Tags', type: 'multiselect3', help: 'Tap once to include (✓), again to exclude (−). Albums, people and tags are combined.', section: 'Source', dynamicOptions: true, subpage: true },
-  { key: 'rating', label: 'Minimum rating (0 = any)', type: 'number', section: 'Source' },
-  { key: 'showVideos', label: 'Include videos', type: 'boolean', section: 'Source' },
-  { key: 'onlyWithPersons', label: 'Only photos with people', type: 'boolean', help: 'Filter out photos where no person or face is detected.', section: 'Source' },
-  // Slideshow / Info overlay / Caching are the shared photo-frame SDK fields,
-  // identical across every photo-source plugin and read by the SDK engine.
-  ...FRAME_SETTINGS,
+  ...SOURCE_SETTINGS,
+  ...MIRROR_SETTINGS,
+  ...FRAME_SETTINGS.filter((field) => field.section !== 'Caching').map((field) =>
+    field.key === 'preloadCount' ? { ...field, help: 'How many upcoming photos to preload (0–5).' } : field),
 ];
 
 export const immichManifest: PluginManifest = {
   id: 'immich',
   name: 'Immich Photo Frame',
-  version: '1.11.1',
-  description: 'Digital photo frame backed by an Immich server, with offline caching and video playback',
+  version: '1.12.1',
+  description: 'Immich photo frame with a durable, filtered offline mirror and video playback',
   translations: { de: de.manifest },
   executionType: 'sandboxed',
   capabilities: [],
@@ -68,7 +52,8 @@ export const immichManifest: PluginManifest = {
     allowProxyPermissionOrigins: true,
     placements: ['header'],
   }],
-  storage: { blobBytes: 500 * 1024 * 1024, blobEntryBytes: 50 * 1024 * 1024 },
+  storage: { blobBytes: 500 * 1024 * 1024, blobEntryBytes: 50 * 1024 * 1024,
+    mirrorBytes: 10 * 1024 ** 3, mirrorEntryBytes: 256 * 1024 ** 2, mirrorMetadataBytes: 32 * 1024 ** 2 },
   permissions: [
     {
       name: 'Internet',
@@ -92,7 +77,7 @@ export const immichManifest: PluginManifest = {
       defaultW: 30,
       defaultH: 25,
       defaultZIndex: BACKGROUND_Z,
-      defaultConfig: { ...FRAME_DEFAULT_CONFIG, ...IMMICH_DEFAULT_CONFIG },
+      defaultConfig: { ...FRAME_DEFAULT_CONFIG, cacheEnabled: false, ...IMMICH_DEFAULT_CONFIG, ...MIRROR_DEFAULT_CONFIG },
       defaultAppearance: { background: 'none', backgroundOpacity: 1 },
       sandboxPolicy: ['remote-media'],
       proxyGrants: ['immich-home'],

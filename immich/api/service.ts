@@ -15,18 +15,24 @@ import {
   listPeopleHelper,
   listTagsHelper,
 } from './service-helpers';
+import { ImmichMirrorService } from './mirror-service';
+import { MirrorSyncError } from '../mirror/errors';
 
 interface MetadataEnvelope {
   assets?: { items?: ImmichAsset[] };
 }
-interface ProxyErrorEnvelope { error?: { code?: string; requestId?: string } }
+interface ProxyErrorEnvelope { error?: { code?: string } }
 
-function responseFailure(operation: string, response: HttpResponse<unknown>): Error {
+function responseFailure(response: HttpResponse<unknown>): MirrorSyncError {
   const envelope = response.data && typeof response.data === 'object' ? response.data as ProxyErrorEnvelope : undefined;
   const code = response.headers['x-dash-proxy-error'] ?? envelope?.error?.code;
-  const requestId = response.headers['x-dash-request-id'] ?? envelope?.error?.requestId;
-  const source = code ? 'proxy' : 'upstream';
-  return new Error(`${operation} failed at ${source} (${response.status})${code ? `: ${code}` : ''}${requestId ? ` [request ${requestId}]` : ''}`);
+  const category = response.headers['x-plugin-request-error'];
+  if (category) return new MirrorSyncError(category === 'dependency_transport' ? 'unreachable'
+    : category === 'authentication_required' || category === 'authorization_denied' ? 'permission' : 'response');
+  if (code === 'upstream_unreachable' || code === 'dns_resolution_failed') {
+    return new MirrorSyncError('unreachable');
+  }
+  return new MirrorSyncError(response.status === 401 || response.status === 403 ? 'permission' : 'response');
 }
 const PROXY = 'always' as const;
 
@@ -38,13 +44,6 @@ export interface ImmichTransport {
   request(req: HttpRequest): Promise<HttpResponse<unknown>>;
 }
 
-/**
- * Immich API client. All requests go through the injected transport (host HTTP
- * capability → Rust command natively / dev proxy in the browser), never a direct
- * fetch, so the API key and CORS stay handled in one place. The client is pure:
- * it fetches/parses the asset list and builds image requests, but never touches
- * the blob cache or DOM — the shared SDK engine owns offline caching + decoding.
- */
 export class ImmichService {
   constructor(
     private readonly transport: ImmichTransport,
@@ -68,7 +67,20 @@ export class ImmichService {
 
   /** Typed request helper: the transport returns `unknown` data (RPC-crossed). */
   private async req<T>(request: HttpRequest): Promise<HttpResponse<T>> {
-    return (await this.transport.request(request)) as HttpResponse<T>;
+    let response: HttpResponse<unknown>;
+    try {
+      response = await this.transport.request(request);
+    } catch (error) {
+      if (error instanceof MirrorSyncError) throw error;
+      throw new MirrorSyncError('permission');
+    }
+    if (!response.ok) throw responseFailure(response);
+    return response as HttpResponse<T>;
+  }
+
+  /** Network-only full scans and verified binary reads for the durable mirror. */
+  mirrorApi(): ImmichMirrorService {
+    return new ImmichMirrorService(this.req.bind(this), this.base, this.jsonHeaders);
   }
 
   /**
@@ -184,7 +196,6 @@ export class ImmichService {
       body,
       proxy: PROXY,
     });
-    if (!res.ok) throw responseFailure('Immich metadata search', res);
     const items = res.data.assets?.items ?? [];
     return this.postProcessAssets(items);
   }
@@ -204,7 +215,7 @@ export class ImmichService {
    */
   imageRequest(assetId: string, _size: PhotoImageSize = 'preview'): HttpRequest {
     return {
-      url: `${this.base}/assets/${encodeURIComponent(assetId)}/original`,
+      url: `${this.base}/assets/${encodeURIComponent(assetId)}/original?edited=true`,
       method: 'GET',
       headers: { 'x-api-key': this.config.apiKey },
       proxy: PROXY,

@@ -131,8 +131,8 @@
           }
         ]
       },
-      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/clock-48d7096f8f388dc6973621ba1ffe05c6b10024a8744d6bc32234b6f2459502fb.js",
-      "sha256": "48d7096f8f388dc6973621ba1ffe05c6b10024a8744d6bc32234b6f2459502fb"
+      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/clock-4b1c0f7e99134e4d3d0a60791fd98164d09da9d0538a57b7fcea90f8579a0a63.js",
+      "sha256": "4b1c0f7e99134e4d3d0a60791fd98164d09da9d0538a57b7fcea90f8579a0a63"
     },
     {
       "manifest": {
@@ -380,8 +380,8 @@
           }
         ]
       },
-      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/weather-d49ea21f1abd33b58ce3b14fdaf104dd3898c8f1283787f730f84508bd0b83e3.js",
-      "sha256": "d49ea21f1abd33b58ce3b14fdaf104dd3898c8f1283787f730f84508bd0b83e3"
+      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/weather-b2d4a592fe7246bf89731fc94d18ace481b827187345e832f8419df34443a880.js",
+      "sha256": "b2d4a592fe7246bf89731fc94d18ace481b827187345e832f8419df34443a880"
     },
     {
       "manifest": {
@@ -543,19 +543,19 @@
           }
         ]
       },
-      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/calendar-2118c37e572df7fbb0680b03fb89b109b332896b553af62b1d5de09b12a808b0.js",
-      "sha256": "2118c37e572df7fbb0680b03fb89b109b332896b553af62b1d5de09b12a808b0"
+      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/calendar-62a6ac5b21fcb355db301af793b851a3485994374c2c244a0ab6d339f68219dc.js",
+      "sha256": "62a6ac5b21fcb355db301af793b851a3485994374c2c244a0ab6d339f68219dc"
     },
     {
       "manifest": {
         "id": "immich",
         "name": "Immich Photo Frame",
-        "version": "1.11.1",
-        "description": "Digital photo frame backed by an Immich server, with offline caching and video playback",
+        "version": "1.12.1",
+        "description": "Immich photo frame with a durable, filtered offline mirror and video playback",
         "translations": {
           "de": {
             "Immich Photo Frame": "Immich-Bilderrahmen",
-            "Digital photo frame backed by an Immich server, with offline caching": "Digitaler Bilderrahmen für Immich mit Offline-Zwischenspeicher",
+            "Immich photo frame with a durable, filtered offline mirror and video playback": "Immich-Bilderrahmen mit dauerhaftem, gefiltertem Offline-Spiegel und Videowiedergabe",
             "Photo Frame": "Bilderrahmen",
             "ImmichFrame-style slideshow: pools, transitions, metadata, controls": "Immich-Diashow mit Übergängen, Metadaten und Steuerung",
             "Connection": "Verbindung",
@@ -563,6 +563,28 @@
             "Slideshow": "Diashow",
             "Info overlay": "Info-Einblendung",
             "Caching": "Zwischenspeicher",
+            "Offline mirror": "Offline-Spiegel",
+            "Enable synchronization": "Synchronisierung aktivieren",
+            "Disabling synchronization keeps downloaded media. Offline view filters apply on top of these download filters.": "Beim Deaktivieren bleiben heruntergeladene Medien erhalten. Offline gelten die Anzeigefilter zusätzlich zu diesen Downloadfiltern.",
+            "Warn when Immich is unreachable": "Bei nicht erreichbarem Immich warnen",
+            "Turn off for expected disconnects. Missing offline media, permission and storage errors still appear.": "Bei erwarteten Unterbrechungen ausschalten. Fehlende Offline-Medien sowie Berechtigungs- und Speicherfehler werden weiterhin angezeigt.",
+            "Synchronization": "Synchronisierung",
+            "Matching media": "Passende Medien",
+            "Downloaded / targeted": "Heruntergeladen / Ziel",
+            "Stored media": "Gespeicherte Medien",
+            "Last synchronization": "Letzte Synchronisierung",
+            "Not synchronized": "Noch nicht synchronisiert",
+            "Status unavailable": "Status nicht verfügbar",
+            "Download limit": "Downloadlimit",
+            "All matching media": "Alle passenden Medien",
+            "Media count": "Medienanzahl",
+            "Percentage of matching media": "Anteil der passenden Medien",
+            "Stored media size (MB)": "Mediengröße (MB)",
+            "Limit value": "Limitwert",
+            "Count, percent (0–100), or MB according to Download limit. The subset stays stable across synchronizations.": "Anzahl, Prozent (0–100) oder MB je nach Downloadlimit. Die Auswahl bleibt über Synchronisierungen hinweg stabil.",
+            "Download quality": "Downloadqualität",
+            "Display previews": "Anzeigevorschauen",
+            "Full resolution": "Volle Auflösung",
             "Immich Server URL": "Immich-Server-URL",
             "Base URL of your Immich instance (without /api).": "Basis-URL Ihrer Immich-Instanz (ohne /api).",
             "API Key": "API-Schlüssel",
@@ -581,7 +603,7 @@
             "Filter out photos where no person or face is detected.": "Fotos ohne erkannte Person oder Gesicht herausfiltern.",
             "Seconds per photo": "Sekunden pro Foto",
             "Preload upcoming photos": "Kommende Fotos vorladen",
-            "How many upcoming photos to pre-fetch into cache (0–5).": "Anzahl der kommenden Fotos, die vorgeladen werden (0–5).",
+            "How many upcoming photos to preload (0–5).": "Anzahl der kommenden Fotos, die vorgeladen werden (0–5).",
             "Layout": "Layout",
             "Single": "Einzeln",
             "Split (two photos)": "Geteilt (zwei Fotos)",
@@ -638,7 +660,10 @@
         ],
         "storage": {
           "blobBytes": 524288000,
-          "blobEntryBytes": 52428800
+          "blobEntryBytes": 52428800,
+          "mirrorBytes": 10737418240,
+          "mirrorEntryBytes": 268435456,
+          "mirrorMetadataBytes": 33554432
         },
         "permissions": [
           {
@@ -693,7 +718,7 @@
               "metadataShowPeople": true,
               "metadataShowAlbum": false,
               "metadataShowTags": true,
-              "cacheEnabled": true,
+              "cacheEnabled": false,
               "cacheMaxMB": 500,
               "cacheExpirationDays": 0,
               "listTtlMinutes": 720,
@@ -714,7 +739,28 @@
               },
               "rating": 0,
               "showVideos": false,
-              "onlyWithPersons": false
+              "onlyWithPersons": false,
+              "mirrorEnabled": false,
+              "mirrorWarnOffline": true,
+              "mirrorLimitMode": "count",
+              "mirrorLimitValue": 1000,
+              "mirrorQuality": "preview",
+              "mirrorPoolMode": "random",
+              "mirrorAlbums": {
+                "include": [],
+                "exclude": []
+              },
+              "mirrorPeople": {
+                "include": [],
+                "exclude": []
+              },
+              "mirrorTags": {
+                "include": [],
+                "exclude": []
+              },
+              "mirrorRating": 0,
+              "mirrorShowVideos": false,
+              "mirrorOnlyWithPersons": false
             },
             "defaultAppearance": {
               "background": "none",
@@ -767,8 +813,8 @@
                 "key": "albums",
                 "label": "Albums",
                 "type": "multiselect3",
-                "help": "Tap once to include (✓), again to exclude (−). Albums, people and tags are combined.",
                 "section": "Source",
+                "help": "Tap once to include (✓), again to exclude (−). Albums, people and tags are combined.",
                 "dynamicOptions": true,
                 "subpage": true
               },
@@ -776,8 +822,8 @@
                 "key": "people",
                 "label": "People",
                 "type": "multiselect3",
-                "help": "Tap once to include (✓), again to exclude (−). Albums, people and tags are combined.",
                 "section": "Source",
+                "help": "Tap once to include (✓), again to exclude (−). Albums, people and tags are combined.",
                 "dynamicOptions": true,
                 "subpage": true
               },
@@ -785,8 +831,8 @@
                 "key": "tags",
                 "label": "Tags",
                 "type": "multiselect3",
-                "help": "Tap once to include (✓), again to exclude (−). Albums, people and tags are combined.",
                 "section": "Source",
+                "help": "Tap once to include (✓), again to exclude (−). Albums, people and tags are combined.",
                 "dynamicOptions": true,
                 "subpage": true
               },
@@ -806,8 +852,140 @@
                 "key": "onlyWithPersons",
                 "label": "Only photos with people",
                 "type": "boolean",
-                "help": "Filter out photos where no person or face is detected.",
                 "section": "Source"
+              },
+              {
+                "key": "mirrorEnabled",
+                "label": "Enable synchronization",
+                "type": "boolean",
+                "section": "Offline mirror",
+                "help": "Disabling synchronization keeps downloaded media. Offline view filters apply on top of these download filters."
+              },
+              {
+                "key": "mirrorWarnOffline",
+                "label": "Warn when Immich is unreachable",
+                "type": "boolean",
+                "section": "Offline mirror",
+                "help": "Turn off for expected disconnects. Missing offline media, permission and storage errors still appear."
+              },
+              {
+                "key": "mirrorStatus",
+                "label": "Synchronization",
+                "type": "info",
+                "dynamicOptions": true,
+                "section": "Offline mirror"
+              },
+              {
+                "key": "mirrorLimitMode",
+                "label": "Download limit",
+                "type": "select",
+                "section": "Offline mirror",
+                "options": [
+                  {
+                    "label": "All matching media",
+                    "value": "all"
+                  },
+                  {
+                    "label": "Media count",
+                    "value": "count"
+                  },
+                  {
+                    "label": "Percentage of matching media",
+                    "value": "percent"
+                  },
+                  {
+                    "label": "Stored media size (MB)",
+                    "value": "bytes"
+                  }
+                ]
+              },
+              {
+                "key": "mirrorLimitValue",
+                "label": "Limit value",
+                "type": "number",
+                "section": "Offline mirror",
+                "help": "Count, percent (0–100), or MB according to Download limit. The subset stays stable across synchronizations."
+              },
+              {
+                "key": "mirrorQuality",
+                "label": "Download quality",
+                "type": "select",
+                "section": "Offline mirror",
+                "options": [
+                  {
+                    "label": "Display previews",
+                    "value": "preview"
+                  },
+                  {
+                    "label": "Full resolution",
+                    "value": "original"
+                  }
+                ]
+              },
+              {
+                "key": "mirrorPoolMode",
+                "label": "Photo source",
+                "type": "select",
+                "section": "Offline mirror",
+                "options": [
+                  {
+                    "label": "All photos",
+                    "value": "random"
+                  },
+                  {
+                    "label": "Favorites",
+                    "value": "favorites"
+                  },
+                  {
+                    "label": "Memories (on this day)",
+                    "value": "memories"
+                  }
+                ]
+              },
+              {
+                "key": "mirrorAlbums",
+                "label": "Albums",
+                "type": "multiselect3",
+                "section": "Offline mirror",
+                "help": "Tap once to include (✓), again to exclude (−). Albums, people and tags are combined.",
+                "dynamicOptions": true,
+                "subpage": true
+              },
+              {
+                "key": "mirrorPeople",
+                "label": "People",
+                "type": "multiselect3",
+                "section": "Offline mirror",
+                "help": "Tap once to include (✓), again to exclude (−). Albums, people and tags are combined.",
+                "dynamicOptions": true,
+                "subpage": true
+              },
+              {
+                "key": "mirrorTags",
+                "label": "Tags",
+                "type": "multiselect3",
+                "section": "Offline mirror",
+                "help": "Tap once to include (✓), again to exclude (−). Albums, people and tags are combined.",
+                "dynamicOptions": true,
+                "subpage": true
+              },
+              {
+                "key": "mirrorRating",
+                "label": "Minimum rating (0 = any)",
+                "type": "number",
+                "section": "Offline mirror"
+              },
+              {
+                "key": "mirrorShowVideos",
+                "label": "Include videos",
+                "type": "boolean",
+                "section": "Offline mirror"
+              },
+              {
+                "key": "mirrorOnlyWithPersons",
+                "label": "Only photos with people",
+                "type": "boolean",
+                "section": "Offline mirror"
               },
               {
                 "key": "intervalSeconds",
@@ -819,7 +997,7 @@
                 "key": "preloadCount",
                 "label": "Preload upcoming photos",
                 "type": "number",
-                "help": "How many upcoming photos to pre-fetch into cache (0–5).",
+                "help": "How many upcoming photos to preload (0–5).",
                 "section": "Slideshow"
               },
               {
@@ -978,39 +1156,13 @@
                 "label": "Show description",
                 "type": "boolean",
                 "section": "Info overlay"
-              },
-              {
-                "key": "cacheEnabled",
-                "label": "Cache photos locally",
-                "type": "boolean",
-                "section": "Caching"
-              },
-              {
-                "key": "cacheMaxMB",
-                "label": "Cache size limit (MB)",
-                "type": "number",
-                "help": "Oldest images are evicted first when the limit is reached.",
-                "section": "Caching"
-              },
-              {
-                "key": "cacheExpirationDays",
-                "label": "Cache image expiration (days)",
-                "type": "number",
-                "help": "Cached images older than this are removed (0 = never expire).",
-                "section": "Caching"
-              },
-              {
-                "key": "listTtlMinutes",
-                "label": "Offline list validity (minutes)",
-                "type": "number",
-                "section": "Caching"
               }
             ]
           }
         ]
       },
-      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/immich-99c7e8fbc655304c3b47576448138a6987fdcb626c0c1704a5d3b05c55d6dff0.js",
-      "sha256": "99c7e8fbc655304c3b47576448138a6987fdcb626c0c1704a5d3b05c55d6dff0"
+      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/immich-fd7c90734b94a1371b872a2ca5be32f50192564b5803fd8f0095a0d5d0259e3e.js",
+      "sha256": "fd7c90734b94a1371b872a2ca5be32f50192564b5803fd8f0095a0d5d0259e3e"
     },
     {
       "manifest": {
@@ -1396,8 +1548,8 @@
           }
         ]
       },
-      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/webdav-photos-f78e5a02a8c61c4e26c6ad02bddb5783b8d93a68b01afb2cfb959730d13d358e.js",
-      "sha256": "f78e5a02a8c61c4e26c6ad02bddb5783b8d93a68b01afb2cfb959730d13d358e"
+      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/webdav-photos-4e0102b7383009bcbc95e25efa26ca3025be887d6e919b6330755ea27115af42.js",
+      "sha256": "4e0102b7383009bcbc95e25efa26ca3025be887d6e919b6330755ea27115af42"
     },
     {
       "manifest": {
@@ -1778,14 +1930,14 @@
           }
         ]
       },
-      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/google-photos-c9e26849391859fa36f355796ec498fda57f3fbba87d635e99b7cb596d0cdb5f.js",
-      "sha256": "c9e26849391859fa36f355796ec498fda57f3fbba87d635e99b7cb596d0cdb5f"
+      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/google-photos-80e6b7028f4cbbd44ba4ea3f8498f25db4b74061a65026f7ad9af4836208e225.js",
+      "sha256": "80e6b7028f4cbbd44ba4ea3f8498f25db4b74061a65026f7ad9af4836208e225"
     },
     {
       "manifest": {
         "id": "cast-receiver",
         "name": "Cast Receiver",
-        "version": "4.6.3",
+        "version": "4.8.0",
         "description": "Remote receiver for YouTube, screen sharing, websites, and media",
         "translations": {
           "de": {
@@ -1794,13 +1946,8 @@
             "Full-bleed receiver that shows cast content and a pairing code when idle": "Vollflächiger Empfänger, der Cast-Inhalte und im Leerlauf einen Kopplungscode anzeigt",
             "Cast": "Cast",
             "Presentation": "Darstellung",
-            "What to cast": "Was gecastet wird",
-            "Nothing (show pairing code)": "Nichts (Kopplungscode anzeigen)",
-            "Website": "Website",
-            "Media stream (video/audio URL)": "Medienstream (Video-/Audio-URL)",
-            "YouTube video": "YouTube-Video",
             "Cast target": "Cast-Ziel",
-            "An https website or media URL, or a YouTube link/id (per the type above).": "Eine https-Website oder Medien-URL oder ein YouTube-Link/-ID (gemäß Typ oben).",
+            "Shown on this display even without a paired sender. Paste an HTTPS website or media URL, or a YouTube link/id. The source and playback adapter are recognized automatically. Leave blank to show pairing instead.": "Wird auf diesem Display auch ohne gekoppelten Sender angezeigt. Eine HTTPS-Website- oder Medien-URL oder einen YouTube-Link/eine YouTube-ID einfügen. Quelle und Wiedergabeadapter werden automatisch erkannt. Leer lassen, um stattdessen die Kopplung anzuzeigen.",
             "Pairing code": "Kopplungscode",
             "Shown while idle so a sender knows which screen it controls.": "Wird im Leerlauf angezeigt, damit ein Sender weiß, welchen Bildschirm er steuert.",
             "Overlay style": "Überlagerungsstil",
@@ -1816,12 +1963,15 @@
           }
         },
         "executionType": "sandboxed",
-        "capabilities": [],
+        "capabilities": [
+          "device.volume.read",
+          "device.volume.write"
+        ],
         "nativeNetwork": [
           {
             "id": "signaling",
-            "label": "Cast signaling",
-            "purpose": "Pair peers and exchange WebRTC connection details",
+            "label": "Cast relay connection",
+            "purpose": "Pair senders and carry end-to-end encrypted playback control and screen/audio fallback",
             "surface": "connect",
             "origins": [],
             "allowCustomOrigins": true
@@ -1829,7 +1979,7 @@
         ],
         "webRtc": {
           "label": "Direct peer connection",
-          "purpose": "Receive commands and media directly from paired senders"
+          "purpose": "Receive screen and audio directly when available; encrypted relay fallback remains available"
         },
         "widgets": [
           {
@@ -1840,10 +1990,11 @@
             "minH": 3,
             "defaultW": 30,
             "defaultH": 25,
-            "defaultZIndex": 100,
+            "defaultZIndex": 0,
             "defaultConfig": {
               "sourceKind": "idle",
               "sourceUrl": "",
+              "adapter": "video",
               "relayUrl": "",
               "senderUrl": "",
               "outputMode": "audio-video",
@@ -1884,35 +2035,11 @@
                 "section": "Connection"
               },
               {
-                "key": "sourceKind",
-                "label": "What to cast",
-                "type": "select",
-                "section": "Cast",
-                "options": [
-                  {
-                    "label": "Nothing (show pairing code)",
-                    "value": "idle"
-                  },
-                  {
-                    "label": "Website",
-                    "value": "website"
-                  },
-                  {
-                    "label": "Media stream (video/audio URL)",
-                    "value": "media"
-                  },
-                  {
-                    "label": "YouTube video",
-                    "value": "youtube"
-                  }
-                ]
-              },
-              {
                 "key": "sourceUrl",
                 "label": "Cast target",
                 "type": "text",
                 "placeholder": "https://… or a YouTube link",
-                "help": "An HTTPS website/media URL or YouTube link/id.",
+                "help": "Shown on this display even without a paired sender. Paste an HTTPS website or media URL, or a YouTube link/id. The source and playback adapter are recognized automatically. Leave blank to show pairing instead.",
                 "section": "Cast"
               },
               {
@@ -2035,8 +2162,8 @@
           }
         ]
       },
-      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/cast-receiver-7e714e4e42ae8874b5b7b52328cf7187cf7af2a976851e2164dba22e732f8069.js",
-      "sha256": "7e714e4e42ae8874b5b7b52328cf7187cf7af2a976851e2164dba22e732f8069"
+      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/cast-receiver-22911e6b2973c648aee940c7c59ac46fc74426222d0ebd04aaa9bf1054e4d8ef.js",
+      "sha256": "22911e6b2973c648aee940c7c59ac46fc74426222d0ebd04aaa9bf1054e4d8ef"
     }
   ]
 }
