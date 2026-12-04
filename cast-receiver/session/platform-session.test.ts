@@ -13,7 +13,7 @@ const volume = { status: 'ok', operation: 'volume.read', value: { level: 0.4, ma
 const connected: ReceiverState = { status: 'paired', command: null, presentationEpoch: 0, stream: null, peerCount: 1, error: null };
 const tick = async (): Promise<void> => { await Promise.resolve(); await Promise.resolve(); await Promise.resolve(); };
 async function fixture() {
-  const room = { options: { generation: 'abcdefghijklmnop' }, roomJoinCode: '123456', authCode: '654321', expiresAt: Date.now() + 60_000, close: vi.fn(() => Promise.resolve()) };
+  const room = { options: { generation: 'abcdefghijklmnop' }, roomJoinCode: '123456', authCode: '654321', deadline: performance.now() + 60_000, close: vi.fn(() => Promise.resolve()) };
   mocks.pairing.mockResolvedValueOnce(room).mockImplementation(() => Promise.withResolvers().promise);
   let message: AuthenticatedMessageHandler;
   let connection: (event: { generation: string; trusted: boolean }) => void;

@@ -4,16 +4,21 @@ import { castRelayHttpUrl } from '@/core/cast/setup/setup-url';
 import type { PluginReceiver, ReceiverState } from '../receiver';
 
 export interface ReceiverEntry {
-  room: { options: CastSessionOptions; roomJoinCode: string; authCode: string; expiresAt: number; close(): Promise<void> };
+  room: { options: CastSessionOptions; roomJoinCode: string; authCode: string; deadline: number; close(): Promise<void> };
   receiver?: PluginReceiver;
   state: ReceiverState;
   connected: boolean;
   trusted: boolean;
+  confirmed?: boolean;
   retired?: boolean;
   resumeBinding?: ReceiverResumeBinding;
   bindingInstall?: Promise<void>;
   revokedEpoch: number;
   epochOffset: number;
+}
+
+export async function discardUnconfirmedBinding(entry: ReceiverEntry, removeBinding: (id: string) => Promise<void>, bindingId = entry.resumeBinding?.bindingId): Promise<void> {
+  await Promise.all([bindingId ? removeBinding(bindingId) : Promise.resolve(), entry.room.close()]);
 }
 
 export async function closeResumeRoom(relayUrl: string, binding: ReceiverResumeBinding): Promise<void> {

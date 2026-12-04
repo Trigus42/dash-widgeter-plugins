@@ -9,7 +9,7 @@ vi.mock('../receiver', () => ({ createPluginReceiver: mocks.receiver }));
 import { createScreenSession } from './screen-session';
 
 async function setup() {
-  const rooms = [0, 1].map((index) => ({ options: { generation: `g-${index}` }, roomJoinCode: '123456', authCode: '654321', expiresAt: Date.now() + 60_000, close: vi.fn(() => Promise.resolve()) }));
+  const rooms = [0, 1].map((index) => ({ options: { generation: `g-${index}` }, roomJoinCode: '123456', authCode: '654321', deadline: performance.now() + 60_000, close: vi.fn(() => Promise.resolve()) }));
   mocks.pairing.mockResolvedValueOnce(rooms[0]).mockResolvedValueOnce(rooms[1]).mockImplementation(() => new Promise(() => undefined));
   const updates: Array<(state: ReceiverState) => void> = [];
   const messages: AuthenticatedMessageHandler[] = [];

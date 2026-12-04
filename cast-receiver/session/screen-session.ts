@@ -1,12 +1,12 @@
 import type { GuestWidgetContext } from '@/sandbox/sdk';
 import { createPairingSession } from './pairing';
 import { provisionReceiverResume } from './resume-lifecycle';
-import { createResumeSession } from '@/core/cast/setup/receiver-client';
-import { createCastQueueSnapshot, decode } from '@/cast-protocol';
+import { reconnectReceiverResource } from './resume-resource';
+import { createCastQueueSnapshot } from '@/cast-protocol';
 import { createPluginReceiver, type ReceiverState } from '../receiver';
 import { readCastConfig } from '../config/resolve';
 import { publicFailure } from '@/protocol/telemetry';
-import { closeResumeRoom as closeResumeRoomAt, closeRevokedReceivers, retireReceiver, type ReceiverEntry } from './receiver-entry';
+import { closeResumeRoom as closeResumeRoomAt, closeRevokedReceivers, discardUnconfirmedBinding, retireReceiver, type ReceiverEntry } from './receiver-entry';
 import { publishSessionState, type ScreenSession, type TimerHandle } from './session-publication';
 import { createAuthenticatedHandler } from './authenticated-handler';
 import { ReceiverPlatformHandler } from './platform-handler';
@@ -23,6 +23,7 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
   const entries = new Set<ReceiverEntry>();
   const dormantBindings = new Map<string, NonNullable<ReceiverEntry['resumeBinding']>>();
   const resumeAuthorities = new Map<string, NonNullable<ReceiverEntry['resumeBinding']>>();
+  const recoveryControllers = new Map<string, AbortController>();
   const connected = new Set<ReceiverEntry>(); const abort = new AbortController();
   const pendingConnectionEvents = new Map<ReceiverEntry, Array<{ generation: string; trusted: boolean }>>();
   let pairing: ReceiverEntry | undefined, livePresenter: ReceiverEntry | undefined, sasOwner: ReceiverEntry | undefined, renewal: TimerHandle | undefined, sasTimer: TimerHandle | undefined, disposed = false;
@@ -55,6 +56,7 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
       if (record.action === 'unlink') {
         if (record.sessionId !== undefined && record.sessionId !== sessionId) return;
         resumeGeneration += 1;
+        recoveryControllers.forEach((controller) => controller.abort()); recoveryControllers.clear();
         const revokedEntries = [...entries].filter((entry) => entry !== pairing);
         const bindings = [...resumeAuthorities.values()];
         revokedEntries.forEach((entry) => { platform.retire(entry); retireReceiver(entry, connected); });
@@ -74,7 +76,7 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
     if (disposed || entry.retired || event.generation !== expectedGeneration) return;
     entry.trusted = event.trusted;
     if (!event.trusted) platform.retire(entry);
-    if (event.trusted) { delete state.sas; publish({ sasTrusted: true }); entry.receiver?.send?.({ type: 'queue-snapshot', snapshot: state.queue, conflict: false, pairingVisible: state.pairingVisible }); }
+    if (event.trusted) { entry.confirmed = true; delete state.sas; publish({ sasTrusted: true }); entry.receiver?.send?.({ type: 'queue-snapshot', snapshot: state.queue, conflict: false, pairingVisible: state.pairingVisible }); }
   };
   const aggregate = (entry: ReceiverEntry): void => {
     const latest = { ...entry.state, relayMedia: !entry.state.stream && entry.state.relayMedia?.epoch === entry.state.presentationEpoch ? entry.state.relayMedia : null };
@@ -109,7 +111,7 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
       sasOwner = undefined; clearTimeout(sasTimer); delete state.sas;
       publish({ sasTrusted: true }); context.reportStatus(latest.error ? 'error' : 'ok', latest.error ?? ''); return;
     }
-    if (sasOwner === entry && !latest.sas) { sasOwner = undefined; clearTimeout(sasTimer); }
+    if (sasOwner === entry && !latest.sas) { sasOwner = undefined; clearTimeout(sasTimer); delete state.sas; delete state.sasTrusted; }
     const ownedSas = sasOwner?.state.sas;
     if (!ownedSas) { delete state.sas; if (state.sasTrusted !== true) delete state.sasTrusted; }
     publish({ ...(ownedSas ? { sas: ownedSas } : {}),
@@ -122,6 +124,7 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
     publish({ stream: null, command: null });
   };
   const revokeBinding = async (bindingId: string): Promise<void> => {
+    recoveryControllers.get(bindingId)?.abort(); recoveryControllers.delete(bindingId);
     dormantBindings.delete(bindingId); resumeAuthorities.delete(bindingId);
     for (const owner of entries) if (owner.resumeBinding?.bindingId === bindingId) platform.retire(owner);
     const resumeEntry = resumeEntries.get(bindingId);
@@ -130,7 +133,9 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
   };
   const disposeEntry = async (entry: ReceiverEntry): Promise<void> => {
     platform.retire(entry);
-    entry.retired = true; connected.delete(entry); if (pairing === entry) pairing = undefined; if (sasOwner === entry) sasOwner = undefined; clearDisconnectedMedia(entry); entry.receiver?.close();
+    entry.retired = true; connected.delete(entry); if (pairing === entry) pairing = undefined;
+    if (sasOwner === entry) { sasOwner = undefined; clearTimeout(sasTimer); delete state.sas; delete state.sasTrusted; }
+    clearDisconnectedMedia(entry); entry.receiver?.close();
     publish({ peerCount: connected.size, status: state.command || state.stream || state.relayMedia ? 'casting' : connected.size > 0 ? 'paired' : 'disconnected' });
     entries.delete(entry);
     await entry.room.close();
@@ -138,25 +143,28 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
   const startResumeBinding = async (binding: NonNullable<ReceiverEntry['resumeBinding']>): Promise<void> => {
     if (disposed || listeningBindings.has(binding.bindingId)) return;
     const generation = resumeGeneration;
+    const controller = recoveryControllers.get(binding.bindingId) ?? new AbortController(); recoveryControllers.set(binding.bindingId, controller);
+    const recoverySignal = AbortSignal.any([abort.signal, controller.signal]);
     listeningBindings.add(binding.bindingId);
     resumeAuthorities.set(binding.bindingId, binding);
     const listen = async (): Promise<void> => {
       try {
-        const options = await createResumeSession(config.relayUrl, binding.bindingId, decode(binding.resumePassword), binding.ownerCapability, abort.signal);
-        if (disposed || generation !== resumeGeneration) return;
+        const options = await reconnectReceiverResource(config.relayUrl, binding, context.castResume, recoverySignal, (url) => context.validateNativeOrigin('signaling', url), () => !controller.signal.aborted);
+        if (disposed || generation !== resumeGeneration || recoverySignal.aborted || binding.expiresAt <= Date.now()) return;
         const asset = await context.secureWebRtcCryptoAsset();
-        if (disposed || generation !== resumeGeneration) return;
-        const entry: ReceiverEntry = { room: { options, roomJoinCode: '', authCode: '', expiresAt: binding.expiresAt, close: () => closeResumeRoom(binding) },
-          state: { status: 'connecting', command: null, presentationEpoch: 0, stream: null, peerCount: 0, error: null }, connected: false, trusted: true, resumeBinding: binding, revokedEpoch: 0, epochOffset: authoritativeEpoch };
+        if (disposed || generation !== resumeGeneration || recoverySignal.aborted || binding.expiresAt <= Date.now()) return;
+        const entry: ReceiverEntry = { room: { options, roomJoinCode: '', authCode: '', deadline: performance.now() + Math.max(0, binding.expiresAt - Date.now()), close: () => closeResumeRoom(binding) },
+          state: { status: 'connecting', command: null, presentationEpoch: 0, stream: null, peerCount: 0, error: null }, connected: false, trusted: true, confirmed: true, resumeBinding: binding, revokedEpoch: 0, epochOffset: authoritativeEpoch };
         entries.add(entry); resumeEntries.set(binding.bindingId, entry);
-        entry.receiver = createPluginReceiver(options, asset, (next) => {
+        entry.receiver = createPluginReceiver({ ...options, authorizationDeadline: performance.now() + binding.expiresAt - Date.now() }, asset, (next) => {
           if (disposed || entry.retired) return; entry.state = next;
           if (next.peerCount > 0 && !entry.connected) { entry.connected = true; connected.add(entry); entry.receiver?.send?.({ type: 'queue-snapshot', snapshot: state.queue, conflict: false, pairingVisible: state.pairingVisible }); }
-          if (next.peerCount === 0 && entry.connected) {
+          if (next.peerCount === 0 && (entry.connected || next.status === 'error')) {
             platform.retire(entry); entry.retired = true; entry.connected = false; connected.delete(entry); entries.delete(entry); resumeEntries.delete(binding.bindingId); listeningBindings.delete(binding.bindingId);
             if (sasOwner === entry) { sasOwner = undefined; clearTimeout(sasTimer); }
             clearDisconnectedMedia(entry); entry.receiver?.close(); publish({ peerCount: connected.size, status: state.command || state.stream || state.relayMedia ? 'casting' : connected.size ? 'paired' : 'disconnected' });
-            if (!disposed && generation === resumeGeneration) enqueue(listen); return;
+            if (binding.expiresAt <= Date.now()) { void context.castResume.delete(binding.bindingId).catch(report); resumeAuthorities.delete(binding.bindingId); return; }
+            if (!disposed && generation === resumeGeneration && !recoverySignal.aborted) enqueue(listen); return;
           }
           aggregate(entry);
         }, undefined, context.castResume ? revokeBinding : undefined, authenticatedMessage(entry), (event) => { if (disposed || entry.retired || event.generation !== options.generation) return; entry.trusted = event.trusted; if (!event.trusted) platform.retire(entry); if (event.trusted) { delete state.sas; publish({ sasTrusted: true }); } }, (record) => context.telemetry.ingest(record));
@@ -194,19 +202,28 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
         if (entry.trusted) entry.receiver?.send?.({ type: 'queue-snapshot', snapshot: state.queue, conflict: false, pairingVisible: state.pairingVisible });
         if (pairing === entry) { pairing = undefined; clearTimeout(renewal); enqueue(allocate); } }
       if (next.peerCount === 0 && entry.connected) {
-        platform.retire(entry); entry.retired = true; entry.connected = false; connected.delete(entry); if (sasOwner === entry) { sasOwner = undefined; clearTimeout(sasTimer); }
-        clearDisconnectedMedia(entry); entry.receiver?.close(); const generation = resumeGeneration; const settle = entry.bindingInstall ?? Promise.resolve(); void settle.then(() => { if (disposed || generation !== resumeGeneration) return; const binding = entry.resumeBinding; if (!binding) { void entry.room.close(); return; } dormantBindings.set(binding.bindingId, binding); if (connected.size === 0) { const pending = [...dormantBindings.values()]; dormantBindings.clear(); pending.forEach((candidate) => void startResumeBinding(candidate)); } }, () => { void entry.room.close(); });
+        platform.retire(entry); entry.retired = true; entry.connected = false; connected.delete(entry);
+        if (sasOwner === entry) { sasOwner = undefined; clearTimeout(sasTimer); delete state.sas; delete state.sasTrusted; }
+        clearDisconnectedMedia(entry); entry.receiver?.close(); const generation = resumeGeneration; const settle = entry.bindingInstall ?? Promise.resolve();
+        void settle.then(async () => {
+          const binding = entry.resumeBinding;
+          if (!binding) { await entry.room.close(); return; }
+          if (!entry.confirmed) { resumeAuthorities.delete(binding.bindingId); await discardUnconfirmedBinding(entry, (id) => context.castResume.delete(id)); return; }
+          if (disposed || generation !== resumeGeneration) return;
+          dormantBindings.set(binding.bindingId, binding);
+          if (connected.size === 0) { const pending = [...dormantBindings.values()]; dormantBindings.clear(); pending.forEach((candidate) => void startResumeBinding(candidate)); }
+        }, () => entry.room.close()).catch(report);
         publish({ peerCount: connected.size, status: state.command || state.stream || state.relayMedia ? 'casting' : connected.size ? 'paired' : 'disconnected' }); return;
       }
       aggregate(entry);
     };
     let initialized = false;
-    const installBinding = async (binding: { bindingId: string; resumePassword: string; expiresAt: number }): Promise<void> => {
+    const installBinding = async (binding: { bindingId: string; resumePassword: string }): Promise<void> => {
       if (disposed || entry.retired) throw new Error('Cast receiver binding was revoked');
       const generation = resumeGeneration;
-      await provisionReceiverResume(config.relayUrl, room, binding, context.castResume, abort.signal);
-      if (generation !== resumeGeneration) { await context.castResume.delete(binding.bindingId); await room.close(); throw new Error('Cast receiver binding was revoked'); }
-      entry.resumeBinding = { ...binding, roomId: room.roomId, ownerCapability: room.ownerCapability };
+      const provisioned = await provisionReceiverResume(config.relayUrl, room, binding, context.castResume, abort.signal);
+      if (disposed || entry.retired || generation !== resumeGeneration) { await discardUnconfirmedBinding(entry, (id) => context.castResume.delete(id), binding.bindingId); throw new Error('Cast receiver binding was revoked'); }
+      entry.resumeBinding = provisioned.binding;
       resumeAuthorities.set(binding.bindingId, entry.resumeBinding);
     };
     entry.receiver = createPluginReceiver(room.options, asset, (next) => { if (initialized) applyState(next); else pendingStates.push(next); }, (binding) => {
@@ -223,11 +240,11 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
     pendingConnectionEvents.delete(entry); if (pairing === entry) publish({ roomJoinCode: room.roomJoinCode, authCode: room.authCode, error: null });
     if (pairing === entry) { clearTimeout(renewal); renewal = setTimeout(() => enqueue(async () => {
       if (pairing === entry) { await disposeEntry(entry); await allocate(); }
-    }), Math.max(1_000, room.expiresAt - Date.now() - 30_000)); }
+    }), Math.max(1_000, room.deadline - performance.now() - 30_000)); }
   };
   if (!config.relayUrl) report('Configure and approve a signaling origin.'); else { enqueue(resume); enqueue(allocate); }
   return { state, subscribe(listener) { listeners.add(listener); listener({ ...state }); return () => listeners.delete(listener); },
-    close() { disposed = true; platform.close(); abort.abort(); clearInterval(dismissalInterval); clearTimeout(renewal); clearTimeout(sasTimer);
-      for (const entry of entries) { entry.receiver?.close(); if (!entry.resumeBinding) void entry.room.close(); }
+    close() { disposed = true; platform.close(); abort.abort(); recoveryControllers.clear(); clearInterval(dismissalInterval); clearTimeout(renewal); clearTimeout(sasTimer);
+      for (const entry of entries) { entry.receiver?.close(); if (!entry.confirmed) void discardUnconfirmedBinding(entry, (id) => context.castResume.delete(id)).catch(report); }
       state.stream = null; state.relayMedia = null; entries.clear(); resumeEntries.clear(); dormantBindings.clear(); resumeAuthorities.clear(); listeningBindings.clear(); connected.clear(); pairing = undefined; livePresenter = undefined; sasOwner = undefined; listeners.clear(); } };
 }

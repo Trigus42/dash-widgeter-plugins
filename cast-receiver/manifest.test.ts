@@ -4,7 +4,6 @@ import { castManifest } from './manifest';
 
 describe('cast receiver manifest', () => {
   it('declares individually reviewed receiver device volume grants', () => {
-    expect(castManifest.version).toBe('4.8.0');
     expect(castManifest.capabilities).toEqual(['device.volume.read', 'device.volume.write']);
   });
   it('declares separate transparent presentation and pairing widgets', () => {

@@ -1,26 +1,30 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { MAX_CAST_RESUME_LIFETIME_MS } from '@/cast-protocol/lifetime';
+import type { ReceiverResumeBinding } from '@/core/cast/setup/resume-binding';
 import { provisionReceiverResume, restoreReceiverResume } from './resume-lifecycle';
 
-const room = { roomId: 'R'.repeat(43), ownerCapability: 'O'.repeat(43), renew: async () => expiresAt, close: async () => undefined };
-const expiresAt = Date.now() + 60_000;
-const peer = { bindingId: 'B'.repeat(43), resumePassword: 'P'.repeat(43), expiresAt };
-afterEach(() => vi.unstubAllGlobals());
+const room = { roomId: 'R'.repeat(43), ownerCapability: 'O'.repeat(43) };
+const peer = { bindingId: 'B'.repeat(43), resumePassword: 'P'.repeat(43) };
+afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 describe('receiver resume lifecycle', () => {
-  it('waits for relay provisioning and persists authoritative expiry', async () => {
-    const response = Promise.withResolvers<Response>(); const fetchMock = vi.fn(() => response.promise); vi.stubGlobal('fetch', fetchMock);
-    const replace = vi.fn((bindings: Array<typeof peer & typeof room>) => { structuredClone(bindings); return Promise.resolve(); }); const store = { get: vi.fn(() => Promise.resolve([])), replace };
+  it.each([-7, 7])('retains its receiver-local lease despite a shorter relay TTL and %i days of wall clock skew', async (days) => {
+    const now = 1_700_000_000_000 + days * 86_400_000; const clock = vi.spyOn(Date, 'now').mockReturnValue(now);
+    const response = Promise.withResolvers<Response>(); const fetchMock = vi.fn<(input: URL, init: RequestInit) => Promise<Response>>(() => response.promise); vi.stubGlobal('fetch', fetchMock);
+    const replace = vi.fn((bindings: ReceiverResumeBinding[]) => { structuredClone(bindings); return Promise.resolve(); }); const store = { get: vi.fn(() => Promise.resolve([])), replace };
     const pending = provisionReceiverResume('wss://relay.example', room, peer, store, new AbortController().signal);
-    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledOnce()); expect(replace).not.toHaveBeenCalled();
-    const authoritative = expiresAt - 1_000; response.resolve(new Response(JSON.stringify({ bindingId: peer.bindingId, expiresAt: new Date(authoritative).toISOString() }), { status: 201 }));
+    expect(fetchMock).toHaveBeenCalledOnce(); expect(replace).not.toHaveBeenCalled();
+    expect(JSON.parse(fetchMock.mock.calls[0]?.[1]?.body as string)).toEqual({ kind: 'provisionResumeRequest', roomId: room.roomId, bindingId: peer.bindingId, lifetimeMs: MAX_CAST_RESUME_LIFETIME_MS });
+    clock.mockReturnValue(now + 5_000);
+    response.resolve(new Response(JSON.stringify({ bindingId: peer.bindingId, lifetimeMs: 10_000 }), { status: 201 }));
     const provisioned = await pending;
-    const expectedBinding = { ...peer, roomId: room.roomId, ownerCapability: room.ownerCapability, expiresAt: authoritative };
+    const expectedBinding = { ...peer, roomId: room.roomId, ownerCapability: room.ownerCapability, expiresAt: now + MAX_CAST_RESUME_LIFETIME_MS };
     expect(provisioned.binding).toEqual(expectedBinding);
     expect(structuredClone(replace.mock.calls[0]?.[0])).toEqual([expectedBinding]);
   });
 
   it('revokes invalid successful responses without persisting', async () => {
-    const fetchMock = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({ bindingId: 'X'.repeat(43), expiresAt: new Date(expiresAt).toISOString() }), { status: 201 })).mockResolvedValueOnce(new Response(null, { status: 204 }));
+    const fetchMock = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({ bindingId: 'X'.repeat(43), lifetimeMs: 60_000 }), { status: 201 })).mockResolvedValueOnce(new Response(null, { status: 204 }));
     vi.stubGlobal('fetch', fetchMock); const replace = vi.fn();
     await expect(provisionReceiverResume('https://relay.example', room, peer, { get: vi.fn(), replace }, new AbortController().signal)).rejects.toThrow(/invalid resume binding/);
     expect(replace).not.toHaveBeenCalled(); expect(fetchMock).toHaveBeenCalledTimes(2);
@@ -28,20 +32,54 @@ describe('receiver resume lifecycle', () => {
   });
 
   it('restores partial persistence and rollback is safe to repeat', async () => {
-    const previous = [{ ...peer, roomId: room.roomId, ownerCapability: room.ownerCapability }]; let values = [...previous]; let first = true;
+    const previous = [{ ...peer, roomId: room.roomId, ownerCapability: room.ownerCapability, expiresAt: Date.now() + 60_000 }]; let values = [...previous]; let first = true;
     const replace = vi.fn((next: typeof previous) => { values = [...next]; if (first) { first = false; return Promise.reject(new Error('write failed')); } return Promise.resolve(); });
-    const fetchMock = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({ bindingId: peer.bindingId, expiresAt: new Date(expiresAt).toISOString() }), { status: 201 })).mockResolvedValue(new Response(null, { status: 204 }));
+    const fetchMock = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({ bindingId: peer.bindingId, lifetimeMs: 60_000 }), { status: 201 })).mockResolvedValue(new Response(null, { status: 204 }));
     vi.stubGlobal('fetch', fetchMock);
     await expect(provisionReceiverResume('https://relay.example', room, peer, { get: () => Promise.resolve(previous), replace }, new AbortController().signal)).rejects.toThrow('write failed');
     expect(values).toEqual(previous); expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
   it('restores and revokes using cleanup independent of the aborted session signal', async () => {
-    const controller = new AbortController(); const fetchMock = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({ bindingId: peer.bindingId, expiresAt: new Date(expiresAt).toISOString() }), { status: 201 })).mockResolvedValue(new Response(null, { status: 204 }));
+    const controller = new AbortController(); const fetchMock = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({ bindingId: peer.bindingId, lifetimeMs: 60_000 }), { status: 201 })).mockResolvedValue(new Response(null, { status: 204 }));
     vi.stubGlobal('fetch', fetchMock); const replace = vi.fn(() => Promise.resolve()); const store = { get: () => Promise.resolve([]), replace };
     const provisioned = await provisionReceiverResume('https://relay.example', room, peer, store, controller.signal); controller.abort();
     await Promise.all([restoreReceiverResume(store, provisioned), restoreReceiverResume(store, provisioned)]);
     expect(fetchMock.mock.calls[1]?.[1]).not.toHaveProperty('signal');
     expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+  it.each([0, -1, 0.5, MAX_CAST_RESUME_LIFETIME_MS + 1, Number.MAX_SAFE_INTEGER + 1, '60000', null, undefined])('revokes an invalid relay lifetime %s without granting durable authority', async (lifetimeMs) => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({ bindingId: peer.bindingId, lifetimeMs }), { status: 201 })).mockResolvedValueOnce(new Response(null, { status: 204 }));
+    vi.stubGlobal('fetch', fetchMock); const replace = vi.fn();
+    await expect(provisionReceiverResume('https://relay.example', room, peer, { get: vi.fn(), replace }, new AbortController().signal)).rejects.toThrow(/invalid resume binding/);
+    expect(replace).not.toHaveBeenCalled(); expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+  it('revokes historical absolute-expiry responses instead of accepting a wire alias', async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({ bindingId: peer.bindingId, expiresAt: new Date(Date.now() + 60_000).toISOString() }), { status: 201 })).mockResolvedValueOnce(new Response(null, { status: 204 }));
+    vi.stubGlobal('fetch', fetchMock); const replace = vi.fn();
+    await expect(provisionReceiverResume('https://relay.example', room, peer, { get: vi.fn(), replace }, new AbortController().signal)).rejects.toThrow(/invalid resume binding/);
+    expect(replace).not.toHaveBeenCalled(); expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+  it('reprovisions transport using only the remaining receiver-local authority without extending it', async () => {
+    const now = 1_700_000_000_000; vi.spyOn(Date, 'now').mockReturnValue(now);
+    const fetchMock = vi.fn<(input: URL, init: RequestInit) => Promise<Response>>(() => Promise.resolve(new Response(JSON.stringify({ bindingId: peer.bindingId, lifetimeMs: 10_000 }), { status: 201 })));
+    vi.stubGlobal('fetch', fetchMock); const replace = vi.fn(() => Promise.resolve());
+    const provisioned = await provisionReceiverResume('https://relay.example', room, peer, { get: () => Promise.resolve([]), replace }, new AbortController().signal, now + 60_000);
+    expect(JSON.parse(fetchMock.mock.calls[0]?.[1]?.body as string)).toEqual({ kind: 'provisionResumeRequest', roomId: room.roomId, bindingId: peer.bindingId, lifetimeMs: 60_000 });
+    expect(provisioned.binding.expiresAt).toBe(now + 60_000);
+    expect(replace).toHaveBeenCalledWith([provisioned.binding]);
+  });
+  it('does not reprovision expired receiver authority', async () => {
+    const now = 1_700_000_000_000; vi.spyOn(Date, 'now').mockReturnValue(now);
+    const fetchMock = vi.fn(); vi.stubGlobal('fetch', fetchMock); const replace = vi.fn();
+    await expect(provisionReceiverResume('https://relay.example', room, peer, { get: vi.fn(), replace }, new AbortController().signal, now)).rejects.toThrow(/expired/);
+    expect(fetchMock).not.toHaveBeenCalled(); expect(replace).not.toHaveBeenCalled();
+  });
+  it('revokes a relay lease exceeding the requested remaining authority without replacing the local binding', async () => {
+    const now = 1_700_000_000_000; vi.spyOn(Date, 'now').mockReturnValue(now);
+    const fetchMock = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({ bindingId: peer.bindingId, lifetimeMs: 60_001 }), { status: 201 })).mockResolvedValueOnce(new Response(null, { status: 204 }));
+    vi.stubGlobal('fetch', fetchMock); const replace = vi.fn();
+    await expect(provisionReceiverResume('https://relay.example', room, peer, { get: vi.fn(), replace }, new AbortController().signal, now + 60_000)).rejects.toThrow(/invalid resume binding/);
+    expect(replace).not.toHaveBeenCalled(); expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });

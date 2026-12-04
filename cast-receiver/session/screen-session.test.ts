@@ -1,7 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { GuestWidgetContext } from '@/sandbox/sdk';
+import { MAX_CAST_RESUME_LIFETIME_MS } from '@/cast-protocol/lifetime';
+import type { provisionReceiverResume } from './resume-lifecycle';
 
-type ProvisionResume = (relayUrl: string, room: { roomId: string; ownerCapability: string }, peer: { bindingId: string; resumePassword: string; expiresAt: number }, store: { replace(bindings: Array<{ bindingId: string; resumePassword: string; roomId: string; ownerCapability: string; expiresAt: number }>): Promise<void> }) => Promise<void>;
+type ProvisionResume = typeof provisionReceiverResume;
 const mocks = vi.hoisted(() => ({ createPairingSession: vi.fn(), createResumeSession: vi.fn(), createPluginReceiver: vi.fn(), provisionReceiverResume: vi.fn<ProvisionResume>() }));
 vi.mock('./pairing', () => ({ createPairingSession: mocks.createPairingSession }));
 vi.mock('@/core/cast/setup/receiver-client', () => ({ createResumeSession: mocks.createResumeSession }));
@@ -12,7 +14,7 @@ import { createScreenSession } from './screen-session';
 const lifecycleTick = async (): Promise<void> => { await Promise.resolve(); await Promise.resolve(); };
 describe('screen session room lifecycle', () => {
   it('logs a queue application rejection once and preserves the explicit conflict response', async () => {
-    const pairing = { roomJoinCode: '123411', authCode: '111111', expiresAt: Date.now() + 60_000, options: { generation: 'test-generation' }, close: vi.fn(() => Promise.resolve()) };
+    const pairing = { roomJoinCode: '123411', authCode: '111111', deadline: performance.now() + 60_000, options: { generation: 'test-generation' }, close: vi.fn(() => Promise.resolve()) };
     mocks.createPairingSession.mockResolvedValueOnce(pairing);
     const receiver = { listening: Promise.resolve(), close: vi.fn(), confirmSas: vi.fn(), revokePresenter: vi.fn(), send: vi.fn() };
     mocks.createPluginReceiver.mockReturnValue(receiver);
@@ -37,11 +39,14 @@ describe('screen session room lifecycle', () => {
     session.close();
   });
 
-  afterEach(() => { vi.useRealTimers(); vi.clearAllMocks(); mocks.provisionReceiverResume.mockImplementation(async (_relayUrl, room, peer, store) => { await store.replace([{ bindingId: peer.bindingId, resumePassword: peer.resumePassword, roomId: room.roomId, ownerCapability: room.ownerCapability, expiresAt: peer.expiresAt }]); }); });
+  afterEach(() => { vi.useRealTimers(); vi.clearAllMocks(); mocks.provisionReceiverResume.mockImplementation(async (_relayUrl, room, peer, store) => {
+    const binding = { bindingId: peer.bindingId, resumePassword: peer.resumePassword, roomId: room.roomId, ownerCapability: room.ownerCapability, expiresAt: Date.now() + MAX_CAST_RESUME_LIFETIME_MS };
+    await store.replace([binding]); return { binding, previous: [], rollback: async () => undefined };
+  }); });
   it('rotates an unpaired room at expiry', async () => {
     vi.useFakeTimers(); vi.setSystemTime(1_000);
-    const first = { roomJoinCode: '123411', authCode: '111111', expiresAt: 31_000, options: {}, renew: vi.fn(), close: vi.fn(() => Promise.resolve()) };
-    const second = { roomJoinCode: '567822', authCode: '222222', expiresAt: 64_000, options: {}, renew: vi.fn(), close: vi.fn(() => Promise.resolve()) };
+    const first = { roomJoinCode: '123411', authCode: '111111', deadline: performance.now() + 31_000, options: {}, renew: vi.fn(), close: vi.fn(() => Promise.resolve()) };
+    const second = { roomJoinCode: '567822', authCode: '222222', deadline: performance.now() + 64_000, options: {}, renew: vi.fn(), close: vi.fn(() => Promise.resolve()) };
     mocks.createPairingSession.mockResolvedValueOnce(first).mockResolvedValueOnce(second);
     mocks.createPluginReceiver.mockReturnValue({ listening: Promise.resolve(), close: vi.fn(), confirmSas: vi.fn(), revokePresenter: vi.fn() });
     const context = { config: { relayUrl: 'https://relay.example', senderUrl: '/cast.html' }, validateNativeOrigin: vi.fn(() => Promise.resolve()),
@@ -54,7 +59,7 @@ describe('screen session room lifecycle', () => {
     expect(session.state.roomJoinCode).toBe(second.roomJoinCode); expect(session.state.authCode).toBe(second.authCode); session.close();
   });
   it('never sends live media through host state RPC', async () => {
-    const pairing = { roomJoinCode: '123411', authCode: '111111', expiresAt: Date.now() + 60_000, options: {}, renew: vi.fn(), close: vi.fn(() => Promise.resolve()) };
+    const pairing = { roomJoinCode: '123411', authCode: '111111', deadline: performance.now() + 60_000, options: {}, renew: vi.fn(), close: vi.fn(() => Promise.resolve()) };
     mocks.createPairingSession.mockResolvedValueOnce(pairing);
     mocks.createPluginReceiver.mockImplementation((_options, _asset, onState: (state: object) => void) => {
       onState({ status: 'connecting', command: null, stream: {} as MediaStream, peerCount: 0, error: null });
@@ -71,7 +76,7 @@ describe('screen session room lifecycle', () => {
   });
 
   it('displays the receiver SAS for comparison and defers trust to the sender', async () => {
-    const pairing = { roomJoinCode: '123411', authCode: '111111', expiresAt: Date.now() + 60_000, options: {}, close: vi.fn(() => Promise.resolve()) };
+    const pairing = { roomJoinCode: '123411', authCode: '111111', deadline: performance.now() + 60_000, options: {}, close: vi.fn(() => Promise.resolve()) };
     mocks.createPairingSession.mockResolvedValueOnce(pairing);
     let callback: ((state: Record<string, unknown>) => void) | undefined;
     const receiver = { listening: Promise.resolve(), close: vi.fn(), confirmSas: vi.fn(), revokePresenter: vi.fn(), send: vi.fn() };
@@ -89,7 +94,7 @@ describe('screen session room lifecycle', () => {
     session.close();
   });
   it('publishes the sender-confirmed SAS transition so pairing UI can close', async () => {
-    const pairing = { roomJoinCode: '123411', authCode: '111111', expiresAt: Date.now() + 60_000, options: {}, close: vi.fn(() => Promise.resolve()) };
+    const pairing = { roomJoinCode: '123411', authCode: '111111', deadline: performance.now() + 60_000, options: {}, close: vi.fn(() => Promise.resolve()) };
     mocks.createPairingSession.mockResolvedValueOnce(pairing);
     let callback: ((state: Record<string, unknown>) => void) | undefined;
     mocks.createPluginReceiver.mockImplementation((_options, _asset, onState: (state: Record<string, unknown>) => void) => {
@@ -105,9 +110,26 @@ describe('screen session room lifecycle', () => {
     callback?.({ status: 'paired', command: null, presentationEpoch: 0, stream: null, peerCount: 1, error: null });
     expect(session.state.sasTrusted).toBe(true); session.close();
   });
+  it('clears failed verification on disconnect without discarding the next pairing room', async () => {
+    const rooms = ['111111', '222222'].map((roomJoinCode) => ({ roomJoinCode, authCode: '444444', deadline: performance.now() + 60_000, options: {}, close: vi.fn(() => Promise.resolve()) }));
+    mocks.createPairingSession.mockResolvedValueOnce(rooms[0]).mockResolvedValueOnce(rooms[1]);
+    const states: Array<(state: Record<string, unknown>) => void> = [];
+    mocks.createPluginReceiver.mockImplementation((_options, _asset, onState: (state: Record<string, unknown>) => void) => {
+      states.push(onState); return { listening: Promise.resolve(), close: vi.fn(), confirmSas: vi.fn(), revokePresenter: vi.fn(), send: vi.fn() };
+    });
+    const context = { config: { relayUrl: 'https://relay.example' }, validateNativeOrigin: vi.fn(() => Promise.resolve()),
+      secureWebRtcCryptoAsset: vi.fn(() => Promise.resolve({ bytes: new Uint8Array(), sha256: 'x' })), setCastState: vi.fn(() => Promise.resolve()), reportStatus: vi.fn() } as unknown as GuestWidgetContext;
+    const session = createScreenSession(context); await vi.waitFor(() => expect(states).toHaveLength(1));
+    states[0]!({ status: 'paired', command: null, presentationEpoch: 0, stream: null, peerCount: 1, error: null, sas: '654321', sasTrusted: false });
+    await vi.waitFor(() => expect(states).toHaveLength(2));
+    states[0]!({ status: 'error', command: null, presentationEpoch: 0, stream: null, peerCount: 0, error: 'Cast connection failed' });
+    expect(session.state.sas).toBeUndefined(); expect(session.state.sasTrusted).not.toBe(true);
+    expect(session.state.roomJoinCode).toBe('222222'); expect(session.state.peerCount).toBe(0);
+    session.close();
+  });
   it('hides and rejects the receiver SAS after the configured timeout elapses', async () => {
     vi.useFakeTimers();
-    const pairing = { roomJoinCode: '123411', authCode: '111111', expiresAt: Date.now() + 600_000, options: {}, close: vi.fn(() => Promise.resolve()) };
+    const pairing = { roomJoinCode: '123411', authCode: '111111', deadline: performance.now() + 600_000, options: {}, close: vi.fn(() => Promise.resolve()) };
     mocks.createPairingSession.mockResolvedValue(pairing);
     let callback: ((state: Record<string, unknown>) => void) | undefined;
     const receiver = { listening: Promise.resolve(), close: vi.fn(), confirmSas: vi.fn(), revokePresenter: vi.fn(), send: vi.fn() };
@@ -127,7 +149,7 @@ describe('screen session room lifecycle', () => {
 
   it('keeps another connected room alive when one receiver disconnects', async () => {
     const rooms = ['111111', '222222', '333333'].map((roomJoinCode) => ({
-      roomJoinCode, authCode: '444444', expiresAt: Date.now() + 60_000, options: {}, renew: vi.fn(), close: vi.fn(() => Promise.resolve()),
+      roomJoinCode, authCode: '444444', deadline: performance.now() + 60_000, options: {}, renew: vi.fn(), close: vi.fn(() => Promise.resolve()),
     }));
     mocks.createPairingSession.mockResolvedValueOnce(rooms[0]).mockResolvedValueOnce(rooms[1]).mockResolvedValueOnce(rooms[2]);
     const callbacks: Array<(state: { status: 'paired' | 'disconnected'; command: null; stream: null; peerCount: number; error: null }) => void> = [];
@@ -153,7 +175,7 @@ describe('screen session room lifecycle', () => {
     session.close();
   });
   it('clears the active stream when its presenter stops sharing', async () => {
-    const room = { roomJoinCode: '111111', authCode: '444444', expiresAt: Date.now() + 60_000,
+    const room = { roomJoinCode: '111111', authCode: '444444', deadline: performance.now() + 60_000,
       options: {}, renew: vi.fn(), close: vi.fn(() => Promise.resolve()) };
     mocks.createPairingSession.mockResolvedValue(room);
     let callback: ((state: { status: 'casting' | 'paired'; command: null; stream: MediaStream | null; presentationEpoch: number; peerCount: number; error: null }) => void) | undefined;
@@ -172,7 +194,7 @@ describe('screen session room lifecycle', () => {
   });
   it('keeps a trusted fresh-pair receiver alive while allocating the next pairing room', async () => {
     const rooms = ['111111', '222222'].map((roomJoinCode, index) => ({
-      roomJoinCode, authCode: '444444', expiresAt: Date.now() + 60_000, options: { generation: `generation-${index}` }, close: vi.fn(() => Promise.resolve()),
+      roomJoinCode, authCode: '444444', deadline: performance.now() + 60_000, options: { generation: `generation-${index}` }, close: vi.fn(() => Promise.resolve()),
     }));
     mocks.createPairingSession.mockResolvedValueOnce(rooms[0]).mockResolvedValueOnce(rooms[1]);
     const states: Array<(state: Record<string, unknown>) => void> = [];
@@ -199,7 +221,7 @@ describe('screen session room lifecycle', () => {
   });
   it('accepts authenticated messages only after the exact receiver generation is trusted', async () => {
     const options = { mode: 'pairing', relayUrl: 'https://relay.example', roomJoinCode: '123456', authCode: '654321', attachmentTicket: 'T'.repeat(43), generation: 'expected-generation' } as const;
-    const pairing = { roomJoinCode: '123411', authCode: '111111', expiresAt: Date.now() + 60_000, options, close: vi.fn(() => Promise.resolve()) };
+    const pairing = { roomJoinCode: '123411', authCode: '111111', deadline: performance.now() + 60_000, options, close: vi.fn(() => Promise.resolve()) };
     mocks.createPairingSession.mockResolvedValueOnce(pairing);
     let message: ((value: { type: string; mutation?: object; visible?: boolean }) => void) | undefined;
     let connection: ((event: { generation: string; trusted: boolean }) => void) | undefined;
@@ -225,7 +247,7 @@ describe('screen session room lifecycle', () => {
     session.close();
   });
   it('preserves authoritative playback and queue while a sender reconnects', async () => {
-    const rooms = ['111111', '222222'].map((roomJoinCode, index) => ({ roomJoinCode, authCode: '444444', expiresAt: Date.now() + 60_000, options: { generation: String(index) }, close: vi.fn(() => Promise.resolve()) }));
+    const rooms = ['111111', '222222'].map((roomJoinCode, index) => ({ roomJoinCode, authCode: '444444', deadline: performance.now() + 60_000, options: { generation: String(index) }, close: vi.fn(() => Promise.resolve()) }));
     mocks.createPairingSession.mockResolvedValueOnce(rooms[0]).mockResolvedValueOnce(rooms[1]);
     const callbacks: Array<(state: Record<string, unknown>) => void> = [];
     const messages: Array<(message: { type: string; mutation?: object }) => void> = [];
@@ -254,7 +276,7 @@ describe('screen session room lifecycle', () => {
   });
   it('ignores revoked epochs and permits a genuinely newer A epoch to reacquire', async () => {
     const rooms = ['111111', '222222'].map((roomJoinCode) => ({
-      roomJoinCode, authCode: '444444', expiresAt: Date.now() + 60_000, options: {}, close: vi.fn(() => Promise.resolve()),
+      roomJoinCode, authCode: '444444', deadline: performance.now() + 60_000, options: {}, close: vi.fn(() => Promise.resolve()),
     }));
     mocks.createPairingSession.mockResolvedValueOnce(rooms[0]).mockResolvedValueOnce(rooms[1]);
     const callbacks: Array<(state: Record<string, unknown>) => void> = [];
@@ -283,7 +305,7 @@ describe('screen session room lifecycle', () => {
   });
   it('does not retain or reclaim with contentless casting state at a revoked epoch', async () => {
     const rooms = ['111111', '222222'].map((roomJoinCode) => ({
-      roomJoinCode, authCode: '444444', expiresAt: Date.now() + 60_000, options: {}, close: vi.fn(() => Promise.resolve()),
+      roomJoinCode, authCode: '444444', deadline: performance.now() + 60_000, options: {}, close: vi.fn(() => Promise.resolve()),
     }));
     mocks.createPairingSession.mockResolvedValueOnce(rooms[0]).mockResolvedValueOnce(rooms[1]);
     const callbacks: Array<(state: Record<string, unknown>) => void> = [];
@@ -309,41 +331,47 @@ describe('screen session room lifecycle', () => {
     session.close();
   });
   it('settles binding after relay provisioning without opening a parallel receiver', async () => {
-    const expiresAt = Date.now() + 60_000; const pairing = { roomId: 'R'.repeat(43), ownerCapability: 'O'.repeat(43), roomJoinCode: '123411', authCode: '111111', expiresAt, options: { generation: 'pair-generation' }, close: vi.fn(() => Promise.resolve()) };
+    const pairing = { roomId: 'R'.repeat(43), ownerCapability: 'O'.repeat(43), roomJoinCode: '123411', authCode: '111111', deadline: performance.now() + 60_000, options: { generation: 'pair-generation' }, close: vi.fn(() => Promise.resolve()) };
     const never = Promise.withResolvers<never>(); mocks.createPairingSession.mockResolvedValueOnce(pairing).mockImplementation(() => never.promise);
-    let install: ((binding: { bindingId: string; resumePassword: string; expiresAt: number }) => Promise<void>) | undefined;
+    let install: ((binding: { bindingId: string; resumePassword: string }) => Promise<void>) | undefined;
     const pairingReceiver = { listening: Promise.resolve(), close: vi.fn(), confirmSas: vi.fn(), revokePresenter: vi.fn(), send: vi.fn() };
     mocks.createPluginReceiver.mockImplementation((_options, _asset, _state, onBinding: typeof install) => { install = onBinding; return pairingReceiver; });
     const stored: Array<{ bindingId: string; resumePassword: string; roomId: string; ownerCapability: string; expiresAt: number }> = [];
     const replace = vi.fn((bindings: typeof stored) => { stored.splice(0, stored.length, ...bindings); return Promise.resolve(); });
     mocks.provisionReceiverResume.mockImplementationOnce(async (relayUrl, room, peer, store) => {
-      await store.replace([{ bindingId: peer.bindingId, resumePassword: peer.resumePassword, roomId: room.roomId, ownerCapability: room.ownerCapability, expiresAt: peer.expiresAt }]);
-      expect(relayUrl).toBe('wss://relay.example');
+      const binding = { bindingId: peer.bindingId, resumePassword: peer.resumePassword, roomId: room.roomId, ownerCapability: room.ownerCapability, expiresAt: Date.now() + MAX_CAST_RESUME_LIFETIME_MS };
+      await store.replace([binding]); expect(relayUrl).toBe('wss://relay.example');
+      return { binding, previous: [], rollback: async () => undefined };
     });
     const context = { config: { relayUrl: 'wss://relay.example', senderUrl: '/cast.html' }, validateNativeOrigin: vi.fn(() => Promise.resolve()), secureWebRtcCryptoAsset: vi.fn(() => Promise.resolve({ bytes: new Uint8Array(), sha256: 'x' })), setCastState: vi.fn(() => Promise.resolve()), reportStatus: vi.fn(),
       castResume: { get: vi.fn(() => Promise.resolve([...stored])), replace, delete: vi.fn(() => Promise.resolve()) } } as unknown as GuestWidgetContext;
     const session = createScreenSession(context); await vi.waitFor(() => expect(install).toBeTypeOf('function'));
-    await install!({ bindingId: 'a'.repeat(43), resumePassword: 'A'.repeat(43), expiresAt });
+    await install!({ bindingId: 'a'.repeat(43), resumePassword: 'A'.repeat(43) });
     expect(mocks.provisionReceiverResume).toHaveBeenCalledWith('wss://relay.example', pairing, expect.objectContaining({ bindingId: 'a'.repeat(43) }), context.castResume, expect.any(AbortSignal));
     expect(replace).toHaveBeenCalledWith([expect.objectContaining({ roomId: pairing.roomId, ownerCapability: pairing.ownerCapability })]);
     expect(mocks.createPluginReceiver).toHaveBeenCalledOnce(); session.close();
   });
-  it('waits for binding persistence before transitioning a disconnected pair to resume', async () => {
-    const expiresAt = Date.now() + 60_000; const pairing = { roomId: 'R'.repeat(43), ownerCapability: 'O'.repeat(43), roomJoinCode: '123411', authCode: '111111', expiresAt, options: { generation: 'pair-generation' }, close: vi.fn(() => Promise.resolve()) };
+  it('revokes delayed unconfirmed binding persistence instead of starting a resume listener', async () => {
+    const pairing = { roomId: 'R'.repeat(43), ownerCapability: 'O'.repeat(43), roomJoinCode: '123411', authCode: '111111', deadline: performance.now() + 60_000, options: { generation: 'pair-generation' }, close: vi.fn(() => Promise.resolve()) };
     const never = Promise.withResolvers<never>(); mocks.createPairingSession.mockResolvedValueOnce(pairing).mockImplementation(() => never.promise);
-    const persisted = Promise.withResolvers<void>(); mocks.provisionReceiverResume.mockImplementationOnce(async (_relayUrl, room, peer, store) => { await persisted.promise; await store.replace([{ ...peer, roomId: room.roomId, ownerCapability: room.ownerCapability }]); });
-    let install: ((binding: { bindingId: string; resumePassword: string; expiresAt: number }) => Promise<void>) | undefined; let update: ((state: Record<string, unknown>) => void) | undefined;
+    const persisted = Promise.withResolvers<void>(); mocks.provisionReceiverResume.mockImplementationOnce(async (_relayUrl, room, peer, store) => {
+      await persisted.promise; const binding = { ...peer, expiresAt: Date.now() + MAX_CAST_RESUME_LIFETIME_MS, roomId: room.roomId, ownerCapability: room.ownerCapability };
+      await store.replace([binding]); return { binding, previous: [], rollback: async () => undefined };
+    });
+    let install: ((binding: { bindingId: string; resumePassword: string }) => Promise<void>) | undefined; let update: ((state: Record<string, unknown>) => void) | undefined;
     mocks.createPluginReceiver.mockImplementationOnce((_options, _asset, onState: typeof update, onBinding: typeof install) => { update = onState; install = onBinding; return { listening: Promise.resolve(), close: vi.fn(), confirmSas: vi.fn(), revokePresenter: vi.fn() }; });
     mocks.createResumeSession.mockResolvedValue({ mode: 'resume', relayUrl: 'wss://relay.example/v1/socket', generation: 'resume-generation', attachmentTicket: 'T'.repeat(43), bindingId: 'a'.repeat(43), resumePassword: new Uint8Array(32) });
-    const context = { config: { relayUrl: 'wss://relay.example', senderUrl: '/cast.html' }, validateNativeOrigin: vi.fn(() => Promise.resolve()), secureWebRtcCryptoAsset: vi.fn(() => Promise.resolve({ bytes: new Uint8Array(), sha256: 'x' })), setCastState: vi.fn(() => Promise.resolve()), reportStatus: vi.fn(), castResume: { get: vi.fn(() => Promise.resolve([])), replace: vi.fn(() => Promise.resolve()), delete: vi.fn(() => Promise.resolve()) } } as unknown as GuestWidgetContext;
+    const removeBinding = vi.fn(() => Promise.resolve());
+    const context = { config: { relayUrl: 'wss://relay.example', senderUrl: '/cast.html' }, validateNativeOrigin: vi.fn(() => Promise.resolve()), secureWebRtcCryptoAsset: vi.fn(() => Promise.resolve({ bytes: new Uint8Array(), sha256: 'x' })), setCastState: vi.fn(() => Promise.resolve()), reportStatus: vi.fn(), castResume: { get: vi.fn(() => Promise.resolve([])), replace: vi.fn(() => Promise.resolve()), delete: removeBinding } } as unknown as GuestWidgetContext;
     const session = createScreenSession(context); await vi.waitFor(() => expect(install).toBeTypeOf('function'));
-    const pending = install!({ bindingId: 'a'.repeat(43), resumePassword: 'A'.repeat(43), expiresAt }); update!({ status: 'paired', command: null, presentationEpoch: 0, stream: null, peerCount: 1, error: null }); await lifecycleTick(); update!({ status: 'disconnected', command: null, presentationEpoch: 0, stream: null, peerCount: 0, error: null });
-    expect(pairing.close).not.toHaveBeenCalled(); expect(mocks.createResumeSession).not.toHaveBeenCalled(); persisted.resolve(); await pending; await lifecycleTick();
-    await vi.waitFor(() => expect(mocks.createResumeSession).toHaveBeenCalledOnce()); expect(pairing.close).not.toHaveBeenCalled(); session.close();
+    const pending = install!({ bindingId: 'a'.repeat(43), resumePassword: 'A'.repeat(43) }); update!({ status: 'paired', command: null, presentationEpoch: 0, stream: null, peerCount: 1, error: null }); await lifecycleTick(); update!({ status: 'disconnected', command: null, presentationEpoch: 0, stream: null, peerCount: 0, error: null });
+    expect(pairing.close).not.toHaveBeenCalled(); expect(mocks.createResumeSession).not.toHaveBeenCalled(); persisted.resolve(); await expect(pending).rejects.toThrow('revoked'); await lifecycleTick();
+    await vi.waitFor(() => expect(removeBinding).toHaveBeenCalledWith('a'.repeat(43)));
+    expect(pairing.close).toHaveBeenCalled(); expect(mocks.createResumeSession).not.toHaveBeenCalled(); session.close();
   });
   it('allocates a fresh pairing room while an existing resume listener stays pending', async () => {
     const binding = { bindingId: 'b'.repeat(43), resumePassword: 'B'.repeat(43), roomId: 'R'.repeat(43), ownerCapability: 'O'.repeat(43), expiresAt: Date.now() + 60_000 };
-    const pairing = { roomJoinCode: '123411', authCode: '111111', expiresAt: binding.expiresAt, options: {}, close: vi.fn(() => Promise.resolve()) };
+    const pairing = { roomJoinCode: '123411', authCode: '111111', deadline: performance.now() + 60_000, options: {}, close: vi.fn(() => Promise.resolve()) };
     mocks.createPairingSession.mockResolvedValueOnce(pairing); mocks.createResumeSession.mockResolvedValueOnce({ mode: 'resume', relayUrl: 'wss://relay.example/v1/socket', generation: 'resume', attachmentTicket: 'T'.repeat(43), bindingId: binding.bindingId, resumePassword: new Uint8Array(32) });
     const pendingListening = Promise.withResolvers<void>(); mocks.createPluginReceiver.mockReturnValueOnce({ listening: pendingListening.promise, close: vi.fn(), confirmSas: vi.fn(), revokePresenter: vi.fn(), send: vi.fn() }).mockReturnValueOnce({ listening: Promise.resolve(), close: vi.fn(), confirmSas: vi.fn(), revokePresenter: vi.fn(), send: vi.fn() });
     const context = { config: { relayUrl: 'wss://relay.example', senderUrl: '/cast.html' }, validateNativeOrigin: vi.fn(() => Promise.resolve()), secureWebRtcCryptoAsset: vi.fn(() => Promise.resolve({ bytes: new Uint8Array(), sha256: 'x' })), setCastState: vi.fn(() => Promise.resolve()), reportStatus: vi.fn(), castResume: { get: vi.fn(() => Promise.resolve([binding])), replace: vi.fn(() => Promise.resolve()), delete: vi.fn(() => Promise.resolve()) } } as unknown as GuestWidgetContext;
@@ -353,14 +381,14 @@ describe('screen session room lifecycle', () => {
     expect(session.state.roomJoinCode).toBe(pairing.roomJoinCode); session.close(); pendingListening.resolve();
   });
   it('does not restart a revoked dormant binding after the final sender disconnects', async () => {
-    const expiresAt = Date.now() + 60_000; const rooms = ['111111', '222222'].map((roomJoinCode, index) => ({ roomId: String(index + 1).repeat(43), ownerCapability: String(index + 3).repeat(43), roomJoinCode, authCode: '444444', expiresAt, options: { generation: `g-${index}` }, close: vi.fn(() => Promise.resolve()) }));
+    const rooms = ['111111', '222222'].map((roomJoinCode, index) => ({ roomId: String(index + 1).repeat(43), ownerCapability: String(index + 3).repeat(43), roomJoinCode, authCode: '444444', deadline: performance.now() + 60_000, options: { generation: `g-${index}` }, close: vi.fn(() => Promise.resolve()) }));
     mocks.createPairingSession.mockResolvedValueOnce(rooms[0]).mockResolvedValueOnce(rooms[1]).mockImplementation(() => new Promise(() => undefined));
-    const states: Array<(state: Record<string, unknown>) => void> = []; const bindings: Array<(binding: { bindingId: string; resumePassword: string; expiresAt: number }) => Promise<void>> = []; const revokes: Array<(bindingId: string) => Promise<void>> = [];
-    mocks.createPluginReceiver.mockImplementation((_options, _asset, onState: (state: Record<string, unknown>) => void, onBinding: (binding: { bindingId: string; resumePassword: string; expiresAt: number }) => Promise<void>, onRevoke: (bindingId: string) => Promise<void>) => { states.push(onState); bindings.push(onBinding); revokes.push(onRevoke); return { listening: Promise.resolve(), close: vi.fn(), confirmSas: vi.fn(), revokePresenter: vi.fn(), send: vi.fn() }; });
+    const states: Array<(state: Record<string, unknown>) => void> = []; const bindings: Array<(binding: { bindingId: string; resumePassword: string }) => Promise<void>> = []; const revokes: Array<(bindingId: string) => Promise<void>> = [];
+    mocks.createPluginReceiver.mockImplementation((_options, _asset, onState: (state: Record<string, unknown>) => void, onBinding: (binding: { bindingId: string; resumePassword: string }) => Promise<void>, onRevoke: (bindingId: string) => Promise<void>, _message, onConnection: (event: { generation: string; trusted: boolean }) => void) => { const index = states.length; states.push((state) => { if (state.peerCount === 1) onConnection({ generation: `g-${index}`, trusted: true }); onState(state); }); bindings.push(onBinding); revokes.push(onRevoke); return { listening: Promise.resolve(), close: vi.fn(), confirmSas: vi.fn(), revokePresenter: vi.fn(), send: vi.fn() }; });
     const context = { config: { relayUrl: 'wss://relay.example', senderUrl: '/cast.html' }, validateNativeOrigin: vi.fn(() => Promise.resolve()), secureWebRtcCryptoAsset: vi.fn(() => Promise.resolve({ bytes: new Uint8Array(), sha256: 'x' })), setCastState: vi.fn(() => Promise.resolve()), reportStatus: vi.fn(), castResume: { get: vi.fn(() => Promise.resolve([])), replace: vi.fn(() => Promise.resolve()), delete: vi.fn(() => Promise.resolve()) } } as unknown as GuestWidgetContext;
     const session = createScreenSession(context); await vi.waitFor(() => expect(states).toHaveLength(1));
-    await bindings[0]!({ bindingId: 'a'.repeat(43), resumePassword: 'A'.repeat(43), expiresAt }); states[0]!({ status: 'paired', command: null, presentationEpoch: 0, stream: null, peerCount: 1, error: null }); await vi.waitFor(() => expect(states).toHaveLength(2));
-    await bindings[1]!({ bindingId: 'b'.repeat(43), resumePassword: 'B'.repeat(43), expiresAt }); states[1]!({ status: 'paired', command: null, presentationEpoch: 0, stream: null, peerCount: 1, error: null }); states[0]!({ status: 'disconnected', command: null, presentationEpoch: 0, stream: null, peerCount: 0, error: null }); await lifecycleTick();
+    await bindings[0]!({ bindingId: 'a'.repeat(43), resumePassword: 'A'.repeat(43) }); states[0]!({ status: 'paired', command: null, presentationEpoch: 0, stream: null, peerCount: 1, error: null }); await vi.waitFor(() => expect(states).toHaveLength(2));
+    await bindings[1]!({ bindingId: 'b'.repeat(43), resumePassword: 'B'.repeat(43) }); states[1]!({ status: 'paired', command: null, presentationEpoch: 0, stream: null, peerCount: 1, error: null }); states[0]!({ status: 'disconnected', command: null, presentationEpoch: 0, stream: null, peerCount: 0, error: null }); await lifecycleTick();
     expect(mocks.createResumeSession).not.toHaveBeenCalled(); await revokes[0]!('a'.repeat(43)); states[1]!({ status: 'disconnected', command: null, presentationEpoch: 0, stream: null, peerCount: 0, error: null }); await lifecycleTick();
     expect(mocks.createResumeSession).toHaveBeenCalledTimes(1); expect(mocks.createResumeSession).toHaveBeenCalledWith(expect.any(String), 'b'.repeat(43), expect.any(Uint8Array), rooms[1]!.ownerCapability, expect.any(AbortSignal)); session.close();
   });

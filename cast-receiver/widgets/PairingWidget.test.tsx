@@ -16,6 +16,18 @@ function context(): GuestWidgetContext {
 }
 
 describe('PairingWidget', () => {
+  it('closes expired or disconnected verification even when pairing was explicitly visible', async () => {
+    let state = { ...baseState, sas: '654321' as string | undefined, pairingVisible: true };
+    mocks.useCastPlayback.mockImplementation(() => state);
+    const ctx = context(); const setPairingDetails = vi.fn(async () => undefined); ctx.setPairingDetails = setPairingDetails;
+    const view = render(<PairingWidget context={ctx} />);
+    await waitFor(() => expect(setPairingDetails).toHaveBeenCalledWith(expect.objectContaining({ sas: '654321' })));
+    state = { ...state, sas: undefined, peerCount: 0 }; view.rerender(<PairingWidget context={ctx} />);
+    await waitFor(() => expect(setPairingDetails).toHaveBeenLastCalledWith(null));
+    fireEvent.click(view.getByRole('button'));
+    await waitFor(() => expect(setPairingDetails).toHaveBeenLastCalledWith(expect.objectContaining({ roomJoinCode: '123456', authCode: '789012' })));
+    view.unmount();
+  });
   it('reopens after host dismissal and across trusted close and reveal', async () => {
     let state: typeof baseState = { ...baseState, sas: '654321', sasTrusted: false };
     mocks.useCastPlayback.mockImplementation(() => state);

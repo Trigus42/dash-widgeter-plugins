@@ -14,6 +14,11 @@ export function PairingWidget({ context }: ReactWidgetProps): React.JSX.Element 
   const url = useMemo(() => roomJoinCode && authCode && senderUrl && relayUrl ? createCastPairingUrl(senderUrl, relayUrl, { roomJoinCode, authCode }) : '', [authCode, relayUrl, roomJoinCode, senderUrl]);
   const observedReveal = useRef(receiver.pairingReveal); const observedDismissal = useRef(receiver.dismissSas);
   const pendingReveal = useRef(false);
+  const previousSas = useRef(receiver.sas);
+  useEffect(() => {
+    if (previousSas.current && !receiver.sas) void context.setPairingDetails(null);
+    previousSas.current = receiver.sas;
+  }, [context, receiver.sas]);
   useEffect(() => { if (!receiver.senderUrl && !config.senderUrl) void context.castDefaultSenderUrl().then(setDefaultSenderUrl).catch((cause: unknown) => context.telemetry.disclose({ operation: 'cast.sender_url.load', category: 'dependency_transport', cause, publicMessage: publicFailure('dependency_transport', 'The plugin service is temporarily unavailable.').message })); }, [config.senderUrl, context, receiver.senderUrl]);
   useEffect(() => { if (receiver.dismissSas && receiver.dismissSas !== observedDismissal.current && receiver.sas) { observedDismissal.current = receiver.dismissSas; void context.dismissCastSas(); } }, [context, receiver]);
   useEffect(() => { if (receiver.sasTrusted === true && receiver.pairingReveal === 0) void context.setPairingDetails(null); }, [context, receiver.pairingReveal, receiver.sasTrusted]);
