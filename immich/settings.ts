@@ -29,15 +29,15 @@ export const MIRROR_SETTINGS: WidgetSettingField[] = [
   { key: 'mirrorWarnOffline', label: 'Warn when Immich is unreachable', type: 'boolean', section: 'Offline mirror',
     help: 'Turn off for expected disconnects. Missing offline media, permission and storage errors still appear.' },
   { key: 'mirrorStatus', label: 'Synchronization', type: 'info', dynamicOptions: true, section: 'Offline mirror' },
-  { key: 'mirrorLimitMode', label: 'Download limit', type: 'select', section: 'Offline mirror', options: [
+  { key: 'mirrorLimitMode', label: 'Limit by', type: 'select', section: 'Offline mirror', group: 'Download limit', options: [
     { label: 'All matching media', value: 'all' }, { label: 'Media count', value: 'count' },
     { label: 'Percentage of matching media', value: 'percent' }, { label: 'Stored media size (MB)', value: 'bytes' },
   ] },
-  { key: 'mirrorLimitValue', label: 'Limit value', type: 'number', section: 'Offline mirror',
+  { key: 'mirrorLimitValue', label: 'Limit value', type: 'number', section: 'Offline mirror', group: 'Download limit',
     help: 'Count, percent (0–100), or MB according to Download limit. The subset stays stable across synchronizations.' },
   { key: 'mirrorQuality', label: 'Download quality', type: 'select', section: 'Offline mirror', options: [
     { label: 'Display previews', value: 'preview' }, { label: 'Full resolution', value: 'original' },
   ] },
   ...SOURCE_SETTINGS.map((field) => ({ ...field, key: `mirror${field.key[0]!.toUpperCase()}${field.key.slice(1)}`,
-    section: 'Offline mirror' })),
+    section: 'Offline mirror', group: 'Download filters' })),
 ];
