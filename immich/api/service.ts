@@ -18,9 +18,6 @@ import {
 import { ImmichMirrorService } from './mirror-service';
 import { MirrorSyncError } from '../mirror/errors';
 
-interface MetadataEnvelope {
-  assets?: { items?: ImmichAsset[] };
-}
 interface ProxyErrorEnvelope { error?: { code?: string } }
 
 function responseFailure(response: HttpResponse<unknown>): MirrorSyncError {
@@ -106,7 +103,7 @@ export class ImmichService {
       case 'memories':
         return this.fetchMemories();
       case 'favorites':
-        return this.metadataSearch({ isFavorite: { eq: true } }, count);
+        return this.fetchRandom(count, { isFavorite: { eq: true } });
       case 'random':
       default:
         return this.fetchRandom(count);
@@ -168,19 +165,7 @@ export class ImmichService {
     return result;
   }
 
-  private async fetchRandom(count: number): Promise<ImmichAsset[]> {
-    const items = await this.metadataSearch({}, count);
-    for (let index = items.length - 1; index > 0; index -= 1) {
-      const swapIndex = Math.floor(Math.random() * (index + 1));
-      [items[index], items[swapIndex]] = [items[swapIndex]!, items[index]!];
-    }
-    return items;
-  }
-
-  private async metadataSearch(
-    extraFilter: Record<string, unknown>,
-    count: number,
-  ): Promise<ImmichAsset[]> {
+  private async fetchRandom(count: number, extraFilter: Record<string, unknown> = {}): Promise<ImmichAsset[]> {
     const filter = this.buildSearchFilter(extraFilter);
     const hasFilter = Object.keys(filter).length > 0;
     const body: Record<string, unknown> = {
@@ -189,15 +174,14 @@ export class ImmichService {
       withPeople: true,
       ...(hasFilter ? { filter } : {}),
     };
-    const res = await this.req<MetadataEnvelope>({
-      url: `${this.base}/search/metadata`,
+    const res = await this.req<ImmichAsset[]>({
+      url: `${this.base}/search/random`,
       method: 'POST',
       headers: this.jsonHeaders,
       body,
       proxy: PROXY,
     });
-    const items = res.data.assets?.items ?? [];
-    return this.postProcessAssets(items);
+    return this.postProcessAssets(res.data);
   }
 
   private async fetchMemories(): Promise<ImmichAsset[]> {

@@ -6,7 +6,7 @@ import { IMMICH_DEFAULT_CONFIG, type ImmichConfig } from '../model/types';
 const config: ImmichConfig = {
   ...IMMICH_DEFAULT_CONFIG,
   serverUrl: 'http://immich.local/',
-  apiKey: 'secret-key',
+  apiKey: '{{secret:apiKey}}',
 };
 
 function stubHttp(
@@ -30,29 +30,34 @@ function service(transport: ImmichTransport, cfg: ImmichConfig = config): Immich
 // Caching / staleness now live in the shared data layer (useWidgetData); the
 // service is a pure API client, so we only test pool routing + parsing here.
 describe('ImmichService pool routing', () => {
-  it('random → POST /search/metadata with api key + proxy always', async () => {
-    const { transport, calls } = stubHttp(() => ({
-      ok: true,
-      status: 200,
-      data: { assets: { items: [{ id: 'a1', type: 'IMAGE', originalFileName: 'a.jpg' }] } },
-    }));
+  it('random returns server-selected assets with metadata and revision fields intact', async () => {
+    const selected = [{ id: 'a1', type: 'IMAGE', originalFileName: 'a.jpg',
+      localDateTime: '2026-01-01T12:00:00', checksum: 'revision', updatedAt: '2026-01-02T12:00:00Z',
+      fileModifiedAt: '2026-01-01T12:00:00Z', isEdited: true, thumbhash: 'hash',
+      exifInfo: { city: 'Oslo', description: 'Trip', rating: 4 },
+      people: [{ id: 'p1', name: 'Alice' }], tags: [{ id: 't1', name: 'Travel', value: 'travel' }] },
+    { id: 'a2', type: 'IMAGE', originalFileName: 'b.jpg' }];
+    const { transport, calls } = stubHttp(() => ({ ok: true, status: 200, data: selected }));
     const assets = await service(transport).fetchAssets(5);
-    expect(assets).toHaveLength(1);
-    expect(calls[0]?.url).toBe('http://immich.local/api/search/metadata');
-    expect(calls[0]?.headers?.['x-api-key']).toBe('secret-key');
+    expect(assets).toEqual(selected);
+    expect(calls[0]?.url).toBe('http://immich.local/api/search/random');
+    expect(calls[0]?.method).toBe('POST');
+    expect(calls[0]?.headers?.['x-api-key']).toBe('{{secret:apiKey}}');
     expect(calls[0]?.proxy).toBe('always');
+    expect(calls[0]?.body).toEqual({ size: 5, withExif: true, withPeople: true,
+      filter: { type: { in: ['IMAGE'] } } });
   });
 
-  it('favorites → POST /search/metadata with isFavorite in filter', async () => {
+  it('favorites selects a random batch with isFavorite in filter', async () => {
     const favConfig = { ...config, poolMode: 'favorites' as const };
     const { transport, calls } = stubHttp(() => ({
       ok: true,
       status: 200,
-      data: { assets: { items: [{ id: 'b1', type: 'IMAGE', originalFileName: 'b.jpg' }] } },
+      data: [{ id: 'b1', type: 'IMAGE', originalFileName: 'b.jpg' }],
     }));
     const assets = await service(transport, favConfig).fetchAssets(5);
     expect(assets[0]?.id).toBe('b1');
-    expect(calls[0]?.url).toBe('http://immich.local/api/search/metadata');
+    expect(calls[0]?.url).toBe('http://immich.local/api/search/random');
     const body = calls[0]?.body as { filter?: { isFavorite?: { eq: boolean } } };
     expect(body.filter?.isFavorite).toEqual({ eq: true });
   });
@@ -63,6 +68,7 @@ describe('ImmichService pool routing', () => {
       albums: { include: ['al1'], exclude: ['al2'] },
       people: { include: ['p1'], exclude: [] },
       tags: { include: [], exclude: ['t9'] },
+      rating: 4,
     };
     const { transport, calls } = stubHttp(() => ({
       ok: true,
@@ -79,6 +85,7 @@ describe('ImmichService pool routing', () => {
         personIds?: { any?: string[] };
         tagIds?: { none?: string[] };
         type?: { in?: string[] };
+        rating?: { ge: number };
       };
     };
     // No top-level deprecated fields to avoid HTTP 400 withShapeExclusivity error
@@ -88,6 +95,7 @@ describe('ImmichService pool routing', () => {
     expect(body.filter?.albumIds).toEqual({ any: ['al1'], none: ['al2'] });
     expect(body.filter?.personIds).toEqual({ any: ['p1'] });
     expect(body.filter?.tagIds).toEqual({ none: ['t9'] });
+    expect(body.filter?.rating).toEqual({ ge: 4 });
   });
 
   it('onlyWithPersons sets hasPeople: { eq: true } in filter', async () => {
@@ -95,7 +103,7 @@ describe('ImmichService pool routing', () => {
     const { transport, calls } = stubHttp(() => ({
       ok: true,
       status: 200,
-      data: { assets: { items: [{ id: 'p1', type: 'IMAGE', originalFileName: 'p.jpg', people: [{ id: '1', name: 'Alice' }] }] } },
+      data: [{ id: 'p1', type: 'IMAGE', originalFileName: 'p.jpg', people: [{ id: '1', name: 'Alice' }] }],
     }));
     const assets = await service(transport, withPeopleCfg).fetchAssets(5);
     expect(assets).toHaveLength(1);
@@ -164,7 +172,7 @@ describe('ImmichService.imageRequest', () => {
     const req = service(stubHttp(() => ({ ok: true, status: 200, data: [] })).transport)
       .imageRequest('asset-1', 'preview');
     expect(req.url).toBe('http://immich.local/api/assets/asset-1/original?edited=true');
-    expect(req.headers?.['x-api-key']).toBe('secret-key');
+    expect(req.headers?.['x-api-key']).toBe('{{secret:apiKey}}');
     expect(req.proxy).toBe('always');
     expect(req.method).toBe('GET');
   });
