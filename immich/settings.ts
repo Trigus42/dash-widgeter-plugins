@@ -18,7 +18,7 @@ export const SOURCE_SETTINGS: WidgetSettingField[] = [
 
 export const MIRROR_DEFAULT_CONFIG = {
   mirrorEnabled: false, mirrorWarnOffline: true, mirrorLimitMode: 'count', mirrorLimitValue: 1000,
-  mirrorQuality: 'preview', mirrorPoolMode: 'random', mirrorAlbums: { include: [], exclude: [] },
+  mirrorQuality: 'original', mirrorPoolMode: 'random', mirrorAlbums: { include: [], exclude: [] },
   mirrorPeople: { include: [], exclude: [] }, mirrorTags: { include: [], exclude: [] },
   mirrorRating: 0, mirrorShowVideos: false, mirrorOnlyWithPersons: false,
 };
@@ -35,8 +35,9 @@ export const MIRROR_SETTINGS: WidgetSettingField[] = [
   ] },
   { key: 'mirrorLimitValue', label: 'Limit value', type: 'number', section: 'Offline mirror', group: 'Download limit',
     help: 'Count, percent (0–100), or MB according to Download limit. The subset stays stable across synchronizations.' },
-  { key: 'mirrorQuality', label: 'Download quality', type: 'select', section: 'Offline mirror', options: [
-    { label: 'Display previews', value: 'preview' }, { label: 'Full resolution', value: 'original' },
+  { key: 'mirrorQuality', label: 'Download quality', type: 'select', section: 'Offline mirror',
+    help: 'Full resolution downloads photos with Immich edits applied. Reduced resolution uses the smaller image from Immich’s photo viewer; its size and quality follow your server settings.', options: [
+    { label: 'Full resolution', value: 'original' }, { label: 'Reduced resolution', value: 'preview' },
   ] },
   ...SOURCE_SETTINGS.map((field) => ({ ...field, key: `mirror${field.key[0]!.toUpperCase()}${field.key.slice(1)}`,
     section: 'Offline mirror', group: 'Download filters' })),

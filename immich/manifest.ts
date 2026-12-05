@@ -34,7 +34,7 @@ const settings: WidgetSettingField[] = [
 export const immichManifest: PluginManifest = {
   id: 'immich',
   name: 'Immich Photo Frame',
-  version: '1.12.2',
+  version: '1.12.3',
   description: 'Immich photo frame with a durable, filtered offline mirror and video playback',
   translations: { de: de.manifest },
   executionType: 'sandboxed',

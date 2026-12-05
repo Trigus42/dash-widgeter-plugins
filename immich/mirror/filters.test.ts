@@ -7,6 +7,15 @@ import { mirrorSource, readMirrorConfig } from './config';
 const sample = { ...asset('one'), albumIds: ['album'] };
 const today = new Date(2026, 5, 15);
 
+describe('mirror quality', () => {
+  it.each([{}, { mirrorQuality: 'original' }, { mirrorQuality: 'invalid' }])('defaults to full resolution for %j', (config) => {
+    expect(readMirrorConfig(config).quality).toBe('original');
+  });
+  it('preserves an explicitly chosen reduced resolution', () => {
+    expect(readMirrorConfig({ mirrorQuality: 'preview' }).quality).toBe('preview');
+  });
+});
+
 describe('offline display predicate', () => {
   it('ANDs categories with include-any and exclude-none within each category', () => {
     const config = readImmichConfig({ albums: { include: ['absent', 'album'], exclude: [] },

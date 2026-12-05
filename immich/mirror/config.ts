@@ -26,7 +26,7 @@ export function readMirrorConfig(raw: Record<string, unknown>): MirrorConfig {
     || raw.mirrorLimitMode === 'bytes' ? raw.mirrorLimitMode : 'count';
   const value = typeof raw.mirrorLimitValue === 'number' && Number.isFinite(raw.mirrorLimitValue)
     ? Math.max(0, raw.mirrorLimitValue) : 1000;
-  return { enabled: raw.mirrorEnabled === true, quality: raw.mirrorQuality === 'original' ? 'original' : 'preview',
+  return { enabled: raw.mirrorEnabled === true, quality: raw.mirrorQuality === 'preview' ? 'preview' : 'original',
     mode, limit: mode === 'bytes' ? Math.floor(value * 1024 ** 2)
       : mode === 'percent' ? Math.min(100, value) : Math.floor(value),
     download: readImmichConfig({ serverUrl: raw.serverUrl, apiKey: raw.apiKey,

@@ -27,7 +27,7 @@ describe('durable Immich mirror', () => {
 
   it('does not redownload unchanged media and preview requests explicitly select server edits', async () => {
     const fixture = mirrorFixture();
-    const mirror = new ImmichMirror(fixture.context, fixture.config);
+    const mirror = new ImmichMirror(fixture.context, { ...fixture.config, mirrorQuality: 'preview' });
     await mirror.sync();
     const source = mirror.source();
     const previous = await fixture.context.mirror.read(source, 'a');
@@ -143,7 +143,7 @@ describe('durable Immich mirror', () => {
     fixture.sizes.set(ordered[0]!.id, 8);
     fixture.sizes.set(ordered[1]!.id, 3);
     fixture.sizes.set(ordered[2]!.id, 2);
-    const mirror = new ImmichMirror(fixture.context, { ...fixture.config, mirrorLimitMode: 'bytes', mirrorLimitValue: 5 / 1024 ** 2 });
+    const mirror = new ImmichMirror(fixture.context, { ...fixture.config, mirrorQuality: 'preview', mirrorLimitMode: 'bytes', mirrorLimitValue: 5 / 1024 ** 2 });
     expect(ids(await mirror.sync())).toEqual(ids(ordered.slice(1)));
     expect((await mirror.status()).bytes).toBe(5);
     expect(fixture.writes).not.toContain(ordered[0]!.id);
@@ -162,9 +162,9 @@ describe('durable Immich mirror', () => {
     expect(fixture.calls).toEqual([]);
   });
 
-  it('stores original quality images and locally playable video bytes without direct URLs', async () => {
+  it('defaults to full resolution images and stores locally playable video bytes without direct URLs', async () => {
     const fixture = mirrorFixture([asset('photo'), asset('video', { type: 'VIDEO' })]);
-    const mirror = new ImmichMirror(fixture.context, { ...fixture.config, mirrorQuality: 'original', mirrorShowVideos: true, showVideos: true });
+    const mirror = new ImmichMirror(fixture.context, { ...fixture.config, mirrorShowVideos: true, showVideos: true });
     const media = await mirror.sync();
     expect(fixture.calls.some((request) => request.url.endsWith('/photo/original?edited=true'))).toBe(true);
     const video = media.find((item) => item.type === 'VIDEO')!;
