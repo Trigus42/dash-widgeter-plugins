@@ -31760,6 +31760,7 @@ function castAesGcmDecrypt(key, iv, ciphertext, additionalData) {
 
 // src/shared/cast-protocol/secure.ts
 var PROTOCOL_VERSION = 2;
+var MAX_CHALLENGE_LIFETIME_MS = 3e4;
 var MAX_SIGNAL_PLAINTEXT_BYTES = 48 * 1024;
 var MAX_SIGNAL_CIPHERTEXT_BYTES = MAX_SIGNAL_PLAINTEXT_BYTES + 16;
 function destroyDirectionalKeys(keys) {
@@ -31772,10 +31773,11 @@ function powDifficulty(challengeCount) {
   if (!Number.isSafeInteger(challengeCount) || challengeCount < 1) throw new Error("Invalid challenge count");
   return Math.min(10 + 2 * (challengeCount - 1), 24);
 }
-function createChallenge(count, now = Date.now(), lifetimeMs = 3e4) {
-  if (!Number.isSafeInteger(now) || lifetimeMs < 1) throw new Error("Invalid challenge lifetime");
+function createChallenge(count, lifetimeMs = MAX_CHALLENGE_LIFETIME_MS) {
+  if (!Number.isSafeInteger(lifetimeMs) || lifetimeMs < 1 || lifetimeMs > MAX_CHALLENGE_LIFETIME_MS) throw new Error("Invalid challenge lifetime");
+  const difficulty = powDifficulty(count);
   const bytes = crypto.getRandomValues(new Uint8Array(32));
-  return { challenge: encode(bytes), count, difficulty: powDifficulty(count), expiresAt: now + lifetimeMs };
+  return { challenge: encode(bytes), count, difficulty, lifetimeMs };
 }
 async function verifyProof(challenge, context2, proverShare, nonce, difficulty) {
   if (!Number.isSafeInteger(nonce) || nonce < 0 || nonce > 4294967295 || difficulty < 1 || difficulty > 24) return false;
@@ -31812,7 +31814,7 @@ function canonicalTranscript(input2) {
     input2.challenge,
     input2.challengeCount,
     input2.difficulty,
-    input2.expiresAt,
+    input2.lifetimeMs,
     input2.proverNonce,
     input2.proverShare,
     input2.verifierShare
@@ -32059,6 +32061,12 @@ function parseCastCommand(value) {
   };
 }
 
+// src/shared/cast-protocol/lifetime.ts
+var MAX_CAST_RESUME_LIFETIME_MS = 30 * 24 * 60 * 60 * 1e3;
+function validCastLifetime(value) {
+  return typeof value === "number" && Number.isSafeInteger(value) && value > 0 && value <= MAX_CAST_RESUME_LIFETIME_MS;
+}
+
 // src/web/core/cast/setup/setup-url.ts
 var MAX_CAST_URL_LENGTH = 2048;
 function parseBoundedUrl(value) {
@@ -32085,6 +32093,7 @@ function castRelayHttpUrl(value) {
 // src/plugins/cast-receiver/session/pairing.ts
 async function createPairingSession(baseUrl, signal, validateOrigin) {
   const base = parseCastRelayUrl(baseUrl, "http");
+  const requestStarted = performance.now();
   const response = await fetch(new URL("/v1/rooms", base), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind: "createRoomRequest", mode: "anonymous" }), signal });
   if (!response.ok) throw new Error(`Relay rejected room (${response.status})`);
   const value = await response.json();
@@ -32095,6 +32104,8 @@ async function createPairingSession(baseUrl, signal, validateOrigin) {
   await validateOrigin(websocket.href);
   const authCode = parseAuthCode(generateAuthCode());
   const roomJoinCode = parseRoomJoinCode(created.roomJoinCode);
+  const deadline = requestStarted + created.lifetimeMs;
+  if (deadline <= performance.now()) throw new Error("Relay room expired before use");
   return {
     options: { mode: "pairing", relayUrl: websocket.href, roomJoinCode, authCode, generation: created.generation, attachmentTicket: created.receiverAttachmentTicket, ownerCapability: created.ownerCapability },
     roomId: created.roomId,
@@ -32102,7 +32113,7 @@ async function createPairingSession(baseUrl, signal, validateOrigin) {
     roomJoinCode,
     authCode,
     generation: created.generation,
-    expiresAt: Date.parse(created.expiresAt),
+    deadline,
     renew() {
       return Promise.reject(new Error("Anonymous relay rooms cannot be renewed"));
     },
@@ -32115,24 +32126,25 @@ async function createPairingSession(baseUrl, signal, validateOrigin) {
 function validRoom(value) {
   if (!value || typeof value !== "object") return false;
   const room = value;
-  return room.kind === "anonymousRoomView" && typeof room.roomId === "string" && /^[A-Za-z0-9_-]{43}$/.test(room.roomId) && typeof room.roomJoinCode === "string" && /^\d{6}$/.test(room.roomJoinCode) && typeof room.generation === "string" && /^[A-Za-z0-9_-]{43}$/.test(room.generation) && typeof room.receiverAttachmentTicket === "string" && /^[A-Za-z0-9_-]{43}$/.test(room.receiverAttachmentTicket) && typeof room.ownerCapability === "string" && /^[A-Za-z0-9_-]{43}$/.test(room.ownerCapability) && typeof room.expiresAt === "string" && Date.parse(room.expiresAt) > Date.now();
+  return room.kind === "anonymousRoomView" && typeof room.roomId === "string" && /^[A-Za-z0-9_-]{43}$/.test(room.roomId) && typeof room.roomJoinCode === "string" && /^\d{6}$/.test(room.roomJoinCode) && typeof room.generation === "string" && /^[A-Za-z0-9_-]{43}$/.test(room.generation) && typeof room.receiverAttachmentTicket === "string" && /^[A-Za-z0-9_-]{43}$/.test(room.receiverAttachmentTicket) && typeof room.ownerCapability === "string" && /^[A-Za-z0-9_-]{43}$/.test(room.ownerCapability) && validCastLifetime(room.lifetimeMs) && validCastLifetime(room.joinCodeLifetimeMs);
 }
 
 // src/plugins/cast-receiver/session/resume-lifecycle.ts
-async function provisionReceiverResume(relayUrl, room, peer, store, signal) {
+async function provisionReceiverResume(relayUrl, room, peer, store, signal, expiresAt = Date.now() + MAX_CAST_RESUME_LIFETIME_MS) {
   const base = castRelayHttpUrl(relayUrl);
+  const lifetimeMs = Math.min(MAX_CAST_RESUME_LIFETIME_MS, expiresAt - Date.now());
+  if (!validCastLifetime(lifetimeMs)) throw new Error("Receiver resume binding expired or has an invalid lifetime");
   const response = await fetch(new URL("/v1/resume/provision", base), {
     method: "POST",
     headers: headers(room),
-    body: JSON.stringify({ kind: "provisionResumeRequest", roomId: room.roomId, bindingId: peer.bindingId, expiresAt: peer.expiresAt }),
+    body: JSON.stringify({ kind: "provisionResumeRequest", roomId: room.roomId, bindingId: peer.bindingId, lifetimeMs }),
     signal
   });
   if (!response.ok) throw new Error(`Relay resume provisioning failed (${response.status})`);
   let rollbackPromise;
   const rollback = () => rollbackPromise ?? (rollbackPromise = revoke(base, room, peer.bindingId));
-  let expiresAt;
   try {
-    expiresAt = parseProvisioned(await response.json(), peer);
+    validateProvisioned(await response.json(), peer.bindingId, lifetimeMs);
   } catch (error62) {
     await rollback();
     throw error62;
@@ -32154,12 +32166,10 @@ async function provisionReceiverResume(relayUrl, room, peer, store, signal) {
   }
   return { binding, previous, rollback };
 }
-function parseProvisioned(value, requested) {
+function validateProvisioned(value, bindingId, requestedLifetimeMs) {
   if (!value || typeof value !== "object") throw new Error("Relay returned an invalid resume binding");
   const record4 = value;
-  const expiresAt = typeof record4.expiresAt === "string" ? Date.parse(record4.expiresAt) : Number.NaN;
-  if (record4.bindingId !== requested.bindingId || !Number.isSafeInteger(expiresAt) || expiresAt <= Date.now() || expiresAt > requested.expiresAt) throw new Error("Relay returned an invalid resume binding");
-  return expiresAt;
+  if (record4.bindingId !== bindingId || !validCastLifetime(record4.lifetimeMs) || record4.lifetimeMs > requestedLifetimeMs) throw new Error("Relay returned an invalid resume binding");
 }
 function headers(room) {
   return { authorization: `DashRoom ${room.ownerCapability}`, "content-type": "application/json" };
@@ -32179,18 +32189,20 @@ var CastResumeLookupError = class extends Error {
 async function createResumeSession(relayUrl, bindingId, resumePassword, ownerCapability, signal) {
   if (!/^[A-Za-z0-9_-]{43}$/.test(bindingId) || !/^[A-Za-z0-9_-]{43}$/.test(ownerCapability) || resumePassword.length !== 32) throw new CastResumeLookupError("Stored Cast resume credentials are invalid", "invalid");
   const base = castRelayHttpUrl(relayUrl);
+  const requestStarted = performance.now();
   const response = await fetch(new URL("/v1/resume/reconnect", base), { method: "POST", headers: { authorization: `DashRoom ${ownerCapability}`, "content-type": "application/json" }, body: JSON.stringify({ kind: "reconnectResumeRequest", bindingId }), ...signal ? { signal } : {} });
   if (!response.ok) throw resumeError(response.status);
   const value = await response.json();
-  if (!validResumeClaim(value, bindingId)) throw new CastResumeLookupError("Cast relay returned an invalid resume reconnect", "invalid");
+  if (!validResumeClaim(value, bindingId)) throw new CastResumeLookupError("Cast relay returned an invalid resume reconnect", "transient");
   const websocket = new URL("/v1/socket", base);
   websocket.protocol = websocket.protocol === "https:" ? "wss:" : "ws:";
+  if (requestStarted + value.lifetimeMs <= performance.now()) throw new CastResumeLookupError("Cast resume ticket expired before use", "transient");
   return { mode: "resume", relayUrl: websocket.href, attachmentTicket: value.ticket, generation: value.generation, resumeBindingId: bindingId, resumePassword };
 }
 function validResumeClaim(value, bindingId) {
   if (!value || typeof value !== "object") return false;
   const claim2 = value;
-  return claim2.bindingId === bindingId && typeof claim2.ticket === "string" && /^[A-Za-z0-9_-]{43}$/.test(claim2.ticket) && typeof claim2.generation === "string" && /^[A-Za-z0-9_-]{43}$/.test(claim2.generation) && typeof claim2.expiresAt === "string" && Date.parse(claim2.expiresAt) > Date.now();
+  return claim2.bindingId === bindingId && typeof claim2.ticket === "string" && /^[A-Za-z0-9_-]{43}$/.test(claim2.ticket) && typeof claim2.generation === "string" && /^[A-Za-z0-9_-]{43}$/.test(claim2.generation) && validCastLifetime(claim2.lifetimeMs);
 }
 function resumeError(status) {
   if (status === 404) return new CastResumeLookupError("Cast resume binding was not found", "not-found");
@@ -32198,8 +32210,32 @@ function resumeError(status) {
   return new CastResumeLookupError(`Cast resume lookup failed (${status})`, "transient");
 }
 
-// src/web/core/cast/setup/resume-binding.ts
-var MAX_CAST_RESUME_LIFETIME_MS = 30 * 24 * 60 * 60 * 1e3;
+// src/plugins/cast-receiver/session/resume-resource.ts
+async function reconnectReceiverResource(relayUrl, binding, store, signal, validateOrigin, authorizationCurrent) {
+  if (!authorizationCurrent() || binding.expiresAt <= Date.now()) throw new CastResumeLookupError("Receiver authorization expired or revoked", "invalid");
+  try {
+    const options = await createResumeSession(relayUrl, binding.bindingId, decode(binding.resumePassword), binding.ownerCapability, signal);
+    signal.throwIfAborted();
+    if (!authorizationCurrent() || binding.expiresAt <= Date.now()) throw new CastResumeLookupError("Receiver authorization expired or revoked", "invalid");
+    return options;
+  } catch (error62) {
+    if (!(error62 instanceof CastResumeLookupError) || error62.authority !== "not-found" || signal.aborted) throw error62;
+  }
+  const room = await createPairingSession(relayUrl, signal, validateOrigin);
+  try {
+    const provisioned = await provisionReceiverResume(relayUrl, room, binding, store, signal, binding.expiresAt);
+    signal.throwIfAborted();
+    if (!authorizationCurrent() || binding.expiresAt <= Date.now()) throw new CastResumeLookupError("Receiver authorization expired or revoked", "invalid");
+    Object.assign(binding, provisioned.binding);
+    const options = await createResumeSession(relayUrl, binding.bindingId, decode(binding.resumePassword), binding.ownerCapability, signal);
+    signal.throwIfAborted();
+    if (!authorizationCurrent() || binding.expiresAt <= Date.now()) throw new CastResumeLookupError("Receiver authorization expired or revoked", "invalid");
+    return options;
+  } catch (error62) {
+    await Promise.all([!authorizationCurrent() || binding.expiresAt <= Date.now() ? store.delete(binding.bindingId) : Promise.resolve(), room.close()]);
+    throw error62;
+  }
+}
 
 // src/node_modules/zod/v4/classic/external.js
 var external_exports = {};
@@ -52228,23 +52264,23 @@ function validGeneration(value) {
 function validPresentationEpoch(value) {
   return Number.isSafeInteger(value) && Number(value) > 0;
 }
-function parseDataMessage(input2, now = Date.now(), onRejected) {
+function parseDataMessage(input2, onRejected) {
   let value;
   try {
     value = JSON.parse(input2);
   } catch {
     return null;
   }
-  const message = parseDataValue(value, now);
+  const message = parseDataValue(value);
   if (!message) onRejected == null ? void 0 : onRejected(value);
   return message;
 }
-function parseDataValue(value, now) {
+function parseDataValue(value) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
   const message = value;
   if (message.type === "binding" && exact(message, ["type", "proof"]) && encoded32(message.proof)) return { type: "binding", proof: message.proof };
-  if (message.type === "resume-binding" && exact(message, ["type", "bindingId", "resumePassword", "expiresAt"]) && encoded32(message.bindingId) && encoded32(message.resumePassword) && Number.isSafeInteger(message.expiresAt) && Number(message.expiresAt) > now && Number(message.expiresAt) <= now + MAX_CAST_RESUME_LIFETIME_MS) {
-    return message;
+  if (message.type === "resume-binding" && exact(message, ["type", "bindingId", "resumePassword"]) && encoded32(message.bindingId) && encoded32(message.resumePassword)) {
+    return { type: "resume-binding", bindingId: message.bindingId, resumePassword: message.resumePassword };
   }
   if ((message.type === "resume-binding-ack" || message.type === "resume-binding-revoke") && exact(message, ["type", "bindingId"]) && encoded32(message.bindingId)) return message;
   if (message.type === "command" && exact(message, ["type", "command", "epoch"]) && validPresentationEpoch(message.epoch) && message.command && typeof message.command === "object" && !Array.isArray(message.command)) {
@@ -52257,8 +52293,8 @@ function parseDataValue(value, now) {
     if (message.binding === void 0) return { type: "sas-confirm", generation: message.generation };
     if (!message.binding || typeof message.binding !== "object" || Array.isArray(message.binding)) return null;
     const binding = message.binding;
-    if (!exact(binding, ["bindingId", "resumePassword", "expiresAt"]) || !encoded32(binding.bindingId) || !encoded32(binding.resumePassword) || !Number.isSafeInteger(binding.expiresAt) || Number(binding.expiresAt) <= now || Number(binding.expiresAt) > now + MAX_CAST_RESUME_LIFETIME_MS) return null;
-    return { type: "sas-confirm", generation: message.generation, binding };
+    if (!exact(binding, ["bindingId", "resumePassword"]) || !encoded32(binding.bindingId) || !encoded32(binding.resumePassword)) return null;
+    return { type: "sas-confirm", generation: message.generation, binding: { bindingId: binding.bindingId, resumePassword: binding.resumePassword } };
   }
   if (message.type === "sas-ack" && exact(message, ["type", "generation"]) && validGeneration(message.generation)) return message;
   if (message.type === "queue-mutation" && exact(message, ["type", "mutation"])) {
@@ -52333,7 +52369,7 @@ function activateChannel(channel, pairing, onBound, onMessage, onRejected) {
   channel.onopen = () => channel.send(JSON.stringify({ type: "binding", proof: pairing.sendBinding }));
   channel.onmessage = ({ data }) => {
     if (typeof data !== "string") return;
-    const value = parseDataMessage(data, Date.now(), bound ? onRejected : void 0);
+    const value = parseDataMessage(data, bound ? onRejected : void 0);
     if (!value) return;
     if (!bound) {
       if (value.type !== "binding" || value.proof !== pairing.receiveBinding) {
@@ -55055,14 +55091,15 @@ var ReceiverHandshake = class {
     (_a24 = this.verifier) == null ? void 0 : _a24.destroy();
     this.verifier = this.createVerifier();
     this.request = request;
-    this.challenge = createChallenge(count);
-    return { type: "challenge", ...this.challenge };
+    const challenge = createChallenge(count);
+    this.challenge = { ...challenge, deadline: performance.now() + challenge.lifetimeMs };
+    return { type: "challenge", ...challenge };
   }
   async process(value) {
     const request = this.request;
     const challenge = this.challenge;
     const verifier = this.verifier;
-    if (!request || !challenge || !verifier || value.challenge !== challenge.challenge || value.share !== request.share || value.nonce !== request.nonce || challenge.expiresAt <= Date.now() || !await verifyProof(decode(value.challenge), this.identity.mode === "resume" ? this.spake.resumeContext(this.identity.resumeBindingId, this.identity.generation) : this.spake.context(this.identity.generation), decode(value.share), value.proof, challenge.difficulty) || this.request !== request || this.challenge !== challenge || this.verifier !== verifier || challenge.expiresAt <= Date.now()) {
+    if (!request || !challenge || !verifier || value.challenge !== challenge.challenge || value.share !== request.share || value.nonce !== request.nonce || performance.now() >= challenge.deadline || !await verifyProof(decode(value.challenge), this.identity.mode === "resume" ? this.spake.resumeContext(this.identity.resumeBindingId, this.identity.generation) : this.spake.context(this.identity.generation), decode(value.share), value.proof, challenge.difficulty) || this.request !== request || this.challenge !== challenge || this.verifier !== verifier || performance.now() >= challenge.deadline) {
       throw new Error("Invalid cast proof");
     }
     const processed = verifier.process(decode(value.share));
@@ -55073,7 +55110,7 @@ var ReceiverHandshake = class {
       challenge: challenge.challenge,
       challengeCount: challenge.count,
       difficulty: challenge.difficulty,
-      expiresAt: challenge.expiresAt,
+      lifetimeMs: challenge.lifetimeMs,
       proverNonce: value.nonce,
       proverShare: value.share,
       verifierShare: encode(processed.share)
@@ -55159,7 +55196,7 @@ function parseWireFrame(data, socket, expectedChannel) {
   let parsed = null;
   if (candidate.type === "receiver-ready" && exact2(candidate, ["type"])) parsed = candidate;
   else if (candidate.type === "challenge-request" && exact2(candidate, ["type", "share", "nonce"]) && encoded(candidate.share, 65) && Number.isSafeInteger(candidate.nonce)) parsed = candidate;
-  else if (candidate.type === "challenge" && exact2(candidate, ["type", "challenge", "count", "difficulty", "expiresAt"]) && encoded(candidate.challenge, 32) && Number.isSafeInteger(candidate.count) && Number.isSafeInteger(candidate.difficulty) && Number.isSafeInteger(candidate.expiresAt)) parsed = candidate;
+  else if (candidate.type === "challenge" && exact2(candidate, ["type", "challenge", "count", "difficulty", "lifetimeMs"]) && encoded(candidate.challenge, 32) && Number.isSafeInteger(candidate.count) && Number.isSafeInteger(candidate.difficulty) && Number.isSafeInteger(candidate.lifetimeMs) && Number(candidate.lifetimeMs) >= 1 && Number(candidate.lifetimeMs) <= MAX_CHALLENGE_LIFETIME_MS) parsed = candidate;
   else if (candidate.type === "prover" && exact2(candidate, ["type", "challenge", "share", "nonce", "proof"]) && encoded(candidate.challenge, 32) && encoded(candidate.share, 65) && Number.isSafeInteger(candidate.nonce) && Number.isSafeInteger(candidate.proof)) parsed = candidate;
   else if (candidate.type === "verifier" && exact2(candidate, ["type", "share", "confirmation"]) && encoded(candidate.share, 65) && encoded(candidate.confirmation, 32)) parsed = candidate;
   else if (candidate.type === "confirm" && exact2(candidate, ["type", "confirmation"]) && encoded(candidate.confirmation, 32)) parsed = candidate;
@@ -55371,17 +55408,24 @@ var CastWireQueue = class {
 // src/web/core/cast/session/receiver/receiver-channel-handler.ts
 function handleReceiverDataMessage(message, ctx) {
   var _a24, _b;
+  if (!ctx.isActive()) return;
   if (message.type === "resume-binding") {
     if (!ctx.trusted) {
       ctx.closeChannel();
       return;
     }
     const persisted = ctx.onResumeBinding ? ctx.onResumeBinding(message) : Promise.reject(new Error("Cast resume storage is unavailable"));
-    void persisted.then(() => ctx.send({ type: "resume-binding-ack", bindingId: message.bindingId })).catch(ctx.fail);
+    void persisted.then(() => {
+      if (ctx.isActive() && ctx.trusted) ctx.send({ type: "resume-binding-ack", bindingId: message.bindingId });
+    }).catch((error62) => {
+      if (ctx.isActive()) ctx.fail(error62);
+    });
     return;
   }
   if (message.type === "resume-binding-revoke") {
-    if (ctx.trusted) void ((_a24 = ctx.onResumeRevoke) == null ? void 0 : _a24.call(ctx, message.bindingId).catch(ctx.fail));
+    if (ctx.trusted) void ((_a24 = ctx.onResumeRevoke) == null ? void 0 : _a24.call(ctx, message.bindingId).catch((error62) => {
+      if (ctx.isActive()) ctx.fail(error62);
+    }));
     return;
   }
   if (message.type === "sas-confirm") {
@@ -55390,9 +55434,11 @@ function handleReceiverDataMessage(message, ctx) {
       return;
     }
     const pending = message.binding;
+    const sas = ctx.state.sas;
     const persisted = pending ? ctx.onResumeBinding ? ctx.onResumeBinding(pending) : Promise.reject(new Error("Cast resume storage is unavailable")) : Promise.resolve();
     void persisted.then(() => {
       var _a25;
+      if (!ctx.isActive() || ctx.trusted || ctx.state.sas !== sas) return;
       if (pending) ctx.send({ type: "resume-binding-ack", bindingId: pending.bindingId });
       ctx.setTrusted(true);
       ctx.state.sasTrusted = true;
@@ -55400,7 +55446,9 @@ function handleReceiverDataMessage(message, ctx) {
       ctx.send({ type: "sas-ack", generation: ctx.options.generation });
       (_a25 = ctx.onConnection) == null ? void 0 : _a25.call(ctx, { generation: ctx.options.generation, trusted: true });
       ctx.emit();
-    }).catch(ctx.fail);
+    }).catch((error62) => {
+      if (ctx.isActive()) ctx.fail(error62);
+    });
     return;
   }
   if (!ctx.trusted) return;
@@ -55539,6 +55587,7 @@ function reportRejectedReceiverData(value, trusted, sink2) {
 
 // src/web/core/cast/session/receiver/receiver-wire-handler.ts
 async function processReceiverWireMessage(data, ctx) {
+  if (!ctx.isActive()) return;
   if (typeof data === "string" && data === '{"kind":"relayPeerReady","v":1}') return;
   const wire = parseWire(data, ctx.active, ctx.options.mode);
   if (!wire) throw new Error("Invalid cast message");
@@ -55548,7 +55597,8 @@ async function processReceiverWireMessage(data, ctx) {
     return;
   }
   if (wire.type === "prover") {
-    sendWire(ctx.active, await handshake.process(wire), ctx.options.mode);
+    const response = await handshake.process(wire);
+    if (ctx.isActive()) sendWire(ctx.active, response, ctx.options.mode);
     return;
   }
   if (wire.type === "confirm") {
@@ -55557,6 +55607,11 @@ async function processReceiverWireMessage(data, ctx) {
       result = await handshake.finish(wire);
     } catch (error62) {
       throw new CastAuthenticationError(error62);
+    }
+    if (!ctx.isActive()) {
+      result.keys.send.destroy();
+      result.keys.receive.destroy();
+      return;
     }
     const { keys, ...activePairing } = result;
     let peer;
@@ -55575,7 +55630,7 @@ async function processReceiverWireMessage(data, ctx) {
     if (ctx.options.mode === "resume") delete ctx.state.sas;
     else ctx.state.sas = activePairing.sas;
     peer.onicecandidate = ({ candidate }) => {
-      if (candidate) void signaling.send({ type: "ice", candidate: candidate.toJSON() }).catch(ctx.fail);
+      if (candidate && ctx.isActive()) void signaling.send({ type: "ice", candidate: candidate.toJSON() }).catch(ctx.fail);
     };
     peer.onconnectionstatechange = () => {
       if (peer.connectionState === "failed" || peer.connectionState === "disconnected") {
@@ -55583,6 +55638,7 @@ async function processReceiverWireMessage(data, ctx) {
       }
     };
     peer.ontrack = (trackEvent) => {
+      if (!ctx.isActive()) return;
       handleReceiverTrack(trackEvent, {
         state: ctx.state,
         applyingOfferEpoch: ctx.getApplyingOfferEpoch(),
@@ -55596,14 +55652,16 @@ async function processReceiverWireMessage(data, ctx) {
       const incoming = new RelayCastChannel(signaling, ctx.fail);
       ctx.setChannel(incoming);
       const pairing = activePairing;
+      const isActive = () => ctx.isActive() && ctx.getChannel() === incoming && incoming.readyState === "open";
       const send = (outgoing) => {
-        if (ctx.getChannel() === incoming && incoming.readyState === "open") incoming.send(JSON.stringify(outgoing));
+        if (isActive()) incoming.send(JSON.stringify(outgoing));
       };
       activateChannel(
         incoming,
         pairing,
         () => {
           var _a24;
+          if (!isActive()) return;
           ctx.state.peerCount = 1;
           ctx.state.status = "paired";
           const isTrusted = ctx.options.mode === "resume";
@@ -55616,11 +55674,14 @@ async function processReceiverWireMessage(data, ctx) {
           void signaling.send({ type: "capabilities", mimeTypes: getRelayMediaReceiverMimeTypes() }).catch(ctx.fail);
         },
         (message) => {
-          if (ctx.getChannel() !== incoming || incoming.readyState !== "open") return;
+          if (!isActive()) return;
           if (message.type === "presentation-start" && message.epoch > ctx.state.presentationEpoch || message.type === "stream" && !message.active && message.epoch === ctx.state.presentationEpoch || message.type === "command" && message.epoch >= ctx.state.presentationEpoch) ctx.clearRelayMedia();
           handleReceiverDataMessage(message, {
             state: ctx.state,
-            trusted: ctx.getTrusted(),
+            isActive,
+            get trusted() {
+              return ctx.getTrusted();
+            },
             setTrusted: ctx.setTrusted,
             options: ctx.options,
             pendingStream: ctx.getPendingStream(),
@@ -55649,6 +55710,7 @@ async function processReceiverWireMessage(data, ctx) {
     const peer = ctx.getPeer();
     if (!signaling || !peer) throw new Error("Cast signal received before authentication");
     const signal = await signaling.receive(wire);
+    if (!ctx.isActive()) return;
     if (signal.type === "data") {
       const channel = ctx.getChannel();
       if (channel instanceof RelayCastChannel) channel.receive(signal.data);
@@ -55936,9 +55998,11 @@ function createCastReceiver(optionsInput, onState, asset, onResumeBinding, onRes
   let applyingOfferEpoch;
   let activeHandshake;
   let trusted = options.mode === "resume";
+  const authorizationDeadline = options.mode === "resume" ? options.authorizationDeadline : void 0;
+  let expiryTimer;
   const listening = Promise.withResolvers();
   const createMedia = () => createRelayMediaReceiver((source) => {
-    if (closed || source && source.epoch !== state.presentationEpoch) return;
+    if (!isActive() || source && source.epoch !== state.presentationEpoch) return;
     state.relayMedia = source;
     if (source) {
       state.screenStream = null;
@@ -55955,8 +56019,10 @@ function createCastReceiver(optionsInput, onState, asset, onResumeBinding, onRes
     if (!closed) onState({ ...state });
   };
   const disconnect = () => {
-    if (closed || state.peerCount === 0) return;
+    if (closed || state.status === "error" || state.peerCount === 0) return;
     trusted = false;
+    state.sasTrusted = false;
+    delete state.sas;
     onConnection == null ? void 0 : onConnection({ generation: options.generation, trusted: false });
     state.peerCount = 0;
     state.status = "disconnected";
@@ -55973,7 +56039,16 @@ function createCastReceiver(optionsInput, onState, asset, onResumeBinding, onRes
   };
   const fail = (error62) => {
     if (closed || state.status === "error") return;
+    window.clearTimeout(expiryTimer);
     state.status = "error";
+    const wasConnected = trusted || state.peerCount > 0;
+    trusted = false;
+    state.sasTrusted = false;
+    delete state.sas;
+    state.peerCount = 0;
+    pendingStream = null;
+    state.command = null;
+    if (wasConnected) onConnection == null ? void 0 : onConnection({ generation: options.generation, trusted: false });
     media.close();
     channel == null ? void 0 : channel.close();
     peer == null ? void 0 : peer.close();
@@ -55983,12 +56058,26 @@ function createCastReceiver(optionsInput, onState, asset, onResumeBinding, onRes
     signaling == null ? void 0 : signaling.close();
     signaling = void 0;
     pairing = void 0;
-    state.status = "error";
     state.screenStream = null;
     state.relayMedia = null;
     createLogger("cast-receiver", telemetry).failure({ operation: "session.establish", category: error62 instanceof CastAuthenticationError ? "permission_denied" : "dependency_transport", error: error62 });
     state.error = publicFailure("internal", "Cast connection failed").message;
     emit();
+  };
+  const isActive = () => {
+    if (closed || state.status === "error") return false;
+    if (authorizationDeadline === void 0 || performance.now() < authorizationDeadline) return true;
+    fail(new CastAuthenticationError(new Error("Cast resume authorization expired")));
+    return false;
+  };
+  const scheduleExpiry = () => {
+    if (authorizationDeadline === void 0) return;
+    expiryTimer = window.setTimeout(
+      () => {
+        if (isActive()) scheduleExpiry();
+      },
+      Math.min(2147483647, Math.max(0, Math.ceil(authorizationDeadline - performance.now())))
+    );
   };
   const initialPending = [];
   let bindReady;
@@ -55997,11 +56086,14 @@ function createCastReceiver(optionsInput, onState, asset, onResumeBinding, onRes
     "receiver",
     (active) => bindReady == null ? void 0 : bindReady(active, initialPending),
     (active) => {
-      active.onmessage = (event) => initialPending.push(event);
+      active.onmessage = (event) => {
+        if (isActive()) initialPending.push(event);
+      };
     }
   );
   void loadSpake(asset).then((spake) => {
     const bindSocket = (active, pending) => {
+      if (!isActive() || socket !== active || active.readyState !== WebSocket.OPEN) return;
       let handshake = new ReceiverHandshake(spake, options);
       activeHandshake = handshake;
       let count = 0;
@@ -56011,6 +56103,7 @@ function createCastReceiver(optionsInput, onState, asset, onResumeBinding, onRes
         active,
         options,
         state,
+        isActive: () => isActive() && socket === active && active.readyState === WebSocket.OPEN,
         getHandshake: () => handshake,
         setHandshake: (h) => {
           handshake = h;
@@ -56056,7 +56149,7 @@ function createCastReceiver(optionsInput, onState, asset, onResumeBinding, onRes
         onAuthenticatedMessage,
         onConnection,
         receiveMedia: async (packet) => {
-          if (packet.epoch !== state.presentationEpoch) return;
+          if (!isActive() || packet.epoch !== state.presentationEpoch) return;
           await media.receive(packet);
         },
         clearRelayMedia: () => {
@@ -56065,7 +56158,7 @@ function createCastReceiver(optionsInput, onState, asset, onResumeBinding, onRes
         }
       };
       const receive = ({ data }) => {
-        if (closed || state.status === "error") {
+        if (!wireCtx.isActive()) {
           messageQueue.close();
           return;
         }
@@ -56076,10 +56169,10 @@ function createCastReceiver(optionsInput, onState, asset, onResumeBinding, onRes
         messageQueue.close();
         handshake.destroy();
         if (activeHandshake === handshake) activeHandshake = void 0;
-        if (!closed && options.mode === "resume" && state.peerCount === 0 && event.code === 1008 && socketAttempts < 7) {
+        if (isActive() && options.mode === "resume" && state.peerCount === 0 && event.code === 1008 && socketAttempts < 7) {
           const delay = 100 * 2 ** socketAttempts++;
           window.setTimeout(() => {
-            if (closed) return;
+            if (!isActive()) return;
             const retryPending = [];
             const retry = socketFor(options, "receiver", (retrySocket) => bindSocket(retrySocket, retryPending));
             retry.onmessage = (retryEvent) => retryPending.push(retryEvent);
@@ -56095,6 +56188,7 @@ function createCastReceiver(optionsInput, onState, asset, onResumeBinding, onRes
     if (socket.readyState === WebSocket.OPEN) bindSocket(socket, initialPending);
   }).catch(fail);
   emit();
+  scheduleExpiry();
   const tearDownContext = {
     getTrusted: () => trusted,
     setTrusted: (t) => {
@@ -56102,6 +56196,7 @@ function createCastReceiver(optionsInput, onState, asset, onResumeBinding, onRes
     },
     setClosed: (c24) => {
       closed = c24;
+      window.clearTimeout(expiryTimer);
     },
     setPendingStream: (s) => {
       pendingStream = s;
@@ -56131,24 +56226,33 @@ function createCastReceiver(optionsInput, onState, asset, onResumeBinding, onRes
   return {
     listening: listening.promise,
     close() {
-      media.close();
+      state.sasTrusted = false;
+      delete state.sas;
+      state.peerCount = 0;
       closeReceiver(tearDownContext);
     },
     confirmSas(accepted) {
-      if (accepted && (channel == null ? void 0 : channel.readyState) === "open") {
+      if (!isActive()) return;
+      if (accepted) {
+        if (trusted || !state.sas || (channel == null ? void 0 : channel.readyState) !== "open") return;
         channel.send(JSON.stringify({ type: "sas-ack", generation: options.generation }));
         trusted = true;
         state.sasTrusted = true;
         delete state.sas;
         onConnection == null ? void 0 : onConnection({ generation: options.generation, trusted: true });
         emit();
-      } else rejectReceiverSas(tearDownContext);
+      } else {
+        state.sasTrusted = false;
+        delete state.sas;
+        rejectReceiverSas(tearDownContext);
+        emit();
+      }
     },
     revokePresenter(epoch) {
-      revokePresenterHelper(trusted, channel, epoch);
+      if (isActive()) revokePresenterHelper(trusted, channel, epoch);
     },
     send(message) {
-      sendReceiverMessageHelper(trusted, channel, message);
+      if (isActive()) sendReceiverMessageHelper(trusted, channel, message);
     }
   };
 }
@@ -56169,6 +56273,9 @@ function createPluginReceiver(options, asset, onState, onResumeBinding, onResume
 }
 
 // src/plugins/cast-receiver/session/receiver-entry.ts
+async function discardUnconfirmedBinding(entry, removeBinding, bindingId = ((_a24) => (_a24 = entry.resumeBinding) == null ? void 0 : _a24.bindingId)()) {
+  await Promise.all([bindingId ? removeBinding(bindingId) : Promise.resolve(), entry.room.close()]);
+}
 async function closeResumeRoom(relayUrl, binding) {
   const response = await fetch(new URL(`/v1/rooms/${binding.roomId}`, castRelayHttpUrl(relayUrl)), { method: "DELETE", headers: { authorization: `DashRoom ${binding.ownerCapability}` } });
   if (!response.ok && response.status !== 404) throw new Error(`Relay cleanup failed (${response.status})`);
@@ -56377,6 +56484,7 @@ function createScreenSession(context2) {
   const entries = /* @__PURE__ */ new Set();
   const dormantBindings = /* @__PURE__ */ new Map();
   const resumeAuthorities = /* @__PURE__ */ new Map();
+  const recoveryControllers = /* @__PURE__ */ new Map();
   const connected = /* @__PURE__ */ new Set();
   const abort = new AbortController();
   const pendingConnectionEvents = /* @__PURE__ */ new Map();
@@ -56424,6 +56532,8 @@ function createScreenSession(context2) {
       if (record4.action === "unlink") {
         if (record4.sessionId !== void 0 && record4.sessionId !== sessionId) return;
         resumeGeneration += 1;
+        recoveryControllers.forEach((controller) => controller.abort());
+        recoveryControllers.clear();
         const revokedEntries = [...entries].filter((entry2) => entry2 !== pairing);
         const bindings = [...resumeAuthorities.values()];
         revokedEntries.forEach((entry2) => {
@@ -56461,6 +56571,7 @@ function createScreenSession(context2) {
     entry.trusted = event.trusted;
     if (!event.trusted) platform.retire(entry);
     if (event.trusted) {
+      entry.confirmed = true;
       delete state.sas;
       publish({ sasTrusted: true });
       (_b = (_a24 = entry.receiver) == null ? void 0 : _a24.send) == null ? void 0 : _b.call(_a24, { type: "queue-snapshot", snapshot: state.queue, conflict: false, pairingVisible: state.pairingVisible });
@@ -56519,6 +56630,8 @@ function createScreenSession(context2) {
     if (sasOwner === entry && !latest.sas) {
       sasOwner = void 0;
       clearTimeout(sasTimer);
+      delete state.sas;
+      delete state.sasTrusted;
     }
     const ownedSas = sasOwner == null ? void 0 : sasOwner.state.sas;
     if (!ownedSas) {
@@ -56538,10 +56651,12 @@ function createScreenSession(context2) {
     publish({ stream: null, command: null });
   };
   const revokeBinding = async (bindingId) => {
-    var _a24, _b;
+    var _a24, _b, _c;
+    (_a24 = recoveryControllers.get(bindingId)) == null ? void 0 : _a24.abort();
+    recoveryControllers.delete(bindingId);
     dormantBindings.delete(bindingId);
     resumeAuthorities.delete(bindingId);
-    for (const owner of entries) if (((_a24 = owner.resumeBinding) == null ? void 0 : _a24.bindingId) === bindingId) platform.retire(owner);
+    for (const owner of entries) if (((_b = owner.resumeBinding) == null ? void 0 : _b.bindingId) === bindingId) platform.retire(owner);
     const resumeEntry = resumeEntries.get(bindingId);
     if (resumeEntry) {
       resumeEntry.retired = true;
@@ -56549,7 +56664,7 @@ function createScreenSession(context2) {
       listeningBindings.delete(bindingId);
       connected.delete(resumeEntry);
       clearDisconnectedMedia(resumeEntry);
-      (_b = resumeEntry.receiver) == null ? void 0 : _b.close();
+      (_c = resumeEntry.receiver) == null ? void 0 : _c.close();
     }
     await context2.castResume.delete(bindingId);
   };
@@ -56559,7 +56674,12 @@ function createScreenSession(context2) {
     entry.retired = true;
     connected.delete(entry);
     if (pairing === entry) pairing = void 0;
-    if (sasOwner === entry) sasOwner = void 0;
+    if (sasOwner === entry) {
+      sasOwner = void 0;
+      clearTimeout(sasTimer);
+      delete state.sas;
+      delete state.sasTrusted;
+    }
     clearDisconnectedMedia(entry);
     (_a24 = entry.receiver) == null ? void 0 : _a24.close();
     publish({ peerCount: connected.size, status: state.command || state.stream || state.relayMedia ? "casting" : connected.size > 0 ? "paired" : "disconnected" });
@@ -56569,26 +56689,30 @@ function createScreenSession(context2) {
   const startResumeBinding = async (binding) => {
     if (disposed || listeningBindings.has(binding.bindingId)) return;
     const generation = resumeGeneration;
+    const controller = recoveryControllers.get(binding.bindingId) ?? new AbortController();
+    recoveryControllers.set(binding.bindingId, controller);
+    const recoverySignal = AbortSignal.any([abort.signal, controller.signal]);
     listeningBindings.add(binding.bindingId);
     resumeAuthorities.set(binding.bindingId, binding);
     const listen2 = async () => {
       try {
-        const options = await createResumeSession(config2.relayUrl, binding.bindingId, decode(binding.resumePassword), binding.ownerCapability, abort.signal);
-        if (disposed || generation !== resumeGeneration) return;
+        const options = await reconnectReceiverResource(config2.relayUrl, binding, context2.castResume, recoverySignal, (url2) => context2.validateNativeOrigin("signaling", url2), () => !controller.signal.aborted);
+        if (disposed || generation !== resumeGeneration || recoverySignal.aborted || binding.expiresAt <= Date.now()) return;
         const asset = await context2.secureWebRtcCryptoAsset();
-        if (disposed || generation !== resumeGeneration) return;
+        if (disposed || generation !== resumeGeneration || recoverySignal.aborted || binding.expiresAt <= Date.now()) return;
         const entry = {
-          room: { options, roomJoinCode: "", authCode: "", expiresAt: binding.expiresAt, close: () => closeResumeRoom2(binding) },
+          room: { options, roomJoinCode: "", authCode: "", deadline: performance.now() + Math.max(0, binding.expiresAt - Date.now()), close: () => closeResumeRoom2(binding) },
           state: { status: "connecting", command: null, presentationEpoch: 0, stream: null, peerCount: 0, error: null },
           connected: false,
           trusted: true,
+          confirmed: true,
           resumeBinding: binding,
           revokedEpoch: 0,
           epochOffset: authoritativeEpoch
         };
         entries.add(entry);
         resumeEntries.set(binding.bindingId, entry);
-        entry.receiver = createPluginReceiver(options, asset, (next) => {
+        entry.receiver = createPluginReceiver({ ...options, authorizationDeadline: performance.now() + binding.expiresAt - Date.now() }, asset, (next) => {
           var _a24, _b, _c;
           if (disposed || entry.retired) return;
           entry.state = next;
@@ -56597,7 +56721,7 @@ function createScreenSession(context2) {
             connected.add(entry);
             (_b = (_a24 = entry.receiver) == null ? void 0 : _a24.send) == null ? void 0 : _b.call(_a24, { type: "queue-snapshot", snapshot: state.queue, conflict: false, pairingVisible: state.pairingVisible });
           }
-          if (next.peerCount === 0 && entry.connected) {
+          if (next.peerCount === 0 && (entry.connected || next.status === "error")) {
             platform.retire(entry);
             entry.retired = true;
             entry.connected = false;
@@ -56612,7 +56736,12 @@ function createScreenSession(context2) {
             clearDisconnectedMedia(entry);
             (_c = entry.receiver) == null ? void 0 : _c.close();
             publish({ peerCount: connected.size, status: state.command || state.stream || state.relayMedia ? "casting" : connected.size ? "paired" : "disconnected" });
-            if (!disposed && generation === resumeGeneration) enqueue(listen2);
+            if (binding.expiresAt <= Date.now()) {
+              void context2.castResume.delete(binding.bindingId).catch(report);
+              resumeAuthorities.delete(binding.bindingId);
+              return;
+            }
+            if (!disposed && generation === resumeGeneration && !recoverySignal.aborted) enqueue(listen2);
             return;
           }
           aggregate(entry);
@@ -56678,27 +56807,32 @@ function createScreenSession(context2) {
         if (sasOwner === entry) {
           sasOwner = void 0;
           clearTimeout(sasTimer);
+          delete state.sas;
+          delete state.sasTrusted;
         }
         clearDisconnectedMedia(entry);
         (_c = entry.receiver) == null ? void 0 : _c.close();
         const generation = resumeGeneration;
         const settle2 = entry.bindingInstall ?? Promise.resolve();
-        void settle2.then(() => {
-          if (disposed || generation !== resumeGeneration) return;
+        void settle2.then(async () => {
           const binding = entry.resumeBinding;
           if (!binding) {
-            void entry.room.close();
+            await entry.room.close();
             return;
           }
+          if (!entry.confirmed) {
+            resumeAuthorities.delete(binding.bindingId);
+            await discardUnconfirmedBinding(entry, (id) => context2.castResume.delete(id));
+            return;
+          }
+          if (disposed || generation !== resumeGeneration) return;
           dormantBindings.set(binding.bindingId, binding);
           if (connected.size === 0) {
             const pending = [...dormantBindings.values()];
             dormantBindings.clear();
             pending.forEach((candidate) => void startResumeBinding(candidate));
           }
-        }, () => {
-          void entry.room.close();
-        });
+        }, () => entry.room.close()).catch(report);
         publish({ peerCount: connected.size, status: state.command || state.stream || state.relayMedia ? "casting" : connected.size ? "paired" : "disconnected" });
         return;
       }
@@ -56708,13 +56842,12 @@ function createScreenSession(context2) {
     const installBinding = async (binding) => {
       if (disposed || entry.retired) throw new Error("Cast receiver binding was revoked");
       const generation = resumeGeneration;
-      await provisionReceiverResume(config2.relayUrl, room, binding, context2.castResume, abort.signal);
-      if (generation !== resumeGeneration) {
-        await context2.castResume.delete(binding.bindingId);
-        await room.close();
+      const provisioned = await provisionReceiverResume(config2.relayUrl, room, binding, context2.castResume, abort.signal);
+      if (disposed || entry.retired || generation !== resumeGeneration) {
+        await discardUnconfirmedBinding(entry, (id) => context2.castResume.delete(id), binding.bindingId);
         throw new Error("Cast receiver binding was revoked");
       }
-      entry.resumeBinding = { ...binding, roomId: room.roomId, ownerCapability: room.ownerCapability };
+      entry.resumeBinding = provisioned.binding;
       resumeAuthorities.set(binding.bindingId, entry.resumeBinding);
     };
     entry.receiver = createPluginReceiver(room.options, asset, (next) => {
@@ -56752,7 +56885,7 @@ function createScreenSession(context2) {
           await disposeEntry(entry);
           await allocate();
         }
-      }), Math.max(1e3, room.expiresAt - Date.now() - 3e4));
+      }), Math.max(1e3, room.deadline - performance.now() - 3e4));
     }
   };
   if (!config2.relayUrl) report("Configure and approve a signaling origin.");
@@ -56772,12 +56905,13 @@ function createScreenSession(context2) {
       disposed = true;
       platform.close();
       abort.abort();
+      recoveryControllers.clear();
       clearInterval(dismissalInterval);
       clearTimeout(renewal);
       clearTimeout(sasTimer);
       for (const entry of entries) {
         (_a24 = entry.receiver) == null ? void 0 : _a24.close();
-        if (!entry.resumeBinding) void entry.room.close();
+        if (!entry.confirmed) void discardUnconfirmedBinding(entry, (id) => context2.castResume.delete(id)).catch(report);
       }
       state.stream = null;
       state.relayMedia = null;
@@ -67398,6 +67532,11 @@ function PairingWidget({ context: context2 }) {
   const observedReveal = (0, import_react71.useRef)(receiver.pairingReveal);
   const observedDismissal = (0, import_react71.useRef)(receiver.dismissSas);
   const pendingReveal = (0, import_react71.useRef)(false);
+  const previousSas = (0, import_react71.useRef)(receiver.sas);
+  (0, import_react71.useEffect)(() => {
+    if (previousSas.current && !receiver.sas) void context2.setPairingDetails(null);
+    previousSas.current = receiver.sas;
+  }, [context2, receiver.sas]);
   (0, import_react71.useEffect)(() => {
     if (!receiver.senderUrl && !config2.senderUrl) void context2.castDefaultSenderUrl().then(setDefaultSenderUrl).catch((cause) => context2.telemetry.disclose({ operation: "cast.sender_url.load", category: "dependency_transport", cause, publicMessage: publicFailure("dependency_transport", "The plugin service is temporarily unavailable.").message }));
   }, [config2.senderUrl, context2, receiver.senderUrl]);

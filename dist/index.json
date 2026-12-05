@@ -1937,7 +1937,7 @@
       "manifest": {
         "id": "cast-receiver",
         "name": "Cast Receiver",
-        "version": "4.8.0",
+        "version": "4.9.0",
         "description": "Remote receiver for YouTube, screen sharing, websites, and media",
         "translations": {
           "de": {
@@ -2162,8 +2162,8 @@
           }
         ]
       },
-      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/cast-receiver-22911e6b2973c648aee940c7c59ac46fc74426222d0ebd04aaa9bf1054e4d8ef.js",
-      "sha256": "22911e6b2973c648aee940c7c59ac46fc74426222d0ebd04aaa9bf1054e4d8ef"
+      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/cast-receiver-42d147056d353a6c94cd368624d54fce6ca27b1105a81a915ca1d3feedaef365.js",
+      "sha256": "42d147056d353a6c94cd368624d54fce6ca27b1105a81a915ca1d3feedaef365"
     }
   ]
 }
