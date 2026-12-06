@@ -1,9 +1,19 @@
 import type { FaceBox, ImmichAsset, SelectOption } from '../model/types';
 import type { HttpRequest, HttpResponse } from '@/types';
+import { MirrorSyncError } from '../mirror/errors';
 
 interface MemoryResponse {
   data?: { year?: number };
   assets?: ImmichAsset[];
+}
+
+interface FaceResponse {
+  imageWidth: number;
+  imageHeight: number;
+  boundingBoxX1: number;
+  boundingBoxX2: number;
+  boundingBoxY1: number;
+  boundingBoxY2: number;
 }
 
 export async function fetchFaceBoxHelper(
@@ -11,24 +21,31 @@ export async function fetchFaceBoxHelper(
   url: string,
   headers: Record<string, string>,
 ): Promise<FaceBox | null> {
-  const res = await req<
-    Array<{
-      boundingBoxX1: number;
-      boundingBoxX2: number;
-      boundingBoxY1: number;
-      boundingBoxY2: number;
-      imageWidth: number;
-      imageHeight: number;
-    }>
-  >({
+  const res = await req({
     url,
     method: 'GET',
     headers,
     proxy: 'always',
   });
-  if (!res.ok || !Array.isArray(res.data) || res.data.length === 0) return null;
-  const f = res.data[0];
-  if (!f || !f.imageWidth || !f.imageHeight) return null;
+  if (!res.ok) throw new MirrorSyncError('response');
+  return parseFaceBox(res.data);
+}
+
+/** Only the normalized first-face center enters display or durable metadata. */
+export function parseFaceBox(value: unknown): FaceBox | null {
+  if (!Array.isArray(value)) throw new MirrorSyncError('integrity');
+  if (value.length === 0) return null;
+  if (!value[0] || typeof value[0] !== 'object' || Array.isArray(value[0])) throw new MirrorSyncError('integrity');
+  const f = value[0] as FaceResponse;
+  if (!Number.isFinite(f.imageWidth) || !Number.isFinite(f.imageHeight)
+    || f.imageWidth <= 0 || f.imageHeight <= 0
+    || !Number.isFinite(f.boundingBoxX1) || !Number.isFinite(f.boundingBoxX2)
+    || !Number.isFinite(f.boundingBoxY1) || !Number.isFinite(f.boundingBoxY2)
+    || f.boundingBoxX1 < 0 || f.boundingBoxY1 < 0
+    || f.boundingBoxX2 < f.boundingBoxX1 || f.boundingBoxY2 < f.boundingBoxY1
+    || f.boundingBoxX2 > f.imageWidth || f.boundingBoxY2 > f.imageHeight) {
+    throw new MirrorSyncError('integrity');
+  }
   return {
     cx: (f.boundingBoxX1 + f.boundingBoxX2) / 2 / f.imageWidth,
     cy: (f.boundingBoxY1 + f.boundingBoxY2) / 2 / f.imageHeight,

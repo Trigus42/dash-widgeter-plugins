@@ -29,6 +29,7 @@ export function mirrorFixture(initial = [asset('a'), asset('b'), asset('c')]) {
   let failMembership = false;
   let duringMedia: ((item: ImmichAsset) => void) | null = null;
   const sizes = new Map<string, number>();
+  const faces = new Map<string, SerializableValue>();
   const namespace = (source: string) => {
     let value = records.get(source);
     if (!value) { value = new Map(); records.set(source, value); }
@@ -97,6 +98,7 @@ export function mirrorFixture(initial = [asset('a'), asset('b'), asset('c')]) {
         hasNextPage: url.searchParams.get('page') === '1' });
     }
     if (url.pathname.endsWith('/tags')) return reply([{ id: 't', value: 'Nature' }]);
+    if (url.pathname.endsWith('/faces')) return reply(faces.get(url.searchParams.get('id') ?? '') ?? []);
     const match = /\/assets\/([^/]+)(.*)$/.exec(url.pathname);
     if (!match) throw new Error('Unexpected fixture operation');
     const item = assets.find((value) => value.id === match[1]);
@@ -114,7 +116,7 @@ export function mirrorFixture(initial = [asset('a'), asset('b'), asset('c')]) {
   } as unknown as GuestWidgetContext;
   const config: Record<string, unknown> = { serverUrl: 'https://immich.example', apiKey: '{{secret:apiKey}}',
     mirrorEnabled: true, mirrorLimitMode: 'all' };
-  return { context, config, calls, writes, deletes, updates, records, failures, sizes,
+  return { context, config, calls, writes, deletes, updates, records, failures, sizes, faces,
     setAssets: (value: ImmichAsset[]) => { assets = value; }, setOwner: (value: string) => { owner = value; },
     failScan: () => { failScan = true; }, failMedia: (id: string) => { failMedia = id; },
     omitFromScan: (id: string) => { omitted.add(id); }, failMembership: () => { failMembership = true; },

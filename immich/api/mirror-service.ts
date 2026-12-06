@@ -2,6 +2,8 @@ import type { HttpRequest, HttpResponse } from '@/types';
 import type { ImmichAsset, MirrorCatalog, SelectOption } from '../model/types';
 import { MirrorSyncError } from '../mirror/errors';
 import { parseImmichAsset } from '../mirror/validation';
+import { parseFaceBox } from './service-helpers';
+import type { FaceBox } from '../model/types';
 
 type Request = (request: HttpRequest) => Promise<HttpResponse<unknown>>;
 interface AssetPage { assets: { items: ImmichAsset[]; nextCursor: string | null } }
@@ -155,6 +157,11 @@ export class ImmichMirrorService {
     const asset = parseImmichAsset(data);
     if (asset.id !== id) throw new MirrorSyncError('integrity');
     return asset;
+  }
+
+  async face(id: string): Promise<FaceBox | null> {
+    const { data } = await this.response(`/faces?id=${encodeURIComponent(id)}`);
+    return parseFaceBox(data);
   }
 
   async media(asset: ImmichAsset, quality: 'preview' | 'original'): Promise<Blob> {

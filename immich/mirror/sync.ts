@@ -145,7 +145,10 @@ export class ImmichMirror {
       const previous = existing.get(candidate.id);
       if (previous?.revision === revision) {
         if (config.mode === 'bytes' && bytes + previous.bytes > maxBytes) continue;
-        const value = mirroredValue(assetWithMemberships(candidate, catalog), catalog);
+        const face = candidate.type === 'IMAGE' ? await api.face(candidate.id) : null;
+        const after = await api.asset(candidate.id);
+        if (assetRevision(after, config.quality) !== revision) throw new MirrorSyncError('integrity');
+        const value = mirroredValue(assetWithMemberships(after, catalog), catalog, face);
         if (JSON.stringify(previous.value) !== JSON.stringify(value)) {
           await store.update({ source: this.currentSource, key: candidate.id, revision, value });
         }
@@ -156,13 +159,14 @@ export class ImmichMirror {
       const before = await api.asset(candidate.id);
       if (assetRevision(before, config.quality) !== revision) throw new MirrorSyncError('integrity');
       const blob = await api.media(before, config.quality);
+      if (config.mode === 'bytes' && bytes + blob.size > maxBytes) continue;
+      const face = before.type === 'IMAGE' ? await api.face(candidate.id) : null;
       const after = await api.asset(candidate.id);
       if (assetRevision(after, config.quality) !== revision) throw new MirrorSyncError('integrity');
-      if (config.mode === 'bytes' && bytes + blob.size > maxBytes) continue;
       const replacementBytes = blob.size - (existing.get(candidate.id)?.bytes ?? 0);
       if (config.mode === 'bytes') durableBytes -= await this.releaseDisplaced(existing, target, priority,
         candidate.id, durableBytes + replacementBytes, maxBytes, store);
-      const value = mirroredValue(assetWithMemberships(after, catalog), catalog);
+      const value = mirroredValue(assetWithMemberships(after, catalog), catalog, face);
       await store.write({ source: this.currentSource, key: candidate.id, revision, value, blob, maxBytes });
       existing.set(candidate.id, { key: candidate.id, revision, value, bytes: blob.size });
       durableBytes += replacementBytes;

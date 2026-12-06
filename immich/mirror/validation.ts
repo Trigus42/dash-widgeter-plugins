@@ -1,5 +1,6 @@
 import type { SerializableValue, SettingOption } from '@/types';
 import type { ImmichAsset, MirrorCatalog } from '../model/types';
+import type { MirroredAsset } from './filters';
 import { MirrorSyncError } from './errors';
 
 function object(value: unknown): value is Record<string, unknown> {
@@ -53,6 +54,12 @@ export function isMirrorCatalog(value: SerializableValue): value is Serializable
     && object(value.memberships) && Object.values(value.memberships).every(strings);
 }
 
-export function isMirroredAsset(value: SerializableValue): value is SerializableValue & ImmichAsset & { albumIds: string[] } {
-  return isImmichAsset(value) && object(value) && strings(value.albumIds);
+export function isMirroredAsset(value: SerializableValue): value is SerializableValue & MirroredAsset {
+  if (!isImmichAsset(value) || !object(value) || !strings(value.albumIds)) return false;
+  const face = value.face;
+  if (face === undefined || face === null) return true;
+  return object(face) && ['cx', 'cy'].every((key) => {
+    const coordinate = face[key];
+    return typeof coordinate === 'number' && Number.isFinite(coordinate) && coordinate >= 0 && coordinate <= 1;
+  });
 }

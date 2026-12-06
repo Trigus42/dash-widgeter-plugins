@@ -1,10 +1,10 @@
 import type { SerializableValue } from '@/types';
-import type { EntityFilter, ImmichAsset, ImmichConfig, MirrorCatalog } from '../model/types';
+import type { EntityFilter, FaceBox, ImmichAsset, ImmichConfig, MirrorCatalog } from '../model/types';
 import type { MirrorLimitMode } from './config';
 import { MirrorSyncError } from './errors';
 import { isMirroredAsset } from './validation';
 
-export interface MirroredAsset extends ImmichAsset { albumIds: string[] }
+export interface MirroredAsset extends ImmichAsset { albumIds: string[]; face?: FaceBox | null }
 
 export function matchesEntityFilter(ids: readonly string[], filter: EntityFilter): boolean {
   return (!filter.include.length || filter.include.some((id) => ids.includes(id)))
@@ -65,13 +65,14 @@ export function assetWithMemberships(asset: ImmichAsset, catalog: MirrorCatalog)
 }
 
 /** Explicit allowlist: paths, owner records, raw EXIF and request URLs never become durable. */
-export function mirroredValue(asset: MirroredAsset, catalog: MirrorCatalog): SerializableValue {
+export function mirroredValue(asset: MirroredAsset, catalog: MirrorCatalog, face?: FaceBox | null): SerializableValue {
   const exif = asset.exifInfo;
   return { id: asset.id, type: asset.type, originalFileName: asset.originalFileName,
     visibility: asset.visibility ?? 'timeline',
     localDateTime: asset.localDateTime ?? '', thumbhash: asset.thumbhash ?? null,
     checksum: asset.checksum ?? '', updatedAt: asset.updatedAt ?? '', fileModifiedAt: asset.fileModifiedAt ?? '',
     isEdited: asset.isEdited ?? false, isFavorite: asset.isFavorite ?? false, isTrashed: asset.isTrashed ?? false,
+    ...(face !== undefined ? { face: face === null ? null : { cx: face.cx, cy: face.cy } } : {}),
     albumIds: asset.albumIds, albumName: catalog.albums.filter((album) => asset.albumIds.includes(album.value))
       .map((album) => album.label).join(', '),
     people: (asset.people ?? []).map((person) => ({ id: person.id,
