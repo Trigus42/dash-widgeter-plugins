@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ImmichMirror, MirrorSyncError, readMirrorOptions, readMirrorStatus } from './sync';
 import { stableAssetOrder } from './filters';
 import { asset, mirrorFixture } from './sync.fixture';
+import { mediaKey } from './store';
 
 function ids(values: Array<{ id: string }>): string[] { return values.map((value) => value.id).sort(); }
 
@@ -16,9 +17,9 @@ describe('durable Immich mirror', () => {
     const reopened = new ImmichMirror(fixture.context, { ...fixture.config, mirrorEnabled: false });
     expect(ids(await reopened.readAssets())).toEqual(['a', 'b', 'c']);
     expect(await reopened.options('people')).toEqual([{ value: 'p', label: 'Ada' }, { value: 'q', label: 'Grace' }]);
-    expect(await readMirrorOptions(fixture.context.mirror, 'https://immich.example', 'mirrorAlbums'))
+    expect(await readMirrorOptions(fixture.store, 'https://immich.example', 'mirrorAlbums'))
       .toEqual([{ value: 'album', label: 'Travel' }]);
-    const status = await readMirrorStatus(fixture.context.mirror, 'https://immich.example');
+    const status = await readMirrorStatus(fixture.store, 'https://immich.example');
     expect(status).toMatchObject({ matching: 3, targeted: 3, downloaded: 3 });
     expect(status.bytes).toBeGreaterThan(0);
     expect(status.syncedAt).not.toBeNull();
@@ -30,14 +31,14 @@ describe('durable Immich mirror', () => {
     const mirror = new ImmichMirror(fixture.context, { ...fixture.config, mirrorQuality: 'preview' });
     await mirror.sync();
     const source = mirror.source();
-    const previous = await fixture.context.mirror.read(source, 'a');
+    const previous = await fixture.store.read(source, 'a');
     await mirror.sync();
     expect(fixture.writes).toHaveLength(3);
     const edited = asset('a', { isEdited: true, updatedAt: '2026-06-16T00:00:00Z' });
     fixture.setAssets([edited, asset('b'), asset('c')]);
     await mirror.sync();
     expect(fixture.writes.filter((id) => id === 'a')).toHaveLength(2);
-    expect(await (await fixture.context.mirror.read(source, 'a'))!.text()).not.toBe(await previous!.text());
+    expect(await (await fixture.store.read(source, 'a'))!.text()).not.toBe(await previous!.text());
     const binaries = fixture.calls.filter((request) => request.responseType === 'binary');
     expect(binaries.every((request) => request.url.includes('thumbnail?size=preview&edited=true'))).toBe(true);
   });
@@ -46,14 +47,14 @@ describe('durable Immich mirror', () => {
       const fixture = mirrorFixture([asset('a')]);
       const mirror = new ImmichMirror(fixture.context, fixture.config);
       await mirror.sync();
-      const old = await fixture.context.mirror.read(mirror.source(), 'a');
+      const old = await fixture.store.read(mirror.source(), 'a');
       fixture.setAssets([asset('a', { updatedAt: '2026-06-16T00:00:00Z' })]);
       fixture.duringMedia((item) => {
         if (field === 'isEdited') item.isEdited = true;
         else item[field] = 'changed-during-transfer';
       });
       await expect(mirror.sync()).rejects.toMatchObject({ kind: 'integrity' });
-      expect(await (await fixture.context.mirror.read(mirror.source(), 'a'))!.text()).toBe(await old!.text());
+      expect(await (await fixture.store.read(mirror.source(), 'a'))!.text()).toBe(await old!.text());
       expect(fixture.deletes).toEqual([]);
     });
 
@@ -96,11 +97,11 @@ describe('durable Immich mirror', () => {
     const fixture = mirrorFixture();
     const mirror = new ImmichMirror(fixture.context, fixture.config);
     await mirror.sync();
-    const previous = await fixture.context.mirror.read(mirror.source(), 'a');
+    const previous = await fixture.store.read(mirror.source(), 'a');
     fixture.setAssets([asset('a', { updatedAt: '2026-06-16T00:00:00Z' }), asset('b'), asset('c')]);
     fixture.failWrite('a');
     await expect(mirror.sync()).rejects.toBeInstanceOf(MirrorSyncError);
-    expect(await (await fixture.context.mirror.read(mirror.source(), 'a'))!.text()).toBe(await previous!.text());
+    expect(await (await fixture.store.read(mirror.source(), 'a'))!.text()).toBe(await previous!.text());
   });
 
   it('reconciles server deletions only after successful full scanning', async () => {
@@ -110,10 +111,10 @@ describe('durable Immich mirror', () => {
     fixture.setAssets([asset('b')]);
     expect(ids(await mirror.sync())).toEqual(['b']);
     expect(fixture.deletes.sort()).toEqual(['a', 'c']);
-    expect(await fixture.context.mirror.read(mirror.source(), 'a')).toBeNull();
+    expect(await fixture.store.read(mirror.source(), 'a')).toBeNull();
   });
 
-  it('keeps namespaces separate for different servers and verified owners', async () => {
+  it('reconciles different accounts into the same server dataset while isolating other servers', async () => {
     const fixture = mirrorFixture([asset('a')]);
     const first = new ImmichMirror(fixture.context, fixture.config);
     await first.sync();
@@ -122,8 +123,8 @@ describe('durable Immich mirror', () => {
     fixture.setAssets([asset('other')]);
     const second = new ImmichMirror(fixture.context, fixture.config);
     expect(ids(await second.sync())).toEqual(['other']);
-    expect(second.source()).not.toBe(firstSource);
-    expect(await fixture.context.mirror.read(firstSource, 'a')).not.toBeNull();
+    expect(second.source()).toBe(firstSource);
+    expect(await fixture.store.read(firstSource, 'a')).toBeNull();
     const isolated = new ImmichMirror(fixture.context, { ...fixture.config, serverUrl: 'https://another.example', mirrorEnabled: false });
     expect(await isolated.readAssets()).toEqual([]);
   });
@@ -169,8 +170,8 @@ describe('durable Immich mirror', () => {
     expect(fixture.calls.some((request) => request.url.endsWith('/photo/original?edited=true'))).toBe(true);
     const video = media.find((item) => item.type === 'VIDEO')!;
     expect(video.directUrl).toBeUndefined();
-    expect(video.mirrorKey).toBe('video');
-    expect((await fixture.context.mirror.read(video.mirrorSource!, video.mirrorKey!))!.type).toBe('video/mp4');
+    expect(video.retainedKey).toBe(mediaKey(mirror.source(), 'video'));
+    expect((await fixture.volume.get(video.retainedKey!))!.blob!.type).toBe('video/mp4');
   });
 
   it('converges when count policy tightens without downloading unchanged files', async () => {

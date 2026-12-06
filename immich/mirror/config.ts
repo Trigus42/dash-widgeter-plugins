@@ -10,7 +10,7 @@ export interface MirrorConfig {
   download: ImmichConfig;
 }
 
-/** Base namespace only; durable owner metadata resolves the account namespace. */
+/** Canonical server namespace; credential generations and account IDs never partition retained data. */
 export function mirrorSource(raw: Record<string, unknown>): string {
   const server = typeof raw.serverUrl === 'string' ? raw.serverUrl.trim() : '';
   if (!server) return '';

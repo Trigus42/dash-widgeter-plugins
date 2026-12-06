@@ -11,7 +11,8 @@ import { ImmichService, type ImmichTransport } from './api/service';
 import { readImmichConfig } from './model/config';
 import type { ImmichAsset } from './model/types';
 import { ImmichMirror, MirrorSyncError, mirrorSource, readMirrorConfig, readMirrorOptions, readMirrorStatus } from './mirror/sync';
-import { readMirrorCatalog, resolvedMirrorSource } from './mirror/metadata';
+import { readMirrorCatalog } from './mirror/metadata';
+import { MirrorStore, OFFLINE_PHOTOS_VOLUME } from './mirror/store';
 import { cachedFaceBox } from './api/face-cache';
 
 /**
@@ -79,10 +80,12 @@ export class ImmichBackend implements PhotoBackend {
   }
 
   fetchFaceBox(asset: PhotoAsset): Promise<FaceBox | null> {
+    if (asset.retainedVolume !== undefined) return Promise.resolve(asset.face ?? null);
     return cachedFaceBox(this.context, this.source, asset, () => this.service.fetchFaceBox(asset.id));
   }
 
   async enrichAsset(asset: PhotoAsset): Promise<void> {
+    if (asset.retainedVolume !== undefined) return;
     const immichAsset = asset as ImmichAsset;
     if (immichAsset.albumName) return;
     const albums = await this.service.fetchAssetAlbums(asset.id);
@@ -103,8 +106,9 @@ export async function loadImmichOptions(
 ): Promise<SettingOption[]> {
   const config = readImmichConfig(rawConfig);
   const source = mirrorSource(rawConfig);
+  const store = source ? new MirrorStore(await context.volume.database.retained(OFFLINE_PHOTOS_VOLUME)) : null;
   if (fieldKey === 'mirrorStatus') {
-    const status = source ? await readMirrorStatus(context.mirror, source)
+    const status = store ? await readMirrorStatus(store, source)
       : { matching: 0, targeted: 0, downloaded: 0, bytes: 0, syncedAt: null };
     const percent = status.targeted > 0 ? Math.min(100, Math.floor(status.downloaded / status.targeted * 100)) : 0;
     return [
@@ -114,9 +118,10 @@ export async function loadImmichOptions(
       { label: 'Last synchronization', value: status.syncedAt ? new Date(status.syncedAt).toLocaleString() : 'Not synchronized' },
     ];
   }
-  if (!source || !config.apiKey) throw new Error('Enter the server URL and API key first.');
-  const catalog = await readMirrorCatalog(context.mirror, await resolvedMirrorSource(context.mirror, source));
-  if (catalog) return readMirrorOptions(context.mirror, source, fieldKey);
+  if (!source || !store) throw new Error('Enter the server URL first.');
+  const catalog = await readMirrorCatalog(store, source);
+  if (catalog) return readMirrorOptions(store, source, fieldKey);
+  if (!config.apiKey) throw new Error('Enter the API key first.');
   const service = new ImmichService({ request: (req) => context.http(req) }, config);
   if (fieldKey === 'albums' || fieldKey === 'mirrorAlbums') return service.listAlbums();
   if (fieldKey === 'people' || fieldKey === 'mirrorPeople') return service.listPeople();

@@ -4,12 +4,13 @@ import type { GuestWidgetContext } from '@/sandbox/sdk';
 import { ImmichMirror } from './sync';
 import { asset, mirrorFixture } from './sync.fixture';
 import { readMirroredValue } from './filters';
+import { MirrorStore, OFFLINE_PHOTOS_VOLUME } from './store';
 
 const face = { imageWidth: 100, imageHeight: 200, boundingBoxX1: 10, boundingBoxX2: 30,
   boundingBoxY1: 120, boundingBoxY2: 160, embedding: 'not-durable', person: { name: 'private' } };
 
 async function storedFace(fixture: { context: GuestWidgetContext }, mirror: ImmichMirror) {
-  const entries = await fixture.context.mirror.list(mirror.source());
+  const entries = await new MirrorStore(await fixture.context.volume.database.retained(OFFLINE_PHOTOS_VOLUME)).list(mirror.source());
   return readMirroredValue(entries[0]!.value)?.face;
 }
 
@@ -25,7 +26,7 @@ describe('durable Immich face framing', () => {
     expect(assets.find((item) => item.id === 'portrait')?.face).toEqual({ cx: 0.2, cy: 0.7 });
     expect(assets.find((item) => item.id === 'landscape')?.face).toBeNull();
     expect(assets.find((item) => item.id === 'video')?.face).toBeNull();
-    const stored = JSON.stringify(await fixture.context.mirror.list(mirror.source()));
+    const stored = JSON.stringify(await fixture.store.list(mirror.source()));
     expect(stored).not.toContain('embedding');
     expect(stored).not.toContain('private');
     expect(fixture.calls).toEqual([]);
@@ -35,10 +36,10 @@ describe('durable Immich face framing', () => {
     const fixture = mirrorFixture([asset('portrait')]);
     const mirror = new ImmichMirror(fixture.context, fixture.config);
     await mirror.sync();
-    const previous = (await fixture.context.mirror.list(mirror.source()))[0]!;
+    const previous = (await fixture.store.list(mirror.source()))[0]!;
     const value = { ...(previous.value as Record<string, SerializableValue>) };
     delete value.face;
-    await fixture.context.mirror.update({ source: mirror.source(), key: previous.key, revision: previous.revision, value });
+    await fixture.store.update({ source: mirror.source(), key: previous.key, revision: previous.revision, value });
     expect((await mirror.readAssets())[0]?.face).toBeUndefined();
     fixture.faces.set('portrait', [face]);
     fixture.calls.length = 0;

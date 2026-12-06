@@ -1,9 +1,8 @@
 import type { SettingOption, SerializableValue } from '@/types';
-import type { GuestWidgetContext } from '@/sandbox/sdk';
+import type { MirrorStore } from './store';
 import type { MirrorCatalog } from '../model/types';
 import { isMirrorCatalog } from './validation';
 
-export type MirrorStore = GuestWidgetContext['mirror'];
 export interface ImmichMirrorStatus {
   matching: number;
   targeted: number;
@@ -12,13 +11,6 @@ export interface ImmichMirrorStatus {
   syncedAt: number | null;
 }
 
-export async function resolvedMirrorSource(mirror: MirrorStore, server: string): Promise<string> {
-  const owner = await mirror.metadata.get(server, 'owner');
-  if (owner && typeof owner === 'object' && !Array.isArray(owner) && typeof owner.id === 'string') {
-    return `${server}|owner=${encodeURIComponent(owner.id)}`;
-  }
-  return server;
-}
 
 export async function readMirrorCatalog(mirror: MirrorStore, source: string): Promise<MirrorCatalog | null> {
   const value = await mirror.metadata.get(source, 'catalog');
@@ -26,8 +18,7 @@ export async function readMirrorCatalog(mirror: MirrorStore, source: string): Pr
 }
 
 export async function readMirrorOptions(mirror: MirrorStore, source: string, fieldKey: string): Promise<SettingOption[]> {
-  const resolved = await resolvedMirrorSource(mirror, source);
-  const catalog = await readMirrorCatalog(mirror, resolved);
+  const catalog = await readMirrorCatalog(mirror, source);
   if (!catalog) return [];
   switch (fieldKey) {
     case 'albums': case 'mirrorAlbums': return catalog.albums;
@@ -38,8 +29,7 @@ export async function readMirrorOptions(mirror: MirrorStore, source: string, fie
 }
 
 export async function readMirrorStatus(mirror: MirrorStore, source: string): Promise<ImmichMirrorStatus> {
-  const resolved = await resolvedMirrorSource(mirror, source);
-  const [value, stats] = await Promise.all([mirror.metadata.get(resolved, 'status'), mirror.stats(resolved)]);
+  const [value, stats] = await Promise.all([mirror.metadata.get(source, 'status'), mirror.stats(source)]);
   const status = value && typeof value === 'object' && !Array.isArray(value) ? value : {};
   return { matching: typeof status.matching === 'number' ? status.matching : 0,
     targeted: typeof status.targeted === 'number' ? status.targeted : 0,

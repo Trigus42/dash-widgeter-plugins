@@ -1,4 +1,7 @@
-import type { HttpRequest, HttpResponse, MirrorEntry, SerializableValue } from '@/types';
+import { locks } from 'node:worker_threads';
+import type { HttpRequest, HttpResponse, SerializableValue } from '@/types';
+import type { DatabaseRecord, DatabaseVolume } from '@/types/database-volume';
+import { MirrorStore } from './store';
 import type { GuestWidgetContext } from '@/sandbox/sdk';
 import type { ImmichAsset } from '../model/types';
 
@@ -9,11 +12,9 @@ export function asset(id: string, extra: Partial<ImmichAsset> = {}): ImmichAsset
     tags: [{ id: 't', name: 'Nature', value: 'Nature' }], exifInfo: { rating: 4 }, ...extra };
 }
 
-interface Stored { entry: MirrorEntry; blob: Blob }
 
 export function mirrorFixture(initial = [asset('a'), asset('b'), asset('c')]) {
-  const records = new Map<string, Map<string, Stored>>();
-  const metadata = new Map<string, Map<string, SerializableValue>>();
+  let records = new Map<string, DatabaseRecord>();
   const calls: HttpRequest[] = [];
   const writes: string[] = [];
   const deletes: string[] = [];
@@ -30,44 +31,49 @@ export function mirrorFixture(initial = [asset('a'), asset('b'), asset('c')]) {
   let duringMedia: ((item: ImmichAsset) => void) | null = null;
   const sizes = new Map<string, number>();
   const faces = new Map<string, SerializableValue>();
-  const namespace = (source: string) => {
-    let value = records.get(source);
-    if (!value) { value = new Map(); records.set(source, value); }
-    return value;
+  const volume: DatabaseVolume = {
+    id: crypto.randomUUID(),
+    get: (key) => Promise.resolve(records.get(key) ?? null),
+    read: (keys) => Promise.resolve(keys.map((key) => records.get(key) ?? null)),
+    list: (options = {}) => {
+      const matching = [...records.values()].filter((record) => record.key.startsWith(options.prefix ?? ''))
+        .sort((a, b) => a.key.localeCompare(b.key));
+      const start = options.cursor ? matching.findIndex((record) => record.key === options.cursor) + 1 : 0;
+      const page = matching.slice(start, start + (options.limit ?? 2));
+      return Promise.resolve({ records: page.map(({ blob: _blob, ...info }) => info),
+        cursor: start + page.length < matching.length ? page.at(-1)!.key : null });
+    },
+    batch: (operations, options) => Promise.resolve().then(() => {
+      if (options?.signal?.aborted) throw new Error('Canceled');
+      const pending = new Map(records);
+      const pendingWrites: string[] = [], pendingUpdates: string[] = [], pendingDeletes: string[] = [];
+      for (const operation of operations) {
+        const isMedia = operation.key.includes('/media/');
+        const id = decodeURIComponent(operation.key.slice(operation.key.lastIndexOf('/') + 1));
+        if (isMedia && operation.type === 'put' && id === failWrite) throw new Error('Database quota exceeded');
+        if (operation.type === 'delete') {
+          pending.delete(operation.key);
+          if (isMedia) pendingDeletes.push(id);
+        } else if (operation.type === 'update') {
+          const previous = pending.get(operation.key);
+          if (!previous) throw new Error('Missing database record');
+          pending.set(operation.key, { ...previous, value: structuredClone(operation.value) });
+          if (isMedia) pendingUpdates.push(id);
+        } else {
+          pending.set(operation.key, { key: operation.key, value: structuredClone(operation.value),
+            bytes: operation.blob?.size ?? 0, ...(operation.blob ? { blob: operation.blob, contentType: operation.blob.type } : {}) });
+          if (isMedia) pendingWrites.push(id);
+        }
+      }
+      records = pending;
+      writes.push(...pendingWrites); updates.push(...pendingUpdates); deletes.push(...pendingDeletes);
+    }),
+    stats: () => Promise.resolve({ count: records.size, persistent: false,
+      bytes: [...records.values()].reduce((total, record) => total + record.bytes, 0) }),
+    withLock: (name, callback, options) => locks.request(`immich-fixture:${volume.id}:${name}`,
+      options?.signal ? { signal: options.signal } : {}, callback),
   };
-  const mirror: GuestWidgetContext['mirror'] = {
-    list: (source) => Promise.resolve([...namespace(source).values()].map((record) => record.entry)),
-    read: (source, key) => Promise.resolve(namespace(source).get(key)?.blob ?? null),
-    write: (input) => {
-      const source = namespace(input.source);
-      const actual = [...source.values()].reduce((total, value) => total + value.entry.bytes, 0)
-        - (source.get(input.key)?.entry.bytes ?? 0) + input.blob.size;
-      if (input.key === failWrite || actual > input.maxBytes) throw new Error('Host mirror quota exceeded');
-      writes.push(input.key);
-      source.set(input.key, { blob: input.blob, entry: { key: input.key, revision: input.revision,
-        value: input.value, bytes: input.blob.size } });
-      return Promise.resolve();
-    },
-    update: (input) => {
-      const record = namespace(input.source).get(input.key);
-      if (!record || record.entry.revision !== input.revision) throw new Error('Host mirror revision conflict');
-      updates.push(input.key);
-      record.entry.value = input.value;
-      return Promise.resolve();
-    },
-    delete: (source, keys) => { for (const key of keys) { deletes.push(key); namespace(source).delete(key); } return Promise.resolve(); },
-    metadata: {
-      get: (source, key) => Promise.resolve(metadata.get(source)?.get(key) ?? null),
-      put: (source, key, value) => {
-        let values = metadata.get(source);
-        if (!values) { values = new Map(); metadata.set(source, values); }
-        values.set(key, value);
-        return Promise.resolve();
-      },
-    },
-    stats: (source) => Promise.resolve({ count: namespace(source).size, persistent: false,
-      bytes: [...namespace(source).values()].reduce((total, record) => total + record.entry.bytes, 0) }),
-  };
+  const store = new MirrorStore(volume);
   const http = (request: HttpRequest): Promise<HttpResponse<unknown>> => Promise.resolve().then(() => {
     calls.push(request);
     const url = new URL(request.url);
@@ -111,12 +117,12 @@ export function mirrorFixture(initial = [asset('a'), asset('b'), asset('c')]) {
     duringMedia?.(item);
     return reply(sized);
   });
-  const context = { mirror, http,
+  const context = { volume: { database: { retained: () => Promise.resolve(volume) } }, http,
     telemetry: { failure: (input: { publicMessage?: string }) => failures.push(input.publicMessage ?? '') },
   } as unknown as GuestWidgetContext;
   const config: Record<string, unknown> = { serverUrl: 'https://immich.example', apiKey: '{{secret:apiKey}}',
     mirrorEnabled: true, mirrorLimitMode: 'all' };
-  return { context, config, calls, writes, deletes, updates, records, failures, sizes, faces,
+  return { context, config, calls, writes, deletes, updates, volume, store, failures, sizes, faces,
     setAssets: (value: ImmichAsset[]) => { assets = value; }, setOwner: (value: string) => { owner = value; },
     failScan: () => { failScan = true; }, failMedia: (id: string) => { failMedia = id; },
     omitFromScan: (id: string) => { omitted.add(id); }, failMembership: () => { failMembership = true; },

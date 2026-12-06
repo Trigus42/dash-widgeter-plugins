@@ -550,7 +550,7 @@
       "manifest": {
         "id": "immich",
         "name": "Immich Photo Frame",
-        "version": "1.12.1",
+        "version": "1.12.4",
         "description": "Immich photo frame with a durable, filtered offline mirror and video playback",
         "translations": {
           "de": {
@@ -576,6 +576,8 @@
             "Not synchronized": "Noch nicht synchronisiert",
             "Status unavailable": "Status nicht verfügbar",
             "Download limit": "Downloadlimit",
+            "Limit by": "Begrenzen nach",
+            "Download filters": "Downloadfilter",
             "All matching media": "Alle passenden Medien",
             "Media count": "Medienanzahl",
             "Percentage of matching media": "Anteil der passenden Medien",
@@ -583,8 +585,9 @@
             "Limit value": "Limitwert",
             "Count, percent (0–100), or MB according to Download limit. The subset stays stable across synchronizations.": "Anzahl, Prozent (0–100) oder MB je nach Downloadlimit. Die Auswahl bleibt über Synchronisierungen hinweg stabil.",
             "Download quality": "Downloadqualität",
-            "Display previews": "Anzeigevorschauen",
+            "Reduced resolution": "Reduzierte Auflösung",
             "Full resolution": "Volle Auflösung",
+            "Full resolution downloads photos with Immich edits applied. Reduced resolution uses the smaller image from Immich’s photo viewer; its size and quality follow your server settings.": "Bei voller Auflösung werden Fotos mit den Bearbeitungen aus Immich heruntergeladen. Bei reduzierter Auflösung wird das kleinere Bild aus der Fotoansicht von Immich verwendet. Größe und Qualität richten sich nach den Einstellungen deines Servers.",
             "Immich Server URL": "Immich-Server-URL",
             "Base URL of your Immich instance (without /api).": "Basis-URL Ihrer Immich-Instanz (ohne /api).",
             "API Key": "API-Schlüssel",
@@ -660,11 +663,16 @@
         ],
         "storage": {
           "blobBytes": 524288000,
-          "blobEntryBytes": 52428800,
-          "mirrorBytes": 10737418240,
-          "mirrorEntryBytes": 268435456,
-          "mirrorMetadataBytes": 33554432
+          "blobEntryBytes": 52428800
         },
+        "databaseVolumes": [
+          {
+            "name": "Immich.OfflinePhotos",
+            "scope": "retained",
+            "access": "readwrite",
+            "purpose": "Keep downloaded Immich media and metadata available offline across reinstallations and credential changes"
+          }
+        ],
         "permissions": [
           {
             "name": "Internet",
@@ -744,7 +752,7 @@
               "mirrorWarnOffline": true,
               "mirrorLimitMode": "count",
               "mirrorLimitValue": 1000,
-              "mirrorQuality": "preview",
+              "mirrorQuality": "original",
               "mirrorPoolMode": "random",
               "mirrorAlbums": {
                 "include": [],
@@ -877,9 +885,10 @@
               },
               {
                 "key": "mirrorLimitMode",
-                "label": "Download limit",
+                "label": "Limit by",
                 "type": "select",
                 "section": "Offline mirror",
+                "group": "Download limit",
                 "options": [
                   {
                     "label": "All matching media",
@@ -904,6 +913,7 @@
                 "label": "Limit value",
                 "type": "number",
                 "section": "Offline mirror",
+                "group": "Download limit",
                 "help": "Count, percent (0–100), or MB according to Download limit. The subset stays stable across synchronizations."
               },
               {
@@ -911,14 +921,15 @@
                 "label": "Download quality",
                 "type": "select",
                 "section": "Offline mirror",
+                "help": "Full resolution downloads photos with Immich edits applied. Reduced resolution uses the smaller image from Immich’s photo viewer; its size and quality follow your server settings.",
                 "options": [
-                  {
-                    "label": "Display previews",
-                    "value": "preview"
-                  },
                   {
                     "label": "Full resolution",
                     "value": "original"
+                  },
+                  {
+                    "label": "Reduced resolution",
+                    "value": "preview"
                   }
                 ]
               },
@@ -940,7 +951,8 @@
                     "label": "Memories (on this day)",
                     "value": "memories"
                   }
-                ]
+                ],
+                "group": "Download filters"
               },
               {
                 "key": "mirrorAlbums",
@@ -949,7 +961,8 @@
                 "section": "Offline mirror",
                 "help": "Tap once to include (✓), again to exclude (−). Albums, people and tags are combined.",
                 "dynamicOptions": true,
-                "subpage": true
+                "subpage": true,
+                "group": "Download filters"
               },
               {
                 "key": "mirrorPeople",
@@ -958,7 +971,8 @@
                 "section": "Offline mirror",
                 "help": "Tap once to include (✓), again to exclude (−). Albums, people and tags are combined.",
                 "dynamicOptions": true,
-                "subpage": true
+                "subpage": true,
+                "group": "Download filters"
               },
               {
                 "key": "mirrorTags",
@@ -967,25 +981,29 @@
                 "section": "Offline mirror",
                 "help": "Tap once to include (✓), again to exclude (−). Albums, people and tags are combined.",
                 "dynamicOptions": true,
-                "subpage": true
+                "subpage": true,
+                "group": "Download filters"
               },
               {
                 "key": "mirrorRating",
                 "label": "Minimum rating (0 = any)",
                 "type": "number",
-                "section": "Offline mirror"
+                "section": "Offline mirror",
+                "group": "Download filters"
               },
               {
                 "key": "mirrorShowVideos",
                 "label": "Include videos",
                 "type": "boolean",
-                "section": "Offline mirror"
+                "section": "Offline mirror",
+                "group": "Download filters"
               },
               {
                 "key": "mirrorOnlyWithPersons",
                 "label": "Only photos with people",
                 "type": "boolean",
-                "section": "Offline mirror"
+                "section": "Offline mirror",
+                "group": "Download filters"
               },
               {
                 "key": "intervalSeconds",
@@ -1161,8 +1179,8 @@
           }
         ]
       },
-      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/immich-fd7c90734b94a1371b872a2ca5be32f50192564b5803fd8f0095a0d5d0259e3e.js",
-      "sha256": "fd7c90734b94a1371b872a2ca5be32f50192564b5803fd8f0095a0d5d0259e3e"
+      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/immich-43713b6c0105629027e8a23fb354260e256af29aa63c0f0c159fa945a4359323.js",
+      "sha256": "43713b6c0105629027e8a23fb354260e256af29aa63c0f0c159fa945a4359323"
     },
     {
       "manifest": {
@@ -1548,8 +1566,8 @@
           }
         ]
       },
-      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/webdav-photos-4e0102b7383009bcbc95e25efa26ca3025be887d6e919b6330755ea27115af42.js",
-      "sha256": "4e0102b7383009bcbc95e25efa26ca3025be887d6e919b6330755ea27115af42"
+      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/webdav-photos-f08626f80e5c7f7ca6f5650a5114d203a706f0917c306452e680b59a6e8e289c.js",
+      "sha256": "f08626f80e5c7f7ca6f5650a5114d203a706f0917c306452e680b59a6e8e289c"
     },
     {
       "manifest": {
@@ -1930,8 +1948,8 @@
           }
         ]
       },
-      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/google-photos-80e6b7028f4cbbd44ba4ea3f8498f25db4b74061a65026f7ad9af4836208e225.js",
-      "sha256": "80e6b7028f4cbbd44ba4ea3f8498f25db4b74061a65026f7ad9af4836208e225"
+      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/google-photos-023296e0eee3989e057db208f90ddfe1f9a968000035a27a44583c419c78c737.js",
+      "sha256": "023296e0eee3989e057db208f90ddfe1f9a968000035a27a44583c419c78c737"
     },
     {
       "manifest": {
@@ -2162,8 +2180,8 @@
           }
         ]
       },
-      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/cast-receiver-42d147056d353a6c94cd368624d54fce6ca27b1105a81a915ca1d3feedaef365.js",
-      "sha256": "42d147056d353a6c94cd368624d54fce6ca27b1105a81a915ca1d3feedaef365"
+      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/cast-receiver-967a4f1ea4f1b7e0384a8493e55b5cf615373745e896b687a9a804063d530e08.js",
+      "sha256": "967a4f1ea4f1b7e0384a8493e55b5cf615373745e896b687a9a804063d530e08"
     }
   ]
 }

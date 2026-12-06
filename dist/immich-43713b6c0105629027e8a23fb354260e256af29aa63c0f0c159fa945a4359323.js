@@ -268,8 +268,8 @@ var require_react_development = __commonJS({
       function validateChildKeys(node) {
         isValidElement2(node) ? node._store && (node._store.validated = 1) : "object" === typeof node && null !== node && node.$$typeof === REACT_LAZY_TYPE && ("fulfilled" === node._payload.status ? isValidElement2(node._payload.value) && node._payload.value._store && (node._payload.value._store.validated = 1) : node._store && (node._store.validated = 1));
       }
-      function isValidElement2(object) {
-        return "object" === typeof object && null !== object && object.$$typeof === REACT_ELEMENT_TYPE;
+      function isValidElement2(object2) {
+        return "object" === typeof object2 && null !== object2 && object2.$$typeof === REACT_ELEMENT_TYPE;
       }
       function escape(key) {
         var escaperLookup = { "=": "=0", ":": "=2" };
@@ -3234,8 +3234,8 @@ var require_react_dom_client_development = __commonJS({
         }
         return indentation(indent) + describeTextNode(clientText, maxLength) + "\n";
       }
-      function objectName(object) {
-        return Object.prototype.toString.call(object).replace(/^\[object (.*)\]$/, function(m, p0) {
+      function objectName(object2) {
+        return Object.prototype.toString.call(object2).replace(/^\[object (.*)\]$/, function(m, p0) {
           return p0;
         });
       }
@@ -4446,11 +4446,11 @@ var require_react_dom_client_development = __commonJS({
         }
         return kind;
       }
-      function addObjectToProperties(object, properties, indent, prefix10) {
-        if (!ArrayBuffer.isView(object)) {
+      function addObjectToProperties(object2, properties, indent, prefix10) {
+        if (!ArrayBuffer.isView(object2)) {
           var addedProperties = 0, key;
-          for (key in object)
-            if (hasOwnProperty.call(object, key) && "_" !== key[0] && (addedProperties++, addValueToProperties(key, object[key], properties, indent, prefix10), addedProperties >= OBJECT_WIDTH_LIMIT)) {
+          for (key in object2)
+            if (hasOwnProperty.call(object2, key) && "_" !== key[0] && (addedProperties++, addValueToProperties(key, object2[key], properties, indent, prefix10), addedProperties >= OBJECT_WIDTH_LIMIT)) {
               properties.push([
                 prefix10 + "\xA0\xA0".repeat(indent) + "Only " + OBJECT_WIDTH_LIMIT + " properties are shown. React will not log more properties of this object.",
                 ""
@@ -24118,8 +24118,8 @@ var require_react_jsx_runtime_development = __commonJS({
       function validateChildKeys(node) {
         isValidElement2(node) ? node._store && (node._store.validated = 1) : "object" === typeof node && null !== node && node.$$typeof === REACT_LAZY_TYPE && ("fulfilled" === node._payload.status ? isValidElement2(node._payload.value) && node._payload.value._store && (node._payload.value._store.validated = 1) : node._store && (node._store.validated = 1));
       }
-      function isValidElement2(object) {
-        return "object" === typeof object && null !== object && object.$$typeof === REACT_ELEMENT_TYPE;
+      function isValidElement2(object2) {
+        return "object" === typeof object2 && null !== object2 && object2.$$typeof === REACT_ELEMENT_TYPE;
       }
       var React = require_react(), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE2 = Symbol.for("react.memo"), REACT_LAZY_TYPE = Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = Symbol.for("react.activity"), REACT_VIEW_TRANSITION_TYPE = Symbol.for("react.view_transition"), REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), ReactSharedInternals = React.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, hasOwnProperty = Object.prototype.hasOwnProperty, isArrayImpl = Array.isArray, createTask = console.createTask ? console.createTask : function() {
         return null;
@@ -24233,7 +24233,7 @@ var require_dist = __commonJS({
     });
     module.exports = __toCommonJS(index_exports);
     var React = __toESM2(require_react());
-    var { useRef: useRef20, useEffect: useEffect24, isValidElement: isValidElement2 } = React;
+    var { useRef: useRef21, useEffect: useEffect25, isValidElement: isValidElement2 } = React;
     var _a22;
     var ReactSecretInternals = (
       //@ts-ignore
@@ -24373,11 +24373,11 @@ var require_dist = __commonJS({
       counters.delete(val);
     }
     function useRenderCounter(name) {
-      const val = useRef20(null);
+      const val = useRef21(null);
       if (val.current != null) {
         val.current.count += 1;
       }
-      useEffect24(() => {
+      useEffect25(() => {
         if (val.current == null) {
           const counter = { count: 0 };
           registerRenderCounter(name, counter);
@@ -30704,8 +30704,10 @@ function loadsFor(context) {
   return loads;
 }
 async function fetchImageBlob(context, backend, config, asset, size, cacheKey) {
-  if (asset.mirrorSource !== void 0 && asset.mirrorKey !== void 0) {
-    const blob = await context.mirror.read(asset.mirrorSource, asset.mirrorKey);
+  var _a22;
+  if (asset.retainedVolume !== void 0 && asset.retainedKey !== void 0) {
+    const volume = await context.volume.database.retained(asset.retainedVolume);
+    const blob = (_a22 = await volume.get(asset.retainedKey)) == null ? void 0 : _a22.blob;
     if (!blob) throw new Error("Offline media is no longer stored");
     return blob;
   }
@@ -30724,7 +30726,7 @@ async function fetchImageBlob(context, backend, config, asset, size, cacheKey) {
 async function loadImageBlob(context, backend, config, asset, size = "preview") {
   const cacheKey = `${asset.imageCacheKey ?? asset.id}:${size}`;
   const policyKey = config.cacheEnabled ? `${config.cacheMaxMB}:${config.cacheExpirationDays}` : "uncached";
-  const loadKey = `${backend.poolCacheKey()}:${cacheKey}:${policyKey}`;
+  const loadKey = asset.retainedVolume !== void 0 && asset.retainedKey !== void 0 ? JSON.stringify([asset.retainedVolume, asset.retainedKey]) : `${backend.poolCacheKey()}:${cacheKey}:${policyKey}`;
   const loads = loadsFor(context);
   const existing = loads.get(loadKey);
   if (existing) return existing;
@@ -30885,109 +30887,247 @@ function usePhotoData(context, backend, staleTimeMs) {
   };
 }
 
-// src/web/sandbox/photoframe/engine/useSlideshow.ts
-function shuffleDeck(items) {
-  const result = [...items];
-  for (let i = result.length - 1; i > 0; i -= 1) {
+// src/web/sandbox/photoframe/engine/slideshow-deck.ts
+function shuffle(items) {
+  const deck = [...items];
+  for (let i = deck.length - 1; i > 0; i -= 1) {
     const j = Math.floor(Math.random() * (i + 1));
-    const tmp = result[i];
-    result[i] = result[j];
-    result[j] = tmp;
+    [deck[i], deck[j]] = [deck[j], deck[i]];
   }
-  return result;
+  return deck;
 }
+function reconcile(deck, pool) {
+  const remaining = new Map(pool);
+  const result = [];
+  for (const asset of deck) {
+    const replacement = remaining.get(asset.id);
+    if (replacement) {
+      result.push(replacement);
+      remaining.delete(asset.id);
+    }
+  }
+  return result.concat([...remaining.values()]);
+}
+async function loadSlide(options, asset) {
+  const { context, backend, config } = options;
+  try {
+    const sourceTask = asset.directUrl ? Promise.resolve({ kind: "direct", url: asset.directUrl }) : loadImageBlob(context, backend, config, asset).then((blob) => ({ kind: "blob", blob }));
+    const faceTask = config.transition !== "kenburns" ? Promise.resolve(null) : asset.face !== void 0 || asset.retainedVolume ? Promise.resolve(asset.face ?? null) : backend.fetchFaceBox ? backend.fetchFaceBox(asset).catch(() => null) : Promise.resolve(null);
+    const metadataTask = !asset.retainedVolume && config.metadataShowAlbum && backend.enrichAsset ? backend.enrichAsset(asset).catch(() => void 0) : Promise.resolve();
+    const [source, face] = await Promise.all([sourceTask, faceTask, metadataTask]);
+    return { asset, source, face, placeholder: asset.thumbhash ? thumbhashToDataUrl(asset.thumbhash) : null };
+  } catch {
+    return null;
+  }
+}
+var SlideshowDeck = class {
+  constructor(read, publish) {
+    this.read = read;
+    this.publish = publish;
+  }
+  deck = [];
+  cursor = 0;
+  width = 1;
+  job = null;
+  pending = false;
+  alive = false;
+  poolKey = "";
+  settingsKey = "";
+  state = { slides: [], upcomingSlides: [], progressKey: 0, navigating: false };
+  activate() {
+    this.alive = true;
+  }
+  dispose() {
+    this.alive = false;
+    this.job = null;
+    this.pending = false;
+  }
+  upcoming(slides) {
+    if (!this.alive || this.state.upcomingSlides === slides) return;
+    this.state = { ...this.state, upcomingSlides: slides };
+    this.publish(this.state);
+  }
+  setPending(pending) {
+    this.pending = pending;
+    if (this.state.navigating === pending) return;
+    this.state = { ...this.state, navigating: pending };
+    this.publish(this.state);
+  }
+  updatePool(assets, poolKey, settingsKey) {
+    var _a22;
+    if (!this.alive) return;
+    const reset = this.poolKey !== poolKey;
+    const reconfigure = this.settingsKey !== settingsKey;
+    this.poolKey = poolKey;
+    this.settingsKey = settingsKey;
+    if (reset || !(assets == null ? void 0 : assets.length)) {
+      this.job = null;
+      this.deck = [];
+      this.cursor = 0;
+      if (reset) this.pending = false;
+      this.state = { ...this.state, slides: [], upcomingSlides: [], navigating: this.pending };
+      this.publish(this.state);
+      if (!(assets == null ? void 0 : assets.length)) return;
+    }
+    const pool = /* @__PURE__ */ new Map();
+    for (const asset of assets) if (!pool.has(asset.id)) pool.set(asset.id, asset);
+    const changed = pool.size !== this.deck.length || this.deck.some((asset) => !pool.has(asset.id));
+    const anchor = (_a22 = this.deck[this.cursor]) == null ? void 0 : _a22.id;
+    const requested = this.pending;
+    this.deck = this.deck.length ? reconcile(this.deck, pool) : pool.size > 2 ? shuffle([...pool.values()]) : [...pool.values()];
+    const index = this.deck.findIndex((asset) => asset.id === anchor);
+    this.cursor = index < 0 ? Math.min(this.cursor, this.deck.length - 1) : index;
+    if (!changed && !reconfigure && this.job) {
+      this.job.plan.deck = reconcile(this.job.plan.deck, pool);
+      return;
+    }
+    this.job = null;
+    this.upcoming([]);
+    if (!this.state.slides.length || requested) this.begin(this.planAt(this.cursor, false), true);
+    else this.prepareNext();
+  }
+  planAt(start2, forward) {
+    const wrapped = forward && start2 >= this.deck.length;
+    const deck = wrapped && this.deck.length > 2 ? shuffle(this.deck) : this.deck;
+    start2 = wrapped ? 0 : (start2 + deck.length) % deck.length;
+    const visible = new Set(this.state.slides.map((slide) => slide.asset.id));
+    const picks = [];
+    for (let offset = 0; offset < deck.length; offset += 1) {
+      const index = start2 + offset;
+      const asset = deck[index % deck.length];
+      if (!visible.has(asset.id)) picks.push({ asset, index });
+    }
+    return { deck, start: start2, picks, wrapped };
+  }
+  adopt(job) {
+    this.deck = job.plan.deck;
+    this.cursor = job.cursor;
+    this.width = job.width;
+  }
+  begin(plan, requested) {
+    var _a22;
+    if (requested) this.setPending(true);
+    if (!plan.picks.length) return;
+    const width = Math.min(this.read().panes, plan.picks.length);
+    const first = plan.picks[0].index;
+    const job = {
+      plan,
+      requested,
+      slides: null,
+      cursor: first % plan.deck.length,
+      width: plan.picks[width - 1].index - first + 1
+    };
+    this.job = job;
+    if (requested) this.adopt(job);
+    void this.load(job);
+    const options = this.read();
+    const count = Math.max(0, Math.min(5, options.config.preloadCount));
+    for (let p = 1; p <= count; p += 1) {
+      const asset = (_a22 = plan.picks[options.panes * p]) == null ? void 0 : _a22.asset;
+      if (asset && !asset.directUrl) void loadImageBlob(options.context, options.backend, options.config, asset).catch(() => null);
+    }
+  }
+  async load(job) {
+    const options = this.read();
+    const slides = [];
+    let first = -1;
+    let last = -1;
+    for (let offset = 0; offset < job.plan.picks.length && slides.length < options.panes; ) {
+      const picks = job.plan.picks.slice(offset, offset + options.panes - slides.length);
+      const loaded = await Promise.all(picks.map((pick2) => loadSlide(options, pick2.asset)));
+      if (!this.alive || this.job !== job) return;
+      loaded.forEach((slide, index) => {
+        if (!slide) return;
+        if (first < 0) first = picks[index].index;
+        last = picks[index].index;
+        slides.push(slide);
+      });
+      offset += picks.length;
+    }
+    if (!slides.length) {
+      this.job = null;
+      this.upcoming([]);
+      return;
+    }
+    job.slides = slides;
+    job.cursor = first % job.plan.deck.length;
+    job.width = last - first + 1;
+    this.upcoming(slides);
+    if (job.requested) this.commit(job);
+  }
+  commit(job) {
+    if (!this.alive || this.job !== job || !job.slides) return;
+    this.adopt(job);
+    this.job = null;
+    this.pending = false;
+    this.state = { slides: job.slides, upcomingSlides: [], progressKey: this.state.progressKey + 1, navigating: false };
+    this.publish(this.state);
+    this.prepareNext();
+  }
+  prepareNext() {
+    if (this.deck.length) this.begin(this.planAt(this.cursor + this.width, true), false);
+  }
+  step(direction) {
+    var _a22, _b;
+    if (!this.alive || !this.deck.length) return;
+    if (direction === 1 && this.job && !this.job.requested) {
+      const job = this.job;
+      job.requested = true;
+      this.setPending(true);
+      this.adopt(job);
+      if (job.plan.wrapped) this.read().refetch();
+      if (job.slides) this.commit(job);
+      return;
+    }
+    this.job = null;
+    this.upcoming([]);
+    const plan = this.planAt(this.cursor + (direction === 1 ? this.width : -this.read().panes), direction === 1);
+    if (plan.picks.length && ((_a22 = plan.deck[plan.start]) == null ? void 0 : _a22.id) === ((_b = this.state.slides[0]) == null ? void 0 : _b.asset.id)) {
+      this.cursor = plan.start;
+      this.width = Math.max(1, this.state.slides.length);
+      this.setPending(false);
+      if (plan.wrapped) this.read().refetch();
+      this.prepareNext();
+      return;
+    }
+    this.begin(plan, true);
+    if (plan.wrapped) this.read().refetch();
+  }
+};
+
+// src/web/sandbox/photoframe/engine/useSlideshow.ts
 function useSlideshow(context, backend, config, tick) {
   const configured = backend.isConfigured();
-  const panes = panesForLayout(config.layout);
   const { data: assets, error, isLoading, refetch } = usePhotoData(
     context,
     backend,
     config.listTtlMinutes * 60 * 1e3
   );
-  const [deck, setDeck] = (0, import_react4.useState)([]);
-  const cursor = (0, import_react4.useRef)(0);
   const [playing, setPlaying] = (0, import_react4.useState)(true);
-  const [slides, setSlides] = (0, import_react4.useState)([]);
-  const [progressKey, setProgressKey] = (0, import_react4.useState)(0);
-  const generation = (0, import_react4.useRef)(0);
+  const [state, setState] = (0, import_react4.useState)({ slides: [], upcomingSlides: [], progressKey: 0, navigating: false });
+  const currentOptions = { context, backend, config, panes: panesForLayout(config.layout), refetch };
+  const options = (0, import_react4.useRef)(currentOptions);
+  options.current = currentOptions;
+  const controller = (0, import_react4.useRef)(null);
+  if (!controller.current) controller.current = new SlideshowDeck(() => options.current, setState);
+  const deck = controller.current;
+  const poolKey = backend.poolCacheKey();
+  const settingsKey = `${config.layout}:${config.transition}:${config.metadataShowAlbum}:${config.cacheEnabled}:${config.cacheMaxMB}:${config.cacheExpirationDays}`;
   (0, import_react4.useEffect)(() => {
-    if (!assets || assets.length === 0) {
-      setDeck([]);
-      generation.current += 1;
-      setSlides([]);
-      return;
-    }
-    setDeck(assets.length > 2 ? shuffleDeck(assets) : [...assets]);
-    cursor.current = 0;
-  }, [assets]);
-  const showAt = (0, import_react4.useCallback)(
-    async (index) => {
-      if (deck.length === 0) return;
-      const gen = ++generation.current;
-      const picks = [];
-      for (let i = 0; i < panes; i += 1) {
-        const asset = deck[(index + i) % deck.length];
-        if (asset) picks.push(asset);
-      }
-      const preloadCount = Math.max(0, Math.min(5, config.preloadCount));
-      if (preloadCount > 0) {
-        for (let p = 1; p <= preloadCount; p += 1) {
-          const nextAsset = deck[(index + panes * p) % deck.length];
-          if (nextAsset && !nextAsset.directUrl) {
-            void loadImageBlob(context, backend, config, nextAsset).catch(() => null);
-          }
-        }
-      }
-      const settled = await Promise.all(
-        picks.map(async (asset) => {
-          try {
-            if (!asset.mirrorSource && config.metadataShowAlbum && backend.enrichAsset) {
-              await backend.enrichAsset(asset).catch(() => void 0);
-            }
-            const source = asset.directUrl ? { kind: "direct", url: asset.directUrl } : { kind: "blob", blob: await loadImageBlob(context, backend, config, asset) };
-            const placeholder = asset.thumbhash ? thumbhashToDataUrl(asset.thumbhash) : null;
-            const face = !asset.mirrorSource && config.transition === "kenburns" && backend.fetchFaceBox ? await backend.fetchFaceBox(asset).catch(() => null) : null;
-            return { asset, source, placeholder, face };
-          } catch {
-            return null;
-          }
-        })
-      );
-      if (gen !== generation.current) return;
-      const loaded = settled.filter((slide) => slide !== null);
-      if (loaded.length === 0) return;
-      setSlides(loaded);
-      setProgressKey((k) => k + 1);
-    },
-    [deck, context, backend, panes, config]
-  );
-  (0, import_react4.useEffect)(() => {
-    cursor.current = 0;
-    if (deck.length > 0) void showAt(0);
+    deck.activate();
+    return () => deck.dispose();
   }, [deck]);
-  const next = (0, import_react4.useCallback)(() => {
-    const nextCursor = cursor.current + panes;
-    if (nextCursor >= deck.length) {
-      refetch();
-      cursor.current = 0;
-    } else {
-      cursor.current = nextCursor;
-    }
-    void showAt(cursor.current);
-  }, [panes, showAt, deck.length, refetch]);
-  const back = (0, import_react4.useCallback)(() => {
-    cursor.current = Math.max(0, cursor.current - panes);
-    void showAt(cursor.current);
-  }, [panes, showAt]);
-  const togglePlay = (0, import_react4.useCallback)(() => setPlaying((p) => !p), []);
+  (0, import_react4.useEffect)(() => deck.updatePool(assets, poolKey, settingsKey), [deck, assets, poolKey, settingsKey]);
+  const next = (0, import_react4.useCallback)(() => deck.step(1), [deck]);
+  const back = (0, import_react4.useCallback)(() => deck.step(-1), [deck]);
+  const togglePlay = (0, import_react4.useCallback)(() => setPlaying((value) => !value), []);
   const lastTick = (0, import_react4.useRef)(tick);
   (0, import_react4.useEffect)(() => {
-    if (tick !== lastTick.current) {
-      lastTick.current = tick;
-      if (playing && configured) next();
-    }
+    if (tick === lastTick.current) return;
+    lastTick.current = tick;
+    if (playing && configured) next();
   }, [tick, playing, configured, next]);
-  return { slides, playing, error, isLoading, progressKey, next, back, togglePlay };
+  return { ...state, playing, error, isLoading, next, back, togglePlay };
 }
 
 // src/web/sandbox/photoframe/view/AssetView.tsx
@@ -31048,20 +31188,20 @@ function useComposedRefs(...refs) {
 }
 
 // src/node_modules/@videojs/utils/dist/object/defaults.js
-function defaults(object, defaultValues) {
+function defaults(object2, defaultValues) {
   const result = { ...defaultValues };
   for (const key of Object.keys(defaultValues)) {
-    const value = object[key];
+    const value = object2[key];
     if (!isUndefined(value)) result[key] = value;
   }
   return result;
 }
 
 // src/node_modules/@videojs/utils/dist/object/flatten.js
-function flatten(object, options = {}) {
+function flatten(object2, options = {}) {
   const { prefix: prefix9 = "" } = options;
   const result = {};
-  for (const [key, value] of Object.entries(object)) {
+  for (const [key, value] of Object.entries(object2)) {
     const fullKey = prefix9 ? `${prefix9}.${key}` : key;
     if (value !== null && typeof value === "object" && !Array.isArray(value)) Object.assign(result, flatten(value, { prefix: fullKey }));
     else result[fullKey] = value;
@@ -40464,7 +40604,8 @@ function AssetView({
   durationSeconds,
   intervalSeconds,
   onReady,
-  locale = "en"
+  locale = "en",
+  presented = true
 }) {
   var _a22;
   const origin = slide.face ? `${(slide.face.cx * 100).toFixed(1)}% ${(slide.face.cy * 100).toFixed(1)}%` : "center";
@@ -40501,15 +40642,24 @@ function AssetView({
     reportedRef.current = false;
     if (!isVideo && ((_a23 = imgRef.current) == null ? void 0 : _a23.complete) && imgRef.current.naturalWidth > 0) settle(true);
   }, [assetUrl, isVideo]);
+  const videoRef = (0, import_react71.useRef)(null);
+  (0, import_react71.useEffect)(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (!presented) video.pause();
+    else void video.play().catch(() => void 0);
+  }, [presented, assetUrl]);
   return /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "pf-asset", style, children: [
     slide.placeholder && /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("img", { className: "pf-backdrop", src: slide.placeholder, alt: "", "aria-hidden": true }),
     assetUrl && (isVideo ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(PlaybackPlayer, { locale, className: "pf-video-player", showControls: false, children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
       Video,
       {
+        ref: videoRef,
         className: `pf-photo pf-fit-${fit} ${loaded ? motionClass : ""}`,
         "data-loaded": loaded,
         src: assetUrl,
-        autoPlay: true,
+        autoPlay: presented,
+        preload: "auto",
         loop: true,
         muted: true,
         playsInline: true,
@@ -40550,23 +40700,28 @@ function MetadataOverlay({ asset, position, options, locale }) {
 }
 
 // src/web/sandbox/photoframe/view/ProgressBar.tsx
+var import_react72 = __toESM(require_react(), 1);
 var import_jsx_runtime22 = __toESM(require_jsx_runtime(), 1);
-function ProgressBar({
-  position,
-  durationSeconds,
-  playing,
-  cycleKey
-}) {
+function ProgressBar({ position, durationSeconds, timing, cycleKey }) {
+  const fill = (0, import_react72.useRef)(null);
+  (0, import_react72.useEffect)(() => {
+    if (position === "none") return;
+    let frame = 0;
+    const paint = () => {
+      const elapsed = timing.elapsedMs + (timing.startedAt === null ? 0 : performance.now() - timing.startedAt);
+      const fraction = timing.complete ? 1 : Math.min(1, Math.max(0, elapsed / (durationSeconds * 1e3)));
+      if (fill.current) fill.current.style.transform = `scaleX(${fraction})`;
+      if (timing.startedAt !== null) frame = requestAnimationFrame(paint);
+    };
+    paint();
+    return () => cancelAnimationFrame(frame);
+  }, [timing, durationSeconds, position, cycleKey]);
   if (position === "none") return null;
-  const style = {
-    "--pf-progress-duration": `${durationSeconds}s`,
-    animationPlayState: playing ? "running" : "paused"
-  };
-  return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: `pf-progress pf-progress-${position}`, children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { className: "pf-progress-fill", style }, cycleKey) });
+  return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: `pf-progress pf-progress-${position}`, children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { ref: fill, className: "pf-progress-fill", style: { transform: "scaleX(0)" } }) });
 }
 
 // src/web/sandbox/photoframe/view/OverlayControls.tsx
-var import_react72 = __toESM(require_react(), 1);
+var import_react73 = __toESM(require_react(), 1);
 var import_jsx_runtime23 = __toESM(require_jsx_runtime(), 1);
 var HIDE_DELAY_MS = 2500;
 function OverlayControls({
@@ -40577,19 +40732,19 @@ function OverlayControls({
   active,
   labels
 }) {
-  const [visible, setVisible] = (0, import_react72.useState)(false);
-  const hideTimer = (0, import_react72.useRef)(null);
-  const reveal = (0, import_react72.useCallback)(() => {
+  const [visible, setVisible] = (0, import_react73.useState)(false);
+  const hideTimer = (0, import_react73.useRef)(null);
+  const reveal = (0, import_react73.useCallback)(() => {
     setVisible(true);
     if (hideTimer.current) clearTimeout(hideTimer.current);
     hideTimer.current = setTimeout(() => setVisible(false), HIDE_DELAY_MS);
   }, []);
-  (0, import_react72.useEffect)(() => {
+  (0, import_react73.useEffect)(() => {
     return () => {
       if (hideTimer.current) clearTimeout(hideTimer.current);
     };
   }, []);
-  (0, import_react72.useEffect)(() => {
+  (0, import_react73.useEffect)(() => {
     if (!active) return;
     const handler = (e) => {
       if (e.key === "ArrowRight") {
@@ -40650,83 +40805,86 @@ function PauseIcon() {
 }
 
 // src/web/sandbox/photoframe/view/PhotoFrameWidget.tsx
-var import_react74 = __toESM(require_react(), 1);
+var import_react76 = __toESM(require_react(), 1);
 
 // src/web/sandbox/photoframe/view/PhotoStage.tsx
-var import_react73 = __toESM(require_react(), 1);
+var import_react74 = __toESM(require_react(), 1);
 var import_jsx_runtime24 = __toESM(require_jsx_runtime(), 1);
-function PhotoStage({ config, locale, slides, progressKey }) {
-  var _a22;
-  const [windows, setWindows] = (0, import_react73.useState)([]);
-  const lastKey = (0, import_react73.useRef)(-1);
+function PhotoStage({ config, locale, slides, upcomingSlides, progressKey, onPresent }) {
+  const [windows, setWindows] = (0, import_react74.useState)([]);
+  const [activeKey, setActiveKey] = (0, import_react74.useState)(null);
+  const [outgoingKey, setOutgoingKey] = (0, import_react74.useState)(null);
+  const serial = (0, import_react74.useRef)(0);
   const xfadeSeconds = config.transition === "none" ? 0 : Math.max(0, config.transitionSeconds);
-  (0, import_react73.useEffect)(() => {
+  (0, import_react74.useEffect)(() => {
     if (slides.length === 0) {
-      lastKey.current = -1;
       setWindows([]);
+      setActiveKey(null);
+      setOutgoingKey(null);
       return;
     }
-    if (progressKey === lastKey.current) return;
-    lastKey.current = progressKey;
-    setWindows((prev) => [...prev, { key: progressKey, slides }].slice(-2));
-  }, [progressKey, slides]);
-  const pruneToTop = (0, import_react73.useCallback)(
-    (key) => {
-      const collapse = () => setWindows((prev) => {
-        const top = prev[prev.length - 1];
-        return top && top.key === key ? [top] : prev;
-      });
-      if (xfadeSeconds === 0) collapse();
-      else window.setTimeout(collapse, xfadeSeconds * 1e3);
-    },
-    [xfadeSeconds]
-  );
-  const metadataOptions = {
-    showDate: config.metadataShowDate,
-    showLocation: config.metadataShowLocation,
-    showDescription: config.metadataShowDescription,
-    showPeople: config.metadataShowPeople,
-    showAlbum: config.metadataShowAlbum,
-    showTags: config.metadataShowTags
-  };
-  const topKey = (_a22 = windows[windows.length - 1]) == null ? void 0 : _a22.key;
+    setWindows((prev) => {
+      const retained = prev.filter((win) => win.key === activeKey || win.key === outgoingKey || win.slides === slides || win.slides === upcomingSlides);
+      for (const candidate of [slides, upcomingSlides]) {
+        if ((candidate == null ? void 0 : candidate.length) && !retained.some((win) => win.slides === candidate)) {
+          retained.push({ key: ++serial.current, slides: candidate });
+        }
+      }
+      return retained;
+    });
+  }, [slides, upcomingSlides, activeKey, outgoingKey]);
+  const present = (0, import_react74.useCallback)((key) => {
+    setOutgoingKey(activeKey);
+    setActiveKey(key);
+    onPresent == null ? void 0 : onPresent(progressKey);
+  }, [activeKey, onPresent, progressKey]);
+  (0, import_react74.useEffect)(() => {
+    if (outgoingKey === null) return;
+    if (xfadeSeconds === 0) {
+      setOutgoingKey(null);
+      return;
+    }
+    const timer = window.setTimeout(() => setOutgoingKey(null), xfadeSeconds * 1e3);
+    return () => clearTimeout(timer);
+  }, [activeKey, outgoingKey, xfadeSeconds]);
   return /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "pf-panes-stack", children: windows.map((frameWindow) => /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
     PhotoWindow,
     {
       frameWindow,
-      top: frameWindow.key === topKey,
+      selected: frameWindow.slides === slides,
+      active: frameWindow.key === activeKey,
+      outgoing: frameWindow.key === outgoingKey,
+      transitioning: outgoingKey !== null,
       xfadeSeconds,
       config,
       locale,
-      metadataOptions,
-      onReady: pruneToTop
+      onReady: present
     },
     frameWindow.key
   )) });
 }
-function PhotoWindow({
-  frameWindow,
-  top,
-  xfadeSeconds,
-  config,
-  locale,
-  metadataOptions,
-  onReady
-}) {
-  const [settled, setSettled] = (0, import_react73.useState)(0);
+function PhotoWindow({ frameWindow, selected, active, outgoing, transitioning, xfadeSeconds, config, locale, onReady }) {
+  const [settled, setSettled] = (0, import_react74.useState)(0);
   const ready = settled >= frameWindow.slides.length;
-  const markSettled = (0, import_react73.useCallback)(() => setSettled((count) => count + 1), []);
+  const markSettled = (0, import_react74.useCallback)(() => setSettled((count) => count + 1), []);
+  const root = (0, import_react74.useRef)(null);
   const { key, slides } = frameWindow;
-  (0, import_react73.useEffect)(() => {
-    if (ready) onReady(key);
-  }, [ready, key, onReady]);
+  (0, import_react74.useEffect)(() => {
+    var _a22;
+    if (!ready || !selected || active || transitioning) return;
+    (_a22 = root.current) == null ? void 0 : _a22.getBoundingClientRect();
+    onReady(key);
+  }, [ready, selected, active, transitioning, key, onReady]);
   return /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
     "div",
     {
+      ref: root,
       className: "pf-window",
-      "data-top": top,
+      "data-top": selected,
       "data-ready": ready,
-      style: { "--pf-xfade": `${xfadeSeconds}s` },
+      "data-visible": active || outgoing,
+      "data-caption": active ? "incoming" : outgoing ? "outgoing" : "hidden",
+      style: { "--pf-xfade": `${xfadeSeconds}s`, zIndex: active ? 2 : outgoing ? 1 : 0 },
       children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "pf-panes", children: slides.map((slide) => /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "pf-pane", children: [
         /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
           AssetView,
@@ -40737,6 +40895,7 @@ function PhotoWindow({
             durationSeconds: config.transitionSeconds,
             intervalSeconds: config.intervalSeconds,
             locale,
+            presented: active || outgoing,
             onReady: markSettled
           }
         ),
@@ -40745,7 +40904,14 @@ function PhotoWindow({
           {
             asset: slide.asset,
             position: config.metadataPosition,
-            options: metadataOptions,
+            options: {
+              showDate: config.metadataShowDate,
+              showLocation: config.metadataShowLocation,
+              showDescription: config.metadataShowDescription,
+              showPeople: config.metadataShowPeople,
+              showAlbum: config.metadataShowAlbum,
+              showTags: config.metadataShowTags
+            },
             locale
           }
         )
@@ -40754,43 +40920,64 @@ function PhotoWindow({
   );
 }
 
+// src/web/sandbox/photoframe/view/use-slide-clock.ts
+var import_react75 = __toESM(require_react(), 1);
+function useSlideClock(cycleKey, durationMs, playing, advance) {
+  const [visible, setVisible] = (0, import_react75.useState)(!document.hidden);
+  const [timing, setTiming] = (0, import_react75.useState)({ elapsedMs: 0, startedAt: null, complete: false });
+  const clock = (0, import_react75.useRef)({ cycleKey, elapsedMs: 0, startedAt: null, expired: false });
+  const onAdvance = (0, import_react75.useRef)(advance);
+  onAdvance.current = advance;
+  (0, import_react75.useEffect)(() => {
+    const update = () => setVisible(!document.hidden);
+    document.addEventListener("visibilitychange", update);
+    return () => document.removeEventListener("visibilitychange", update);
+  }, []);
+  (0, import_react75.useEffect)(() => {
+    const current = clock.current;
+    if (current.cycleKey !== cycleKey) {
+      current.cycleKey = cycleKey;
+      current.elapsedMs = 0;
+      current.expired = false;
+    }
+    const running = playing && visible && cycleKey >= 0 && !current.expired;
+    current.startedAt = running ? performance.now() : null;
+    setTiming({ elapsedMs: current.elapsedMs, startedAt: current.startedAt, complete: current.expired });
+    const timer = running ? window.setTimeout(() => {
+      current.elapsedMs = durationMs;
+      current.startedAt = null;
+      current.expired = true;
+      setTiming({ elapsedMs: durationMs, startedAt: null, complete: true });
+      onAdvance.current();
+    }, Math.max(0, durationMs - current.elapsedMs)) : void 0;
+    return () => {
+      clearTimeout(timer);
+      if (current.startedAt !== null) current.elapsedMs += performance.now() - current.startedAt;
+      current.startedAt = null;
+    };
+  }, [cycleKey, durationMs, playing, visible]);
+  return timing;
+}
+
 // src/web/sandbox/photoframe/view/PhotoFrameWidget.tsx
 var import_jsx_runtime25 = __toESM(require_jsx_runtime(), 1);
-function PhotoFrameWidget({ context, backend, strings: strings2 }) {
-  const config = (0, import_react74.useMemo)(() => readFrameConfig(context.config), [context.config]);
+function PhotoFrameWidget({ context, backend, strings: strings3 }) {
+  const config = (0, import_react76.useMemo)(() => readFrameConfig(context.config), [context.config]);
   const configured = backend.isConfigured();
-  const [tick, setTick] = (0, import_react74.useState)(0);
+  const [tick, setTick] = (0, import_react76.useState)(0);
   const show = useSlideshow(context, backend, config, tick);
-  const timerRef = (0, import_react74.useRef)(void 0);
-  const resetTimer = (0, import_react74.useCallback)(() => {
-    clearTimeout(timerRef.current);
-    if (!show.playing || !configured || document.hidden) return;
-    timerRef.current = window.setTimeout(
-      () => setTick((value) => value + 1),
-      Math.max(3, config.intervalSeconds) * 1e3
-    );
-  }, [show.playing, configured, config.intervalSeconds]);
-  (0, import_react74.useEffect)(() => {
-    resetTimer();
-    const onVisibility = () => resetTimer();
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => {
-      clearTimeout(timerRef.current);
-      document.removeEventListener("visibilitychange", onVisibility);
-    };
-  }, [resetTimer, show.progressKey]);
-  const handleNext = (0, import_react74.useCallback)(() => {
-    show.next();
-    resetTimer();
-  }, [show, resetTimer]);
-  const handleBack = (0, import_react74.useCallback)(() => {
-    show.back();
-    resetTimer();
-  }, [show, resetTimer]);
+  const [presentedKey, setPresentedKey] = (0, import_react76.useState)(-1);
+  const timing = useSlideClock(
+    presentedKey,
+    Math.max(3, config.intervalSeconds) * 1e3,
+    show.playing && configured && !show.navigating && presentedKey === show.progressKey && show.slides.length > 0,
+    () => setTick((value) => value + 1)
+  );
+  const onPresent = (0, import_react76.useCallback)((key) => setPresentedKey(key), []);
   if (!configured) {
     return /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "pf-frame pf-empty", children: /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("strong", { children: strings2.title }),
-      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { children: strings2.configure })
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("strong", { children: strings3.title }),
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { children: strings3.configure })
     ] }) });
   }
   return /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: `pf-frame pf-layout-${config.layout}`, children: [
@@ -40800,7 +40987,9 @@ function PhotoFrameWidget({ context, backend, strings: strings2 }) {
         config,
         locale: context.locale,
         slides: show.slides,
-        progressKey: show.progressKey
+        progressKey: show.progressKey,
+        upcomingSlides: show.upcomingSlides,
+        onPresent
       }
     ),
     /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
@@ -40808,28 +40997,28 @@ function PhotoFrameWidget({ context, backend, strings: strings2 }) {
       {
         position: config.progressBar,
         durationSeconds: Math.max(3, config.intervalSeconds),
-        playing: show.playing,
-        cycleKey: show.progressKey
+        timing,
+        cycleKey: presentedKey
       }
     ),
     config.showControls && /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
       OverlayControls,
       {
         playing: show.playing,
-        onNext: handleNext,
-        onBack: handleBack,
+        onNext: show.next,
+        onBack: show.back,
         onTogglePlay: show.togglePlay,
         active: context.isEditing === false,
-        labels: strings2
+        labels: strings3
       }
     ),
-    show.isLoading && show.slides.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "pf-status", children: strings2.loading }),
+    show.isLoading && show.slides.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "pf-status", children: strings3.loading }),
     show.error && show.slides.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "pf-status pf-error", role: "alert", children: show.error })
   ] });
 }
 
 // src/web/sandbox/photoframe/entry/define.tsx
-var import_react75 = __toESM(require_react(), 1);
+var import_react77 = __toESM(require_react(), 1);
 
 // src/web/sandbox/photoframe/entry/styles.ts
 var PHOTOFRAME_SANDBOX_CSS = `
@@ -40839,9 +41028,14 @@ var PHOTOFRAME_SANDBOX_CSS = `
   .pf-frame { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000;
     font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
   .pf-panes-stack { position: absolute; inset: 0; }
-  .pf-window { position: absolute; inset: 0; opacity: 1; }
-  .pf-window[data-top='true'][data-ready='false'] { opacity: 0; }
-  .pf-window[data-top='true'][data-ready='true'] { opacity: 1; transition: opacity var(--pf-xfade, 1s) ease; }
+  .pf-window { position: absolute; inset: 0; opacity: 0; transition: opacity var(--pf-xfade, 1s) ease; }
+  .pf-window[data-visible='true'] { opacity: 1; }
+  .pf-window[data-visible='false'] .pf-photo { animation-play-state: paused; }
+  .pf-window[data-caption='hidden'] .pf-caption { visibility: hidden; }
+  .pf-window[data-caption='incoming'] .pf-caption { animation: pf-caption-in var(--pf-xfade, 1s) linear both; }
+  .pf-window[data-caption='outgoing'] .pf-caption { animation: pf-caption-out var(--pf-xfade, 1s) linear both; }
+  @keyframes pf-caption-in { 0%, 50% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes pf-caption-out { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
   .pf-panes { display: flex; width: 100%; height: 100%; }
   .pf-pane { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; container-type: size; }
   .pf-layout-split .pf-pane + .pf-pane { border-left: 2px solid rgba(255,255,255,0.12); }
@@ -40871,8 +41065,7 @@ var PHOTOFRAME_SANDBOX_CSS = `
   .pf-progress { position: absolute; left: 0; right: 0; height: 3px; z-index: 6; background: rgba(255,255,255,0.15); }
   .pf-progress-top { top: 0; }
   .pf-progress-bottom { bottom: 0; }
-  .pf-progress-fill { display: block; height: 100%; width: 0; background: #6ba7e8; animation: pf-progress var(--pf-progress-duration, 15s) linear forwards; }
-  @keyframes pf-progress { from { width: 0; } to { width: 100%; } }
+  .pf-progress-fill { display: block; height: 100%; width: 100%; background: #6ba7e8; transform-origin: left; }
   .pf-controls { position: absolute; inset: 0; z-index: 7; display: grid; grid-template-columns: 1fr 1fr 1fr; }
   .pf-controls[data-active='false'] { pointer-events: none; }
   .pf-zone { border: none; background: transparent; display: grid; place-items: center; cursor: pointer; }
@@ -40893,7 +41086,7 @@ function definePhotoFrameWidget(options) {
   injectStyle(options.styleId ?? "photoframe-style", PHOTOFRAME_SANDBOX_CSS);
   const renderer = defineReactWidget(({ context }) => {
     const config = context.config;
-    const backend = (0, import_react75.useMemo)(() => options.createBackend(context, config), [context, config]);
+    const backend = (0, import_react77.useMemo)(() => options.createBackend(context, config), [context, config]);
     return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(PhotoFrameWidget, { context, backend, strings: options.strings(context.locale) });
   });
   const module = {
@@ -40906,243 +41099,1183 @@ function definePhotoFrameWidget(options) {
   return definePlugin(module);
 }
 
-// src/web/core/net/secret-placeholder.ts
-function basicAuthSentinel(usernameKey, secretKey) {
-  return `{{basic:${usernameKey}:${secretKey}}}`;
+// src/plugins/immich/mirror/errors.ts
+var MirrorSyncError = class extends Error {
+  constructor(kind) {
+    super(`Immich mirror sync failed (${kind})`);
+    this.kind = kind;
+    this.name = "MirrorSyncError";
+  }
+};
+
+// src/plugins/immich/api/service-helpers.ts
+async function fetchFaceBoxHelper(req, url, headers) {
+  const res = await req({
+    url,
+    method: "GET",
+    headers,
+    proxy: "always"
+  });
+  if (!res.ok) throw new MirrorSyncError("response");
+  return parseFaceBox(res.data);
+}
+function parseFaceBox(value) {
+  if (!Array.isArray(value)) throw new MirrorSyncError("integrity");
+  if (value.length === 0) return null;
+  if (!value[0] || typeof value[0] !== "object" || Array.isArray(value[0])) throw new MirrorSyncError("integrity");
+  const f = value[0];
+  if (!Number.isFinite(f.imageWidth) || !Number.isFinite(f.imageHeight) || f.imageWidth <= 0 || f.imageHeight <= 0 || !Number.isFinite(f.boundingBoxX1) || !Number.isFinite(f.boundingBoxX2) || !Number.isFinite(f.boundingBoxY1) || !Number.isFinite(f.boundingBoxY2) || f.boundingBoxX1 < 0 || f.boundingBoxY1 < 0 || f.boundingBoxX2 < f.boundingBoxX1 || f.boundingBoxY2 < f.boundingBoxY1 || f.boundingBoxX2 > f.imageWidth || f.boundingBoxY2 > f.imageHeight) {
+    throw new MirrorSyncError("integrity");
+  }
+  return {
+    cx: (f.boundingBoxX1 + f.boundingBoxX2) / 2 / f.imageWidth,
+    cy: (f.boundingBoxY1 + f.boundingBoxY2) / 2 / f.imageHeight
+  };
+}
+async function fetchMemoriesHelper(req, url, headers) {
+  const today = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+  const res = await req({
+    url: `${url}?for=${today}`,
+    method: "GET",
+    headers,
+    proxy: "always"
+  });
+  if (!res.ok) throw new Error(`Immich memories failed (${res.status})`);
+  const now = (/* @__PURE__ */ new Date()).getFullYear();
+  return (res.data ?? []).flatMap((memory) => {
+    var _a22;
+    const years = ((_a22 = memory.data) == null ? void 0 : _a22.year) ? now - memory.data.year : 0;
+    const title = years > 0 ? `${years} year${years > 1 ? "s" : ""} ago` : "Memory";
+    return (memory.assets ?? []).map((a) => ({ ...a, memoryTitle: title }));
+  });
+}
+async function fetchAssetAlbumsHelper(req, url, headers) {
+  try {
+    const res = await req({
+      url,
+      method: "GET",
+      headers,
+      proxy: "always"
+    });
+    if (!res.ok || !Array.isArray(res.data)) return [];
+    return res.data.map((a) => a.albumName).filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+async function listAlbumsHelper(req, url, headers) {
+  const res = await req({
+    url,
+    method: "GET",
+    headers,
+    proxy: "always"
+  });
+  if (!res.ok) throw new Error(`Immich albums failed (${res.status})`);
+  return (res.data ?? []).map((a) => ({ label: a.albumName, value: a.id }));
+}
+async function listPeopleHelper(req, url, headers) {
+  const res = await req({
+    url,
+    method: "GET",
+    headers,
+    proxy: "always"
+  });
+  if (!res.ok) throw new Error(`Immich people failed (${res.status})`);
+  return (res.data.people ?? []).filter((p) => p.name).map((p) => ({ label: p.name, value: p.id }));
+}
+async function listTagsHelper(req, url, headers) {
+  const res = await req({
+    url,
+    method: "GET",
+    headers,
+    proxy: "always"
+  });
+  if (!res.ok) throw new Error(`Immich tags failed (${res.status})`);
+  return (res.data ?? []).map((t) => ({ label: t.value, value: t.id }));
 }
 
-// src/plugins/webdav-photos/propfind.ts
-function parsePropfind(xml, collectionUrl) {
-  var _a22;
-  const doc = new DOMParser().parseFromString(xml, "application/xml");
-  if (doc.getElementsByTagName("parsererror").length > 0) return [];
-  const origin = originOf(collectionUrl);
-  const selfPath = pathOf(collectionUrl);
-  const entries = [];
-  for (const response of byLocalName(doc, "response")) {
-    const hrefEl = firstByLocalName(response, "href");
-    const rawHref = (_a22 = hrefEl == null ? void 0 : hrefEl.textContent) == null ? void 0 : _a22.trim();
-    if (!rawHref) continue;
-    const href = resolveHref(rawHref, origin);
-    if (pathOf(href) === selfPath) continue;
-    const propstat = findOkPropstat(response);
-    const prop = propstat ? firstByLocalName(propstat, "prop") : null;
-    const contentType = prop ? textByLocalName(prop, "getcontenttype") : null;
-    const lastModifiedRaw = prop ? textByLocalName(prop, "getlastmodified") : null;
-    const lastModified = lastModifiedRaw ? Date.parse(lastModifiedRaw) || null : null;
-    const resourceType = prop ? firstByLocalName(prop, "resourcetype") : null;
-    const isCollection = resourceType ? byLocalName(resourceType, "collection").length > 0 : false;
-    entries.push({ href, contentType, isCollection, lastModified });
+// src/plugins/immich/mirror/validation.ts
+function object(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+function strings(value) {
+  return Array.isArray(value) && value.every((entry) => typeof entry === "string");
+}
+function nullableString(value) {
+  return value == null || typeof value === "string";
+}
+function nullableNumber(value) {
+  return value == null || typeof value === "number" && Number.isFinite(value);
+}
+function isImmichAsset(value) {
+  if (!object(value) || typeof value.id !== "string" || !value.id || typeof value.type !== "string" || typeof value.originalFileName !== "string") return false;
+  for (const key of ["checksum", "updatedAt", "fileModifiedAt", "localDateTime", "thumbhash", "visibility"]) {
+    if (!nullableString(value[key])) return false;
   }
-  return entries;
-}
-function findOkPropstat(response) {
-  var _a22;
-  for (const propstat of byLocalName(response, "propstat")) {
-    const status = ((_a22 = firstByLocalName(propstat, "status")) == null ? void 0 : _a22.textContent) ?? "";
-    if (/\s2\d\d\s/.test(status)) return propstat;
+  for (const key of ["isEdited", "isFavorite", "isTrashed"]) {
+    if (value[key] !== void 0 && typeof value[key] !== "boolean") return false;
   }
-  return firstByLocalName(response, "propstat");
-}
-function localNameOf(el) {
-  const name = el.localName.toLowerCase();
-  const colon = name.indexOf(":");
-  return colon >= 0 ? name.slice(colon + 1) : name;
-}
-function byLocalName(root, local) {
-  const all = root.getElementsByTagName("*");
-  const out = [];
-  for (let i = 0; i < all.length; i += 1) {
-    const el = all[i];
-    if (el && localNameOf(el) === local) out.push(el);
+  if (value.people !== void 0 && (!Array.isArray(value.people) || !value.people.every((person) => object(person) && typeof person.id === "string" && typeof person.name === "string"))) return false;
+  if (value.tags !== void 0 && (!Array.isArray(value.tags) || !value.tags.every((tag) => object(tag) && typeof tag.id === "string" && typeof tag.name === "string" && typeof tag.value === "string"))) return false;
+  if (value.exifInfo != null) {
+    if (!object(value.exifInfo)) return false;
+    const exif = value.exifInfo;
+    for (const key of ["dateTimeOriginal", "description", "city", "state", "country"]) {
+      if (!nullableString(exif[key])) return false;
+    }
+    for (const key of ["rating", "exifImageWidth", "exifImageHeight"]) {
+      if (!nullableNumber(exif[key])) return false;
+    }
   }
-  return out;
+  return true;
 }
-function firstByLocalName(root, local) {
-  return byLocalName(root, local)[0] ?? null;
+function parseImmichAsset(value) {
+  if (!isImmichAsset(value)) throw new MirrorSyncError("integrity");
+  return value;
 }
-function textByLocalName(root, local) {
-  var _a22;
-  const el = firstByLocalName(root, local);
-  const text = (_a22 = el == null ? void 0 : el.textContent) == null ? void 0 : _a22.trim();
-  return text && text.length > 0 ? text : null;
+function isOptions(value) {
+  return Array.isArray(value) && value.every((option) => object(option) && typeof option.label === "string" && typeof option.value === "string");
 }
-function originOf(url) {
-  const match = /^(https?:\/\/[^/]+)/i.exec(url);
-  return (match == null ? void 0 : match[1]) ?? "";
+function isMirrorCatalog(value) {
+  return object(value) && isOptions(value.albums) && isOptions(value.people) && isOptions(value.tags) && object(value.memberships) && Object.values(value.memberships).every(strings);
 }
-function pathOf(url) {
-  const withoutOrigin = url.replace(/^https?:\/\/[^/]+/i, "");
-  const path = withoutOrigin.split("?")[0] ?? withoutOrigin;
-  return decodeURIComponent(path.replace(/\/+$/, "")) || "/";
-}
-function resolveHref(href, origin) {
-  if (/^https?:\/\//i.test(href)) return href;
-  if (href.startsWith("/")) return `${origin}${href}`;
-  return `${origin}/${href}`;
+function isMirroredAsset(value) {
+  if (!isImmichAsset(value) || !object(value) || !strings(value.albumIds)) return false;
+  const face = value.face;
+  if (face === void 0 || face === null) return true;
+  return object(face) && ["cx", "cy"].every((key) => {
+    const coordinate = face[key];
+    return typeof coordinate === "number" && Number.isFinite(coordinate) && coordinate >= 0 && coordinate <= 1;
+  });
 }
 
-// src/plugins/webdav-photos/service.ts
+// src/plugins/immich/api/mirror-service.ts
+var ImmichMirrorService = class {
+  constructor(request, base, headers, assertCurrent = () => {
+  }) {
+    this.request = request;
+    this.base = base;
+    this.headers = headers;
+    this.assertCurrent = assertCurrent;
+  }
+  async response(path, extra = {}) {
+    var _a22;
+    let result;
+    try {
+      const response = await this.request({
+        url: `${this.base}${path}`,
+        method: "GET",
+        headers: this.headers,
+        proxy: "always",
+        ...extra
+      });
+      result = response;
+      this.assertCurrent();
+    } catch (error) {
+      this.assertCurrent();
+      if (error instanceof MirrorSyncError) throw error;
+      throw new MirrorSyncError("permission");
+    }
+    if (result.ok) return result;
+    const envelope = result.data && typeof result.data === "object" ? result.data : null;
+    const code = result.headers["x-dash-proxy-error"] ?? ((_a22 = envelope == null ? void 0 : envelope.error) == null ? void 0 : _a22.code);
+    const category = result.headers["x-plugin-request-error"];
+    if (category) throw new MirrorSyncError(category === "dependency_transport" ? "unreachable" : category === "authentication_required" || category === "authorization_denied" ? "permission" : "response");
+    if (code === "upstream_unreachable" || code === "dns_resolution_failed" || code === "dependency_transport") {
+      throw new MirrorSyncError("unreachable");
+    }
+    throw new MirrorSyncError(result.status === 401 || result.status === 403 ? "permission" : "response");
+  }
+  async owner() {
+    const { data } = await this.response("/users/me");
+    if (!data || typeof data.id !== "string" || !data.id) throw new MirrorSyncError("integrity");
+    return data.id;
+  }
+  async scanAssets(filter = {}) {
+    const assets = /* @__PURE__ */ new Map();
+    const visited = /* @__PURE__ */ new Set();
+    let cursor = null;
+    do {
+      const { data } = await this.response("/search/metadata", { method: "POST", body: {
+        size: 1e3,
+        withExif: true,
+        withPeople: true,
+        withStacked: true,
+        filter: { visibility: { in: ["timeline", "archive"] }, trashedAt: { eq: null }, ...filter },
+        orderBy: { field: "fileCreatedAt", direction: "asc" },
+        ...cursor ? { cursor } : {}
+      } });
+      if (!(data == null ? void 0 : data.assets) || !Array.isArray(data.assets.items) || !(data.assets.nextCursor === null || typeof data.assets.nextCursor === "string")) {
+        throw new MirrorSyncError("integrity");
+      }
+      for (const raw of data.assets.items) {
+        const asset = parseImmichAsset(raw);
+        const previous = assets.get(asset.id);
+        if (previous && (previous.checksum !== asset.checksum || previous.updatedAt !== asset.updatedAt || previous.fileModifiedAt !== asset.fileModifiedAt || previous.isEdited !== asset.isEdited || previous.thumbhash !== asset.thumbhash)) {
+          throw new MirrorSyncError("integrity");
+        }
+        assets.set(asset.id, asset);
+      }
+      cursor = data.assets.nextCursor;
+      if (cursor !== null && (!cursor || visited.has(cursor))) throw new MirrorSyncError("integrity");
+      if (cursor) visited.add(cursor);
+    } while (cursor !== null);
+    return [...assets.values()];
+  }
+  async people() {
+    const people = [];
+    let page = 1;
+    for (; ; ) {
+      const { data } = await this.response(`/people?withHidden=true&size=1000&page=${page}`);
+      if (!data || !Array.isArray(data.people)) throw new MirrorSyncError("integrity");
+      if (!data.people.every((person) => person && typeof person.id === "string" && typeof person.name === "string")) {
+        throw new MirrorSyncError("integrity");
+      }
+      people.push(...data.people.map((person) => ({ value: person.id, label: person.name || person.id })));
+      if (data.hasNextPage === false || data.hasNextPage === void 0 && data.people.length < 1e3) return people;
+      if (!data.people.length) throw new MirrorSyncError("integrity");
+      page += 1;
+    }
+  }
+  async catalog() {
+    const [{ data: albums }, { data: tags }, people] = await Promise.all([
+      this.response("/albums"),
+      this.response("/tags"),
+      this.people()
+    ]);
+    if (!Array.isArray(albums) || !Array.isArray(tags)) throw new MirrorSyncError("integrity");
+    if (!albums.every((album) => album && typeof album.id === "string" && typeof album.albumName === "string") || !tags.every((tag) => tag && typeof tag.id === "string" && typeof tag.value === "string")) {
+      throw new MirrorSyncError("integrity");
+    }
+    return {
+      albums: albums.map((album) => ({ value: album.id, label: album.albumName })),
+      people,
+      tags: tags.map((tag) => ({ value: tag.id, label: tag.value })),
+      memberships: {}
+    };
+  }
+  /** Supported reverse membership query; album-info responses intentionally omit their assets. */
+  async assetAlbums(id) {
+    const { data } = await this.response(`/albums?assetId=${encodeURIComponent(id)}`);
+    if (!Array.isArray(data) || !data.every((album) => album && typeof album.id === "string")) {
+      throw new MirrorSyncError("integrity");
+    }
+    return data.map((album) => album.id);
+  }
+  async assetOrNull(id, albumIds) {
+    for (const albumId of [null, ...albumIds]) {
+      const assets = await this.scanAssets({ id: { eq: id }, ...albumId ? { albumIds: { any: [albumId] } } : {} });
+      if (assets.some((asset) => asset.id === id)) return this.asset(id);
+    }
+    return null;
+  }
+  /** Offset cursors are not snapshots: authoritative details also recover omitted surviving mirror IDs. */
+  async hydrate(assets, storedIds, catalog) {
+    const scanned = new Map(assets.map((asset) => [asset.id, asset]));
+    const hydrated = [];
+    for (const id of /* @__PURE__ */ new Set([...scanned.keys(), ...storedIds])) {
+      const asset = scanned.has(id) ? await this.asset(id) : await this.assetOrNull(id, catalog.albums.map((album) => album.value));
+      if (!asset) continue;
+      const before = scanned.get(id);
+      if (before && (before.checksum !== asset.checksum || before.updatedAt !== asset.updatedAt || before.fileModifiedAt !== asset.fileModifiedAt || before.isEdited !== asset.isEdited || before.thumbhash !== asset.thumbhash)) throw new MirrorSyncError("integrity");
+      catalog.memberships[id] = await this.assetAlbums(id);
+      hydrated.push(asset);
+    }
+    return hydrated;
+  }
+  async scanLibrary(catalog) {
+    const assets = new Map((await this.scanAssets()).map((asset) => [asset.id, asset]));
+    for (const album of catalog.albums) {
+      for (const asset of await this.scanAssets({ albumIds: { any: [album.value] } })) assets.set(asset.id, asset);
+    }
+    return [...assets.values()];
+  }
+  async asset(id) {
+    const { data } = await this.response(`/assets/${encodeURIComponent(id)}`);
+    const asset = parseImmichAsset(data);
+    if (asset.id !== id) throw new MirrorSyncError("integrity");
+    return asset;
+  }
+  async face(id) {
+    const { data } = await this.response(`/faces?id=${encodeURIComponent(id)}`);
+    return parseFaceBox(data);
+  }
+  async media(asset, quality) {
+    const endpoint = asset.type === "VIDEO" ? "video/playback" : quality === "original" ? "original?edited=true" : "thumbnail?size=preview&edited=true";
+    const { data } = await this.response(
+      `/assets/${encodeURIComponent(asset.id)}/${endpoint}`,
+      { responseType: "binary" }
+    );
+    if (!(data instanceof Blob) || !data.size) throw new MirrorSyncError("integrity");
+    if (asset.type === "VIDEO" && (!data.type || data.type === "application/octet-stream")) {
+      const header = new Uint8Array(await data.slice(0, 12).arrayBuffer());
+      this.assertCurrent();
+      const mp4 = header[4] === 102 && header[5] === 116 && header[6] === 121 && header[7] === 112;
+      const webm = header[0] === 26 && header[1] === 69 && header[2] === 223 && header[3] === 163;
+      if (!mp4 && !webm) throw new MirrorSyncError("integrity");
+      return data.slice(0, data.size, mp4 ? "video/mp4" : "video/webm");
+    }
+    return data;
+  }
+};
+
+// src/plugins/immich/api/service.ts
+function responseFailure(response) {
+  var _a22;
+  const envelope = response.data && typeof response.data === "object" ? response.data : void 0;
+  const code = response.headers["x-dash-proxy-error"] ?? ((_a22 = envelope == null ? void 0 : envelope.error) == null ? void 0 : _a22.code);
+  const category = response.headers["x-plugin-request-error"];
+  if (category) return new MirrorSyncError(category === "dependency_transport" ? "unreachable" : category === "authentication_required" || category === "authorization_denied" ? "permission" : "response");
+  if (code === "upstream_unreachable" || code === "dns_resolution_failed") {
+    return new MirrorSyncError("unreachable");
+  }
+  return new MirrorSyncError(response.status === 401 || response.status === 403 ? "permission" : "response");
+}
 var PROXY = "always";
-var IMAGE_EXTENSIONS = /* @__PURE__ */ new Set(["jpg", "jpeg", "png", "gif", "webp", "avif", "bmp", "heic", "heif"]);
-function isImageResource(href, contentType) {
-  var _a22;
-  if (contentType && contentType.toLowerCase().startsWith("image/")) return true;
-  const path = href.split("?")[0] ?? href;
-  const ext = ((_a22 = path.split(".").pop()) == null ? void 0 : _a22.toLowerCase()) ?? "";
-  return IMAGE_EXTENSIONS.has(ext);
-}
-var WebDavService = class {
+var ImmichService = class {
   constructor(transport, config) {
     this.transport = transport;
     this.config = config;
   }
-  /** Collection URL with exactly one trailing slash (WebDAV collections end in /). */
-  get collectionUrl() {
-    return `${this.config.folderUrl.replace(/\/+$/, "")}/`;
+  get base() {
+    return `${this.config.serverUrl.replace(/\/$/, "")}/api`;
   }
-  /** Basic-auth header value: a host-substituted placeholder, never the password. */
-  authHeaders() {
-    if (!this.config.username) return {};
-    return { authorization: basicAuthSentinel("username", "password") };
+  get jsonHeaders() {
+    return {
+      // `apiKey` is the `{{secret:apiKey}}` sentinel (a secret field); the host
+      // HTTP layer substitutes the real key at egress, so it never enters this
+      // frame. Sending the sentinel verbatim here is correct.
+      "x-api-key": this.config.apiKey,
+      accept: "application/json",
+      "content-type": "application/json"
+    };
   }
-  /** Stable identity for the pool (folder + recursion); the shared query key. */
-  poolCacheKey() {
-    return `${this.collectionUrl}|r${this.config.recursive ? 1 : 0}`;
+  /** Typed request helper: the transport returns `unknown` data (RPC-crossed). */
+  async req(request) {
+    let response;
+    try {
+      response = await this.transport.request(request);
+    } catch (error) {
+      if (error instanceof MirrorSyncError) throw error;
+      throw new MirrorSyncError("permission");
+    }
+    if (!response.ok) throw responseFailure(response);
+    return response;
+  }
+  /** Network-only full scans and verified binary reads for the durable mirror. */
+  mirrorApi() {
+    return new ImmichMirrorService(this.req.bind(this), this.base, this.jsonHeaders);
   }
   /**
-   * List image files in the collection via PROPFIND. `Depth: 1` lists the direct
-   * children; `infinity` recurses (servers may refuse infinity, in which case we
-   * fall back to a one-level listing so a locked-down server still shows photos).
+   * Pool-aware asset-list fetch. Pure network fetch: caching, staleness, and
+   * offline fallback are handled by the shared data layer (useWidgetData /
+   * TanStack Query), not here.
    */
-  async listImages() {
-    const depth = this.config.recursive ? "infinity" : "1";
-    let entries = await this.propfind(depth);
-    if (entries === null && depth === "infinity") {
-      entries = await this.propfind("1");
-    }
-    if (entries === null) throw new Error("WebDAV listing failed");
-    return entries.filter((e) => !e.isCollection && isImageResource(e.href, e.contentType));
+  async fetchAssets(count) {
+    return this.fetchPool(count);
   }
-  /** Issue one PROPFIND; returns parsed entries, or null on a non-207 response. */
-  async propfind(depth) {
-    const body = '<?xml version="1.0" encoding="utf-8"?><d:propfind xmlns:d="DAV:"><d:prop><d:getcontenttype/><d:getlastmodified/><d:resourcetype/></d:prop></d:propfind>';
-    const res = await this.transport.request({
-      url: this.collectionUrl,
-      method: "PROPFIND",
-      headers: { ...this.authHeaders(), depth, "content-type": "application/xml" },
+  /** Stable identity for the asset pool; used as the shared query key. */
+  poolCacheKey() {
+    const c24 = this.config;
+    const f = (e) => `${e.include.join(",")}!${e.exclude.join(",")}`;
+    return `${c24.serverUrl}|${c24.poolMode}|${f(c24.albums)}|${f(c24.people)}|${f(c24.tags)}|r${c24.rating}|v${c24.showVideos ? 1 : 0}|p${c24.onlyWithPersons ? 1 : 0}`;
+  }
+  async fetchPool(count) {
+    switch (this.config.poolMode) {
+      case "memories":
+        return this.fetchMemories();
+      case "favorites":
+        return this.fetchRandom(count, { isFavorite: { eq: true } });
+      case "random":
+      default:
+        return this.fetchRandom(count);
+    }
+  }
+  /**
+   * Builds the modern Immich v3+ structured SearchFilter.
+   * Crucially, combining `filter` with deprecated flat fields (e.g. top-level type,
+   * rating, or id arrays) triggers an HTTP 400 validation error on Immich server.
+   * All criteria are packaged inside `filter`.
+   */
+  buildSearchFilter(extraFilter = {}) {
+    const c24 = this.config;
+    const filter = { ...extraFilter };
+    if (!c24.showVideos) {
+      filter.type = { in: ["IMAGE"] };
+    }
+    if (c24.rating > 0) {
+      filter.rating = { ge: c24.rating };
+    }
+    if (c24.onlyWithPersons) {
+      filter.hasPeople = { eq: true };
+    }
+    const buildIds = (e) => {
+      const res = {};
+      if (e.include.length) res.any = e.include;
+      if (e.exclude.length) res.none = e.exclude;
+      return Object.keys(res).length > 0 ? res : null;
+    };
+    const albumIds = buildIds(c24.albums);
+    if (albumIds) filter.albumIds = albumIds;
+    const personIds = buildIds(c24.people);
+    if (personIds) filter.personIds = personIds;
+    const tagIds = buildIds(c24.tags);
+    if (tagIds) filter.tagIds = tagIds;
+    return filter;
+  }
+  postProcessAssets(items) {
+    let result = items;
+    if (this.config.onlyWithPersons) {
+      result = result.filter((a) => a.people && a.people.length > 0);
+    }
+    if (this.config.people.exclude.length > 0) {
+      const excluded = new Set(this.config.people.exclude);
+      result = result.filter((a) => !a.people || !a.people.some((p) => excluded.has(p.id)));
+    }
+    if (this.config.tags.exclude.length > 0) {
+      const excluded = new Set(this.config.tags.exclude);
+      result = result.filter((a) => !a.tags || !a.tags.some((t) => excluded.has(t.id)));
+    }
+    return result;
+  }
+  async fetchRandom(count, extraFilter = {}) {
+    const filter = this.buildSearchFilter(extraFilter);
+    const hasFilter = Object.keys(filter).length > 0;
+    const body = {
+      size: count,
+      withExif: true,
+      withPeople: true,
+      ...hasFilter ? { filter } : {}
+    };
+    const res = await this.req({
+      url: `${this.base}/search/random`,
+      method: "POST",
+      headers: this.jsonHeaders,
       body,
-      responseType: "text",
       proxy: PROXY
     });
-    if (res.status !== 207 || typeof res.data !== "string") return null;
-    return parsePropfind(res.data, this.collectionUrl);
+    return this.postProcessAssets(res.data);
+  }
+  async fetchMemories() {
+    const items = await fetchMemoriesHelper(this.req.bind(this), `${this.base}/memories`, this.jsonHeaders);
+    return this.postProcessAssets(items);
+  }
+  fetchAssetAlbums(assetId) {
+    return fetchAssetAlbumsHelper(this.req.bind(this), `${this.base}/albums?assetId=${assetId}`, this.jsonHeaders);
   }
   /**
-   * Build the request that returns an image's bytes. Pure — the SDK engine runs
-   * it with `responseType: 'binary'`, caches and decodes. WebDAV has no server-
-   * side thumbnailing, so the size tier is ignored (always the original file).
+   * Build the request that returns an asset's image bytes. Pure — the shared
+   * SDK engine executes it with `responseType: 'binary'`, caches, and decodes.
    */
-  imageRequest(href, _size) {
+  imageRequest(assetId, _size = "preview") {
     return {
-      url: href,
+      url: `${this.base}/assets/${encodeURIComponent(assetId)}/original?edited=true`,
       method: "GET",
-      headers: this.authHeaders(),
+      headers: { "x-api-key": this.config.apiKey },
       proxy: PROXY
     };
   }
+  /** Browser-native playback URL; direct media cannot carry the brokered API key. */
+  videoUrl(assetId) {
+    return `${this.base}/assets/${assetId}/video/playback`;
+  }
+  /** Face center (0..1) of the first detected face, to bias Ken Burns origin. */
+  fetchFaceBox(assetId) {
+    return fetchFaceBoxHelper(this.req.bind(this), `${this.base}/faces?id=${assetId}`, this.jsonHeaders);
+  }
+  listAlbums() {
+    return listAlbumsHelper(this.req.bind(this), `${this.base}/albums`, this.jsonHeaders);
+  }
+  listPeople() {
+    return listPeopleHelper(this.req.bind(this), `${this.base}/people?withHidden=false`, this.jsonHeaders);
+  }
+  listTags() {
+    return listTagsHelper(this.req.bind(this), `${this.base}/tags`, this.jsonHeaders);
+  }
 };
 
-// src/plugins/webdav-photos/types.ts
-var WEBDAV_DEFAULT_CONFIG = {
-  folderUrl: "",
-  username: "",
-  recursive: false
+// src/plugins/immich/model/types.ts
+var IMMICH_DEFAULT_CONFIG = {
+  serverUrl: "",
+  apiKey: "",
+  poolMode: "random",
+  albums: { include: [], exclude: [] },
+  people: { include: [], exclude: [] },
+  tags: { include: [], exclude: [] },
+  rating: 0,
+  showVideos: false,
+  onlyWithPersons: false
 };
 
-// src/plugins/webdav-photos/config.ts
+// src/plugins/immich/model/config.ts
 function str(raw, fallback) {
   return typeof raw === "string" ? raw : fallback;
+}
+function num2(raw, fallback) {
+  return typeof raw === "number" && !Number.isNaN(raw) ? raw : fallback;
 }
 function bool2(raw, fallback) {
   return typeof raw === "boolean" ? raw : fallback;
 }
-function readWebDavConfig(raw) {
-  const d = WEBDAV_DEFAULT_CONFIG;
+function strArray(raw) {
+  if (Array.isArray(raw)) return raw.filter((v) => typeof v === "string");
+  if (typeof raw === "string" && raw.length > 0) return raw.split(",").map((s) => s.trim());
+  return [];
+}
+var POOL_MODES = ["random", "favorites", "memories"];
+function entityFilter(raw, legacyIds) {
+  if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+    const v = raw;
+    return { include: strArray(v.include), exclude: strArray(v.exclude) };
+  }
+  return { include: strArray(legacyIds), exclude: [] };
+}
+function readImmichConfig(raw) {
+  const d = IMMICH_DEFAULT_CONFIG;
+  const poolMode = POOL_MODES.includes(raw.poolMode) ? raw.poolMode : d.poolMode;
   return {
-    folderUrl: str(raw.folderUrl, d.folderUrl),
-    username: str(raw.username, d.username),
-    recursive: bool2(raw.recursive, d.recursive)
+    serverUrl: str(raw.serverUrl, d.serverUrl),
+    apiKey: str(raw.apiKey, d.apiKey),
+    poolMode,
+    albums: entityFilter(raw.albums, raw.albumIds),
+    people: entityFilter(raw.people, raw.personIds),
+    tags: entityFilter(raw.tags, raw.tagIds),
+    rating: num2(raw.rating, d.rating),
+    showVideos: bool2(raw.showVideos, d.showVideos),
+    onlyWithPersons: bool2(raw.onlyWithPersons, d.onlyWithPersons)
   };
 }
 
-// src/plugins/webdav-photos/backend.ts
-function fileNameOf(href) {
-  const path = href.split("?")[0] ?? href;
-  const segment = path.replace(/\/+$/, "").split("/").pop() ?? "";
+// src/plugins/immich/mirror/config.ts
+function mirrorSource(raw) {
+  const server = typeof raw.serverUrl === "string" ? raw.serverUrl.trim() : "";
+  if (!server) return "";
+  let url;
   try {
-    return decodeURIComponent(segment);
+    url = new URL(server);
   } catch {
-    return segment;
+    return "";
+  }
+  if (url.protocol !== "https:" && url.protocol !== "http:" || url.username || url.password || url.search || url.hash) return "";
+  return url.toString().replace(/\/+$/, "");
+}
+function readMirrorConfig(raw) {
+  const mode = raw.mirrorLimitMode === "all" || raw.mirrorLimitMode === "percent" || raw.mirrorLimitMode === "bytes" ? raw.mirrorLimitMode : "count";
+  const value = typeof raw.mirrorLimitValue === "number" && Number.isFinite(raw.mirrorLimitValue) ? Math.max(0, raw.mirrorLimitValue) : 1e3;
+  return {
+    enabled: raw.mirrorEnabled === true,
+    quality: raw.mirrorQuality === "preview" ? "preview" : "original",
+    mode,
+    limit: mode === "bytes" ? Math.floor(value * 1024 ** 2) : mode === "percent" ? Math.min(100, value) : Math.floor(value),
+    download: readImmichConfig({
+      serverUrl: raw.serverUrl,
+      apiKey: raw.apiKey,
+      poolMode: raw.mirrorPoolMode,
+      albums: raw.mirrorAlbums,
+      people: raw.mirrorPeople,
+      tags: raw.mirrorTags,
+      rating: raw.mirrorRating,
+      showVideos: raw.mirrorShowVideos,
+      onlyWithPersons: raw.mirrorOnlyWithPersons
+    })
+  };
+}
+
+// src/plugins/immich/mirror/filters.ts
+function matchesEntityFilter(ids, filter) {
+  return (!filter.include.length || filter.include.some((id) => ids.includes(id))) && !filter.exclude.some((id) => ids.includes(id));
+}
+function memoryYears(asset, now = /* @__PURE__ */ new Date()) {
+  var _a22;
+  const date = asset.localDateTime || ((_a22 = asset.exifInfo) == null ? void 0 : _a22.dateTimeOriginal) || "";
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(date);
+  if (!match || Number(match[2]) !== now.getMonth() + 1 || Number(match[3]) !== now.getDate()) return 0;
+  return Math.max(0, now.getFullYear() - Number(match[1]));
+}
+function matchesAssetFilters(asset, config, now = /* @__PURE__ */ new Date()) {
+  var _a22, _b, _c;
+  if (asset.isTrashed || asset.type !== "IMAGE" && asset.type !== "VIDEO") return false;
+  if (asset.visibility === "hidden" || asset.visibility === "locked") return false;
+  if (asset.type === "VIDEO" && !config.showVideos) return false;
+  if (config.poolMode === "favorites" && !asset.isFavorite) return false;
+  if (config.poolMode === "memories" && !memoryYears(asset, now)) return false;
+  if ((((_a22 = asset.exifInfo) == null ? void 0 : _a22.rating) ?? 0) < config.rating) return false;
+  const people = ((_b = asset.people) == null ? void 0 : _b.map((person) => person.id)) ?? [];
+  if (config.onlyWithPersons && !people.length) return false;
+  return matchesEntityFilter(asset.albumIds, config.albums) && matchesEntityFilter(people, config.people) && matchesEntityFilter(((_c = asset.tags) == null ? void 0 : _c.map((tag) => tag.id)) ?? [], config.tags);
+}
+function stableHash(id) {
+  let hash = 2166136261;
+  for (let index = 0; index < id.length; index += 1) hash = Math.imul(hash ^ id.charCodeAt(index), 16777619);
+  return hash >>> 0;
+}
+function stableAssetOrder(assets) {
+  return [...assets].sort((left, right) => stableHash(left.id) - stableHash(right.id) || (left.id < right.id ? -1 : left.id > right.id ? 1 : 0));
+}
+function limitAssets(assets, mode, limit) {
+  const ordered = stableAssetOrder(assets);
+  if (mode === "all" || mode === "bytes") return ordered;
+  return ordered.slice(0, mode === "percent" ? Math.ceil(ordered.length * Math.min(100, Math.max(0, limit)) / 100) : Math.max(0, Math.floor(limit)));
+}
+function assetRevision(asset, quality) {
+  if (!asset.checksum || !asset.updatedAt || !asset.fileModifiedAt || typeof asset.isEdited !== "boolean") {
+    throw new MirrorSyncError("integrity");
+  }
+  return JSON.stringify([
+    quality,
+    asset.type,
+    asset.checksum,
+    asset.updatedAt,
+    asset.fileModifiedAt,
+    asset.thumbhash ?? null,
+    asset.isEdited
+  ]);
+}
+function assetWithMemberships(asset, catalog) {
+  return { ...asset, albumIds: catalog.memberships[asset.id] ?? [] };
+}
+function mirroredValue(asset, catalog, face) {
+  const exif = asset.exifInfo;
+  return {
+    id: asset.id,
+    type: asset.type,
+    originalFileName: asset.originalFileName,
+    visibility: asset.visibility ?? "timeline",
+    localDateTime: asset.localDateTime ?? "",
+    thumbhash: asset.thumbhash ?? null,
+    checksum: asset.checksum ?? "",
+    updatedAt: asset.updatedAt ?? "",
+    fileModifiedAt: asset.fileModifiedAt ?? "",
+    isEdited: asset.isEdited ?? false,
+    isFavorite: asset.isFavorite ?? false,
+    isTrashed: asset.isTrashed ?? false,
+    ...face !== void 0 ? { face: face === null ? null : { cx: face.cx, cy: face.cy } } : {},
+    albumIds: asset.albumIds,
+    albumName: catalog.albums.filter((album) => asset.albumIds.includes(album.value)).map((album) => album.label).join(", "),
+    people: (asset.people ?? []).map((person) => {
+      var _a22;
+      return {
+        id: person.id,
+        name: ((_a22 = catalog.people.find((option) => option.value === person.id)) == null ? void 0 : _a22.label) ?? person.name
+      };
+    }),
+    tags: (asset.tags ?? []).map((tag) => {
+      var _a22;
+      return {
+        id: tag.id,
+        name: ((_a22 = catalog.tags.find((option) => option.value === tag.id)) == null ? void 0 : _a22.label) ?? tag.name ?? tag.value,
+        value: tag.value
+      };
+    }),
+    exifInfo: {
+      dateTimeOriginal: (exif == null ? void 0 : exif.dateTimeOriginal) ?? null,
+      description: (exif == null ? void 0 : exif.description) ?? null,
+      city: (exif == null ? void 0 : exif.city) ?? null,
+      state: (exif == null ? void 0 : exif.state) ?? null,
+      country: (exif == null ? void 0 : exif.country) ?? null,
+      exifImageWidth: (exif == null ? void 0 : exif.exifImageWidth) ?? null,
+      exifImageHeight: (exif == null ? void 0 : exif.exifImageHeight) ?? null,
+      rating: (exif == null ? void 0 : exif.rating) ?? null
+    }
+  };
+}
+function readMirroredValue(value) {
+  return isMirroredAsset(value) ? value : null;
+}
+
+// src/plugins/immich/mirror/metadata.ts
+async function readMirrorCatalog(mirror, source) {
+  const value = await mirror.metadata.get(source, "catalog");
+  return isMirrorCatalog(value) ? value : null;
+}
+async function readMirrorOptions(mirror, source, fieldKey) {
+  const catalog = await readMirrorCatalog(mirror, source);
+  if (!catalog) return [];
+  switch (fieldKey) {
+    case "albums":
+    case "mirrorAlbums":
+      return catalog.albums;
+    case "people":
+    case "mirrorPeople":
+      return catalog.people;
+    case "tags":
+    case "mirrorTags":
+      return catalog.tags;
+    default:
+      return [];
   }
 }
-function toPhotoAsset(entry) {
-  const asset = {
-    // The absolute href is the stable id (keys the blob cache + React lists) and
-    // the address the image request is built from.
-    id: entry.href,
-    type: "IMAGE",
-    originalFileName: fileNameOf(entry.href)
+async function readMirrorStatus(mirror, source) {
+  const [value, stats] = await Promise.all([mirror.metadata.get(source, "status"), mirror.stats(source)]);
+  const status = value && typeof value === "object" && !Array.isArray(value) ? value : {};
+  return {
+    matching: typeof status.matching === "number" ? status.matching : 0,
+    targeted: typeof status.targeted === "number" ? status.targeted : 0,
+    syncedAt: typeof status.syncedAt === "number" ? status.syncedAt : null,
+    downloaded: stats.count,
+    bytes: stats.bytes
   };
-  if (entry.lastModified) asset.localDateTime = new Date(entry.lastModified).toISOString();
-  return asset;
 }
-var WebDavBackend = class {
+function catalogValue(catalog) {
+  const options = (values) => values.map(({ label, value }) => ({ label, value }));
+  return {
+    albums: options(catalog.albums),
+    people: options(catalog.people),
+    tags: options(catalog.tags),
+    memberships: catalog.memberships
+  };
+}
+
+// src/plugins/immich/mirror/lifecycle.ts
+function guardedVolume(volume, assertCurrent, signal) {
+  async function current(operation) {
+    assertCurrent();
+    try {
+      const result = await operation();
+      assertCurrent();
+      return result;
+    } catch (error) {
+      assertCurrent();
+      throw error;
+    }
+  }
+  return {
+    id: volume.id,
+    get: (key) => current(() => volume.get(key)),
+    read: (keys) => current(() => volume.read(keys)),
+    list: (options) => current(() => volume.list(options)),
+    batch: (operations) => current(() => volume.batch(operations, signal ? { signal } : void 0)),
+    stats: () => current(() => volume.stats()),
+    withLock: (name, callback) => current(() => volume.withLock(name, () => current(callback), signal ? { signal } : void 0))
+  };
+}
+
+// src/plugins/immich/mirror/store.ts
+var OFFLINE_PHOTOS_VOLUME = "Immich.OfflinePhotos";
+function mediaKey(server, id) {
+  return `server/${encodeURIComponent(server)}/media/${encodeURIComponent(id)}`;
+}
+function metadataKey(server, key) {
+  return `server/${encodeURIComponent(server)}/metadata/${encodeURIComponent(key)}`;
+}
+var MirrorStore = class {
+  constructor(volume) {
+    this.volume = volume;
+  }
+  async list(server) {
+    const prefix9 = mediaKey(server, "");
+    const entries = [];
+    let cursor;
+    do {
+      const page = await this.volume.list({ prefix: prefix9, ...cursor ? { cursor } : {} });
+      for (const record of page.records) {
+        const value = record.value;
+        if (!value || typeof value !== "object" || Array.isArray(value) || typeof value.revision !== "string" || value.asset === void 0) continue;
+        entries.push({
+          key: decodeURIComponent(record.key.slice(prefix9.length)),
+          revision: value.revision,
+          value: value.asset,
+          bytes: record.bytes
+        });
+      }
+      cursor = page.cursor ?? void 0;
+    } while (cursor);
+    return entries;
+  }
+  async read(server, key) {
+    var _a22;
+    return ((_a22 = await this.volume.get(mediaKey(server, key))) == null ? void 0 : _a22.blob) ?? null;
+  }
+  async write(input) {
+    await this.volume.batch([{
+      type: "put",
+      key: mediaKey(input.source, input.key),
+      value: { revision: input.revision, asset: input.value },
+      blob: input.blob
+    }]);
+  }
+  async update(input) {
+    await this.volume.batch([{
+      type: "update",
+      key: mediaKey(input.source, input.key),
+      value: { revision: input.revision, asset: input.value }
+    }]);
+  }
+  async reconcile(server, metadata, removed) {
+    await this.volume.batch([
+      ...Object.entries(metadata).map(([key, value]) => ({ type: "put", key: metadataKey(server, key), value })),
+      ...removed.map((key) => ({ type: "delete", key: mediaKey(server, key) }))
+    ]);
+  }
+  async delete(server, keys) {
+    await this.volume.batch(keys.map((key) => ({ type: "delete", key: mediaKey(server, key) })));
+  }
+  async stats(server) {
+    const entries = await this.list(server);
+    return { count: entries.length, bytes: entries.reduce((total, entry) => total + entry.bytes, 0) };
+  }
+  metadata = {
+    get: async (server, key) => {
+      var _a22;
+      return ((_a22 = await this.volume.get(metadataKey(server, key))) == null ? void 0 : _a22.value) ?? null;
+    },
+    put: async (server, key, value) => {
+      await this.volume.batch([{ type: "put", key: metadataKey(server, key), value }]);
+    }
+  };
+};
+
+// src/plugins/immich/mirror/sync.ts
+var ImmichMirror = class {
+  constructor(context, rawConfig) {
+    this.context = context;
+    this.rawConfig = rawConfig;
+    this.server = mirrorSource(rawConfig);
+    this.currentSource = this.server;
+  }
+  server;
+  currentSource;
+  cancellation = new AbortController();
+  cancel() {
+    this.cancellation.abort();
+  }
+  assertCurrent(signal) {
+    if (this.cancellation.signal.aborted || (signal == null ? void 0 : signal.aborted)) throw new MirrorSyncError("canceled");
+  }
+  source() {
+    return this.currentSource;
+  }
+  async store() {
+    return new MirrorStore(await this.context.volume.database.retained(OFFLINE_PHOTOS_VOLUME));
+  }
+  async readAssets() {
+    if (!this.server) return [];
+    const store = await this.store();
+    const [entries, catalog] = await Promise.all([
+      store.list(this.currentSource),
+      readMirrorCatalog(store, this.currentSource)
+    ]);
+    const display = readImmichConfig(this.rawConfig);
+    const download = readMirrorConfig(this.rawConfig).download;
+    const now = /* @__PURE__ */ new Date();
+    return entries.flatMap((entry) => {
+      const asset = readMirroredValue(entry.value);
+      if (!asset) return [];
+      if (catalog) {
+        asset.albumIds = catalog.memberships[asset.id] ?? [];
+        asset.albumName = catalog.albums.filter((album) => asset.albumIds.includes(album.value)).map((album) => album.label).join(", ");
+        asset.people = (asset.people ?? []).map((person) => {
+          var _a22;
+          return {
+            ...person,
+            name: ((_a22 = catalog.people.find((option) => option.value === person.id)) == null ? void 0 : _a22.label) ?? person.name
+          };
+        });
+        asset.tags = (asset.tags ?? []).map((tag) => {
+          var _a22;
+          return {
+            ...tag,
+            name: ((_a22 = catalog.tags.find((option) => option.value === tag.id)) == null ? void 0 : _a22.label) ?? tag.name
+          };
+        });
+      }
+      if (!matchesAssetFilters(asset, download, now) || !matchesAssetFilters(asset, display, now)) return [];
+      const years = display.poolMode === "memories" ? memoryYears(asset, now) : 0;
+      return [{
+        ...asset,
+        ...years ? { memoryTitle: `${years} year${years === 1 ? "" : "s"} ago` } : {},
+        retainedVolume: OFFLINE_PHOTOS_VOLUME,
+        retainedKey: mediaKey(this.currentSource, entry.key)
+      }];
+    });
+  }
+  async options(fieldKey) {
+    if (!this.server) return [];
+    return readMirrorOptions(await this.store(), this.server, fieldKey);
+  }
+  async status() {
+    if (!this.server) return { matching: 0, targeted: 0, downloaded: 0, bytes: 0, syncedAt: null };
+    return readMirrorStatus(await this.store(), this.server);
+  }
+  async sync(signal) {
+    signal = signal ? AbortSignal.any([signal, this.cancellation.signal]) : this.cancellation.signal;
+    this.assertCurrent(signal);
+    const config = readMirrorConfig(this.rawConfig);
+    if (!config.enabled || !this.server) return this.readAssets();
+    try {
+      const store = new MirrorStore(guardedVolume((await this.store()).volume, () => this.assertCurrent(signal), signal));
+      return await store.volume.withLock(`sync:${this.server}`, async () => {
+        await this.synchronize(config, store, () => this.assertCurrent(signal));
+        this.assertCurrent(signal);
+        const assets = await this.readAssets();
+        this.assertCurrent(signal);
+        return assets;
+      });
+    } catch (error) {
+      const failure = error instanceof MirrorSyncError ? error : new MirrorSyncError("storage");
+      if (failure.kind !== "canceled") this.context.telemetry.failure({ operation: "immich.mirror.sync", publicMessage: failure.message });
+      throw failure;
+    }
+  }
+  async synchronize(config, store, assertCurrent) {
+    const api = new ImmichMirrorService(async (request) => {
+      assertCurrent();
+      const result = await this.context.http(request);
+      assertCurrent();
+      return result;
+    }, `${this.server}/api`, { "x-api-key": config.download.apiKey, accept: "application/json", "content-type": "application/json" }, assertCurrent);
+    const owner = await api.owner();
+    this.currentSource = this.server;
+    const [catalog, entries] = await Promise.all([api.catalog(), store.list(this.currentSource)]);
+    const assets = await api.scanLibrary(catalog);
+    const hydrated = await api.hydrate(assets, entries.map((entry) => entry.key), catalog);
+    const now = /* @__PURE__ */ new Date();
+    const matching = hydrated.map((asset) => assetWithMemberships(asset, catalog)).filter((asset) => matchesAssetFilters(asset, config.download, now));
+    const candidates = limitAssets(matching, config.mode, config.limit);
+    const previousStatus = await store.metadata.get(this.currentSource, "status");
+    const syncedAt = previousStatus && typeof previousStatus === "object" && !Array.isArray(previousStatus) && typeof previousStatus.syncedAt === "number" ? previousStatus.syncedAt : null;
+    const allowed = new Set(candidates.map((asset) => asset.id));
+    const outside = entries.filter((entry) => !allowed.has(entry.key)).map((entry) => entry.key);
+    await store.reconcile(this.currentSource, {
+      status: { matching: matching.length, targeted: candidates.length, syncedAt },
+      catalog: catalogValue(catalog),
+      owner: { id: owner }
+    }, outside);
+    const retained = entries.filter((entry) => allowed.has(entry.key));
+    const target = await this.downloadTargets(api, candidates, catalog, retained, config, store);
+    const obsolete = retained.filter((entry) => !target.has(entry.key)).map((entry) => entry.key);
+    if (obsolete.length) await store.delete(this.currentSource, obsolete);
+    await store.metadata.put(this.currentSource, "status", {
+      matching: matching.length,
+      targeted: target.size,
+      syncedAt: Date.now()
+    });
+  }
+  async downloadTargets(api, candidates, catalog, entries, config, store) {
+    const existing = new Map(entries.map((entry) => [entry.key, entry]));
+    const target = /* @__PURE__ */ new Set();
+    let bytes = 0;
+    const maxBytes = config.limit;
+    for (const candidate of candidates) {
+      if (config.mode === "bytes" && bytes === maxBytes) break;
+      const revision = assetRevision(candidate, config.quality);
+      const previous = existing.get(candidate.id);
+      if ((previous == null ? void 0 : previous.revision) === revision) {
+        if (config.mode === "bytes" && bytes + previous.bytes > maxBytes) continue;
+        const face2 = candidate.type === "IMAGE" ? await api.face(candidate.id) : null;
+        const after2 = await api.asset(candidate.id);
+        if (assetRevision(after2, config.quality) !== revision) throw new MirrorSyncError("integrity");
+        const value2 = mirroredValue(assetWithMemberships(after2, catalog), catalog, face2);
+        if (JSON.stringify(previous.value) !== JSON.stringify(value2)) {
+          await store.update({ source: this.currentSource, key: candidate.id, revision, value: value2 });
+        }
+        bytes += previous.bytes;
+        target.add(candidate.id);
+        continue;
+      }
+      const before = await api.asset(candidate.id);
+      if (assetRevision(before, config.quality) !== revision) throw new MirrorSyncError("integrity");
+      const blob = await api.media(before, config.quality);
+      if (config.mode === "bytes" && bytes + blob.size > maxBytes) continue;
+      const face = before.type === "IMAGE" ? await api.face(candidate.id) : null;
+      const after = await api.asset(candidate.id);
+      if (assetRevision(after, config.quality) !== revision) throw new MirrorSyncError("integrity");
+      const value = mirroredValue(assetWithMemberships(after, catalog), catalog, face);
+      await store.write({ source: this.currentSource, key: candidate.id, revision, value, blob });
+      bytes += blob.size;
+      target.add(candidate.id);
+    }
+    return target;
+  }
+};
+
+// src/plugins/immich/api/face-cache.ts
+var FACE_STALE_MS = 5 * 60 * 1e3;
+function cachedFaceBox(context, source, asset, fetcher) {
+  const result = Promise.withResolvers();
+  let subscription = void 0;
+  let settled = false;
+  const accept = (snapshot) => {
+    if (settled || snapshot.data === void 0 && snapshot.error === null) return;
+    settled = true;
+    if (snapshot.data !== void 0) result.resolve(snapshot.data);
+    else result.reject(new Error(snapshot.error ?? "Face metadata is unavailable"));
+    subscription == null ? void 0 : subscription.dispose();
+  };
+  subscription = context.useData({
+    key: [
+      "immich-faces",
+      source,
+      asset.imageCacheKey ?? asset.id,
+      JSON.stringify(asset.people ?? []),
+      Math.floor(Date.now() / FACE_STALE_MS)
+    ],
+    fetcher,
+    onUpdate: accept,
+    staleTimeMs: Infinity,
+    gcTimeMs: FACE_STALE_MS,
+    networkMode: "always",
+    persist: false,
+    reportStatus: false
+  });
+  if (settled) subscription.dispose();
+  else accept(subscription.snapshot);
+  return result.promise;
+}
+
+// src/plugins/immich/backend.ts
+var ImmichBackend = class {
+  constructor(context, rawConfig) {
+    this.context = context;
+    const config = readImmichConfig(rawConfig);
+    this.source = mirrorSource(rawConfig);
+    this.configured = this.source !== "" && config.apiKey !== "";
+    const transport = { request: (req) => context.http(req) };
+    this.service = new ImmichService(transport, config);
+    const offline = new ImmichMirror(context, rawConfig);
+    const policy = readMirrorConfig(rawConfig);
+    const { apiKey: _apiKey, ...download } = policy.download;
+    this.mirror = {
+      enabled: policy.enabled,
+      warnOffline: rawConfig.mirrorWarnOffline !== false,
+      policyKey: JSON.stringify({ ...policy, download }),
+      readAssets: () => offline.readAssets(),
+      sync: async (signal) => {
+        try {
+          await offline.sync(signal);
+          return { error: null, unreachable: false };
+        } catch (error) {
+          if (signal == null ? void 0 : signal.aborted) return { error: null, unreachable: false };
+          return {
+            error: error instanceof MirrorSyncError ? error.message : "Offline mirror synchronization failed",
+            unreachable: error instanceof MirrorSyncError && error.kind === "unreachable"
+          };
+        }
+      }
+    };
+  }
   service;
   configured;
-  constructor(context, rawConfig) {
-    const config = readWebDavConfig(rawConfig);
-    this.configured = config.folderUrl.trim() !== "";
-    const transport = { request: (req) => context.http(req) };
-    this.service = new WebDavService(transport, config);
-  }
+  mirror;
+  source;
   isConfigured() {
     return this.configured;
   }
   poolCacheKey() {
     return this.service.poolCacheKey();
   }
-  async fetchAssets(_count) {
-    const entries = await this.service.listImages();
-    return entries.map(toPhotoAsset);
+  isUnreachable(error) {
+    return error instanceof MirrorSyncError && error.kind === "unreachable";
+  }
+  async fetchAssets(count) {
+    const assets = await this.service.fetchAssets(count);
+    return assets.map((asset) => ({
+      ...asset,
+      imageCacheKey: `${this.source}:${asset.id}:${JSON.stringify([
+        asset.checksum,
+        asset.updatedAt,
+        asset.fileModifiedAt,
+        asset.thumbhash,
+        asset.isEdited
+      ])}`,
+      ...asset.type.toUpperCase() === "VIDEO" ? { directUrl: this.service.videoUrl(asset.id) } : {}
+    }));
   }
   imageRequest(asset, size) {
     return this.service.imageRequest(asset.id, size);
   }
+  fetchFaceBox(asset) {
+    if (asset.retainedVolume !== void 0) return Promise.resolve(asset.face ?? null);
+    return cachedFaceBox(this.context, this.source, asset, () => this.service.fetchFaceBox(asset.id));
+  }
+  async enrichAsset(asset) {
+    if (asset.retainedVolume !== void 0) return;
+    const immichAsset = asset;
+    if (immichAsset.albumName) return;
+    const albums = await this.service.fetchAssetAlbums(asset.id);
+    if (albums.length > 0) immichAsset.albumName = albums.join(", ");
+  }
 };
+async function loadImmichOptions(context, fieldKey, rawConfig) {
+  const config = readImmichConfig(rawConfig);
+  const source = mirrorSource(rawConfig);
+  const store = source ? new MirrorStore(await context.volume.database.retained(OFFLINE_PHOTOS_VOLUME)) : null;
+  if (fieldKey === "mirrorStatus") {
+    const status = store ? await readMirrorStatus(store, source) : { matching: 0, targeted: 0, downloaded: 0, bytes: 0, syncedAt: null };
+    const percent = status.targeted > 0 ? Math.min(100, Math.floor(status.downloaded / status.targeted * 100)) : 0;
+    return [
+      { label: "Matching media", value: String(status.matching) },
+      { label: "Downloaded / targeted", value: `${status.downloaded} / ${status.targeted} (${percent}%)` },
+      { label: "Stored media", value: `${(status.bytes / 1024 ** 2).toFixed(1)} MB` },
+      { label: "Last synchronization", value: status.syncedAt ? new Date(status.syncedAt).toLocaleString() : "Not synchronized" }
+    ];
+  }
+  if (!source || !store) throw new Error("Enter the server URL first.");
+  const catalog = await readMirrorCatalog(store, source);
+  if (catalog) return readMirrorOptions(store, source, fieldKey);
+  if (!config.apiKey) throw new Error("Enter the API key first.");
+  const service = new ImmichService({ request: (req) => context.http(req) }, config);
+  if (fieldKey === "albums" || fieldKey === "mirrorAlbums") return service.listAlbums();
+  if (fieldKey === "people" || fieldKey === "mirrorPeople") return service.listPeople();
+  return service.listTags();
+}
 
-// src/plugins/webdav-photos/locales/de.json
+// src/plugins/immich/locales/de.json
 var de_default2 = {
   manifest: {
-    "WebDAV Photo Frame": "WebDAV-Bilderrahmen",
-    "Digital photo frame backed by a WebDAV folder (Nextcloud, ownCloud, \u2026), with offline caching": "Digitaler Bilderrahmen f\xFCr einen WebDAV-Ordner (Nextcloud, ownCloud, \u2026) mit Offline-Zwischenspeicher",
+    "Immich Photo Frame": "Immich-Bilderrahmen",
+    "Immich photo frame with a durable, filtered offline mirror and video playback": "Immich-Bilderrahmen mit dauerhaftem, gefiltertem Offline-Spiegel und Videowiedergabe",
     "Photo Frame": "Bilderrahmen",
-    "Slideshow of photos from a WebDAV folder: transitions, metadata, controls": "Diashow aus einem WebDAV-Ordner mit \xDCberg\xE4ngen, Metadaten und Steuerung",
+    "ImmichFrame-style slideshow: pools, transitions, metadata, controls": "Immich-Diashow mit \xDCberg\xE4ngen, Metadaten und Steuerung",
     Connection: "Verbindung",
+    Source: "Quelle",
     Slideshow: "Diashow",
     "Info overlay": "Info-Einblendung",
     Caching: "Zwischenspeicher",
-    "Folder URL": "Ordner-URL",
-    "WebDAV collection (folder) URL. Nextcloud: Files \u2192 \u22EF \u2192 details shows the dav path.": "WebDAV-Ordner-URL. Nextcloud: Dateien \u2192 \u22EF \u2192 Details zeigt den DAV-Pfad.",
-    Username: "Benutzername",
-    "Leave blank for a public (anonymous) share.": "F\xFCr eine \xF6ffentliche (anonyme) Freigabe leer lassen.",
-    Password: "Passwort",
-    "Use an app password where your provider offers one.": "Verwenden Sie nach M\xF6glichkeit ein App-Passwort.",
-    "Include subfolders": "Unterordner einschlie\xDFen",
-    "List photos in nested folders too (the server may decline deep listings).": "Auch Fotos in Unterordnern auflisten (der Server kann tiefe Auflistungen ablehnen).",
+    "Offline mirror": "Offline-Spiegel",
+    "Enable synchronization": "Synchronisierung aktivieren",
+    "Disabling synchronization keeps downloaded media. Offline view filters apply on top of these download filters.": "Beim Deaktivieren bleiben heruntergeladene Medien erhalten. Offline gelten die Anzeigefilter zus\xE4tzlich zu diesen Downloadfiltern.",
+    "Warn when Immich is unreachable": "Bei nicht erreichbarem Immich warnen",
+    "Turn off for expected disconnects. Missing offline media, permission and storage errors still appear.": "Bei erwarteten Unterbrechungen ausschalten. Fehlende Offline-Medien sowie Berechtigungs- und Speicherfehler werden weiterhin angezeigt.",
+    Synchronization: "Synchronisierung",
+    "Matching media": "Passende Medien",
+    "Downloaded / targeted": "Heruntergeladen / Ziel",
+    "Stored media": "Gespeicherte Medien",
+    "Last synchronization": "Letzte Synchronisierung",
+    "Not synchronized": "Noch nicht synchronisiert",
+    "Status unavailable": "Status nicht verf\xFCgbar",
+    "Download limit": "Downloadlimit",
+    "Limit by": "Begrenzen nach",
+    "Download filters": "Downloadfilter",
+    "All matching media": "Alle passenden Medien",
+    "Media count": "Medienanzahl",
+    "Percentage of matching media": "Anteil der passenden Medien",
+    "Stored media size (MB)": "Mediengr\xF6\xDFe (MB)",
+    "Limit value": "Limitwert",
+    "Count, percent (0\u2013100), or MB according to Download limit. The subset stays stable across synchronizations.": "Anzahl, Prozent (0\u2013100) oder MB je nach Downloadlimit. Die Auswahl bleibt \xFCber Synchronisierungen hinweg stabil.",
+    "Download quality": "Downloadqualit\xE4t",
+    "Reduced resolution": "Reduzierte Aufl\xF6sung",
+    "Full resolution": "Volle Aufl\xF6sung",
+    "Full resolution downloads photos with Immich edits applied. Reduced resolution uses the smaller image from Immich\u2019s photo viewer; its size and quality follow your server settings.": "Bei voller Aufl\xF6sung werden Fotos mit den Bearbeitungen aus Immich heruntergeladen. Bei reduzierter Aufl\xF6sung wird das kleinere Bild aus der Fotoansicht von Immich verwendet. Gr\xF6\xDFe und Qualit\xE4t richten sich nach den Einstellungen deines Servers.",
+    "Immich Server URL": "Immich-Server-URL",
+    "Base URL of your Immich instance (without /api).": "Basis-URL Ihrer Immich-Instanz (ohne /api).",
+    "API Key": "API-Schl\xFCssel",
+    "Immich \u2192 Account Settings \u2192 API Keys.": "Immich \u2192 Kontoeinstellungen \u2192 API-Schl\xFCssel.",
+    "Photo source": "Fotoquelle",
+    "All photos": "Alle Fotos",
+    Favorites: "Favoriten",
+    "Memories (on this day)": "Erinnerungen (an diesem Tag)",
+    Albums: "Alben",
+    People: "Personen",
+    Tags: "Schlagw\xF6rter",
+    "Tap once to include (\u2713), again to exclude (\u2212). Albums, people and tags are combined.": "Einmal tippen zum Einschlie\xDFen (\u2713), erneut tippen zum Ausschlie\xDFen (\u2212). Alben, Personen und Schlagw\xF6rter werden kombiniert.",
+    "Minimum rating (0 = any)": "Mindestbewertung (0 = beliebig)",
+    "Include videos": "Videos einschlie\xDFen",
+    "Only photos with people": "Nur Fotos mit Personen",
+    "Filter out photos where no person or face is detected.": "Fotos ohne erkannte Person oder Gesicht herausfiltern.",
     "Seconds per photo": "Sekunden pro Foto",
     "Preload upcoming photos": "Kommende Fotos vorladen",
-    "How many upcoming photos to pre-fetch into cache (0\u20135).": "Anzahl der kommenden Fotos, die vorgeladen werden (0\u20135).",
+    "How many upcoming photos to preload (0\u20135).": "Anzahl der kommenden Fotos, die vorgeladen werden (0\u20135).",
     Layout: "Layout",
     Single: "Einzeln",
     "Split (two photos)": "Geteilt (zwei Fotos)",
@@ -41178,27 +42311,27 @@ var de_default2 = {
     "Offline list validity (minutes)": "Offline-Listen-G\xFCltigkeit (Minuten)"
   },
   runtime: {
-    configure: "\xD6ffnen Sie die Einstellungen, um die WebDAV-Ordner-URL und Zugangsdaten hinzuzuf\xFCgen.",
+    configure: "\xD6ffnen Sie die Einstellungen, um die URL und den API-Schl\xFCssel Ihres Immich-Servers hinzuzuf\xFCgen.",
     loading: "Fotos werden geladen\u2026",
     next: "Weiter",
     pause: "Pause",
     play: "Wiedergabe",
     previous: "Zur\xFCck",
-    title: "WebDAV-Bilderrahmen"
+    title: "Immich-Bilderrahmen"
   }
 };
 
-// src/plugins/webdav-photos/sandbox.ts
+// src/plugins/immich/sandbox.ts
 var EN = {
-  title: "WebDAV Photo Frame",
-  configure: "Open settings to add your WebDAV folder URL and credentials.",
+  title: "Immich Photo Frame",
+  configure: "Open settings to add your Immich server URL and API key.",
   loading: "Loading photos\u2026",
   previous: "Previous",
   next: "Next",
   play: "Play",
   pause: "Pause"
 };
-function strings(locale) {
+function strings2(locale) {
   if (locale.split("-")[0] === "de") {
     const r = de_default2.runtime;
     return {
@@ -41214,10 +42347,11 @@ function strings(locale) {
   return EN;
 }
 var sandbox_default = definePhotoFrameWidget({
-  widgetId: "webdav-photos.photoframe",
-  styleId: "webdav-photos-style",
-  strings,
-  createBackend: (context, config) => new WebDavBackend(context, config)
+  widgetId: "immich.photoframe",
+  styleId: "immich-style",
+  strings: strings2,
+  createBackend: (context, config) => new ImmichBackend(context, config),
+  loadOptions: (context, fieldKey, config) => loadImmichOptions(context, fieldKey, config)
 });
 export {
   sandbox_default as default

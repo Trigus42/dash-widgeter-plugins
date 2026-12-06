@@ -52,8 +52,9 @@ export const immichManifest: PluginManifest = {
     allowProxyPermissionOrigins: true,
     placements: ['header'],
   }],
-  storage: { blobBytes: 500 * 1024 * 1024, blobEntryBytes: 50 * 1024 * 1024,
-    mirrorBytes: 10 * 1024 ** 3, mirrorEntryBytes: 256 * 1024 ** 2, mirrorMetadataBytes: 32 * 1024 ** 2 },
+  storage: { blobBytes: 500 * 1024 * 1024, blobEntryBytes: 50 * 1024 * 1024 },
+  databaseVolumes: [{ name: 'Immich.OfflinePhotos', scope: 'retained', access: 'readwrite',
+    purpose: 'Keep downloaded Immich media and metadata available offline across reinstallations and credential changes' }],
   permissions: [
     {
       name: 'Internet',

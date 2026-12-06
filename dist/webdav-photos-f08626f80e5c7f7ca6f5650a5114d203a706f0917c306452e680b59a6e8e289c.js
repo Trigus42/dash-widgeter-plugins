@@ -24233,7 +24233,7 @@ var require_dist = __commonJS({
     });
     module.exports = __toCommonJS(index_exports);
     var React = __toESM2(require_react());
-    var { useRef: useRef20, useEffect: useEffect24, isValidElement: isValidElement2 } = React;
+    var { useRef: useRef21, useEffect: useEffect25, isValidElement: isValidElement2 } = React;
     var _a22;
     var ReactSecretInternals = (
       //@ts-ignore
@@ -24373,11 +24373,11 @@ var require_dist = __commonJS({
       counters.delete(val);
     }
     function useRenderCounter(name) {
-      const val = useRef20(null);
+      const val = useRef21(null);
       if (val.current != null) {
         val.current.count += 1;
       }
-      useEffect24(() => {
+      useEffect25(() => {
         if (val.current == null) {
           const counter = { count: 0 };
           registerRenderCounter(name, counter);
@@ -30704,8 +30704,10 @@ function loadsFor(context) {
   return loads;
 }
 async function fetchImageBlob(context, backend, config, asset, size, cacheKey) {
-  if (asset.mirrorSource !== void 0 && asset.mirrorKey !== void 0) {
-    const blob = await context.mirror.read(asset.mirrorSource, asset.mirrorKey);
+  var _a22;
+  if (asset.retainedVolume !== void 0 && asset.retainedKey !== void 0) {
+    const volume = await context.volume.database.retained(asset.retainedVolume);
+    const blob = (_a22 = await volume.get(asset.retainedKey)) == null ? void 0 : _a22.blob;
     if (!blob) throw new Error("Offline media is no longer stored");
     return blob;
   }
@@ -30724,7 +30726,7 @@ async function fetchImageBlob(context, backend, config, asset, size, cacheKey) {
 async function loadImageBlob(context, backend, config, asset, size = "preview") {
   const cacheKey = `${asset.imageCacheKey ?? asset.id}:${size}`;
   const policyKey = config.cacheEnabled ? `${config.cacheMaxMB}:${config.cacheExpirationDays}` : "uncached";
-  const loadKey = `${backend.poolCacheKey()}:${cacheKey}:${policyKey}`;
+  const loadKey = asset.retainedVolume !== void 0 && asset.retainedKey !== void 0 ? JSON.stringify([asset.retainedVolume, asset.retainedKey]) : `${backend.poolCacheKey()}:${cacheKey}:${policyKey}`;
   const loads = loadsFor(context);
   const existing = loads.get(loadKey);
   if (existing) return existing;
@@ -30885,109 +30887,247 @@ function usePhotoData(context, backend, staleTimeMs) {
   };
 }
 
-// src/web/sandbox/photoframe/engine/useSlideshow.ts
-function shuffleDeck(items) {
-  const result = [...items];
-  for (let i = result.length - 1; i > 0; i -= 1) {
+// src/web/sandbox/photoframe/engine/slideshow-deck.ts
+function shuffle(items) {
+  const deck = [...items];
+  for (let i = deck.length - 1; i > 0; i -= 1) {
     const j = Math.floor(Math.random() * (i + 1));
-    const tmp = result[i];
-    result[i] = result[j];
-    result[j] = tmp;
+    [deck[i], deck[j]] = [deck[j], deck[i]];
   }
-  return result;
+  return deck;
 }
+function reconcile(deck, pool) {
+  const remaining = new Map(pool);
+  const result = [];
+  for (const asset of deck) {
+    const replacement = remaining.get(asset.id);
+    if (replacement) {
+      result.push(replacement);
+      remaining.delete(asset.id);
+    }
+  }
+  return result.concat([...remaining.values()]);
+}
+async function loadSlide(options, asset) {
+  const { context, backend, config } = options;
+  try {
+    const sourceTask = asset.directUrl ? Promise.resolve({ kind: "direct", url: asset.directUrl }) : loadImageBlob(context, backend, config, asset).then((blob) => ({ kind: "blob", blob }));
+    const faceTask = config.transition !== "kenburns" ? Promise.resolve(null) : asset.face !== void 0 || asset.retainedVolume ? Promise.resolve(asset.face ?? null) : backend.fetchFaceBox ? backend.fetchFaceBox(asset).catch(() => null) : Promise.resolve(null);
+    const metadataTask = !asset.retainedVolume && config.metadataShowAlbum && backend.enrichAsset ? backend.enrichAsset(asset).catch(() => void 0) : Promise.resolve();
+    const [source, face] = await Promise.all([sourceTask, faceTask, metadataTask]);
+    return { asset, source, face, placeholder: asset.thumbhash ? thumbhashToDataUrl(asset.thumbhash) : null };
+  } catch {
+    return null;
+  }
+}
+var SlideshowDeck = class {
+  constructor(read, publish) {
+    this.read = read;
+    this.publish = publish;
+  }
+  deck = [];
+  cursor = 0;
+  width = 1;
+  job = null;
+  pending = false;
+  alive = false;
+  poolKey = "";
+  settingsKey = "";
+  state = { slides: [], upcomingSlides: [], progressKey: 0, navigating: false };
+  activate() {
+    this.alive = true;
+  }
+  dispose() {
+    this.alive = false;
+    this.job = null;
+    this.pending = false;
+  }
+  upcoming(slides) {
+    if (!this.alive || this.state.upcomingSlides === slides) return;
+    this.state = { ...this.state, upcomingSlides: slides };
+    this.publish(this.state);
+  }
+  setPending(pending) {
+    this.pending = pending;
+    if (this.state.navigating === pending) return;
+    this.state = { ...this.state, navigating: pending };
+    this.publish(this.state);
+  }
+  updatePool(assets, poolKey, settingsKey) {
+    var _a22;
+    if (!this.alive) return;
+    const reset = this.poolKey !== poolKey;
+    const reconfigure = this.settingsKey !== settingsKey;
+    this.poolKey = poolKey;
+    this.settingsKey = settingsKey;
+    if (reset || !(assets == null ? void 0 : assets.length)) {
+      this.job = null;
+      this.deck = [];
+      this.cursor = 0;
+      if (reset) this.pending = false;
+      this.state = { ...this.state, slides: [], upcomingSlides: [], navigating: this.pending };
+      this.publish(this.state);
+      if (!(assets == null ? void 0 : assets.length)) return;
+    }
+    const pool = /* @__PURE__ */ new Map();
+    for (const asset of assets) if (!pool.has(asset.id)) pool.set(asset.id, asset);
+    const changed = pool.size !== this.deck.length || this.deck.some((asset) => !pool.has(asset.id));
+    const anchor = (_a22 = this.deck[this.cursor]) == null ? void 0 : _a22.id;
+    const requested = this.pending;
+    this.deck = this.deck.length ? reconcile(this.deck, pool) : pool.size > 2 ? shuffle([...pool.values()]) : [...pool.values()];
+    const index = this.deck.findIndex((asset) => asset.id === anchor);
+    this.cursor = index < 0 ? Math.min(this.cursor, this.deck.length - 1) : index;
+    if (!changed && !reconfigure && this.job) {
+      this.job.plan.deck = reconcile(this.job.plan.deck, pool);
+      return;
+    }
+    this.job = null;
+    this.upcoming([]);
+    if (!this.state.slides.length || requested) this.begin(this.planAt(this.cursor, false), true);
+    else this.prepareNext();
+  }
+  planAt(start2, forward) {
+    const wrapped = forward && start2 >= this.deck.length;
+    const deck = wrapped && this.deck.length > 2 ? shuffle(this.deck) : this.deck;
+    start2 = wrapped ? 0 : (start2 + deck.length) % deck.length;
+    const visible = new Set(this.state.slides.map((slide) => slide.asset.id));
+    const picks = [];
+    for (let offset = 0; offset < deck.length; offset += 1) {
+      const index = start2 + offset;
+      const asset = deck[index % deck.length];
+      if (!visible.has(asset.id)) picks.push({ asset, index });
+    }
+    return { deck, start: start2, picks, wrapped };
+  }
+  adopt(job) {
+    this.deck = job.plan.deck;
+    this.cursor = job.cursor;
+    this.width = job.width;
+  }
+  begin(plan, requested) {
+    var _a22;
+    if (requested) this.setPending(true);
+    if (!plan.picks.length) return;
+    const width = Math.min(this.read().panes, plan.picks.length);
+    const first = plan.picks[0].index;
+    const job = {
+      plan,
+      requested,
+      slides: null,
+      cursor: first % plan.deck.length,
+      width: plan.picks[width - 1].index - first + 1
+    };
+    this.job = job;
+    if (requested) this.adopt(job);
+    void this.load(job);
+    const options = this.read();
+    const count = Math.max(0, Math.min(5, options.config.preloadCount));
+    for (let p = 1; p <= count; p += 1) {
+      const asset = (_a22 = plan.picks[options.panes * p]) == null ? void 0 : _a22.asset;
+      if (asset && !asset.directUrl) void loadImageBlob(options.context, options.backend, options.config, asset).catch(() => null);
+    }
+  }
+  async load(job) {
+    const options = this.read();
+    const slides = [];
+    let first = -1;
+    let last = -1;
+    for (let offset = 0; offset < job.plan.picks.length && slides.length < options.panes; ) {
+      const picks = job.plan.picks.slice(offset, offset + options.panes - slides.length);
+      const loaded = await Promise.all(picks.map((pick2) => loadSlide(options, pick2.asset)));
+      if (!this.alive || this.job !== job) return;
+      loaded.forEach((slide, index) => {
+        if (!slide) return;
+        if (first < 0) first = picks[index].index;
+        last = picks[index].index;
+        slides.push(slide);
+      });
+      offset += picks.length;
+    }
+    if (!slides.length) {
+      this.job = null;
+      this.upcoming([]);
+      return;
+    }
+    job.slides = slides;
+    job.cursor = first % job.plan.deck.length;
+    job.width = last - first + 1;
+    this.upcoming(slides);
+    if (job.requested) this.commit(job);
+  }
+  commit(job) {
+    if (!this.alive || this.job !== job || !job.slides) return;
+    this.adopt(job);
+    this.job = null;
+    this.pending = false;
+    this.state = { slides: job.slides, upcomingSlides: [], progressKey: this.state.progressKey + 1, navigating: false };
+    this.publish(this.state);
+    this.prepareNext();
+  }
+  prepareNext() {
+    if (this.deck.length) this.begin(this.planAt(this.cursor + this.width, true), false);
+  }
+  step(direction) {
+    var _a22, _b;
+    if (!this.alive || !this.deck.length) return;
+    if (direction === 1 && this.job && !this.job.requested) {
+      const job = this.job;
+      job.requested = true;
+      this.setPending(true);
+      this.adopt(job);
+      if (job.plan.wrapped) this.read().refetch();
+      if (job.slides) this.commit(job);
+      return;
+    }
+    this.job = null;
+    this.upcoming([]);
+    const plan = this.planAt(this.cursor + (direction === 1 ? this.width : -this.read().panes), direction === 1);
+    if (plan.picks.length && ((_a22 = plan.deck[plan.start]) == null ? void 0 : _a22.id) === ((_b = this.state.slides[0]) == null ? void 0 : _b.asset.id)) {
+      this.cursor = plan.start;
+      this.width = Math.max(1, this.state.slides.length);
+      this.setPending(false);
+      if (plan.wrapped) this.read().refetch();
+      this.prepareNext();
+      return;
+    }
+    this.begin(plan, true);
+    if (plan.wrapped) this.read().refetch();
+  }
+};
+
+// src/web/sandbox/photoframe/engine/useSlideshow.ts
 function useSlideshow(context, backend, config, tick) {
   const configured = backend.isConfigured();
-  const panes = panesForLayout(config.layout);
   const { data: assets, error, isLoading, refetch } = usePhotoData(
     context,
     backend,
     config.listTtlMinutes * 60 * 1e3
   );
-  const [deck, setDeck] = (0, import_react4.useState)([]);
-  const cursor = (0, import_react4.useRef)(0);
   const [playing, setPlaying] = (0, import_react4.useState)(true);
-  const [slides, setSlides] = (0, import_react4.useState)([]);
-  const [progressKey, setProgressKey] = (0, import_react4.useState)(0);
-  const generation = (0, import_react4.useRef)(0);
+  const [state, setState] = (0, import_react4.useState)({ slides: [], upcomingSlides: [], progressKey: 0, navigating: false });
+  const currentOptions = { context, backend, config, panes: panesForLayout(config.layout), refetch };
+  const options = (0, import_react4.useRef)(currentOptions);
+  options.current = currentOptions;
+  const controller = (0, import_react4.useRef)(null);
+  if (!controller.current) controller.current = new SlideshowDeck(() => options.current, setState);
+  const deck = controller.current;
+  const poolKey = backend.poolCacheKey();
+  const settingsKey = `${config.layout}:${config.transition}:${config.metadataShowAlbum}:${config.cacheEnabled}:${config.cacheMaxMB}:${config.cacheExpirationDays}`;
   (0, import_react4.useEffect)(() => {
-    if (!assets || assets.length === 0) {
-      setDeck([]);
-      generation.current += 1;
-      setSlides([]);
-      return;
-    }
-    setDeck(assets.length > 2 ? shuffleDeck(assets) : [...assets]);
-    cursor.current = 0;
-  }, [assets]);
-  const showAt = (0, import_react4.useCallback)(
-    async (index) => {
-      if (deck.length === 0) return;
-      const gen = ++generation.current;
-      const picks = [];
-      for (let i = 0; i < panes; i += 1) {
-        const asset = deck[(index + i) % deck.length];
-        if (asset) picks.push(asset);
-      }
-      const preloadCount = Math.max(0, Math.min(5, config.preloadCount));
-      if (preloadCount > 0) {
-        for (let p = 1; p <= preloadCount; p += 1) {
-          const nextAsset = deck[(index + panes * p) % deck.length];
-          if (nextAsset && !nextAsset.directUrl) {
-            void loadImageBlob(context, backend, config, nextAsset).catch(() => null);
-          }
-        }
-      }
-      const settled = await Promise.all(
-        picks.map(async (asset) => {
-          try {
-            if (!asset.mirrorSource && config.metadataShowAlbum && backend.enrichAsset) {
-              await backend.enrichAsset(asset).catch(() => void 0);
-            }
-            const source = asset.directUrl ? { kind: "direct", url: asset.directUrl } : { kind: "blob", blob: await loadImageBlob(context, backend, config, asset) };
-            const placeholder = asset.thumbhash ? thumbhashToDataUrl(asset.thumbhash) : null;
-            const face = !asset.mirrorSource && config.transition === "kenburns" && backend.fetchFaceBox ? await backend.fetchFaceBox(asset).catch(() => null) : null;
-            return { asset, source, placeholder, face };
-          } catch {
-            return null;
-          }
-        })
-      );
-      if (gen !== generation.current) return;
-      const loaded = settled.filter((slide) => slide !== null);
-      if (loaded.length === 0) return;
-      setSlides(loaded);
-      setProgressKey((k) => k + 1);
-    },
-    [deck, context, backend, panes, config]
-  );
-  (0, import_react4.useEffect)(() => {
-    cursor.current = 0;
-    if (deck.length > 0) void showAt(0);
+    deck.activate();
+    return () => deck.dispose();
   }, [deck]);
-  const next = (0, import_react4.useCallback)(() => {
-    const nextCursor = cursor.current + panes;
-    if (nextCursor >= deck.length) {
-      refetch();
-      cursor.current = 0;
-    } else {
-      cursor.current = nextCursor;
-    }
-    void showAt(cursor.current);
-  }, [panes, showAt, deck.length, refetch]);
-  const back = (0, import_react4.useCallback)(() => {
-    cursor.current = Math.max(0, cursor.current - panes);
-    void showAt(cursor.current);
-  }, [panes, showAt]);
-  const togglePlay = (0, import_react4.useCallback)(() => setPlaying((p) => !p), []);
+  (0, import_react4.useEffect)(() => deck.updatePool(assets, poolKey, settingsKey), [deck, assets, poolKey, settingsKey]);
+  const next = (0, import_react4.useCallback)(() => deck.step(1), [deck]);
+  const back = (0, import_react4.useCallback)(() => deck.step(-1), [deck]);
+  const togglePlay = (0, import_react4.useCallback)(() => setPlaying((value) => !value), []);
   const lastTick = (0, import_react4.useRef)(tick);
   (0, import_react4.useEffect)(() => {
-    if (tick !== lastTick.current) {
-      lastTick.current = tick;
-      if (playing && configured) next();
-    }
+    if (tick === lastTick.current) return;
+    lastTick.current = tick;
+    if (playing && configured) next();
   }, [tick, playing, configured, next]);
-  return { slides, playing, error, isLoading, progressKey, next, back, togglePlay };
+  return { ...state, playing, error, isLoading, next, back, togglePlay };
 }
 
 // src/web/sandbox/photoframe/view/AssetView.tsx
@@ -40464,7 +40604,8 @@ function AssetView({
   durationSeconds,
   intervalSeconds,
   onReady,
-  locale = "en"
+  locale = "en",
+  presented = true
 }) {
   var _a22;
   const origin = slide.face ? `${(slide.face.cx * 100).toFixed(1)}% ${(slide.face.cy * 100).toFixed(1)}%` : "center";
@@ -40501,15 +40642,24 @@ function AssetView({
     reportedRef.current = false;
     if (!isVideo && ((_a23 = imgRef.current) == null ? void 0 : _a23.complete) && imgRef.current.naturalWidth > 0) settle(true);
   }, [assetUrl, isVideo]);
+  const videoRef = (0, import_react71.useRef)(null);
+  (0, import_react71.useEffect)(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (!presented) video.pause();
+    else void video.play().catch(() => void 0);
+  }, [presented, assetUrl]);
   return /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "pf-asset", style, children: [
     slide.placeholder && /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("img", { className: "pf-backdrop", src: slide.placeholder, alt: "", "aria-hidden": true }),
     assetUrl && (isVideo ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(PlaybackPlayer, { locale, className: "pf-video-player", showControls: false, children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
       Video,
       {
+        ref: videoRef,
         className: `pf-photo pf-fit-${fit} ${loaded ? motionClass : ""}`,
         "data-loaded": loaded,
         src: assetUrl,
-        autoPlay: true,
+        autoPlay: presented,
+        preload: "auto",
         loop: true,
         muted: true,
         playsInline: true,
@@ -40550,23 +40700,28 @@ function MetadataOverlay({ asset, position, options, locale }) {
 }
 
 // src/web/sandbox/photoframe/view/ProgressBar.tsx
+var import_react72 = __toESM(require_react(), 1);
 var import_jsx_runtime22 = __toESM(require_jsx_runtime(), 1);
-function ProgressBar({
-  position,
-  durationSeconds,
-  playing,
-  cycleKey
-}) {
+function ProgressBar({ position, durationSeconds, timing, cycleKey }) {
+  const fill = (0, import_react72.useRef)(null);
+  (0, import_react72.useEffect)(() => {
+    if (position === "none") return;
+    let frame = 0;
+    const paint = () => {
+      const elapsed = timing.elapsedMs + (timing.startedAt === null ? 0 : performance.now() - timing.startedAt);
+      const fraction = timing.complete ? 1 : Math.min(1, Math.max(0, elapsed / (durationSeconds * 1e3)));
+      if (fill.current) fill.current.style.transform = `scaleX(${fraction})`;
+      if (timing.startedAt !== null) frame = requestAnimationFrame(paint);
+    };
+    paint();
+    return () => cancelAnimationFrame(frame);
+  }, [timing, durationSeconds, position, cycleKey]);
   if (position === "none") return null;
-  const style = {
-    "--pf-progress-duration": `${durationSeconds}s`,
-    animationPlayState: playing ? "running" : "paused"
-  };
-  return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: `pf-progress pf-progress-${position}`, children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { className: "pf-progress-fill", style }, cycleKey) });
+  return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: `pf-progress pf-progress-${position}`, children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("span", { ref: fill, className: "pf-progress-fill", style: { transform: "scaleX(0)" } }) });
 }
 
 // src/web/sandbox/photoframe/view/OverlayControls.tsx
-var import_react72 = __toESM(require_react(), 1);
+var import_react73 = __toESM(require_react(), 1);
 var import_jsx_runtime23 = __toESM(require_jsx_runtime(), 1);
 var HIDE_DELAY_MS = 2500;
 function OverlayControls({
@@ -40577,19 +40732,19 @@ function OverlayControls({
   active,
   labels
 }) {
-  const [visible, setVisible] = (0, import_react72.useState)(false);
-  const hideTimer = (0, import_react72.useRef)(null);
-  const reveal = (0, import_react72.useCallback)(() => {
+  const [visible, setVisible] = (0, import_react73.useState)(false);
+  const hideTimer = (0, import_react73.useRef)(null);
+  const reveal = (0, import_react73.useCallback)(() => {
     setVisible(true);
     if (hideTimer.current) clearTimeout(hideTimer.current);
     hideTimer.current = setTimeout(() => setVisible(false), HIDE_DELAY_MS);
   }, []);
-  (0, import_react72.useEffect)(() => {
+  (0, import_react73.useEffect)(() => {
     return () => {
       if (hideTimer.current) clearTimeout(hideTimer.current);
     };
   }, []);
-  (0, import_react72.useEffect)(() => {
+  (0, import_react73.useEffect)(() => {
     if (!active) return;
     const handler = (e) => {
       if (e.key === "ArrowRight") {
@@ -40650,83 +40805,86 @@ function PauseIcon() {
 }
 
 // src/web/sandbox/photoframe/view/PhotoFrameWidget.tsx
-var import_react74 = __toESM(require_react(), 1);
+var import_react76 = __toESM(require_react(), 1);
 
 // src/web/sandbox/photoframe/view/PhotoStage.tsx
-var import_react73 = __toESM(require_react(), 1);
+var import_react74 = __toESM(require_react(), 1);
 var import_jsx_runtime24 = __toESM(require_jsx_runtime(), 1);
-function PhotoStage({ config, locale, slides, progressKey }) {
-  var _a22;
-  const [windows, setWindows] = (0, import_react73.useState)([]);
-  const lastKey = (0, import_react73.useRef)(-1);
+function PhotoStage({ config, locale, slides, upcomingSlides, progressKey, onPresent }) {
+  const [windows, setWindows] = (0, import_react74.useState)([]);
+  const [activeKey, setActiveKey] = (0, import_react74.useState)(null);
+  const [outgoingKey, setOutgoingKey] = (0, import_react74.useState)(null);
+  const serial = (0, import_react74.useRef)(0);
   const xfadeSeconds = config.transition === "none" ? 0 : Math.max(0, config.transitionSeconds);
-  (0, import_react73.useEffect)(() => {
+  (0, import_react74.useEffect)(() => {
     if (slides.length === 0) {
-      lastKey.current = -1;
       setWindows([]);
+      setActiveKey(null);
+      setOutgoingKey(null);
       return;
     }
-    if (progressKey === lastKey.current) return;
-    lastKey.current = progressKey;
-    setWindows((prev) => [...prev, { key: progressKey, slides }].slice(-2));
-  }, [progressKey, slides]);
-  const pruneToTop = (0, import_react73.useCallback)(
-    (key) => {
-      const collapse = () => setWindows((prev) => {
-        const top = prev[prev.length - 1];
-        return top && top.key === key ? [top] : prev;
-      });
-      if (xfadeSeconds === 0) collapse();
-      else window.setTimeout(collapse, xfadeSeconds * 1e3);
-    },
-    [xfadeSeconds]
-  );
-  const metadataOptions = {
-    showDate: config.metadataShowDate,
-    showLocation: config.metadataShowLocation,
-    showDescription: config.metadataShowDescription,
-    showPeople: config.metadataShowPeople,
-    showAlbum: config.metadataShowAlbum,
-    showTags: config.metadataShowTags
-  };
-  const topKey = (_a22 = windows[windows.length - 1]) == null ? void 0 : _a22.key;
+    setWindows((prev) => {
+      const retained = prev.filter((win) => win.key === activeKey || win.key === outgoingKey || win.slides === slides || win.slides === upcomingSlides);
+      for (const candidate of [slides, upcomingSlides]) {
+        if ((candidate == null ? void 0 : candidate.length) && !retained.some((win) => win.slides === candidate)) {
+          retained.push({ key: ++serial.current, slides: candidate });
+        }
+      }
+      return retained;
+    });
+  }, [slides, upcomingSlides, activeKey, outgoingKey]);
+  const present = (0, import_react74.useCallback)((key) => {
+    setOutgoingKey(activeKey);
+    setActiveKey(key);
+    onPresent == null ? void 0 : onPresent(progressKey);
+  }, [activeKey, onPresent, progressKey]);
+  (0, import_react74.useEffect)(() => {
+    if (outgoingKey === null) return;
+    if (xfadeSeconds === 0) {
+      setOutgoingKey(null);
+      return;
+    }
+    const timer = window.setTimeout(() => setOutgoingKey(null), xfadeSeconds * 1e3);
+    return () => clearTimeout(timer);
+  }, [activeKey, outgoingKey, xfadeSeconds]);
   return /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "pf-panes-stack", children: windows.map((frameWindow) => /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
     PhotoWindow,
     {
       frameWindow,
-      top: frameWindow.key === topKey,
+      selected: frameWindow.slides === slides,
+      active: frameWindow.key === activeKey,
+      outgoing: frameWindow.key === outgoingKey,
+      transitioning: outgoingKey !== null,
       xfadeSeconds,
       config,
       locale,
-      metadataOptions,
-      onReady: pruneToTop
+      onReady: present
     },
     frameWindow.key
   )) });
 }
-function PhotoWindow({
-  frameWindow,
-  top,
-  xfadeSeconds,
-  config,
-  locale,
-  metadataOptions,
-  onReady
-}) {
-  const [settled, setSettled] = (0, import_react73.useState)(0);
+function PhotoWindow({ frameWindow, selected, active, outgoing, transitioning, xfadeSeconds, config, locale, onReady }) {
+  const [settled, setSettled] = (0, import_react74.useState)(0);
   const ready = settled >= frameWindow.slides.length;
-  const markSettled = (0, import_react73.useCallback)(() => setSettled((count) => count + 1), []);
+  const markSettled = (0, import_react74.useCallback)(() => setSettled((count) => count + 1), []);
+  const root = (0, import_react74.useRef)(null);
   const { key, slides } = frameWindow;
-  (0, import_react73.useEffect)(() => {
-    if (ready) onReady(key);
-  }, [ready, key, onReady]);
+  (0, import_react74.useEffect)(() => {
+    var _a22;
+    if (!ready || !selected || active || transitioning) return;
+    (_a22 = root.current) == null ? void 0 : _a22.getBoundingClientRect();
+    onReady(key);
+  }, [ready, selected, active, transitioning, key, onReady]);
   return /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
     "div",
     {
+      ref: root,
       className: "pf-window",
-      "data-top": top,
+      "data-top": selected,
       "data-ready": ready,
-      style: { "--pf-xfade": `${xfadeSeconds}s` },
+      "data-visible": active || outgoing,
+      "data-caption": active ? "incoming" : outgoing ? "outgoing" : "hidden",
+      style: { "--pf-xfade": `${xfadeSeconds}s`, zIndex: active ? 2 : outgoing ? 1 : 0 },
       children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "pf-panes", children: slides.map((slide) => /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "pf-pane", children: [
         /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
           AssetView,
@@ -40737,6 +40895,7 @@ function PhotoWindow({
             durationSeconds: config.transitionSeconds,
             intervalSeconds: config.intervalSeconds,
             locale,
+            presented: active || outgoing,
             onReady: markSettled
           }
         ),
@@ -40745,7 +40904,14 @@ function PhotoWindow({
           {
             asset: slide.asset,
             position: config.metadataPosition,
-            options: metadataOptions,
+            options: {
+              showDate: config.metadataShowDate,
+              showLocation: config.metadataShowLocation,
+              showDescription: config.metadataShowDescription,
+              showPeople: config.metadataShowPeople,
+              showAlbum: config.metadataShowAlbum,
+              showTags: config.metadataShowTags
+            },
             locale
           }
         )
@@ -40754,39 +40920,60 @@ function PhotoWindow({
   );
 }
 
+// src/web/sandbox/photoframe/view/use-slide-clock.ts
+var import_react75 = __toESM(require_react(), 1);
+function useSlideClock(cycleKey, durationMs, playing, advance) {
+  const [visible, setVisible] = (0, import_react75.useState)(!document.hidden);
+  const [timing, setTiming] = (0, import_react75.useState)({ elapsedMs: 0, startedAt: null, complete: false });
+  const clock = (0, import_react75.useRef)({ cycleKey, elapsedMs: 0, startedAt: null, expired: false });
+  const onAdvance = (0, import_react75.useRef)(advance);
+  onAdvance.current = advance;
+  (0, import_react75.useEffect)(() => {
+    const update = () => setVisible(!document.hidden);
+    document.addEventListener("visibilitychange", update);
+    return () => document.removeEventListener("visibilitychange", update);
+  }, []);
+  (0, import_react75.useEffect)(() => {
+    const current = clock.current;
+    if (current.cycleKey !== cycleKey) {
+      current.cycleKey = cycleKey;
+      current.elapsedMs = 0;
+      current.expired = false;
+    }
+    const running = playing && visible && cycleKey >= 0 && !current.expired;
+    current.startedAt = running ? performance.now() : null;
+    setTiming({ elapsedMs: current.elapsedMs, startedAt: current.startedAt, complete: current.expired });
+    const timer = running ? window.setTimeout(() => {
+      current.elapsedMs = durationMs;
+      current.startedAt = null;
+      current.expired = true;
+      setTiming({ elapsedMs: durationMs, startedAt: null, complete: true });
+      onAdvance.current();
+    }, Math.max(0, durationMs - current.elapsedMs)) : void 0;
+    return () => {
+      clearTimeout(timer);
+      if (current.startedAt !== null) current.elapsedMs += performance.now() - current.startedAt;
+      current.startedAt = null;
+    };
+  }, [cycleKey, durationMs, playing, visible]);
+  return timing;
+}
+
 // src/web/sandbox/photoframe/view/PhotoFrameWidget.tsx
 var import_jsx_runtime25 = __toESM(require_jsx_runtime(), 1);
 function PhotoFrameWidget({ context, backend, strings: strings2 }) {
-  const config = (0, import_react74.useMemo)(() => readFrameConfig(context.config), [context.config]);
+  const config = (0, import_react76.useMemo)(() => readFrameConfig(context.config), [context.config]);
   const configured = backend.isConfigured();
-  const [tick, setTick] = (0, import_react74.useState)(0);
+  const [tick, setTick] = (0, import_react76.useState)(0);
   const show = useSlideshow(context, backend, config, tick);
-  const timerRef = (0, import_react74.useRef)(void 0);
-  const resetTimer = (0, import_react74.useCallback)(() => {
-    clearTimeout(timerRef.current);
-    if (!show.playing || !configured || document.hidden) return;
-    timerRef.current = window.setTimeout(
-      () => setTick((value) => value + 1),
-      Math.max(3, config.intervalSeconds) * 1e3
-    );
-  }, [show.playing, configured, config.intervalSeconds]);
-  (0, import_react74.useEffect)(() => {
-    resetTimer();
-    const onVisibility = () => resetTimer();
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => {
-      clearTimeout(timerRef.current);
-      document.removeEventListener("visibilitychange", onVisibility);
-    };
-  }, [resetTimer, show.progressKey]);
-  const handleNext = (0, import_react74.useCallback)(() => {
-    show.next();
-    resetTimer();
-  }, [show, resetTimer]);
-  const handleBack = (0, import_react74.useCallback)(() => {
-    show.back();
-    resetTimer();
-  }, [show, resetTimer]);
+  const [presentedKey, setPresentedKey] = (0, import_react76.useState)(-1);
+  const timing = useSlideClock(
+    presentedKey,
+    Math.max(3, config.intervalSeconds) * 1e3,
+    show.playing && configured && !show.navigating && presentedKey === show.progressKey && show.slides.length > 0,
+    () => setTick((value) => value + 1)
+  );
+  const onPresent = (0, import_react76.useCallback)((key) => setPresentedKey(key), []);
   if (!configured) {
     return /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "pf-frame pf-empty", children: /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { children: [
       /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("strong", { children: strings2.title }),
@@ -40800,7 +40987,9 @@ function PhotoFrameWidget({ context, backend, strings: strings2 }) {
         config,
         locale: context.locale,
         slides: show.slides,
-        progressKey: show.progressKey
+        progressKey: show.progressKey,
+        upcomingSlides: show.upcomingSlides,
+        onPresent
       }
     ),
     /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
@@ -40808,16 +40997,16 @@ function PhotoFrameWidget({ context, backend, strings: strings2 }) {
       {
         position: config.progressBar,
         durationSeconds: Math.max(3, config.intervalSeconds),
-        playing: show.playing,
-        cycleKey: show.progressKey
+        timing,
+        cycleKey: presentedKey
       }
     ),
     config.showControls && /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
       OverlayControls,
       {
         playing: show.playing,
-        onNext: handleNext,
-        onBack: handleBack,
+        onNext: show.next,
+        onBack: show.back,
         onTogglePlay: show.togglePlay,
         active: context.isEditing === false,
         labels: strings2
@@ -40829,7 +41018,7 @@ function PhotoFrameWidget({ context, backend, strings: strings2 }) {
 }
 
 // src/web/sandbox/photoframe/entry/define.tsx
-var import_react75 = __toESM(require_react(), 1);
+var import_react77 = __toESM(require_react(), 1);
 
 // src/web/sandbox/photoframe/entry/styles.ts
 var PHOTOFRAME_SANDBOX_CSS = `
@@ -40839,9 +41028,14 @@ var PHOTOFRAME_SANDBOX_CSS = `
   .pf-frame { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000;
     font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
   .pf-panes-stack { position: absolute; inset: 0; }
-  .pf-window { position: absolute; inset: 0; opacity: 1; }
-  .pf-window[data-top='true'][data-ready='false'] { opacity: 0; }
-  .pf-window[data-top='true'][data-ready='true'] { opacity: 1; transition: opacity var(--pf-xfade, 1s) ease; }
+  .pf-window { position: absolute; inset: 0; opacity: 0; transition: opacity var(--pf-xfade, 1s) ease; }
+  .pf-window[data-visible='true'] { opacity: 1; }
+  .pf-window[data-visible='false'] .pf-photo { animation-play-state: paused; }
+  .pf-window[data-caption='hidden'] .pf-caption { visibility: hidden; }
+  .pf-window[data-caption='incoming'] .pf-caption { animation: pf-caption-in var(--pf-xfade, 1s) linear both; }
+  .pf-window[data-caption='outgoing'] .pf-caption { animation: pf-caption-out var(--pf-xfade, 1s) linear both; }
+  @keyframes pf-caption-in { 0%, 50% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes pf-caption-out { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }
   .pf-panes { display: flex; width: 100%; height: 100%; }
   .pf-pane { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; container-type: size; }
   .pf-layout-split .pf-pane + .pf-pane { border-left: 2px solid rgba(255,255,255,0.12); }
@@ -40871,8 +41065,7 @@ var PHOTOFRAME_SANDBOX_CSS = `
   .pf-progress { position: absolute; left: 0; right: 0; height: 3px; z-index: 6; background: rgba(255,255,255,0.15); }
   .pf-progress-top { top: 0; }
   .pf-progress-bottom { bottom: 0; }
-  .pf-progress-fill { display: block; height: 100%; width: 0; background: #6ba7e8; animation: pf-progress var(--pf-progress-duration, 15s) linear forwards; }
-  @keyframes pf-progress { from { width: 0; } to { width: 100%; } }
+  .pf-progress-fill { display: block; height: 100%; width: 100%; background: #6ba7e8; transform-origin: left; }
   .pf-controls { position: absolute; inset: 0; z-index: 7; display: grid; grid-template-columns: 1fr 1fr 1fr; }
   .pf-controls[data-active='false'] { pointer-events: none; }
   .pf-zone { border: none; background: transparent; display: grid; place-items: center; cursor: pointer; }
@@ -40893,7 +41086,7 @@ function definePhotoFrameWidget(options) {
   injectStyle(options.styleId ?? "photoframe-style", PHOTOFRAME_SANDBOX_CSS);
   const renderer = defineReactWidget(({ context }) => {
     const config = context.config;
-    const backend = (0, import_react75.useMemo)(() => options.createBackend(context, config), [context, config]);
+    const backend = (0, import_react77.useMemo)(() => options.createBackend(context, config), [context, config]);
     return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(PhotoFrameWidget, { context, backend, strings: options.strings(context.locale) });
   });
   const module = {
@@ -40907,142 +41100,204 @@ function definePhotoFrameWidget(options) {
 }
 
 // src/web/core/net/secret-placeholder.ts
-function secretSentinel(fieldKey) {
-  return `{{secret:${fieldKey}}}`;
+function basicAuthSentinel(usernameKey, secretKey) {
+  return `{{basic:${usernameKey}:${secretKey}}}`;
 }
 
-// src/plugins/google-photos/service.ts
-var TOKEN_URL = "https://oauth2.googleapis.com/token";
-var API_BASE = "https://photoslibrary.googleapis.com/v1";
+// src/plugins/webdav-photos/propfind.ts
+function parsePropfind(xml, collectionUrl) {
+  var _a22;
+  const doc = new DOMParser().parseFromString(xml, "application/xml");
+  if (doc.getElementsByTagName("parsererror").length > 0) return [];
+  const origin = originOf(collectionUrl);
+  const selfPath = pathOf(collectionUrl);
+  const entries = [];
+  for (const response of byLocalName(doc, "response")) {
+    const hrefEl = firstByLocalName(response, "href");
+    const rawHref = (_a22 = hrefEl == null ? void 0 : hrefEl.textContent) == null ? void 0 : _a22.trim();
+    if (!rawHref) continue;
+    const href = resolveHref(rawHref, origin);
+    if (pathOf(href) === selfPath) continue;
+    const propstat = findOkPropstat(response);
+    const prop = propstat ? firstByLocalName(propstat, "prop") : null;
+    const contentType = prop ? textByLocalName(prop, "getcontenttype") : null;
+    const lastModifiedRaw = prop ? textByLocalName(prop, "getlastmodified") : null;
+    const lastModified = lastModifiedRaw ? Date.parse(lastModifiedRaw) || null : null;
+    const resourceType = prop ? firstByLocalName(prop, "resourcetype") : null;
+    const isCollection = resourceType ? byLocalName(resourceType, "collection").length > 0 : false;
+    entries.push({ href, contentType, isCollection, lastModified });
+  }
+  return entries;
+}
+function findOkPropstat(response) {
+  var _a22;
+  for (const propstat of byLocalName(response, "propstat")) {
+    const status = ((_a22 = firstByLocalName(propstat, "status")) == null ? void 0 : _a22.textContent) ?? "";
+    if (/\s2\d\d\s/.test(status)) return propstat;
+  }
+  return firstByLocalName(response, "propstat");
+}
+function localNameOf(el) {
+  const name = el.localName.toLowerCase();
+  const colon = name.indexOf(":");
+  return colon >= 0 ? name.slice(colon + 1) : name;
+}
+function byLocalName(root, local) {
+  const all = root.getElementsByTagName("*");
+  const out = [];
+  for (let i = 0; i < all.length; i += 1) {
+    const el = all[i];
+    if (el && localNameOf(el) === local) out.push(el);
+  }
+  return out;
+}
+function firstByLocalName(root, local) {
+  return byLocalName(root, local)[0] ?? null;
+}
+function textByLocalName(root, local) {
+  var _a22;
+  const el = firstByLocalName(root, local);
+  const text = (_a22 = el == null ? void 0 : el.textContent) == null ? void 0 : _a22.trim();
+  return text && text.length > 0 ? text : null;
+}
+function originOf(url) {
+  const match = /^(https?:\/\/[^/]+)/i.exec(url);
+  return (match == null ? void 0 : match[1]) ?? "";
+}
+function pathOf(url) {
+  const withoutOrigin = url.replace(/^https?:\/\/[^/]+/i, "");
+  const path = withoutOrigin.split("?")[0] ?? withoutOrigin;
+  return decodeURIComponent(path.replace(/\/+$/, "")) || "/";
+}
+function resolveHref(href, origin) {
+  if (/^https?:\/\//i.test(href)) return href;
+  if (href.startsWith("/")) return `${origin}${href}`;
+  return `${origin}/${href}`;
+}
+
+// src/plugins/webdav-photos/service.ts
 var PROXY = "always";
-var PREVIEW = { w: 2048, h: 1365 };
-var THUMBNAIL = { w: 640, h: 640 };
-var GooglePhotosService = class {
+var IMAGE_EXTENSIONS = /* @__PURE__ */ new Set(["jpg", "jpeg", "png", "gif", "webp", "avif", "bmp", "heic", "heif"]);
+function isImageResource(href, contentType) {
+  var _a22;
+  if (contentType && contentType.toLowerCase().startsWith("image/")) return true;
+  const path = href.split("?")[0] ?? href;
+  const ext = ((_a22 = path.split(".").pop()) == null ? void 0 : _a22.toLowerCase()) ?? "";
+  return IMAGE_EXTENSIONS.has(ext);
+}
+var WebDavService = class {
   constructor(transport, config) {
     this.transport = transport;
     this.config = config;
   }
-  accessToken = null;
-  tokenExpiresAt = 0;
-  /** Stable identity for the pool (client + album); the shared query key. */
+  /** Collection URL with exactly one trailing slash (WebDAV collections end in /). */
+  get collectionUrl() {
+    return `${this.config.folderUrl.replace(/\/+$/, "")}/`;
+  }
+  /** Basic-auth header value: a host-substituted placeholder, never the password. */
+  authHeaders() {
+    if (!this.config.username) return {};
+    return { authorization: basicAuthSentinel("username", "password") };
+  }
+  /** Stable identity for the pool (folder + recursion); the shared query key. */
   poolCacheKey() {
-    return `${this.config.clientId}|${this.config.albumId || "library"}`;
+    return `${this.collectionUrl}|r${this.config.recursive ? 1 : 0}`;
   }
   /**
-   * Exchange the refresh token for a fresh access token, caching it until a
-   * minute before expiry. The request body carries the client secret + refresh
-   * token as host-substituted placeholders, so this frame never sees them.
+   * List image files in the collection via PROPFIND. `Depth: 1` lists the direct
+   * children; `infinity` recurses (servers may refuse infinity, in which case we
+   * fall back to a one-level listing so a locked-down server still shows photos).
    */
-  async accessTokenValue() {
-    const now = Date.now();
-    if (this.accessToken && now < this.tokenExpiresAt) return this.accessToken;
-    const body = `client_id=${encodeURIComponent(this.config.clientId)}&client_secret=${secretSentinel("clientSecret")}&refresh_token=${secretSentinel("refreshToken")}&grant_type=refresh_token`;
+  async listImages() {
+    const depth = this.config.recursive ? "infinity" : "1";
+    let entries = await this.propfind(depth);
+    if (entries === null && depth === "infinity") {
+      entries = await this.propfind("1");
+    }
+    if (entries === null) throw new Error("WebDAV listing failed");
+    return entries.filter((e) => !e.isCollection && isImageResource(e.href, e.contentType));
+  }
+  /** Issue one PROPFIND; returns parsed entries, or null on a non-207 response. */
+  async propfind(depth) {
+    const body = '<?xml version="1.0" encoding="utf-8"?><d:propfind xmlns:d="DAV:"><d:prop><d:getcontenttype/><d:getlastmodified/><d:resourcetype/></d:prop></d:propfind>';
     const res = await this.transport.request({
-      url: TOKEN_URL,
-      method: "POST",
-      headers: { "content-type": "application/x-www-form-urlencoded" },
+      url: this.collectionUrl,
+      method: "PROPFIND",
+      headers: { ...this.authHeaders(), depth, "content-type": "application/xml" },
       body,
+      responseType: "text",
       proxy: PROXY
     });
-    if (!res.ok || !res.data.access_token) {
-      throw new Error(`Google token refresh failed (${res.status})`);
-    }
-    this.accessToken = res.data.access_token;
-    this.tokenExpiresAt = now + Math.max(0, (res.data.expires_in ?? 3600) - 60) * 1e3;
-    return this.accessToken;
-  }
-  async authHeaders() {
-    return { authorization: `Bearer ${await this.accessTokenValue()}` };
-  }
-  /** Fetch up to `count` media items from the album, or recent library media. */
-  async fetchAssets(count) {
-    const headers = { ...await this.authHeaders(), "content-type": "application/json" };
-    const body = { pageSize: Math.min(100, Math.max(1, count)) };
-    if (this.config.albumId) body.albumId = this.config.albumId;
-    const res = await this.transport.request({
-      url: `${API_BASE}/mediaItems:search`,
-      method: "POST",
-      headers,
-      body,
-      proxy: PROXY
-    });
-    if (!res.ok) throw new Error(`Google Photos search failed (${res.status})`);
-    const items = res.data.mediaItems ?? [];
-    return items.filter((item) => !item.mimeType || item.mimeType.startsWith("image/"));
-  }
-  /** List the user's albums for the settings picker (title + id). */
-  async listAlbums() {
-    const headers = await this.authHeaders();
-    const albums = [];
-    let pageToken = "";
-    for (let page = 0; page < 5; page += 1) {
-      const url = `${API_BASE}/albums?pageSize=50${pageToken ? `&pageToken=${pageToken}` : ""}`;
-      const res = await this.transport.request({ url, method: "GET", headers, proxy: PROXY });
-      if (!res.ok) throw new Error(`Google Photos albums failed (${res.status})`);
-      for (const album of res.data.albums ?? []) {
-        albums.push({ label: album.title || "(untitled album)", value: album.id });
-      }
-      if (!res.data.nextPageToken) break;
-      pageToken = res.data.nextPageToken;
-    }
-    return albums;
+    if (res.status !== 207 || typeof res.data !== "string") return null;
+    return parsePropfind(res.data, this.collectionUrl);
   }
   /**
-   * Build the request for an item's image bytes. Google Photos baseUrls are
-   * pre-signed (no auth) and take a `=w{W}-h{H}` size suffix. Pure — the SDK
-   * engine runs it with `responseType: 'binary'`, caches and decodes.
+   * Build the request that returns an image's bytes. Pure — the SDK engine runs
+   * it with `responseType: 'binary'`, caches and decodes. WebDAV has no server-
+   * side thumbnailing, so the size tier is ignored (always the original file).
    */
-  imageRequest(baseUrl, size) {
-    const dim = size === "thumbnail" ? THUMBNAIL : PREVIEW;
+  imageRequest(href, _size) {
     return {
-      url: `${baseUrl}=w${dim.w}-h${dim.h}`,
+      url: href,
       method: "GET",
+      headers: this.authHeaders(),
       proxy: PROXY
     };
   }
 };
 
-// src/plugins/google-photos/types.ts
-var GOOGLE_PHOTOS_DEFAULT_CONFIG = {
-  clientId: "",
-  albumId: ""
+// src/plugins/webdav-photos/types.ts
+var WEBDAV_DEFAULT_CONFIG = {
+  folderUrl: "",
+  username: "",
+  recursive: false
 };
 
-// src/plugins/google-photos/config.ts
+// src/plugins/webdav-photos/config.ts
 function str(raw, fallback) {
   return typeof raw === "string" ? raw : fallback;
 }
-function readGooglePhotosConfig(raw) {
-  const d = GOOGLE_PHOTOS_DEFAULT_CONFIG;
+function bool2(raw, fallback) {
+  return typeof raw === "boolean" ? raw : fallback;
+}
+function readWebDavConfig(raw) {
+  const d = WEBDAV_DEFAULT_CONFIG;
   return {
-    clientId: str(raw.clientId, d.clientId),
-    albumId: str(raw.albumId, d.albumId)
+    folderUrl: str(raw.folderUrl, d.folderUrl),
+    username: str(raw.username, d.username),
+    recursive: bool2(raw.recursive, d.recursive)
   };
 }
 
-// src/plugins/google-photos/backend.ts
-function toPhotoAsset(item) {
-  var _a22;
+// src/plugins/webdav-photos/backend.ts
+function fileNameOf(href) {
+  const path = href.split("?")[0] ?? href;
+  const segment = path.replace(/\/+$/, "").split("/").pop() ?? "";
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return segment;
+  }
+}
+function toPhotoAsset(entry) {
   const asset = {
-    // The id is used by the engine for cache keys + React lists, but the image
-    // request needs the pre-signed baseUrl, so stash it in the id. We keep the
-    // baseUrl as the id (stable per render) and read it back in imageRequest.
-    id: item.baseUrl,
-    type: "IMAGE"
+    // The absolute href is the stable id (keys the blob cache + React lists) and
+    // the address the image request is built from.
+    id: entry.href,
+    type: "IMAGE",
+    originalFileName: fileNameOf(entry.href)
   };
-  if (item.filename) asset.originalFileName = item.filename;
-  const created = (_a22 = item.mediaMetadata) == null ? void 0 : _a22.creationTime;
-  if (created) asset.localDateTime = created;
+  if (entry.lastModified) asset.localDateTime = new Date(entry.lastModified).toISOString();
   return asset;
 }
-var GooglePhotosBackend = class {
+var WebDavBackend = class {
   service;
   configured;
   constructor(context, rawConfig) {
-    const config = readGooglePhotosConfig(rawConfig);
-    this.configured = config.clientId.trim() !== "";
+    const config = readWebDavConfig(rawConfig);
+    this.configured = config.folderUrl.trim() !== "";
     const transport = { request: (req) => context.http(req) };
-    this.service = new GooglePhotosService(transport, config);
+    this.service = new WebDavService(transport, config);
   }
   isConfigured() {
     return this.configured;
@@ -41050,43 +41305,34 @@ var GooglePhotosBackend = class {
   poolCacheKey() {
     return this.service.poolCacheKey();
   }
-  async fetchAssets(count) {
-    const items = await this.service.fetchAssets(count);
-    return items.map(toPhotoAsset);
+  async fetchAssets(_count) {
+    const entries = await this.service.listImages();
+    return entries.map(toPhotoAsset);
   }
   imageRequest(asset, size) {
     return this.service.imageRequest(asset.id, size);
   }
 };
-async function loadGooglePhotosAlbums(context, rawConfig) {
-  const config = readGooglePhotosConfig(rawConfig);
-  if (!config.clientId) {
-    throw new Error("Enter the OAuth client id and connect your account first.");
-  }
-  const service = new GooglePhotosService({ request: (req) => context.http(req) }, config);
-  return service.listAlbums();
-}
 
-// src/plugins/google-photos/locales/de.json
+// src/plugins/webdav-photos/locales/de.json
 var de_default2 = {
   manifest: {
-    "Google Photos Frame": "Google-Fotos-Bilderrahmen",
-    "Digital photo frame backed by Google Photos, with offline caching": "Digitaler Bilderrahmen f\xFCr Google Fotos mit Offline-Zwischenspeicher",
+    "WebDAV Photo Frame": "WebDAV-Bilderrahmen",
+    "Digital photo frame backed by a WebDAV folder (Nextcloud, ownCloud, \u2026), with offline caching": "Digitaler Bilderrahmen f\xFCr einen WebDAV-Ordner (Nextcloud, ownCloud, \u2026) mit Offline-Zwischenspeicher",
     "Photo Frame": "Bilderrahmen",
-    "Slideshow of your Google Photos: albums or recent media, transitions, metadata": "Diashow aus Google Fotos: Alben oder neueste Medien, mit \xDCberg\xE4ngen und Metadaten",
+    "Slideshow of photos from a WebDAV folder: transitions, metadata, controls": "Diashow aus einem WebDAV-Ordner mit \xDCberg\xE4ngen, Metadaten und Steuerung",
     Connection: "Verbindung",
-    Source: "Quelle",
     Slideshow: "Diashow",
     "Info overlay": "Info-Einblendung",
     Caching: "Zwischenspeicher",
-    "OAuth client ID": "OAuth-Client-ID",
-    "Google Cloud console \u2192 Credentials \u2192 OAuth client ID (Desktop app).": "Google-Cloud-Konsole \u2192 Anmeldedaten \u2192 OAuth-Client-ID (Desktop-App).",
-    "OAuth client secret": "OAuth-Client-Schl\xFCssel",
-    "From the same OAuth client. Stored encrypted on the device, never sent to the widget.": "Vom selben OAuth-Client. Verschl\xFCsselt auf dem Ger\xE4t gespeichert, nie an das Widget gesendet.",
-    "Refresh token": "Aktualisierungstoken",
-    "Obtain once via the OAuth consent flow (scope photoslibrary.readonly) and paste it here.": "Einmalig \xFCber den OAuth-Zustimmungsablauf (Bereich photoslibrary.readonly) abrufen und hier einf\xFCgen.",
-    Album: "Album",
-    "Pick an album, or leave unset to show recent library photos.": "Album ausw\xE4hlen oder leer lassen, um neueste Fotos anzuzeigen.",
+    "Folder URL": "Ordner-URL",
+    "WebDAV collection (folder) URL. Nextcloud: Files \u2192 \u22EF \u2192 details shows the dav path.": "WebDAV-Ordner-URL. Nextcloud: Dateien \u2192 \u22EF \u2192 Details zeigt den DAV-Pfad.",
+    Username: "Benutzername",
+    "Leave blank for a public (anonymous) share.": "F\xFCr eine \xF6ffentliche (anonyme) Freigabe leer lassen.",
+    Password: "Passwort",
+    "Use an app password where your provider offers one.": "Verwenden Sie nach M\xF6glichkeit ein App-Passwort.",
+    "Include subfolders": "Unterordner einschlie\xDFen",
+    "List photos in nested folders too (the server may decline deep listings).": "Auch Fotos in Unterordnern auflisten (der Server kann tiefe Auflistungen ablehnen).",
     "Seconds per photo": "Sekunden pro Foto",
     "Preload upcoming photos": "Kommende Fotos vorladen",
     "How many upcoming photos to pre-fetch into cache (0\u20135).": "Anzahl der kommenden Fotos, die vorgeladen werden (0\u20135).",
@@ -41125,20 +41371,20 @@ var de_default2 = {
     "Offline list validity (minutes)": "Offline-Listen-G\xFCltigkeit (Minuten)"
   },
   runtime: {
-    configure: "\xD6ffnen Sie die Einstellungen, um Ihr Google-Fotos-Konto zu verbinden.",
+    configure: "\xD6ffnen Sie die Einstellungen, um die WebDAV-Ordner-URL und Zugangsdaten hinzuzuf\xFCgen.",
     loading: "Fotos werden geladen\u2026",
     next: "Weiter",
     pause: "Pause",
     play: "Wiedergabe",
     previous: "Zur\xFCck",
-    title: "Google-Fotos-Bilderrahmen"
+    title: "WebDAV-Bilderrahmen"
   }
 };
 
-// src/plugins/google-photos/sandbox.ts
+// src/plugins/webdav-photos/sandbox.ts
 var EN = {
-  title: "Google Photos Frame",
-  configure: "Open settings to connect your Google Photos account.",
+  title: "WebDAV Photo Frame",
+  configure: "Open settings to add your WebDAV folder URL and credentials.",
   loading: "Loading photos\u2026",
   previous: "Previous",
   next: "Next",
@@ -41161,11 +41407,10 @@ function strings(locale) {
   return EN;
 }
 var sandbox_default = definePhotoFrameWidget({
-  widgetId: "google-photos.photoframe",
-  styleId: "google-photos-style",
+  widgetId: "webdav-photos.photoframe",
+  styleId: "webdav-photos-style",
   strings,
-  createBackend: (context, config) => new GooglePhotosBackend(context, config),
-  loadOptions: (context, _fieldKey, config) => loadGooglePhotosAlbums(context, config)
+  createBackend: (context, config) => new WebDavBackend(context, config)
 });
 export {
   sandbox_default as default

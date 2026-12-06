@@ -1,19 +1,31 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { GuestWidgetContext, OptionsContext } from '@/sandbox/sdk';
 import { ImmichBackend, loadImmichOptions } from './backend';
+import { asset, mirrorFixture } from './mirror/sync.fixture';
+import { ImmichMirror } from './mirror/sync';
 
 describe('offline Immich selectors', () => {
   it.each(['albums', 'people', 'tags', 'mirrorAlbums', 'mirrorPeople', 'mirrorTags'])(
     'keeps an empty mirrored %s catalog usable without server access', async (field) => {
       const http = vi.fn();
-      const context = { http, mirror: { metadata: { get: (_source: string, key: string) => Promise.resolve(
-        key === 'owner' ? { id: 'owner' } : { albums: [], people: [], tags: [], memberships: {} },
-      ) } } } as unknown as OptionsContext;
+      const context = { http, volume: { database: { retained: async () => ({
+        get: async (key: string) => ({ key, bytes: 0, value: { albums: [], people: [], tags: [], memberships: {} } }),
+      }) } } } as unknown as OptionsContext;
       await expect(loadImmichOptions(context, field,
-        { serverUrl: 'https://photos.example', apiKey: '{{secret:apiKey}}' })).resolves.toEqual([]);
+        { serverUrl: 'https://photos.example', apiKey: '' })).resolves.toEqual([]);
       expect(http).not.toHaveBeenCalled();
     },
   );
+
+  it('uses retained face and album metadata without network even when called directly', async () => {
+    const fixture = mirrorFixture([asset('offline')]);
+    const [offline] = await new ImmichMirror(fixture.context, fixture.config).sync();
+    fixture.calls.length = 0;
+    const backend = new ImmichBackend(fixture.context, { ...fixture.config, apiKey: '' });
+    await expect(backend.fetchFaceBox(offline!)).resolves.toBeNull();
+    await backend.enrichAsset(offline!);
+    expect(fixture.calls).toEqual([]);
+  });
 });
 
 describe('Immich random photo pool', () => {
