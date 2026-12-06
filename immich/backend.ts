@@ -12,6 +12,7 @@ import { readImmichConfig } from './model/config';
 import type { ImmichAsset } from './model/types';
 import { ImmichMirror, MirrorSyncError, mirrorSource, readMirrorConfig, readMirrorOptions, readMirrorStatus } from './mirror/sync';
 import { readMirrorCatalog, resolvedMirrorSource } from './mirror/metadata';
+import { cachedFaceBox } from './api/face-cache';
 
 /**
  * The Immich photo-source backend: a thin adapter over {@link ImmichService}
@@ -25,7 +26,7 @@ export class ImmichBackend implements PhotoBackend {
   readonly mirror: PhotoMirror;
   private readonly source: string;
 
-  constructor(context: GuestWidgetContext, rawConfig: Record<string, unknown>) {
+  constructor(private readonly context: GuestWidgetContext, rawConfig: Record<string, unknown>) {
     const config = readImmichConfig(rawConfig);
     this.source = mirrorSource(rawConfig);
     this.configured = this.source !== '' && config.apiKey !== '';
@@ -78,7 +79,7 @@ export class ImmichBackend implements PhotoBackend {
   }
 
   fetchFaceBox(asset: PhotoAsset): Promise<FaceBox | null> {
-    return this.service.fetchFaceBox(asset.id);
+    return cachedFaceBox(this.context, this.source, asset, () => this.service.fetchFaceBox(asset.id));
   }
 
   async enrichAsset(asset: PhotoAsset): Promise<void> {
