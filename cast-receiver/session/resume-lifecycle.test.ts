@@ -82,4 +82,21 @@ describe('receiver resume lifecycle', () => {
     await expect(provisionReceiverResume('https://relay.example', room, peer, { get: vi.fn(), replace }, new AbortController().signal, now + 60_000)).rejects.toThrow(/invalid resume binding/);
     expect(replace).not.toHaveBeenCalled(); expect(fetchMock).toHaveBeenCalledTimes(2);
   });
+  it('provisions and revokes authenticated resume bindings through host-mediated castRelay without ownerCapability', async () => {
+    const now = 1_700_000_000_000; vi.spyOn(Date, 'now').mockReturnValue(now);
+    const fetchSpy = vi.fn(); vi.stubGlobal('fetch', fetchSpy);
+    const castRelay = {
+      createRoom: vi.fn(), deleteRoom: vi.fn(), reconnectResume: vi.fn(),
+      provisionResume: vi.fn(async () => ({ bindingId: peer.bindingId, lifetimeMs: 10_000 })),
+      revokeResume: vi.fn(async () => undefined),
+    };
+    const replace = vi.fn(() => Promise.resolve());
+    const provisioned = await provisionReceiverResume('https://relay.example', { roomId: room.roomId }, peer, { get: () => Promise.resolve([]), replace }, new AbortController().signal, now + 60_000, castRelay);
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(castRelay.provisionResume).toHaveBeenCalledWith('https://relay.example/', room.roomId, peer.bindingId, 60_000);
+    expect(provisioned.binding).toEqual({ ...peer, roomId: room.roomId, expiresAt: now + 60_000 });
+    expect(provisioned.binding.ownerCapability).toBeUndefined();
+    await provisioned.rollback();
+    expect(castRelay.revokeResume).toHaveBeenCalledWith('https://relay.example/', peer.bindingId);
+  });
 });

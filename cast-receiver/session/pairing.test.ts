@@ -57,4 +57,25 @@ describe('createPairingSession', () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(new Response(JSON.stringify({ ...room, lifetimeMs: undefined, joinCodeLifetimeMs: undefined, expiresAt, joinCodeExpiresAt: expiresAt }), { status: 201 }))));
     await expect(createPairingSession('https://relay.example', new AbortController().signal, async () => undefined)).rejects.toThrow(/invalid room/);
   });
+  it('uses host-mediated castRelay RPC for authenticated rooms without ownerCapability', async () => {
+    const fetchSpy = vi.fn(); vi.stubGlobal('fetch', fetchSpy);
+    const castRelay = {
+      createRoom: vi.fn(async () => ({ roomId: capability('R'), roomJoinCode: '654321', generation: capability('G'), lifetimeMs: 60_000, joinCodeLifetimeMs: 30_000, receiverAttachmentTicket: capability('T') })),
+      deleteRoom: vi.fn(async () => undefined),
+      provisionResume: vi.fn(), reconnectResume: vi.fn(), revokeResume: vi.fn(),
+    };
+    const session = await createPairingSession('https://relay.example', new AbortController().signal, async () => undefined, castRelay);
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(castRelay.createRoom).toHaveBeenCalledWith('https://relay.example/');
+    expect(session.ownerCapability).toBeUndefined();
+    await session.close();
+    expect(castRelay.deleteRoom).toHaveBeenCalledWith('https://relay.example/', capability('R'));
+  });
+  it('falls back to anonymous room creation when host castRelay has no auth token', async () => {
+    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(new Response(JSON.stringify(room), { status: 201 }))));
+    const castRelay = { createRoom: vi.fn(async () => null), deleteRoom: vi.fn(), provisionResume: vi.fn(), reconnectResume: vi.fn(), revokeResume: vi.fn() };
+    const session = await createPairingSession('https://relay.example', new AbortController().signal, async () => undefined, castRelay);
+    expect(castRelay.createRoom).toHaveBeenCalledWith('https://relay.example/');
+    expect(session.ownerCapability).toBe(capability('O'));
+  });
 });

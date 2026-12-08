@@ -1,6 +1,7 @@
 import type { CastSessionOptions } from '@/cast-protocol';
 import type { ReceiverResumeBinding } from '@/core/cast/setup/resume-binding';
 import { castRelayHttpUrl } from '@/core/cast/setup/setup-url';
+import type { GuestWidgetContext } from '@/sandbox/sdk';
 import type { PluginReceiver, ReceiverState } from '../receiver';
 
 export interface ReceiverEntry {
@@ -21,8 +22,10 @@ export async function discardUnconfirmedBinding(entry: ReceiverEntry, removeBind
   await Promise.all([bindingId ? removeBinding(bindingId) : Promise.resolve(), entry.room.close()]);
 }
 
-export async function closeResumeRoom(relayUrl: string, binding: ReceiverResumeBinding): Promise<void> {
-  const response = await fetch(new URL(`/v1/rooms/${binding.roomId}`, castRelayHttpUrl(relayUrl)), { method: 'DELETE', headers: { authorization: `DashRoom ${binding.ownerCapability}` } });
+export async function closeResumeRoom(relayUrl: string, binding: ReceiverResumeBinding, castRelay?: GuestWidgetContext['castRelay']): Promise<void> {
+  const base = castRelayHttpUrl(relayUrl);
+  if (!binding.ownerCapability) { if (castRelay) await castRelay.deleteRoom(base.href, binding.roomId); return; }
+  const response = await fetch(new URL(`/v1/rooms/${binding.roomId}`, base), { method: 'DELETE', headers: { authorization: `DashRoom ${binding.ownerCapability}` } });
   if (!response.ok && response.status !== 404) throw new Error(`Relay cleanup failed (${response.status})`);
 }
 
@@ -30,7 +33,7 @@ export function retireReceiver(entry: ReceiverEntry, connected: Set<ReceiverEntr
   entry.retired = true; entry.connected = false; entry.trusted = false; connected.delete(entry); entry.receiver?.close();
 }
 
-export async function closeRevokedReceivers(entries: ReceiverEntry[], bindings: ReceiverResumeBinding[], relayUrl: string, removeBinding: (id: string) => Promise<void>): Promise<void> {
+export async function closeRevokedReceivers(entries: ReceiverEntry[], bindings: ReceiverResumeBinding[], relayUrl: string, removeBinding: (id: string) => Promise<void>, castRelay?: GuestWidgetContext['castRelay']): Promise<void> {
   const dormant = bindings.filter((binding) => !entries.some((entry) => entry.resumeBinding?.bindingId === binding.bindingId));
-  await Promise.all([...entries.map((entry) => entry.room.close()), ...dormant.map((binding) => closeResumeRoom(relayUrl, binding)), ...bindings.map((binding) => removeBinding(binding.bindingId))]);
+  await Promise.all([...entries.map((entry) => entry.room.close()), ...dormant.map((binding) => closeResumeRoom(relayUrl, binding, castRelay)), ...bindings.map((binding) => removeBinding(binding.bindingId))]);
 }

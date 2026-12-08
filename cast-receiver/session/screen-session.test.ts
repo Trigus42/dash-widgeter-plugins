@@ -40,7 +40,7 @@ describe('screen session room lifecycle', () => {
   });
 
   afterEach(() => { vi.useRealTimers(); vi.clearAllMocks(); mocks.provisionReceiverResume.mockImplementation(async (_relayUrl, room, peer, store) => {
-    const binding = { bindingId: peer.bindingId, resumePassword: peer.resumePassword, roomId: room.roomId, ownerCapability: room.ownerCapability, expiresAt: Date.now() + MAX_CAST_RESUME_LIFETIME_MS };
+    const binding = { bindingId: peer.bindingId, resumePassword: peer.resumePassword, roomId: room.roomId, ...(room.ownerCapability ? { ownerCapability: room.ownerCapability } : {}), expiresAt: Date.now() + MAX_CAST_RESUME_LIFETIME_MS };
     await store.replace([binding]); return { binding, previous: [], rollback: async () => undefined };
   }); });
   it('rotates an unpaired room at expiry', async () => {
@@ -336,10 +336,10 @@ describe('screen session room lifecycle', () => {
     let install: ((binding: { bindingId: string; resumePassword: string }) => Promise<void>) | undefined;
     const pairingReceiver = { listening: Promise.resolve(), close: vi.fn(), confirmSas: vi.fn(), revokePresenter: vi.fn(), send: vi.fn() };
     mocks.createPluginReceiver.mockImplementation((_options, _asset, _state, onBinding: typeof install) => { install = onBinding; return pairingReceiver; });
-    const stored: Array<{ bindingId: string; resumePassword: string; roomId: string; ownerCapability: string; expiresAt: number }> = [];
+    const stored: Array<{ bindingId: string; resumePassword: string; roomId: string; ownerCapability?: string; expiresAt: number }> = [];
     const replace = vi.fn((bindings: typeof stored) => { stored.splice(0, stored.length, ...bindings); return Promise.resolve(); });
     mocks.provisionReceiverResume.mockImplementationOnce(async (relayUrl, room, peer, store) => {
-      const binding = { bindingId: peer.bindingId, resumePassword: peer.resumePassword, roomId: room.roomId, ownerCapability: room.ownerCapability, expiresAt: Date.now() + MAX_CAST_RESUME_LIFETIME_MS };
+      const binding = { bindingId: peer.bindingId, resumePassword: peer.resumePassword, roomId: room.roomId, ...(room.ownerCapability ? { ownerCapability: room.ownerCapability } : {}), expiresAt: Date.now() + MAX_CAST_RESUME_LIFETIME_MS };
       await store.replace([binding]); expect(relayUrl).toBe('wss://relay.example');
       return { binding, previous: [], rollback: async () => undefined };
     });
@@ -355,7 +355,7 @@ describe('screen session room lifecycle', () => {
     const pairing = { roomId: 'R'.repeat(43), ownerCapability: 'O'.repeat(43), roomJoinCode: '123411', authCode: '111111', deadline: performance.now() + 60_000, options: { generation: 'pair-generation' }, close: vi.fn(() => Promise.resolve()) };
     const never = Promise.withResolvers<never>(); mocks.createPairingSession.mockResolvedValueOnce(pairing).mockImplementation(() => never.promise);
     const persisted = Promise.withResolvers<void>(); mocks.provisionReceiverResume.mockImplementationOnce(async (_relayUrl, room, peer, store) => {
-      await persisted.promise; const binding = { ...peer, expiresAt: Date.now() + MAX_CAST_RESUME_LIFETIME_MS, roomId: room.roomId, ownerCapability: room.ownerCapability };
+      await persisted.promise; const binding = { ...peer, expiresAt: Date.now() + MAX_CAST_RESUME_LIFETIME_MS, roomId: room.roomId, ...(room.ownerCapability ? { ownerCapability: room.ownerCapability } : {}) };
       await store.replace([binding]); return { binding, previous: [], rollback: async () => undefined };
     });
     let install: ((binding: { bindingId: string; resumePassword: string }) => Promise<void>) | undefined; let update: ((state: Record<string, unknown>) => void) | undefined;

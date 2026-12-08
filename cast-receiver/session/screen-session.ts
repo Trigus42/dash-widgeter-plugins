@@ -32,7 +32,7 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
   let observedDecisionVersion = 0;
   let resumeGeneration = 0;
   const sessionId = crypto.randomUUID();
-  const closeResumeRoom = (binding: NonNullable<ReceiverEntry['resumeBinding']>): Promise<void> => closeResumeRoomAt(config.relayUrl, binding);
+  const closeResumeRoom = (binding: NonNullable<ReceiverEntry['resumeBinding']>): Promise<void> => closeResumeRoomAt(config.relayUrl, binding, context.castRelay);
   const publish = (patch: Partial<ScreenSession['state']>): void => publishSessionState(context, sessionId, state, patch, listeners);
   const platform = new ReceiverPlatformHandler((request) => context.platform.request(request), (record) => context.telemetry.ingest(record));
   const authenticatedMessage = createAuthenticatedHandler({ state, connected, telemetry: context.telemetry, platform,
@@ -63,7 +63,7 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
         resumeEntries.clear(); dormantBindings.clear(); resumeAuthorities.clear(); listeningBindings.clear(); livePresenter = undefined; sasOwner = undefined; clearTimeout(sasTimer);
         delete state.sas; delete state.sasTrusted;
         publish({ peerCount: 0, command: null, stream: null, status: 'disconnected', pairingVisible: false });
-        void closeRevokedReceivers(revokedEntries, bindings, config.relayUrl, (id) => context.castResume.delete(id)).catch(report);
+        void closeRevokedReceivers(revokedEntries, bindings, config.relayUrl, (id) => context.castResume.delete(id), context.castRelay).catch(report);
         return;
       }
       if (!sasOwner || record.action !== 'sas' || record.sas !== state.sas || record.decision !== 'dismiss') return;
@@ -149,7 +149,7 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
     resumeAuthorities.set(binding.bindingId, binding);
     const listen = async (): Promise<void> => {
       try {
-        const options = await reconnectReceiverResource(config.relayUrl, binding, context.castResume, recoverySignal, (url) => context.validateNativeOrigin('signaling', url), () => !controller.signal.aborted);
+        const options = await (context.castRelay ? reconnectReceiverResource(config.relayUrl, binding, context.castResume, recoverySignal, (url) => context.validateNativeOrigin('signaling', url), () => !controller.signal.aborted, context.castRelay) : reconnectReceiverResource(config.relayUrl, binding, context.castResume, recoverySignal, (url) => context.validateNativeOrigin('signaling', url), () => !controller.signal.aborted));
         if (disposed || generation !== resumeGeneration || recoverySignal.aborted || binding.expiresAt <= Date.now()) return;
         const asset = await context.secureWebRtcCryptoAsset();
         if (disposed || generation !== resumeGeneration || recoverySignal.aborted || binding.expiresAt <= Date.now()) return;
@@ -189,7 +189,7 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
   };
   const allocate = async (): Promise<void> => {
     if (disposed || pairing) return;
-    const room = await createPairingSession(config.relayUrl, abort.signal, (url) => context.validateNativeOrigin('signaling', url));
+    const room = await (context.castRelay ? createPairingSession(config.relayUrl, abort.signal, (url) => context.validateNativeOrigin('signaling', url), context.castRelay) : createPairingSession(config.relayUrl, abort.signal, (url) => context.validateNativeOrigin('signaling', url)));
     if (disposed) { await room.close(); return; }
     const asset = await context.secureWebRtcCryptoAsset();
     const initialState: ReceiverState = { status: 'connecting', command: null, presentationEpoch: 0, stream: null, peerCount: 0, error: null };
@@ -221,7 +221,7 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
     const installBinding = async (binding: { bindingId: string; resumePassword: string }): Promise<void> => {
       if (disposed || entry.retired) throw new Error('Cast receiver binding was revoked');
       const generation = resumeGeneration;
-      const provisioned = await provisionReceiverResume(config.relayUrl, room, binding, context.castResume, abort.signal);
+      const provisioned = await (context.castRelay ? provisionReceiverResume(config.relayUrl, room, binding, context.castResume, abort.signal, undefined, context.castRelay) : provisionReceiverResume(config.relayUrl, room, binding, context.castResume, abort.signal));
       if (disposed || entry.retired || generation !== resumeGeneration) { await discardUnconfirmedBinding(entry, (id) => context.castResume.delete(id), binding.bindingId); throw new Error('Cast receiver binding was revoked'); }
       entry.resumeBinding = provisioned.binding;
       resumeAuthorities.set(binding.bindingId, entry.resumeBinding);
