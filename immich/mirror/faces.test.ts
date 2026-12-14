@@ -59,7 +59,7 @@ describe('durable Immich face framing', () => {
     { status: 403, headers: {}, kind: 'permission' },
     { status: 503, headers: {}, kind: 'response' },
     { status: 0, headers: { 'x-plugin-request-error': 'dependency_transport' }, kind: 'unreachable' },
-  ])('retains previous metadata on a $kind face read failure', async ({ status, headers, kind }) => {
+  ])('keeps downloads usable and reports optional $kind face read failures', async ({ status, headers }) => {
     const fixture = mirrorFixture([asset('portrait')]);
     fixture.faces.set('portrait', [face]);
     const mirror = new ImmichMirror(fixture.context, fixture.config);
@@ -67,14 +67,16 @@ describe('durable Immich face framing', () => {
     const http = fixture.context.http.bind(fixture.context);
     fixture.context.http = (request) => request.url.includes('/faces?')
       ? Promise.resolve({ ok: false, status, headers, data: null }) : http(request);
-    await expect(mirror.sync()).rejects.toMatchObject({ kind });
-    expect(await storedFace(fixture, mirror)).toEqual({ cx: 0.2, cy: 0.7 });
-    expect(fixture.updates).toEqual([]);
-    expect(fixture.failures).toEqual([`Immich mirror sync failed (${kind})`]);
+    expect((await mirror.sync()).map((item) => item.id)).toEqual(['portrait']);
+    expect(await storedFace(fixture, mirror)).toBeNull();
+    expect(fixture.updates).toEqual(['portrait']);
+    expect(fixture.writes).toEqual(['portrait']);
+    expect(fixture.failures).toEqual(['']);
+    expect((await mirror.status()).syncedAt).not.toBeNull();
   });
 
-  it.each([null, {}, [null], [{ ...face, imageWidth: 0 }], [{ ...face, boundingBoxX2: 101 }]])(
-    'rejects malformed coordinates without replacing a complete entry: %j', async (data) => {
+  it.each([null, {}, [null], [{ ...face, imageWidth: 0 }], [{ ...face, boundingBoxX1: 31 }]])(
+    'uses center framing for malformed optional coordinates: %j', async (data) => {
       const fixture = mirrorFixture([asset('portrait')]);
       fixture.faces.set('portrait', [face]);
       const mirror = new ImmichMirror(fixture.context, fixture.config);
@@ -82,18 +84,54 @@ describe('durable Immich face framing', () => {
       const http = fixture.context.http.bind(fixture.context);
       fixture.context.http = (request) => request.url.includes('/faces?')
         ? Promise.resolve({ ok: true, status: 200, headers: {}, data }) : http(request);
-      await expect(mirror.sync()).rejects.toMatchObject({ kind: 'integrity' });
-      expect(await storedFace(fixture, mirror)).toEqual({ cx: 0.2, cy: 0.7 });
+      expect((await mirror.sync()).map((item) => item.id)).toEqual(['portrait']);
+      expect(await storedFace(fixture, mirror)).toBeNull();
     },
   );
 
-  it('does not commit media when its face read fails', async () => {
-    const fixture = mirrorFixture([asset('portrait')]);
+  it.each([
+    { box: { ...face, boundingBoxX1: -10 }, center: { cx: 0.15, cy: 0.7 } },
+    { box: { ...face, boundingBoxX2: 110 }, center: { cx: 0.55, cy: 0.7 } },
+    { box: { ...face, boundingBoxY1: -10 }, center: { cx: 0.2, cy: 0.4 } },
+    { box: { ...face, boundingBoxY2: 210 }, center: { cx: 0.2, cy: 0.8 } },
+    { box: { ...face, boundingBoxX1: -20, boundingBoxX2: -10 }, center: null },
+    { box: { ...face, boundingBoxX1: 110, boundingBoxX2: 120 }, center: null },
+    { box: { ...face, boundingBoxY1: -20, boundingBoxY2: -10 }, center: null },
+    { box: { ...face, boundingBoxY1: 210, boundingBoxY2: 220 }, center: null },
+    { box: { ...face, imageWidth: 1e308, boundingBoxX1: 9e307, boundingBoxX2: 1e308 }, center: { cx: 0.95, cy: 0.7 } },
+    { box: { ...face, imageHeight: 1e308, boundingBoxY1: 9e307, boundingBoxY2: 1e308 }, center: { cx: 0.2, cy: 0.95 } },
+  ])('downloads and reopens media with clipped or off-image face boxes', async ({ box, center }) => {
+    const fixture = mirrorFixture([asset('edge'), asset('next')]);
+    fixture.faces.set('edge', [box]);
+    const mirror = new ImmichMirror(fixture.context, fixture.config);
+    await mirror.sync();
+    const reopened = new ImmichMirror(fixture.context, { ...fixture.config, mirrorEnabled: false });
+    const assets = await reopened.readAssets();
+    expect(assets.find((item) => item.id === 'edge')?.face).toEqual(center);
+    expect(assets.map((item) => item.id).sort()).toEqual(['edge', 'next']);
+    expect((await mirror.status()).downloaded).toBe(2);
+    expect(fixture.failures).toEqual([]);
+  });
+
+  it.each([403, 503, 0])('downloads new media despite optional face endpoint failure (%s)', async (status) => {
+    const fixture = mirrorFixture([asset('portrait'), asset('next')]);
+    const http = fixture.context.http.bind(fixture.context);
+    fixture.context.http = (request) => request.url.includes('/faces?')
+      ? Promise.resolve({ ok: false, status, headers: {}, data: null }) : http(request);
+    const mirror = new ImmichMirror(fixture.context, fixture.config);
+    expect((await mirror.sync()).map((item) => item.id).sort()).toEqual(['next', 'portrait']);
+    expect((await mirror.status()).downloaded).toBe(2);
+    expect((await mirror.readAssets()).every((item) => item.face === null)).toBe(true);
+    expect(fixture.failures).toHaveLength(2);
+  });
+
+  it('downloads new media despite malformed optional face dimensions', async () => {
+    const fixture = mirrorFixture([asset('portrait'), asset('next')]);
     fixture.faces.set('portrait', [{ ...face, imageHeight: 0 }]);
     const mirror = new ImmichMirror(fixture.context, fixture.config);
-    await expect(mirror.sync()).rejects.toMatchObject({ kind: 'integrity' });
-    expect(await mirror.readAssets()).toEqual([]);
-    expect(fixture.writes).toEqual([]);
+    expect((await mirror.sync()).map((item) => item.id).sort()).toEqual(['next', 'portrait']);
+    expect((await mirror.readAssets()).find((item) => item.id === 'portrait')?.face).toBeNull();
+    expect(fixture.failures).toEqual([]);
   });
 
   it.each(['revision', 'cancel'] as const)('fences a face refresh after %s', async (mode) => {

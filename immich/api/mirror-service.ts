@@ -130,24 +130,38 @@ export class ImmichMirrorService {
   async hydrate(assets: ImmichAsset[], storedIds: string[], catalog: MirrorCatalog): Promise<ImmichAsset[]> {
     const scanned = new Map(assets.map((asset) => [asset.id, asset]));
     const hydrated: ImmichAsset[] = [];
-    for (const id of new Set([...scanned.keys(), ...storedIds])) {
-      const asset = scanned.has(id) ? await this.asset(id)
-        : await this.assetOrNull(id, catalog.albums.map((album) => album.value));
-      if (!asset) continue;
-      const before = scanned.get(id);
-      if (before && (before.checksum !== asset.checksum || before.updatedAt !== asset.updatedAt
-        || before.fileModifiedAt !== asset.fileModifiedAt || before.isEdited !== asset.isEdited
-        || before.thumbhash !== asset.thumbhash)) throw new MirrorSyncError('integrity');
-      catalog.memberships[id] = await this.assetAlbums(id);
-      hydrated.push(asset);
+    const ids = [...new Set([...scanned.keys(), ...storedIds])];
+    // Eight in-flight metadata reads bound server load; settle a failed batch before releasing the sync lock.
+    for (let offset = 0; offset < ids.length; offset += 8) {
+      const batch = await Promise.allSettled(ids.slice(offset, offset + 8).map(async (id) => {
+        const asset = scanned.has(id) ? await this.asset(id)
+          : await this.assetOrNull(id, catalog.albums.map((album) => album.value));
+        if (!asset) return null;
+        const before = scanned.get(id);
+        if (before && (before.checksum !== asset.checksum || before.updatedAt !== asset.updatedAt
+          || before.fileModifiedAt !== asset.fileModifiedAt || before.isEdited !== asset.isEdited
+          || before.thumbhash !== asset.thumbhash)) throw new MirrorSyncError('integrity');
+        catalog.memberships[id] = await this.assetAlbums(id);
+        return asset;
+      }));
+      for (const result of batch) {
+        if (result.status === 'rejected') throw result.reason;
+        if (result.value) hydrated.push(result.value);
+      }
     }
     return hydrated;
   }
 
-  async scanLibrary(catalog: MirrorCatalog): Promise<ImmichAsset[]> {
-    const assets = new Map((await this.scanAssets()).map((asset) => [asset.id, asset]));
-    for (const album of catalog.albums) {
-      for (const asset of await this.scanAssets({ albumIds: { any: [album.value] } })) assets.set(asset.id, asset);
+  async scanLibrary(catalog: MirrorCatalog, includedAlbums: readonly string[]): Promise<ImmichAsset[]> {
+    const assets = new Map<string, ImmichAsset>();
+    if (!includedAlbums.length) {
+      for (const asset of await this.scanAssets()) assets.set(asset.id, asset);
+    }
+    // An include filter bounds the dataset; unrelated libraries cannot contribute matches.
+    const albumIds = catalog.albums.filter((album) => !includedAlbums.length || includedAlbums.includes(album.value))
+      .map((album) => album.value);
+    for (const albumId of new Set(albumIds)) {
+      for (const asset of await this.scanAssets({ albumIds: { any: [albumId] } })) assets.set(asset.id, asset);
     }
     return [...assets.values()];
   }

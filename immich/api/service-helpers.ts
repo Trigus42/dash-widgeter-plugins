@@ -31,25 +31,23 @@ export async function fetchFaceBoxHelper(
   return parseFaceBox(res.data);
 }
 
-/** Only the normalized first-face center enters display or durable metadata. */
+/** Optional framing metadata: unusable detections mean center framing, not a media failure. */
 export function parseFaceBox(value: unknown): FaceBox | null {
-  if (!Array.isArray(value)) throw new MirrorSyncError('integrity');
-  if (value.length === 0) return null;
-  if (!value[0] || typeof value[0] !== 'object' || Array.isArray(value[0])) throw new MirrorSyncError('integrity');
+  if (!Array.isArray(value) || value.length === 0) return null;
+  if (!value[0] || typeof value[0] !== 'object' || Array.isArray(value[0])) return null;
   const f = value[0] as FaceResponse;
   if (!Number.isFinite(f.imageWidth) || !Number.isFinite(f.imageHeight)
     || f.imageWidth <= 0 || f.imageHeight <= 0
     || !Number.isFinite(f.boundingBoxX1) || !Number.isFinite(f.boundingBoxX2)
     || !Number.isFinite(f.boundingBoxY1) || !Number.isFinite(f.boundingBoxY2)
-    || f.boundingBoxX1 < 0 || f.boundingBoxY1 < 0
-    || f.boundingBoxX2 < f.boundingBoxX1 || f.boundingBoxY2 < f.boundingBoxY1
-    || f.boundingBoxX2 > f.imageWidth || f.boundingBoxY2 > f.imageHeight) {
-    throw new MirrorSyncError('integrity');
-  }
-  return {
-    cx: (f.boundingBoxX1 + f.boundingBoxX2) / 2 / f.imageWidth,
-    cy: (f.boundingBoxY1 + f.boundingBoxY2) / 2 / f.imageHeight,
-  };
+    || f.boundingBoxX2 < f.boundingBoxX1 || f.boundingBoxY2 < f.boundingBoxY1) return null;
+  // Detector boxes can cross the image edge; frame only their visible intersection.
+  const x1 = Math.max(0, f.boundingBoxX1);
+  const y1 = Math.max(0, f.boundingBoxY1);
+  const x2 = Math.min(f.imageWidth, f.boundingBoxX2);
+  const y2 = Math.min(f.imageHeight, f.boundingBoxY2);
+  if (x2 <= x1 || y2 <= y1) return null;
+  return { cx: (x1 + (x2 - x1) / 2) / f.imageWidth, cy: (y1 + (y2 - y1) / 2) / f.imageHeight };
 }
 
 export async function fetchMemoriesHelper(

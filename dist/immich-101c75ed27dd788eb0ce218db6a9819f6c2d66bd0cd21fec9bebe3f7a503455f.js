@@ -30779,8 +30779,9 @@ function defineReactWidget(Component) {
 }
 function useWidgetData(context, options) {
   const empty = { data: void 0, isLoading: true, isStale: false, fetchedAt: null, error: null };
-  const keyId = JSON.stringify([options.key, options.enabled]);
-  const [state, setState] = (0, import_react.useState)({ key: keyId, snapshot: empty });
+  const { fetcher: _fetcher, ...queryOptions } = options;
+  const keyId = JSON.stringify(queryOptions);
+  const [state, setState] = (0, import_react.useState)({ key: keyId, context, snapshot: empty });
   const refetchRef = (0, import_react.useRef)(() => void 0);
   const fetcherRef = (0, import_react.useRef)(options.fetcher);
   fetcherRef.current = options.fetcher;
@@ -30790,16 +30791,17 @@ function useWidgetData(context, options) {
       ...options,
       fetcher: () => fetcherRef.current(),
       onUpdate: (snapshot) => {
-        if (active) setState({ key: keyId, snapshot });
+        if (active) setState({ key: keyId, context, snapshot });
       }
     });
     refetchRef.current = () => sub.refetch();
     return () => {
       active = false;
+      refetchRef.current = () => void 0;
       sub.dispose();
     };
-  }, [keyId]);
-  return { ...state.key === keyId ? state.snapshot : empty, refetch: () => refetchRef.current() };
+  }, [context, keyId]);
+  return { ...state.key === keyId && state.context === context ? state.snapshot : empty, refetch: () => refetchRef.current() };
 }
 
 // src/web/sandbox/photoframe/engine/use-photo-data.ts
@@ -30932,6 +30934,7 @@ var SlideshowDeck = class {
   width = 1;
   job = null;
   pending = false;
+  advanceRequested = false;
   alive = false;
   poolKey = "";
   settingsKey = "";
@@ -30943,6 +30946,7 @@ var SlideshowDeck = class {
     this.alive = false;
     this.job = null;
     this.pending = false;
+    this.advanceRequested = false;
   }
   upcoming(slides) {
     if (!this.alive || this.state.upcomingSlides === slides) return;
@@ -30966,7 +30970,8 @@ var SlideshowDeck = class {
       this.job = null;
       this.deck = [];
       this.cursor = 0;
-      if (reset) this.pending = false;
+      this.pending = false;
+      this.advanceRequested = false;
       this.state = { ...this.state, slides: [], upcomingSlides: [], navigating: this.pending };
       this.publish(this.state);
       if (!(assets == null ? void 0 : assets.length)) return;
@@ -30975,7 +30980,7 @@ var SlideshowDeck = class {
     for (const asset of assets) if (!pool.has(asset.id)) pool.set(asset.id, asset);
     const changed = pool.size !== this.deck.length || this.deck.some((asset) => !pool.has(asset.id));
     const anchor = (_a22 = this.deck[this.cursor]) == null ? void 0 : _a22.id;
-    const requested = this.pending;
+    const requested = this.advanceRequested;
     this.deck = this.deck.length ? reconcile(this.deck, pool) : pool.size > 2 ? shuffle([...pool.values()]) : [...pool.values()];
     const index = this.deck.findIndex((asset) => asset.id === anchor);
     this.cursor = index < 0 ? Math.min(this.cursor, this.deck.length - 1) : index;
@@ -31008,8 +31013,12 @@ var SlideshowDeck = class {
   }
   begin(plan, requested) {
     var _a22;
+    if (requested) this.advanceRequested = true;
+    if (!plan.picks.length) {
+      this.setPending(false);
+      return;
+    }
     if (requested) this.setPending(true);
-    if (!plan.picks.length) return;
     const width = Math.min(this.read().panes, plan.picks.length);
     const first = plan.picks[0].index;
     const job = {
@@ -31049,6 +31058,7 @@ var SlideshowDeck = class {
     if (!slides.length) {
       this.job = null;
       this.upcoming([]);
+      this.setPending(false);
       return;
     }
     job.slides = slides;
@@ -31062,6 +31072,7 @@ var SlideshowDeck = class {
     this.adopt(job);
     this.job = null;
     this.pending = false;
+    this.advanceRequested = false;
     this.state = { slides: job.slides, upcomingSlides: [], progressKey: this.state.progressKey + 1, navigating: false };
     this.publish(this.state);
     this.prepareNext();
@@ -31075,18 +31086,21 @@ var SlideshowDeck = class {
     if (direction === 1 && this.job && !this.job.requested) {
       const job = this.job;
       job.requested = true;
+      this.advanceRequested = true;
       this.setPending(true);
       this.adopt(job);
       if (job.plan.wrapped) this.read().refetch();
       if (job.slides) this.commit(job);
       return;
     }
+    const retrying = direction === 1 && this.advanceRequested && !this.job;
     this.job = null;
     this.upcoming([]);
-    const plan = this.planAt(this.cursor + (direction === 1 ? this.width : -this.read().panes), direction === 1);
+    const plan = this.planAt(retrying ? this.cursor : this.cursor + (direction === 1 ? this.width : -this.read().panes), direction === 1 && !retrying);
     if (plan.picks.length && ((_a22 = plan.deck[plan.start]) == null ? void 0 : _a22.id) === ((_b = this.state.slides[0]) == null ? void 0 : _b.asset.id)) {
       this.cursor = plan.start;
       this.width = Math.max(1, this.state.slides.length);
+      this.advanceRequested = false;
       this.setPending(false);
       if (plan.wrapped) this.read().refetch();
       this.prepareNext();
@@ -40460,6 +40474,10 @@ var X = createLucideIcon(__iconData9);
 
 // src/web/media/PlaybackControls.tsx
 var import_jsx_runtime18 = __toESM(require_jsx_runtime(), 1);
+function PlaybackErrorDescription() {
+  const translateVideoJs = useTranslator();
+  return /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(index_parts_exports2.Description, { children: translateVideoJs("errors.unexpected", { default: "An unexpected error occurred." }) });
+}
 function PlaybackControls({ audioOnly, live }) {
   return /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(import_jsx_runtime18.Fragment, { children: [
     /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(index_parts_exports.Root, { visibility: audioOnly ? "always" : "auto", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(index_parts_exports.Content, { className: "wg-playback-controls", children: [
@@ -40496,7 +40514,7 @@ function PlaybackControls({ audioOnly, live }) {
       /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(index_parts_exports2.Backdrop, { className: "wg-playback-error-backdrop" }),
       /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(index_parts_exports2.Popup, { className: "wg-playback-error", children: [
         /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(index_parts_exports2.Title, {}),
-        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(index_parts_exports2.Description, {}),
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(PlaybackErrorDescription, {}),
         /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(index_parts_exports2.Close, { className: "wg-playback-button", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(X, { "aria-hidden": true }) })
       ] })
     ] }),
@@ -41122,17 +41140,16 @@ async function fetchFaceBoxHelper(req, url, headers) {
   return parseFaceBox(res.data);
 }
 function parseFaceBox(value) {
-  if (!Array.isArray(value)) throw new MirrorSyncError("integrity");
-  if (value.length === 0) return null;
-  if (!value[0] || typeof value[0] !== "object" || Array.isArray(value[0])) throw new MirrorSyncError("integrity");
+  if (!Array.isArray(value) || value.length === 0) return null;
+  if (!value[0] || typeof value[0] !== "object" || Array.isArray(value[0])) return null;
   const f = value[0];
-  if (!Number.isFinite(f.imageWidth) || !Number.isFinite(f.imageHeight) || f.imageWidth <= 0 || f.imageHeight <= 0 || !Number.isFinite(f.boundingBoxX1) || !Number.isFinite(f.boundingBoxX2) || !Number.isFinite(f.boundingBoxY1) || !Number.isFinite(f.boundingBoxY2) || f.boundingBoxX1 < 0 || f.boundingBoxY1 < 0 || f.boundingBoxX2 < f.boundingBoxX1 || f.boundingBoxY2 < f.boundingBoxY1 || f.boundingBoxX2 > f.imageWidth || f.boundingBoxY2 > f.imageHeight) {
-    throw new MirrorSyncError("integrity");
-  }
-  return {
-    cx: (f.boundingBoxX1 + f.boundingBoxX2) / 2 / f.imageWidth,
-    cy: (f.boundingBoxY1 + f.boundingBoxY2) / 2 / f.imageHeight
-  };
+  if (!Number.isFinite(f.imageWidth) || !Number.isFinite(f.imageHeight) || f.imageWidth <= 0 || f.imageHeight <= 0 || !Number.isFinite(f.boundingBoxX1) || !Number.isFinite(f.boundingBoxX2) || !Number.isFinite(f.boundingBoxY1) || !Number.isFinite(f.boundingBoxY2) || f.boundingBoxX2 < f.boundingBoxX1 || f.boundingBoxY2 < f.boundingBoxY1) return null;
+  const x1 = Math.max(0, f.boundingBoxX1);
+  const y1 = Math.max(0, f.boundingBoxY1);
+  const x2 = Math.min(f.imageWidth, f.boundingBoxX2);
+  const y2 = Math.min(f.imageHeight, f.boundingBoxY2);
+  if (x2 <= x1 || y2 <= y1) return null;
+  return { cx: (x1 + (x2 - x1) / 2) / f.imageWidth, cy: (y1 + (y2 - y1) / 2) / f.imageHeight };
 }
 async function fetchMemoriesHelper(req, url, headers) {
   const today = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
@@ -41375,20 +41392,31 @@ var ImmichMirrorService = class {
   async hydrate(assets, storedIds, catalog) {
     const scanned = new Map(assets.map((asset) => [asset.id, asset]));
     const hydrated = [];
-    for (const id of /* @__PURE__ */ new Set([...scanned.keys(), ...storedIds])) {
-      const asset = scanned.has(id) ? await this.asset(id) : await this.assetOrNull(id, catalog.albums.map((album) => album.value));
-      if (!asset) continue;
-      const before = scanned.get(id);
-      if (before && (before.checksum !== asset.checksum || before.updatedAt !== asset.updatedAt || before.fileModifiedAt !== asset.fileModifiedAt || before.isEdited !== asset.isEdited || before.thumbhash !== asset.thumbhash)) throw new MirrorSyncError("integrity");
-      catalog.memberships[id] = await this.assetAlbums(id);
-      hydrated.push(asset);
+    const ids = [.../* @__PURE__ */ new Set([...scanned.keys(), ...storedIds])];
+    for (let offset = 0; offset < ids.length; offset += 8) {
+      const batch = await Promise.allSettled(ids.slice(offset, offset + 8).map(async (id) => {
+        const asset = scanned.has(id) ? await this.asset(id) : await this.assetOrNull(id, catalog.albums.map((album) => album.value));
+        if (!asset) return null;
+        const before = scanned.get(id);
+        if (before && (before.checksum !== asset.checksum || before.updatedAt !== asset.updatedAt || before.fileModifiedAt !== asset.fileModifiedAt || before.isEdited !== asset.isEdited || before.thumbhash !== asset.thumbhash)) throw new MirrorSyncError("integrity");
+        catalog.memberships[id] = await this.assetAlbums(id);
+        return asset;
+      }));
+      for (const result of batch) {
+        if (result.status === "rejected") throw result.reason;
+        if (result.value) hydrated.push(result.value);
+      }
     }
     return hydrated;
   }
-  async scanLibrary(catalog) {
-    const assets = new Map((await this.scanAssets()).map((asset) => [asset.id, asset]));
-    for (const album of catalog.albums) {
-      for (const asset of await this.scanAssets({ albumIds: { any: [album.value] } })) assets.set(asset.id, asset);
+  async scanLibrary(catalog, includedAlbums) {
+    const assets = /* @__PURE__ */ new Map();
+    if (!includedAlbums.length) {
+      for (const asset of await this.scanAssets()) assets.set(asset.id, asset);
+    }
+    const albumIds = catalog.albums.filter((album) => !includedAlbums.length || includedAlbums.includes(album.value)).map((album) => album.value);
+    for (const albumId of new Set(albumIds)) {
+      for (const asset of await this.scanAssets({ albumIds: { any: [albumId] } })) assets.set(asset.id, asset);
     }
     return [...assets.values()];
   }
@@ -41846,9 +41874,16 @@ function guardedVolume(volume, assertCurrent, signal) {
     get: (key) => current(() => volume.get(key)),
     read: (keys) => current(() => volume.read(keys)),
     list: (options) => current(() => volume.list(options)),
-    batch: (operations) => current(() => volume.batch(operations, signal ? { signal } : void 0)),
+    batch: (operations, options) => current(() => volume.batch(
+      operations,
+      signal || (options == null ? void 0 : options.signal) ? { signal: signal && (options == null ? void 0 : options.signal) ? AbortSignal.any([signal, options.signal]) : signal ?? options.signal } : void 0
+    )),
     stats: () => current(() => volume.stats()),
-    withLock: (name, callback) => current(() => volume.withLock(name, () => current(callback), signal ? { signal } : void 0))
+    withLock: (name, callback, options) => current(() => volume.withLock(
+      name,
+      () => current(callback),
+      signal || (options == null ? void 0 : options.signal) ? { signal: signal && (options == null ? void 0 : options.signal) ? AbortSignal.any([signal, options.signal]) : signal ?? options.signal } : void 0
+    ))
   };
 }
 
@@ -41947,12 +41982,16 @@ var ImmichMirror = class {
   source() {
     return this.currentSource;
   }
-  async store() {
-    return new MirrorStore(await this.context.volume.database.retained(OFFLINE_PHOTOS_VOLUME));
+  async store(signal) {
+    this.assertCurrent(signal);
+    const volume = await this.context.volume.database.retained(OFFLINE_PHOTOS_VOLUME);
+    this.assertCurrent(signal);
+    return new MirrorStore(guardedVolume(volume, () => this.assertCurrent(signal), signal));
   }
-  async readAssets() {
+  async readAssets(signal) {
+    this.assertCurrent(signal);
     if (!this.server) return [];
-    const store = await this.store();
+    const store = await this.store(signal);
     const [entries, catalog] = await Promise.all([
       store.list(this.currentSource),
       readMirrorCatalog(store, this.currentSource)
@@ -42003,13 +42042,13 @@ var ImmichMirror = class {
     signal = signal ? AbortSignal.any([signal, this.cancellation.signal]) : this.cancellation.signal;
     this.assertCurrent(signal);
     const config = readMirrorConfig(this.rawConfig);
-    if (!config.enabled || !this.server) return this.readAssets();
+    if (!config.enabled || !this.server) return this.readAssets(signal);
     try {
-      const store = new MirrorStore(guardedVolume((await this.store()).volume, () => this.assertCurrent(signal), signal));
+      const store = await this.store(signal);
       return await store.volume.withLock(`sync:${this.server}`, async () => {
         await this.synchronize(config, store, () => this.assertCurrent(signal));
         this.assertCurrent(signal);
-        const assets = await this.readAssets();
+        const assets = await this.readAssets(signal);
         this.assertCurrent(signal);
         return assets;
       });
@@ -42031,7 +42070,7 @@ var ImmichMirror = class {
     const owner = await api.owner();
     this.currentSource = this.server;
     const [catalog, entries] = await Promise.all([api.catalog(), store.list(this.currentSource)]);
-    const assets = await api.scanLibrary(catalog);
+    const assets = await api.scanLibrary(catalog, config.download.albums.include);
     const hydrated = await api.hydrate(assets, entries.map((entry) => entry.key), catalog);
     const now = /* @__PURE__ */ new Date();
     const matching = hydrated.map((asset) => assetWithMemberships(asset, catalog)).filter((asset) => matchesAssetFilters(asset, config.download, now));
@@ -42055,6 +42094,19 @@ var ImmichMirror = class {
       syncedAt: Date.now()
     });
   }
+  async readFace(api, id) {
+    try {
+      return await api.face(id);
+    } catch (error) {
+      if (!(error instanceof MirrorSyncError) || error.kind === "canceled") throw error;
+      this.context.telemetry.failure({
+        operation: "immich.mirror.face",
+        cause: error,
+        category: error.kind === "permission" ? "permission_denied" : error.kind === "unreachable" ? "dependency_transport" : "dependency_response"
+      });
+      return null;
+    }
+  }
   async downloadTargets(api, candidates, catalog, entries, config, store) {
     const existing = new Map(entries.map((entry) => [entry.key, entry]));
     const target = /* @__PURE__ */ new Set();
@@ -42066,7 +42118,7 @@ var ImmichMirror = class {
       const previous = existing.get(candidate.id);
       if ((previous == null ? void 0 : previous.revision) === revision) {
         if (config.mode === "bytes" && bytes + previous.bytes > maxBytes) continue;
-        const face2 = candidate.type === "IMAGE" ? await api.face(candidate.id) : null;
+        const face2 = candidate.type === "IMAGE" ? await this.readFace(api, candidate.id) : null;
         const after2 = await api.asset(candidate.id);
         if (assetRevision(after2, config.quality) !== revision) throw new MirrorSyncError("integrity");
         const value2 = mirroredValue(assetWithMemberships(after2, catalog), catalog, face2);
@@ -42081,7 +42133,7 @@ var ImmichMirror = class {
       if (assetRevision(before, config.quality) !== revision) throw new MirrorSyncError("integrity");
       const blob = await api.media(before, config.quality);
       if (config.mode === "bytes" && bytes + blob.size > maxBytes) continue;
-      const face = before.type === "IMAGE" ? await api.face(candidate.id) : null;
+      const face = before.type === "IMAGE" ? await this.readFace(api, candidate.id) : null;
       const after = await api.asset(candidate.id);
       if (assetRevision(after, config.quality) !== revision) throw new MirrorSyncError("integrity");
       const value = mirroredValue(assetWithMemberships(after, catalog), catalog, face);

@@ -31,6 +31,8 @@ export function mirrorFixture(initial = [asset('a'), asset('b'), asset('c')]) {
   let duringMedia: ((item: ImmichAsset) => void) | null = null;
   const sizes = new Map<string, number>();
   const faces = new Map<string, SerializableValue>();
+  const albumMemberships = new Map<string, string[]>();
+  const albumsFor = (id: string): string[] => albumMemberships.get(id) ?? (id === 'b' ? [] : ['album']);
   const volume: DatabaseVolume = {
     id: crypto.randomUUID(),
     get: (key) => Promise.resolve(records.get(key) ?? null),
@@ -82,11 +84,11 @@ export function mirrorFixture(initial = [asset('a'), asset('b'), asset('c')]) {
     if (url.pathname.endsWith('/search/metadata')) {
       const body = request.body as { cursor?: string; filter?: { id?: { eq?: string }; albumIds?: { any?: string[] } } };
       if (failScan && body.cursor) return reply({}, 500);
-      const scoped = body.filter?.albumIds?.any?.includes('album');
+      const scoped = body.filter?.albumIds?.any;
       const identity = body.filter?.id?.eq;
       const visible = assets.filter((item) => (!identity || item.id === identity)
         && (identity || !omitted.has(item.id))
-        && (scoped ? item.id !== 'b' : !sharedOnly.has(item.id)));
+        && (scoped ? scoped.some((id) => albumsFor(item.id).includes(id)) : !sharedOnly.has(item.id)));
       const page = body.cursor ? visible.slice(2) : visible.slice(0, 2);
       const items = page.map((item) => { const searchItem = { ...item }; delete searchItem.tags; return searchItem; });
       return reply({ assets: { items, nextCursor: !body.cursor && visible.length > 2 ? 'cursor-two' : null } });
@@ -94,7 +96,7 @@ export function mirrorFixture(initial = [asset('a'), asset('b'), asset('c')]) {
     if (url.pathname.endsWith('/albums')) {
       if (url.searchParams.has('assetId')) {
         if (failMembership) return reply(null, 503);
-        return reply(url.searchParams.get('assetId') === 'b' ? [] : [{ id: 'album', albumName: 'Travel' }]);
+        return reply(albumsFor(url.searchParams.get('assetId') ?? '').map((id) => ({ id, albumName: 'Travel' })));
       }
       return reply([{ id: 'album', albumName: 'Travel' }]);
     }
@@ -122,7 +124,7 @@ export function mirrorFixture(initial = [asset('a'), asset('b'), asset('c')]) {
   } as unknown as GuestWidgetContext;
   const config: Record<string, unknown> = { serverUrl: 'https://immich.example', apiKey: '{{secret:apiKey}}',
     mirrorEnabled: true, mirrorLimitMode: 'all' };
-  return { context, config, calls, writes, deletes, updates, volume, store, failures, sizes, faces,
+  return { context, config, calls, writes, deletes, updates, volume, store, failures, sizes, faces, albumMemberships,
     setAssets: (value: ImmichAsset[]) => { assets = value; }, setOwner: (value: string) => { owner = value; },
     failScan: () => { failScan = true; }, failMedia: (id: string) => { failMedia = id; },
     omitFromScan: (id: string) => { omitted.add(id); }, failMembership: () => { failMembership = true; },

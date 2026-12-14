@@ -3,7 +3,7 @@ import type { GuestWidgetContext } from '@/sandbox/sdk';
 import type { PhotoAsset } from '@/sandbox/photoframe';
 import { ImmichMirrorService } from '../api/mirror-service';
 import { readImmichConfig } from '../model/config';
-import type { ImmichAsset, MirrorCatalog } from '../model/types';
+import type { FaceBox, ImmichAsset, MirrorCatalog } from '../model/types';
 import { mirrorSource, readMirrorConfig, type MirrorConfig } from './config';
 import { MirrorSyncError } from './errors';
 import { assetRevision, assetWithMemberships, limitAssets, matchesAssetFilters, memoryYears,
@@ -115,7 +115,7 @@ export class ImmichMirror {
     // Accounts are reconciliation metadata, never durable namespace boundaries.
     this.currentSource = this.server;
     const [catalog, entries] = await Promise.all([api.catalog(), store.list(this.currentSource)]);
-    const assets = await api.scanLibrary(catalog);
+    const assets = await api.scanLibrary(catalog, config.download.albums.include);
     const hydrated = await api.hydrate(assets, entries.map((entry) => entry.key), catalog);
     const now = new Date();
     const matching = hydrated.map((asset) => assetWithMemberships(asset, catalog))
@@ -140,6 +140,17 @@ export class ImmichMirror {
     });
   }
 
+  private async readFace(api: ImmichMirrorService, id: string): Promise<FaceBox | null> {
+    try { return await api.face(id); }
+    catch (error) {
+      if (!(error instanceof MirrorSyncError) || error.kind === 'canceled') throw error;
+      this.context.telemetry.failure({ operation: 'immich.mirror.face', cause: error,
+        category: error.kind === 'permission' ? 'permission_denied'
+          : error.kind === 'unreachable' ? 'dependency_transport' : 'dependency_response' });
+      return null;
+    }
+  }
+
   private async downloadTargets(api: ImmichMirrorService, candidates: ImmichAsset[], catalog: MirrorCatalog,
     entries: MirrorEntry[], config: MirrorConfig, store: MirrorStore): Promise<Set<string>> {
     const existing = new Map(entries.map((entry) => [entry.key, entry]));
@@ -152,7 +163,7 @@ export class ImmichMirror {
       const previous = existing.get(candidate.id);
       if (previous?.revision === revision) {
         if (config.mode === 'bytes' && bytes + previous.bytes > maxBytes) continue;
-        const face = candidate.type === 'IMAGE' ? await api.face(candidate.id) : null;
+        const face = candidate.type === 'IMAGE' ? await this.readFace(api, candidate.id) : null;
         const after = await api.asset(candidate.id);
         if (assetRevision(after, config.quality) !== revision) throw new MirrorSyncError('integrity');
         const value = mirroredValue(assetWithMemberships(after, catalog), catalog, face);
@@ -167,7 +178,7 @@ export class ImmichMirror {
       if (assetRevision(before, config.quality) !== revision) throw new MirrorSyncError('integrity');
       const blob = await api.media(before, config.quality);
       if (config.mode === 'bytes' && bytes + blob.size > maxBytes) continue;
-      const face = before.type === 'IMAGE' ? await api.face(candidate.id) : null;
+      const face = before.type === 'IMAGE' ? await this.readFace(api, candidate.id) : null;
       const after = await api.asset(candidate.id);
       if (assetRevision(after, config.quality) !== revision) throw new MirrorSyncError('integrity');
       const value = mirroredValue(assetWithMemberships(after, catalog), catalog, face);

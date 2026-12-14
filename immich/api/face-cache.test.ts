@@ -140,6 +140,19 @@ describe('Immich face metadata through the host query cache', () => {
     }
   });
 
+  it.each([
+    { box: { ...face, boundingBoxX1: -10 }, center: { cx: 0.3, cy: 0.3 } },
+    { box: { ...face, boundingBoxX2: 110 }, center: { cx: 0.7, cy: 0.3 } },
+    { box: { ...face, boundingBoxY1: -10 }, center: { cx: 0.5, cy: 0.2 } },
+    { box: { ...face, boundingBoxY2: 110 }, center: { cx: 0.5, cy: 0.6 } },
+  ])('caches clipped face framing for edge-crossing detections', async ({ box, center }) => {
+    const { backend, http } = harness();
+    http.mockResolvedValueOnce({ ok: true, status: 200, headers: {}, data: [box] });
+    await expect(backend.fetchFaceBox(photo)).resolves.toEqual(center);
+    await expect(backend.fetchFaceBox(photo)).resolves.toEqual(center);
+    expect(http).toHaveBeenCalledOnce();
+  });
+
   it('evicts face entries after their final subscription has been inactive for five minutes', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     try {
@@ -156,15 +169,15 @@ describe('Immich face metadata through the host query cache', () => {
     }
   });
 
-  it.each([null, {}, [{ ...face, imageWidth: 0 }], [{ ...face, boundingBoxX2: 101 }],
-    [{ ...face, boundingBoxX1: 70 }], [{ ...face, boundingBoxY1: -1 }],
+  it.each([null, {}, [{ ...face, imageWidth: 0 }],
+    [{ ...face, boundingBoxX1: 70 }],
     [{ ...face, imageHeight: Number.NaN }], [{ ...face, boundingBoxY2: Number.NaN }]])(
-    'does not cache malformed face data as a valid negative result (%j)', async (data) => {
+    'uses center framing for unusable optional face data (%j)', async (data) => {
       const { backend, http } = harness();
       http.mockResolvedValueOnce({ ok: true, status: 200, headers: {}, data });
-      await expect(backend.fetchFaceBox(photo)).rejects.toThrow();
       await expect(backend.fetchFaceBox(photo)).resolves.toBeNull();
-      expect(http).toHaveBeenCalledTimes(2);
+      await expect(backend.fetchFaceBox(photo)).resolves.toBeNull();
+      expect(http).toHaveBeenCalledOnce();
     },
   );
 });

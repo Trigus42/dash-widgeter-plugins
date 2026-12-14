@@ -15,6 +15,64 @@ describe('public Immich reconciliation', () => {
     expect((await excluded.sync()).map((item) => item.id)).toEqual(['untagged']);
   });
 
+  it('downloads a selected album without hydrating unrelated library assets', async () => {
+    const unrelated = Array.from({ length: 200 }, (_, index) => asset(`unrelated-${index}`));
+    const fixture = mirrorFixture([...unrelated, asset('selected'), asset('shared')]);
+    for (const item of unrelated) fixture.albumMemberships.set(item.id, []);
+    fixture.sharedOnly('shared');
+    const mirror = new ImmichMirror(fixture.context, { ...fixture.config,
+      mirrorAlbums: { include: ['album'], exclude: [] } });
+    expect((await mirror.sync()).map((item) => item.id).sort()).toEqual(['selected', 'shared']);
+    for (const request of fixture.calls.filter((request) => request.url.endsWith('/search/metadata'))) {
+      const body = request.body;
+      expect(body).toMatchObject({ filter: { albumIds: { any: ['album'] } } });
+    }
+    expect(fixture.calls.some((request) => request.url.includes('/assets/unrelated-') || request.url.includes('assetId=unrelated-'))).toBe(false);
+    expect((await mirror.status()).downloaded).toBe(2);
+  });
+
+  it.each([['missing', 'album'], ['missing']])('never broadens discovery for inaccessible included albums (%s)', async (...included) => {
+    const fixture = mirrorFixture([asset('selected'), asset('b')]);
+    const mirror = new ImmichMirror(fixture.context, { ...fixture.config,
+      mirrorAlbums: { include: included, exclude: [] } });
+    expect((await mirror.sync()).map((item) => item.id)).toEqual(included.includes('album') ? ['selected'] : []);
+    for (const request of fixture.calls.filter((entry) => entry.url.endsWith('/search/metadata'))) {
+      expect(request.body).toMatchObject({ filter: { albumIds: { any: ['album'] } } });
+    }
+    expect((await mirror.status()).targeted).toBe(included.includes('album') ? 1 : 0);
+  });
+
+  it('bounds parallel hydration and settles failures before allowing another synchronization', async () => {
+    const fixture = mirrorFixture(Array.from({ length: 20 }, (_, index) => asset(`photo-${index}`)));
+    const original = fixture.context.http.bind(fixture.context);
+    let active = 0; let peak = 0;
+    fixture.context.http = async (request) => {
+      if (!new URL(request.url).pathname.match(/\/assets\/[^/]+$/)) return original(request);
+      active += 1; peak = Math.max(peak, active);
+      try {
+        await Promise.resolve();
+        if (request.url.endsWith('/assets/photo-0')) throw new Error('Failed metadata');
+        return await original(request);
+      } finally { active -= 1; }
+    };
+    const mirror = new ImmichMirror(fixture.context, fixture.config);
+    await expect(mirror.sync()).rejects.toMatchObject({ kind: 'permission' });
+    expect(peak).toBe(8); expect(active).toBe(0); expect(fixture.writes).toEqual([]);
+    fixture.context.http = original;
+    expect(await mirror.sync()).toHaveLength(20);
+  });
+
+  it('preserves downloads when a later selected-album cursor fails', async () => {
+    const fixture = mirrorFixture([asset('a'), asset('c'), asset('d')]);
+    const mirror = new ImmichMirror(fixture.context, { ...fixture.config,
+      mirrorAlbums: { include: ['album'], exclude: [] } });
+    await mirror.sync();
+    fixture.failScan();
+    await expect(mirror.sync()).rejects.toMatchObject({ kind: 'response' });
+    expect((await mirror.readAssets()).map((item) => item.id).sort()).toEqual(['a', 'c', 'd']);
+    expect(fixture.deletes).toEqual([]);
+  });
+
   it('recovers a surviving stored asset omitted by a terminal offset scan without redownloading', async () => {
     const fixture = mirrorFixture();
     const mirror = new ImmichMirror(fixture.context, fixture.config);
