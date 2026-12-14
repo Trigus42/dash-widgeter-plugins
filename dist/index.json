@@ -380,8 +380,8 @@
           }
         ]
       },
-      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/weather-b2d4a592fe7246bf89731fc94d18ace481b827187345e832f8419df34443a880.js",
-      "sha256": "b2d4a592fe7246bf89731fc94d18ace481b827187345e832f8419df34443a880"
+      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/weather-178d91e0bf30a5b062bfe02278ffeaa70b817fc486dd184008527951478a5ae8.js",
+      "sha256": "178d91e0bf30a5b062bfe02278ffeaa70b817fc486dd184008527951478a5ae8"
     },
     {
       "manifest": {
@@ -543,8 +543,8 @@
           }
         ]
       },
-      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/calendar-62a6ac5b21fcb355db301af793b851a3485994374c2c244a0ab6d339f68219dc.js",
-      "sha256": "62a6ac5b21fcb355db301af793b851a3485994374c2c244a0ab6d339f68219dc"
+      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/calendar-7aed7473fa466a3827a87688b7c9378b3caa24c5675cc89c3ad047af0eb4ec90.js",
+      "sha256": "7aed7473fa466a3827a87688b7c9378b3caa24c5675cc89c3ad047af0eb4ec90"
     },
     {
       "manifest": {
@@ -1570,8 +1570,8 @@
           }
         ]
       },
-      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/webdav-photos-320b684541eec96b3bbe7c62bec5d40eb844cc3e28286df7b326742da63d968d.js",
-      "sha256": "320b684541eec96b3bbe7c62bec5d40eb844cc3e28286df7b326742da63d968d"
+      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/webdav-photos-084ffe6758ec0fe2be04ca6032ff37271433ec0439aa4a473340f6dd3808958f.js",
+      "sha256": "084ffe6758ec0fe2be04ca6032ff37271433ec0439aa4a473340f6dd3808958f"
     },
     {
       "manifest": {
@@ -1952,8 +1952,8 @@
           }
         ]
       },
-      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/google-photos-4c23ff4e432d3522cb01510067ee6c39983b0c4242b52dc02eac10e1d550e08d.js",
-      "sha256": "4c23ff4e432d3522cb01510067ee6c39983b0c4242b52dc02eac10e1d550e08d"
+      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/google-photos-87fe9a9d293c08e3086b46cc0d657161e5d9958ffed28e07f24a68841279c1fa.js",
+      "sha256": "87fe9a9d293c08e3086b46cc0d657161e5d9958ffed28e07f24a68841279c1fa"
     },
     {
       "manifest": {
@@ -2184,8 +2184,8 @@
           }
         ]
       },
-      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/cast-receiver-fa73fa657a78a5da8a47ff5dd37252e6ef122b5633e1bf8f99d3e6daba65ec5d.js",
-      "sha256": "fa73fa657a78a5da8a47ff5dd37252e6ef122b5633e1bf8f99d3e6daba65ec5d"
+      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/cast-receiver-dd6b247526dc66e4639310ceaa96689e5e22eb24056977d18a11e9d8e3337308.js",
+      "sha256": "dd6b247526dc66e4639310ceaa96689e5e22eb24056977d18a11e9d8e3337308"
     }
   ]
 }
