@@ -34,7 +34,8 @@ async function requestReconnect(relayUrl: string, binding: ReceiverResumeBinding
 
 /** An expired relay allocation is not a revocation of the receiver's local grant. */
 export async function reconnectReceiverResource(relayUrl: string, binding: ReceiverResumeBinding, store: ResumeStore,
-  signal: AbortSignal, validateOrigin: (url: string) => Promise<void>, authorizationCurrent: () => boolean, castRelay?: CastRelay): Promise<CastResumeSessionOptions> {
+  signal: AbortSignal, validateOrigin: (url: string) => Promise<void>, authorizationCurrent: () => boolean, castRelay?: CastRelay,
+  serialize: <T>(operation: () => Promise<T>) => Promise<T> = (operation) => operation()): Promise<CastResumeSessionOptions> {
   if (!authorizationCurrent() || binding.expiresAt <= Date.now()) throw new CastResumeLookupError('Receiver authorization expired or revoked', 'invalid');
   try {
     const options = await requestReconnect(relayUrl, binding, signal, castRelay);
@@ -46,9 +47,7 @@ export async function reconnectReceiverResource(relayUrl: string, binding: Recei
   }
   const room = await (castRelay ? createPairingSession(relayUrl, signal, validateOrigin, castRelay) : createPairingSession(relayUrl, signal, validateOrigin));
   try {
-    const provisioned = await (castRelay
-      ? provisionReceiverResume(relayUrl, room, binding, store, signal, binding.expiresAt, castRelay)
-      : provisionReceiverResume(relayUrl, room, binding, store, signal, binding.expiresAt));
+    const provisioned = await provisionReceiverResume(relayUrl, room, binding, store, signal, binding.expiresAt, castRelay, serialize);
     signal.throwIfAborted();
     if (!authorizationCurrent() || binding.expiresAt <= Date.now()) throw new CastResumeLookupError('Receiver authorization expired or revoked', 'invalid');
     if (provisioned.binding.ownerCapability === undefined) delete binding.ownerCapability;
@@ -58,7 +57,7 @@ export async function reconnectReceiverResource(relayUrl: string, binding: Recei
     if (!authorizationCurrent() || binding.expiresAt <= Date.now()) throw new CastResumeLookupError('Receiver authorization expired or revoked', 'invalid');
     return options;
   } catch (error) {
-    await Promise.all([!authorizationCurrent() || binding.expiresAt <= Date.now() ? store.delete(binding.bindingId) : Promise.resolve(), room.close()]);
+    await Promise.all([!authorizationCurrent() || binding.expiresAt <= Date.now() ? serialize(() => store.delete(binding.bindingId)) : Promise.resolve(), room.close()]);
     throw error;
   }
 }

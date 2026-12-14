@@ -13,7 +13,7 @@ export async function createPairingSession(baseUrl: string, signal: AbortSignal,
   let created: CreatedRoom | undefined;
   if (castRelay) {
     const value = await castRelay.createRoom(base.href);
-    signal.throwIfAborted();
+    if (signal.aborted) { if (value) await castRelay.deleteRoom(base.href, value.roomId); signal.throwIfAborted(); }
     if (value !== null) {
       if (!validHostRoom(value)) throw new Error('Relay returned an invalid room');
       created = value;
@@ -22,23 +22,35 @@ export async function createPairingSession(baseUrl: string, signal: AbortSignal,
   if (!created) {
     const response = await fetch(new URL('/v1/rooms', base), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: 'createRoomRequest', mode: 'anonymous' }), signal });
     if (!response.ok) throw new Error(`Relay rejected room (${response.status})`);
-    const value: unknown = await response.json(); if (!validAnonymousRoom(value)) throw new Error('Relay returned an invalid room');
+    const value: unknown = await response.json();
+    if (!validAnonymousRoom(value)) {
+      const record = value && typeof value === 'object' ? value as Record<string, unknown> : {};
+      if (typeof record.roomId === 'string' && /^[A-Za-z0-9_-]{43}$/.test(record.roomId) && typeof record.ownerCapability === 'string' && /^[A-Za-z0-9_-]{43}$/.test(record.ownerCapability)) {
+        const cleanup = await fetch(new URL(`/v1/rooms/${record.roomId}`, base), { method: 'DELETE', headers: { authorization: `DashRoom ${record.ownerCapability}` } });
+        if (!cleanup.ok && cleanup.status !== 404) throw new Error(`Relay cleanup failed (${cleanup.status})`);
+      }
+      throw new Error('Relay returned an invalid room');
+    }
     created = value;
   }
   const websocket = new URL('/v1/socket', base); websocket.protocol = websocket.protocol === 'https:' ? 'wss:' : 'ws:';
-  await validateOrigin(websocket.href); const authCode = parseAuthCode(generateAuthCode()); const roomJoinCode = parseRoomJoinCode(created.roomJoinCode);
-  const deadline = requestStarted + created.lifetimeMs;
-  if (deadline <= performance.now()) throw new Error('Relay room expired before use');
+  const close = async (): Promise<void> => {
+    if (!created.ownerCapability) { if (castRelay) await castRelay.deleteRoom(base.href, created.roomId); return; }
+    const cleanup = await fetch(new URL(`/v1/rooms/${created.roomId}`, base), { method: 'DELETE', headers: { authorization: `DashRoom ${created.ownerCapability}` } });
+    if (!cleanup.ok && cleanup.status !== 404) throw new Error(`Relay cleanup failed (${cleanup.status})`);
+  };
+  const deadline = requestStarted + Math.min(created.lifetimeMs, created.joinCodeLifetimeMs);
+  try {
+    await validateOrigin(websocket.href); signal.throwIfAborted();
+    if (deadline <= performance.now()) throw new Error('Relay room expired before use');
+  } catch (error) { await close(); throw error; }
+  const authCode = parseAuthCode(generateAuthCode()); const roomJoinCode = parseRoomJoinCode(created.roomJoinCode);
   const owner = created.ownerCapability ? { ownerCapability: created.ownerCapability } : {};
   return {
     options: { mode: 'pairing', relayUrl: websocket.href, roomJoinCode, authCode, generation: created.generation, attachmentTicket: created.receiverAttachmentTicket, ...owner },
     roomId: created.roomId, ...owner, roomJoinCode, authCode, generation: created.generation, deadline,
     renew() { return Promise.reject(new Error('Anonymous relay rooms cannot be renewed')); },
-    async close() {
-      if (!created.ownerCapability) { if (castRelay) await castRelay.deleteRoom(base.href, created.roomId); return; }
-      const cleanup = await fetch(new URL(`/v1/rooms/${created.roomId}`, base), { method: 'DELETE', headers: { authorization: `DashRoom ${created.ownerCapability}` } });
-      if (!cleanup.ok && cleanup.status !== 404) throw new Error(`Relay cleanup failed (${cleanup.status})`);
-    },
+    close,
   };
 }
 function validBaseRoom(room: Record<string, unknown>): boolean {

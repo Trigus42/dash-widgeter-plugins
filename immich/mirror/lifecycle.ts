@@ -18,8 +18,10 @@ export function guardedVolume(volume: DatabaseVolume, assertCurrent: () => void,
     get: (key) => current(() => volume.get(key)),
     read: (keys) => current(() => volume.read(keys)),
     list: (options) => current(() => volume.list(options)),
-    batch: (operations) => current(() => volume.batch(operations, signal ? { signal } : undefined)),
+    batch: (operations, options) => current(() => volume.batch(operations,
+      signal || options?.signal ? { signal: signal && options?.signal ? AbortSignal.any([signal, options.signal]) : signal ?? options!.signal! } : undefined)),
     stats: () => current(() => volume.stats()),
-    withLock: (name, callback) => current(() => volume.withLock(name, () => current(callback), signal ? { signal } : undefined)),
+    withLock: (name, callback, options) => current(() => volume.withLock(name, () => current(callback),
+      signal || options?.signal ? { signal: signal && options?.signal ? AbortSignal.any([signal, options.signal]) : signal ?? options!.signal! } : undefined)),
   };
 }

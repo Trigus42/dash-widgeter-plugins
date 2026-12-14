@@ -30,6 +30,16 @@ function nextNativeRequest() {
 }
 
 describe('shared retained volume synchronization', () => {
+  it('cancels storage opening before acquiring a lock or sending any requests', async () => {
+    const fixture = mirrorFixture([asset('photo')]);
+    const opened = Promise.withResolvers<DatabaseVolume>(); const entered = Promise.withResolvers<void>();
+    const context = { ...fixture.context, volume: { ...fixture.context.volume, database: { ...fixture.context.volume.database,
+      retained: () => { entered.resolve(); return opened.promise; } } } };
+    const mirror = new ImmichMirror(context, fixture.config);
+    const run = mirror.sync(); const rejected = expect(run).rejects.toMatchObject({ kind: 'canceled' });
+    await entered.promise; mirror.cancel(); opened.resolve(fixture.volume); await rejected;
+    expect(fixture.calls).toEqual([]); expect(fixture.writes).toEqual([]); expect(fixture.failures).toEqual([]);
+  });
   it('cannot resurrect an old account asset after a queued account reconciles the server', async () => {
     const fixture = mirrorFixture([asset('old-account-photo')]);
     const pause = pauseMediaWrite(fixture.volume);

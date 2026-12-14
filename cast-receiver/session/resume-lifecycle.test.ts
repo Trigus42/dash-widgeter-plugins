@@ -23,6 +23,43 @@ describe('receiver resume lifecycle', () => {
     expect(structuredClone(replace.mock.calls[0]?.[0])).toEqual([expectedBinding]);
   });
 
+  it('allows independent provisioning while another sender relay request is blocked', async () => {
+    const blocked = Promise.withResolvers<{ bindingId: string; lifetimeMs: number }>();
+    const relay = { createRoom: vi.fn(), deleteRoom: vi.fn(), reconnectResume: vi.fn(), provisionResume: vi.fn(async (_url: string, _room: string, id: string) => id === peer.bindingId ? blocked.promise : { bindingId: id, lifetimeMs: 60_000 }), revokeResume: vi.fn(async () => {}) };
+    let stored: ReceiverResumeBinding[] = []; let chain = Promise.resolve();
+    const serialize = <T>(operation: () => Promise<T>): Promise<T> => { const pending = chain.then(operation); chain = pending.then(() => {}, () => {}); return pending; };
+    const store = { get: async () => [...stored], replace: async (next: ReceiverResumeBinding[]) => { stored = next; } };
+    const controller = new AbortController();
+    const first = provisionReceiverResume('https://relay.example', { roomId: room.roomId }, peer, store, controller.signal, undefined, relay, serialize);
+    const secondPeer = { bindingId: 'C'.repeat(43), resumePassword: 'D'.repeat(43) };
+    await provisionReceiverResume('https://relay.example', { roomId: room.roomId }, secondPeer, store, new AbortController().signal, undefined, relay, serialize);
+    expect(stored.map((binding) => binding.bindingId)).toEqual([secondPeer.bindingId]);
+    controller.abort(); blocked.resolve({ bindingId: peer.bindingId, lifetimeMs: 60_000 });
+    await expect(first).rejects.toMatchObject({ name: 'AbortError' });
+    expect(stored.map((binding) => binding.bindingId)).toEqual([secondPeer.bindingId]);
+    expect(relay.revokeResume).toHaveBeenCalledWith('https://relay.example/', peer.bindingId);
+  });
+
+  it('rolls back relay provisioning when local storage cannot be read', async () => {
+    const error = new Error('read failed');
+    const fetcher = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({ bindingId: peer.bindingId, lifetimeMs: 60_000 }), { status: 201 })).mockResolvedValueOnce(new Response(null, { status: 204 }));
+    vi.stubGlobal('fetch', fetcher); const replace = vi.fn();
+    await expect(provisionReceiverResume('https://relay.example', room, peer, { get: async () => { throw error; }, replace }, new AbortController().signal)).rejects.toBe(error);
+    expect(replace).not.toHaveBeenCalled();
+    expect(fetcher.mock.calls[1]?.[0]).toEqual(new URL('https://relay.example/v1/resume/revoke'));
+  });
+
+  it('rolls back a host relay response arriving after session cancellation', async () => {
+    const controller = new AbortController(); const result = Promise.withResolvers<{ bindingId: string; lifetimeMs: number }>();
+    const relay = { createRoom: vi.fn(), deleteRoom: vi.fn(), reconnectResume: vi.fn(), provisionResume: vi.fn(() => result.promise), revokeResume: vi.fn(async () => {}) };
+    const store = { get: vi.fn(), replace: vi.fn() };
+    const provision = provisionReceiverResume('https://relay.example', { roomId: room.roomId }, peer, store, controller.signal, undefined, relay);
+    controller.abort(); result.resolve({ bindingId: peer.bindingId, lifetimeMs: 60_000 });
+    await expect(provision).rejects.toMatchObject({ name: 'AbortError' });
+    expect(store.get).not.toHaveBeenCalled(); expect(store.replace).not.toHaveBeenCalled();
+    expect(relay.revokeResume).toHaveBeenCalledWith('https://relay.example/', peer.bindingId);
+  });
+
   it('revokes invalid successful responses without persisting', async () => {
     const fetchMock = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({ bindingId: 'X'.repeat(43), lifetimeMs: 60_000 }), { status: 201 })).mockResolvedValueOnce(new Response(null, { status: 204 }));
     vi.stubGlobal('fetch', fetchMock); const replace = vi.fn();

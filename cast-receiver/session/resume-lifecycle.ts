@@ -18,7 +18,8 @@ export interface ProvisionedResumeBinding {
 }
 
 export async function provisionReceiverResume(relayUrl: string, room: RoomAuthority, peer: PeerBinding,
-  store: ResumeStore, signal: AbortSignal, expiresAt = Date.now() + MAX_CAST_RESUME_LIFETIME_MS, castRelay?: CastRelay): Promise<ProvisionedResumeBinding> {
+  store: ResumeStore, signal: AbortSignal, expiresAt = Date.now() + MAX_CAST_RESUME_LIFETIME_MS, castRelay?: CastRelay,
+  serialize: <T>(operation: () => Promise<T>) => Promise<T> = (operation) => operation()): Promise<ProvisionedResumeBinding> {
   const base = castRelayHttpUrl(relayUrl);
   const lifetimeMs = Math.min(MAX_CAST_RESUME_LIFETIME_MS, expiresAt - Date.now());
   if (!validCastLifetime(lifetimeMs)) throw new Error('Receiver resume binding expired or has an invalid lifetime');
@@ -26,7 +27,6 @@ export async function provisionReceiverResume(relayUrl: string, room: RoomAuthor
   if (!room.ownerCapability) {
     if (!castRelay) throw new Error('Relay owner capability is required for direct resume calls');
     provisionedValue = await castRelay.provisionResume(base.href, room.roomId, peer.bindingId, lifetimeMs);
-    signal.throwIfAborted();
   } else {
     const response = await fetch(new URL('/v1/resume/provision', base), { method: 'POST', headers: headers(room),
       body: JSON.stringify({ kind: 'provisionResumeRequest', roomId: room.roomId, bindingId: peer.bindingId, lifetimeMs }), signal });
@@ -38,9 +38,12 @@ export async function provisionReceiverResume(relayUrl: string, room: RoomAuthor
   try { validateProvisioned(provisionedValue, peer.bindingId, lifetimeMs); } catch (error) { await rollback(); throw error; }
   const binding: ReceiverResumeBinding = { bindingId: peer.bindingId, resumePassword: peer.resumePassword, roomId: room.roomId,
     ...(room.ownerCapability ? { ownerCapability: room.ownerCapability } : {}), expiresAt };
-  const previous = await store.get();
-  try { await store.replace([...previous.filter((item) => item.bindingId !== peer.bindingId), binding]); }
-  catch (error) { await store.replace(previous).catch(() => undefined); await rollback(); throw error; }
+  const previous = await serialize(async () => {
+    signal.throwIfAborted(); const previous = await store.get(); signal.throwIfAborted();
+    try { await store.replace([...previous.filter((item) => item.bindingId !== peer.bindingId), binding]); signal.throwIfAborted(); }
+    catch (error) { await store.replace(previous).catch(() => undefined); throw error; }
+    return previous;
+  }).catch(async (error: unknown) => { await rollback(); throw error; });
   return { binding, previous, rollback };
 }
 

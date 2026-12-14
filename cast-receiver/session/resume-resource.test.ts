@@ -35,7 +35,7 @@ describe('receiver-authorized relay resource recovery', () => {
     mocks.pairing.mockResolvedValue(room); mocks.provision.mockResolvedValue({ binding: { ...saved, roomId: room.roomId, ownerCapability: room.ownerCapability }, rollback: vi.fn() });
     await expect(reconnectReceiverResource('https://relay.example', saved, store, new AbortController().signal, vi.fn(), () => true)).resolves.toEqual(options);
     expect(saved).toEqual({ ...binding, roomId: room.roomId, ownerCapability: room.ownerCapability });
-    expect(mocks.provision).toHaveBeenCalledWith('https://relay.example', room, expect.objectContaining({ bindingId: binding.bindingId, resumePassword: binding.resumePassword }), store, expect.any(AbortSignal), binding.expiresAt);
+    expect(mocks.provision).toHaveBeenCalledWith('https://relay.example', room, expect.objectContaining({ bindingId: binding.bindingId, resumePassword: binding.resumePassword }), store, expect.any(AbortSignal), binding.expiresAt, undefined, expect.any(Function));
     expect(room.close).not.toHaveBeenCalled();
   });
   it('refuses expired receiver authority even if the relay would issue a ticket', async () => {

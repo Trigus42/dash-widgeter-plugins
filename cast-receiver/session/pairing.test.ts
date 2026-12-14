@@ -22,9 +22,11 @@ describe('createPairingSession', () => {
     const result = await createPairingSession('https://relay.example', new AbortController().signal, vi.fn(() => Promise.resolve()));
     await expect(result.renew()).rejects.toThrow(/cannot be renewed/);
   });
-  it('rejects an unapproved socket origin', async () => {
-    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(new Response(JSON.stringify(room), { status: 201 }))));
+  it('rejects an unapproved socket origin and deletes its allocated room', async () => {
+    const fetcher = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify(room), { status: 201 })).mockResolvedValueOnce(new Response(null, { status: 204 }));
+    vi.stubGlobal('fetch', fetcher);
     await expect(createPairingSession('https://relay.example', new AbortController().signal, vi.fn(() => Promise.reject(new Error('not approved'))))).rejects.toThrow('not approved');
+    expect(fetcher.mock.calls[1]).toEqual([new URL(`https://relay.example/v1/rooms/${room.roomId}`), { method: 'DELETE', headers: { authorization: `DashRoom ${room.ownerCapability}` } }]);
   });
   it.each([-7, 7])('subtracts transport, decoding and origin approval elapsed time despite %i days of wall clock skew', async (days) => {
     let now = 1_000; vi.stubGlobal('performance', { now: () => now });
@@ -34,8 +36,24 @@ describe('createPairingSession', () => {
       return { ok: true, json: async () => { now += 5_000; return room; } };
     }));
     const session = await createPairingSession('https://relay.example', new AbortController().signal, async () => { now += 5_000; });
-    expect(session.deadline).toBe(61_000); expect(session.deadline - now).toBe(40_000);
+    expect(session.deadline).toBe(31_000); expect(session.deadline - now).toBe(10_000);
   });
+  it('deletes a host room whose creation completes after cancellation', async () => {
+    const controller = new AbortController(); const result = Promise.withResolvers<Omit<typeof room, 'kind' | 'ownerCapability'>>();
+    const relay = { createRoom: vi.fn(() => result.promise), deleteRoom: vi.fn(async () => {}), provisionResume: vi.fn(), reconnectResume: vi.fn(), revokeResume: vi.fn() };
+    const pending = createPairingSession('https://relay.example', controller.signal, vi.fn(), relay);
+    controller.abort(); result.resolve(room);
+    await expect(pending).rejects.toMatchObject({ name: 'AbortError' });
+    expect(relay.deleteRoom).toHaveBeenCalledWith('https://relay.example/', room.roomId);
+  });
+
+  it('uses the join-code lifetime rather than keeping an expired locator visible for the room lifetime', async () => {
+    vi.stubGlobal('performance', { now: () => 1_000 });
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ ...room, lifetimeMs: 600_000, joinCodeLifetimeMs: 20_000 }), { status: 201 })));
+    const session = await createPairingSession('https://relay.example', new AbortController().signal, async () => {});
+    expect(session.deadline).toBe(21_000);
+  });
+
   it.each(['transport', 'decoding', 'approval'])('rejects a lease exhausted during %s', async (phase) => {
     let now = 1_000; vi.stubGlobal('performance', { now: () => now });
     vi.stubGlobal('fetch', vi.fn(async () => {
@@ -46,6 +64,15 @@ describe('createPairingSession', () => {
       if (phase === 'approval') now += room.lifetimeMs;
     })).rejects.toThrow(/expired before use/);
   });
+  it('deletes a successful anonymous allocation with invalid metadata using its valid owner capability', async () => {
+    const fetcher = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({ ...room, roomJoinCode: 'invalid' }), { status: 201 })).mockResolvedValueOnce(new Response(null, { status: 204 }));
+    vi.stubGlobal('fetch', fetcher);
+    await expect(createPairingSession('https://relay.example', new AbortController().signal, async () => {})).rejects.toThrow('invalid room');
+    expect(fetcher.mock.calls[1]?.[0]).toEqual(new URL(`https://relay.example/v1/rooms/${room.roomId}`));
+    const cleanupInit = fetcher.mock.calls[1]?.[1] as RequestInit;
+    expect(cleanupInit.headers).toEqual({ authorization: `DashRoom ${room.ownerCapability}` });
+  });
+
   it.each(['lifetimeMs', 'joinCodeLifetimeMs'])('rejects malformed %s durations', async (field) => {
     for (const lifetimeMs of [0, -1, 0.5, MAX_CAST_RESUME_LIFETIME_MS + 1, Number.MAX_SAFE_INTEGER + 1, '60000', null, undefined]) {
       vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(new Response(JSON.stringify({ ...room, [field]: lifetimeMs }), { status: 201 }))));

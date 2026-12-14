@@ -37,13 +37,17 @@ export class ImmichMirror {
 
   source(): string { return this.currentSource; }
 
-  private async store(): Promise<MirrorStore> {
-    return new MirrorStore(await this.context.volume.database.retained(OFFLINE_PHOTOS_VOLUME));
+  private async store(signal?: AbortSignal): Promise<MirrorStore> {
+    this.assertCurrent(signal);
+    const volume = await this.context.volume.database.retained(OFFLINE_PHOTOS_VOLUME);
+    this.assertCurrent(signal);
+    return new MirrorStore(guardedVolume(volume, () => this.assertCurrent(signal), signal));
   }
 
-  async readAssets(): Promise<PhotoAsset[]> {
+  async readAssets(signal?: AbortSignal): Promise<PhotoAsset[]> {
+    this.assertCurrent(signal);
     if (!this.server) return [];
-    const store = await this.store();
+    const store = await this.store(signal);
     const [entries, catalog] = await Promise.all([
       store.list(this.currentSource), readMirrorCatalog(store, this.currentSource),
     ]);
@@ -82,13 +86,13 @@ export class ImmichMirror {
     signal = signal ? AbortSignal.any([signal, this.cancellation.signal]) : this.cancellation.signal;
     this.assertCurrent(signal);
     const config = readMirrorConfig(this.rawConfig);
-    if (!config.enabled || !this.server) return this.readAssets();
+    if (!config.enabled || !this.server) return this.readAssets(signal);
     try {
-      const store = new MirrorStore(guardedVolume((await this.store()).volume, () => this.assertCurrent(signal), signal));
+      const store = await this.store(signal);
       return await store.volume.withLock(`sync:${this.server}`, async () => {
         await this.synchronize(config, store, () => this.assertCurrent(signal));
         this.assertCurrent(signal);
-        const assets = await this.readAssets();
+        const assets = await this.readAssets(signal);
         this.assertCurrent(signal);
         return assets;
       });

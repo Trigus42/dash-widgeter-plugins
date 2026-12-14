@@ -14,6 +14,7 @@ export interface ReceiverEntry {
   retired?: boolean;
   resumeBinding?: ReceiverResumeBinding;
   bindingInstall?: Promise<void>;
+  bindingAbort?: AbortController;
   revokedEpoch: number;
   epochOffset: number;
 }
@@ -30,7 +31,7 @@ export async function closeResumeRoom(relayUrl: string, binding: ReceiverResumeB
 }
 
 export function retireReceiver(entry: ReceiverEntry, connected: Set<ReceiverEntry>): void {
-  entry.retired = true; entry.connected = false; entry.trusted = false; connected.delete(entry); entry.receiver?.close();
+  entry.retired = true; entry.bindingAbort?.abort(); entry.connected = false; entry.trusted = false; connected.delete(entry); entry.receiver?.close();
 }
 
 export async function closeRevokedReceivers(entries: ReceiverEntry[], bindings: ReceiverResumeBinding[], relayUrl: string, removeBinding: (id: string) => Promise<void>, castRelay?: GuestWidgetContext['castRelay']): Promise<void> {

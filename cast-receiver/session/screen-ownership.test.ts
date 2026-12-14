@@ -69,7 +69,7 @@ function sender(update: (state: ReceiverState) => void): SenderSide {
       if (!transceiver || deliveredTrack) return;
       deliveredTrack = true;
       handleReceiverTrack({ track: remoteTrack, streams: [remoteStream], transceiver } as unknown as RTCTrackEvent, {
-        state, applyingOfferEpoch: applying, transceiverEpochs: epochs,
+        state, isActive: () => true, applyingOfferEpoch: applying, transceiverEpochs: epochs,
         getPendingStream: () => pending, setPendingStream: (value) => { pending = value; }, emit,
       });
     },
@@ -78,7 +78,7 @@ function sender(update: (state: ReceiverState) => void): SenderSide {
   const signaling = { send: async () => {} } as unknown as EncryptedSignaling;
   const ctx: SenderScreenCaptureContext = {
     renegotiate: (presentationEpoch) => handleReceiverSignalWire({ type: 'offer', description: { type: 'offer', sdp: '' }, presentationEpoch }, signaling, receiverPeer, {
-      state, applyingOfferEpoch: applying, setApplyingOfferEpoch: (value) => { applying = value; }, transceiverEpochs: epochs,
+      state, isActive: () => true, applyingOfferEpoch: applying, setApplyingOfferEpoch: (value) => { applying = value; }, transceiverEpochs: epochs,
       getPendingStream: () => pending, setPendingStream: (value) => { pending = value; },
     }),
     getPeer: () => peer, getSignaling: () => undefined, getChannel: () => channel,
@@ -186,7 +186,7 @@ describe('negotiated receiver track recovery', () => {
       setLocalDescription: async () => {}, localDescription: { type: 'answer', sdp: '' }, getTransceivers: () => [transceiver] } as unknown as RTCPeerConnection;
     await handleReceiverSignalWire({ type: 'offer', description: { type: 'offer', sdp: '' }, presentationEpoch: offerEpoch },
       { send: async () => {} } as unknown as EncryptedSignaling, peer, {
-        state, applyingOfferEpoch: undefined, setApplyingOfferEpoch: vi.fn(), transceiverEpochs: new WeakMap(),
+        state, isActive: () => true, applyingOfferEpoch: undefined, setApplyingOfferEpoch: vi.fn(), transceiverEpochs: new WeakMap(),
         getPendingStream: () => pending, setPendingStream: (value) => { pending = value; },
       });
     if (recovered) expect((pending as MediaStream | null)?.getTracks()).toContain(track);

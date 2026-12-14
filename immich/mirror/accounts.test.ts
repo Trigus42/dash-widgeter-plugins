@@ -59,11 +59,11 @@ describe('retained server datasets across account changes', () => {
     expect((await fixture.volume.get(metadataKey(second.source(), 'owner')))?.value).toEqual({ id: 'first-account' });
   });
 
-  it('reconciles more than 256 removals in one atomic metadata-and-deletion batch', async () => {
+  it('reconciles more than 512 removals in one atomic metadata-and-deletion batch', async () => {
     const fixture = mirrorFixture([asset('survivor')]);
     const mirror = new ImmichMirror(fixture.context, fixture.config);
     await mirror.sync();
-    await fixture.volume.batch(Array.from({ length: 300 }, (_, index) => ({ type: 'put' as const,
+    await fixture.volume.batch(Array.from({ length: 600 }, (_, index) => ({ type: 'put' as const,
       key: mediaKey(mirror.source(), `removed-${index}`), value: { revision: 'old',
         asset: { id: `removed-${index}`, type: 'IMAGE', originalFileName: 'old.jpg', albumIds: [] } },
       blob: new Blob(['offline']) })));
@@ -76,8 +76,8 @@ describe('retained server datasets across account changes', () => {
     fixture.setOwner('second-account');
     expect(ids(await mirror.sync())).toEqual(['survivor']);
     expect((await mirror.status()).downloaded).toBe(1);
-    expect(reconciliations).toEqual([303]);
-    expect(fixture.deletes).toEqual(Array.from({ length: 300 }, (_, index) => `removed-${index}`).sort());
+    expect(reconciliations).toEqual([603]);
+    expect(fixture.deletes).toEqual(Array.from({ length: 600 }, (_, index) => `removed-${index}`).sort());
   });
 
   it('retains offline reads immediately after credential removal or rotation without any requests', async () => {
