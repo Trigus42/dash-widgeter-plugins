@@ -30804,7 +30804,7 @@ function useWidgetData(context, options) {
 
 // src/web/sandbox/photoframe/engine/use-photo-data.ts
 function usePhotoData(context, backend, staleTimeMs) {
-  var _a22, _b;
+  var _a22, _b, _c;
   const mirror = backend.mirror;
   const poolKey = backend.poolCacheKey();
   const signal = (0, import_react2.useRef)(void 0);
@@ -30877,10 +30877,11 @@ function usePhotoData(context, backend, staleTimeMs) {
     else if (offline && mirror.warnOffline) context.reportStatus("stale", "Immich unavailable \u2014 showing offline mirror");
     else context.reportStatus("ok", "");
   }, [context, mirror, offline, hasPhotos, local.error, pool == null ? void 0 : pool.error, pool == null ? void 0 : pool.unreachable, syncError, (_b = sync.data) == null ? void 0 : _b.unreachable]);
+  const unavailable = local.error ? "Offline mirror could not be read" : (pool == null ? void 0 : pool.error) && !pool.unreachable ? pool.error : syncError && !((_c = sync.data) == null ? void 0 : _c.unreachable) ? syncError : "No downloaded photos match these filters";
   return {
     data,
     isLoading: !hasPhotos && (live.isLoading || local.isLoading),
-    error: !hasPhotos && offline ? "No downloaded photos match these filters" : null,
+    error: !hasPhotos && offline ? unavailable : null,
     refetch: () => {
       live.refetch();
       if (mirror) local.refetch();

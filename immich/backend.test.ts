@@ -26,6 +26,18 @@ describe('offline Immich selectors', () => {
     await backend.enrichAsset(offline!);
     expect(fixture.calls).toEqual([]);
   });
+  it('reports full storage clearly while keeping prior downloads available for retry', async () => {
+    const fixture = mirrorFixture([asset('offline')]);
+    await new ImmichMirror(fixture.context, fixture.config).sync();
+    const batch = fixture.volume.batch.bind(fixture.volume);
+    const failure = new Error('private SQL details'); failure.name = 'StorageCapacityError';
+    fixture.volume.batch = async () => { throw failure; };
+    const backend = new ImmichBackend(fixture.context, fixture.config);
+    expect(await backend.mirror.sync()).toEqual({ error: 'Storage is full. Free space or reduce downloads, then retry.', unreachable: false });
+    expect((await backend.mirror.readAssets()).map((asset) => asset.id)).toEqual(['offline']);
+    fixture.volume.batch = batch;
+    expect(await backend.mirror.sync()).toEqual({ error: null, unreachable: false });
+  });
 });
 
 describe('Immich random photo pool', () => {

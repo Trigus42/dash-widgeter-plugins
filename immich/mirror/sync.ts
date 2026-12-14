@@ -93,7 +93,8 @@ export class ImmichMirror {
         return assets;
       });
     } catch (error) {
-      const failure = error instanceof MirrorSyncError ? error : new MirrorSyncError('storage');
+      const failure = error instanceof MirrorSyncError ? error : new MirrorSyncError(
+        error instanceof Error && error.name === 'StorageCapacityError' ? 'capacity' : 'storage');
       if (failure.kind !== 'canceled') this.context.telemetry.failure({ operation: 'immich.mirror.sync', publicMessage: failure.message });
       throw failure;
     }
