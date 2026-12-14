@@ -42107,39 +42107,50 @@ var ImmichMirror = class {
       return null;
     }
   }
+  async prepareMedia(api, candidate, catalog, previous, config, remaining) {
+    const revision = assetRevision(candidate, config.quality);
+    let blob = null;
+    if ((previous == null ? void 0 : previous.revision) === revision) {
+      if (previous.bytes > remaining) return null;
+    } else {
+      const before = await api.asset(candidate.id);
+      if (assetRevision(before, config.quality) !== revision) throw new MirrorSyncError("integrity");
+      blob = await api.media(before, config.quality);
+      if (blob.size > remaining) return null;
+    }
+    const face = candidate.type === "IMAGE" ? await this.readFace(api, candidate.id) : null;
+    const after = await api.asset(candidate.id);
+    if (assetRevision(after, config.quality) !== revision) throw new MirrorSyncError("integrity");
+    return {
+      revision,
+      value: mirroredValue(assetWithMemberships(after, catalog), catalog, face),
+      bytes: (blob == null ? void 0 : blob.size) ?? previous.bytes,
+      blob
+    };
+  }
   async downloadTargets(api, candidates, catalog, entries, config, store) {
     const existing = new Map(entries.map((entry) => [entry.key, entry]));
     const target = /* @__PURE__ */ new Set();
     let bytes = 0;
-    const maxBytes = config.limit;
-    for (const candidate of candidates) {
-      if (config.mode === "bytes" && bytes === maxBytes) break;
-      const revision = assetRevision(candidate, config.quality);
-      const previous = existing.get(candidate.id);
-      if ((previous == null ? void 0 : previous.revision) === revision) {
-        if (config.mode === "bytes" && bytes + previous.bytes > maxBytes) continue;
-        const face2 = candidate.type === "IMAGE" ? await this.readFace(api, candidate.id) : null;
-        const after2 = await api.asset(candidate.id);
-        if (assetRevision(after2, config.quality) !== revision) throw new MirrorSyncError("integrity");
-        const value2 = mirroredValue(assetWithMemberships(after2, catalog), catalog, face2);
-        if (JSON.stringify(previous.value) !== JSON.stringify(value2)) {
-          await store.update({ source: this.currentSource, key: candidate.id, revision, value: value2 });
+    const concurrency = config.mode === "bytes" ? 1 : 4;
+    for (let offset = 0; offset < candidates.length; offset += concurrency) {
+      if (config.mode === "bytes" && bytes === config.limit) break;
+      const batch = candidates.slice(offset, offset + concurrency);
+      const remaining = config.mode === "bytes" ? config.limit - bytes : Infinity;
+      const prepared = await Promise.allSettled(batch.map((candidate) => this.prepareMedia(api, candidate, catalog, existing.get(candidate.id), config, remaining)));
+      for (const [index, result] of prepared.entries()) {
+        if (result.status === "rejected") throw result.reason;
+        const media = result.value;
+        if (!media) continue;
+        const key = batch[index].id;
+        const { revision, value, blob } = media;
+        if (blob) await store.write({ source: this.currentSource, key, revision, value, blob });
+        else if (JSON.stringify(existing.get(key).value) !== JSON.stringify(value)) {
+          await store.update({ source: this.currentSource, key, revision, value });
         }
-        bytes += previous.bytes;
-        target.add(candidate.id);
-        continue;
+        bytes += media.bytes;
+        target.add(key);
       }
-      const before = await api.asset(candidate.id);
-      if (assetRevision(before, config.quality) !== revision) throw new MirrorSyncError("integrity");
-      const blob = await api.media(before, config.quality);
-      if (config.mode === "bytes" && bytes + blob.size > maxBytes) continue;
-      const face = before.type === "IMAGE" ? await this.readFace(api, candidate.id) : null;
-      const after = await api.asset(candidate.id);
-      if (assetRevision(after, config.quality) !== revision) throw new MirrorSyncError("integrity");
-      const value = mirroredValue(assetWithMemberships(after, catalog), catalog, face);
-      await store.write({ source: this.currentSource, key: candidate.id, revision, value, blob });
-      bytes += blob.size;
-      target.add(candidate.id);
     }
     return target;
   }

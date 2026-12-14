@@ -1,4 +1,4 @@
-import type { SettingOption } from '@/types';
+import type { SerializableValue, SettingOption } from '@/types';
 import type { GuestWidgetContext } from '@/sandbox/sdk';
 import type { PhotoAsset } from '@/sandbox/photoframe';
 import { ImmichMirrorService } from '../api/mirror-service';
@@ -17,6 +17,8 @@ export { mirrorSource, readMirrorConfig } from './config';
 export { MirrorSyncError } from './errors';
 export { readMirrorOptions, readMirrorStatus } from './metadata';
 export { assetRevision, matchesAssetFilters, matchesEntityFilter, limitAssets, stableAssetOrder } from './filters';
+
+interface PreparedMedia { revision: string; value: SerializableValue; bytes: number; blob: Blob | null }
 
 /** Durable mirror operations only. The caller's shared TanStack queries own scheduling and retries. */
 export class ImmichMirror {
@@ -151,40 +153,52 @@ export class ImmichMirror {
     }
   }
 
+  private async prepareMedia(api: ImmichMirrorService, candidate: ImmichAsset, catalog: MirrorCatalog,
+    previous: MirrorEntry | undefined, config: MirrorConfig, remaining: number): Promise<PreparedMedia | null> {
+    const revision = assetRevision(candidate, config.quality);
+    let blob: Blob | null = null;
+    if (previous?.revision === revision) {
+      if (previous.bytes > remaining) return null;
+    } else {
+      const before = await api.asset(candidate.id);
+      if (assetRevision(before, config.quality) !== revision) throw new MirrorSyncError('integrity');
+      blob = await api.media(before, config.quality);
+      if (blob.size > remaining) return null;
+    }
+    const face = candidate.type === 'IMAGE' ? await this.readFace(api, candidate.id) : null;
+    const after = await api.asset(candidate.id);
+    if (assetRevision(after, config.quality) !== revision) throw new MirrorSyncError('integrity');
+    return { revision, value: mirroredValue(assetWithMemberships(after, catalog), catalog, face),
+      bytes: blob?.size ?? previous!.bytes, blob };
+  }
+
   private async downloadTargets(api: ImmichMirrorService, candidates: ImmichAsset[], catalog: MirrorCatalog,
     entries: MirrorEntry[], config: MirrorConfig, store: MirrorStore): Promise<Set<string>> {
     const existing = new Map(entries.map((entry) => [entry.key, entry]));
     const target = new Set<string>();
     let bytes = 0;
-    const maxBytes = config.limit;
-    for (const candidate of candidates) {
-      if (config.mode === 'bytes' && bytes === maxBytes) break;
-      const revision = assetRevision(candidate, config.quality);
-      const previous = existing.get(candidate.id);
-      if (previous?.revision === revision) {
-        if (config.mode === 'bytes' && bytes + previous.bytes > maxBytes) continue;
-        const face = candidate.type === 'IMAGE' ? await this.readFace(api, candidate.id) : null;
-        const after = await api.asset(candidate.id);
-        if (assetRevision(after, config.quality) !== revision) throw new MirrorSyncError('integrity');
-        const value = mirroredValue(assetWithMemberships(after, catalog), catalog, face);
-        if (JSON.stringify(previous.value) !== JSON.stringify(value)) {
-          await store.update({ source: this.currentSource, key: candidate.id, revision, value });
+    // Four complete media responses bound memory; byte packing must remain sequential.
+    const concurrency = config.mode === 'bytes' ? 1 : 4;
+    for (let offset = 0; offset < candidates.length; offset += concurrency) {
+      if (config.mode === 'bytes' && bytes === config.limit) break;
+      const batch = candidates.slice(offset, offset + concurrency);
+      const remaining = config.mode === 'bytes' ? config.limit - bytes : Infinity;
+      // Keep the synchronization lock until every in-flight request settles, even on failure.
+      const prepared = await Promise.allSettled(batch.map((candidate) =>
+        this.prepareMedia(api, candidate, catalog, existing.get(candidate.id), config, remaining)));
+      for (const [index, result] of prepared.entries()) {
+        if (result.status === 'rejected') throw result.reason;
+        const media = result.value;
+        if (!media) continue;
+        const key = batch[index]!.id;
+        const { revision, value, blob } = media;
+        if (blob) await store.write({ source: this.currentSource, key, revision, value, blob });
+        else if (JSON.stringify(existing.get(key)!.value) !== JSON.stringify(value)) {
+          await store.update({ source: this.currentSource, key, revision, value });
         }
-        bytes += previous.bytes;
-        target.add(candidate.id);
-        continue;
+        bytes += media.bytes;
+        target.add(key);
       }
-      const before = await api.asset(candidate.id);
-      if (assetRevision(before, config.quality) !== revision) throw new MirrorSyncError('integrity');
-      const blob = await api.media(before, config.quality);
-      if (config.mode === 'bytes' && bytes + blob.size > maxBytes) continue;
-      const face = before.type === 'IMAGE' ? await this.readFace(api, candidate.id) : null;
-      const after = await api.asset(candidate.id);
-      if (assetRevision(after, config.quality) !== revision) throw new MirrorSyncError('integrity');
-      const value = mirroredValue(assetWithMemberships(after, catalog), catalog, face);
-      await store.write({ source: this.currentSource, key: candidate.id, revision, value, blob });
-      bytes += blob.size;
-      target.add(candidate.id);
     }
     return target;
   }

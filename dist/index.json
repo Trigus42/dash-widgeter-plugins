@@ -550,7 +550,7 @@
       "manifest": {
         "id": "immich",
         "name": "Immich Photo Frame",
-        "version": "1.12.12",
+        "version": "1.12.14",
         "description": "Immich photo frame with a durable, filtered offline mirror and video playback",
         "translations": {
           "de": {
@@ -1183,8 +1183,8 @@
           }
         ]
       },
-      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/immich-101c75ed27dd788eb0ce218db6a9819f6c2d66bd0cd21fec9bebe3f7a503455f.js",
-      "sha256": "101c75ed27dd788eb0ce218db6a9819f6c2d66bd0cd21fec9bebe3f7a503455f"
+      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/immich-fd6e4da01a8818a37f22d7bd81b0cb8e29910af7575fe61adac82407bd4fdd5f.js",
+      "sha256": "fd6e4da01a8818a37f22d7bd81b0cb8e29910af7575fe61adac82407bd4fdd5f"
     },
     {
       "manifest": {

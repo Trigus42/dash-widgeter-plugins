@@ -144,8 +144,16 @@ describe('durable Immich mirror', () => {
     fixture.sizes.set(ordered[0]!.id, 8);
     fixture.sizes.set(ordered[1]!.id, 3);
     fixture.sizes.set(ordered[2]!.id, 2);
+    const http = fixture.context.http.bind(fixture.context);
+    let active = 0; let peak = 0;
+    fixture.context.http = async (request) => {
+      if (request.responseType !== 'binary') return http(request);
+      active += 1; peak = Math.max(peak, active);
+      try { return await http(request); } finally { active -= 1; }
+    };
     const mirror = new ImmichMirror(fixture.context, { ...fixture.config, mirrorQuality: 'preview', mirrorLimitMode: 'bytes', mirrorLimitValue: 5 / 1024 ** 2 });
     expect(ids(await mirror.sync())).toEqual(ids(ordered.slice(1)));
+    expect(peak).toBe(1);
     expect((await mirror.status()).bytes).toBe(5);
     expect(fixture.writes).not.toContain(ordered[0]!.id);
   });
