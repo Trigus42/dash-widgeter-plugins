@@ -550,7 +550,7 @@
       "manifest": {
         "id": "immich",
         "name": "Immich Photo Frame",
-        "version": "1.12.4",
+        "version": "1.12.5",
         "description": "Immich photo frame with a durable, filtered offline mirror and video playback",
         "translations": {
           "de": {
@@ -867,6 +867,10 @@
                 "label": "Enable synchronization",
                 "type": "boolean",
                 "section": "Offline mirror",
+                "requiresDatabaseVolume": {
+                  "scope": "retained",
+                  "name": "Immich.OfflinePhotos"
+                },
                 "help": "Disabling synchronization keeps downloaded media. Offline view filters apply on top of these download filters."
               },
               {
@@ -1179,8 +1183,8 @@
           }
         ]
       },
-      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/immich-43713b6c0105629027e8a23fb354260e256af29aa63c0f0c159fa945a4359323.js",
-      "sha256": "43713b6c0105629027e8a23fb354260e256af29aa63c0f0c159fa945a4359323"
+      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/immich-3c04e5a5c5f5bde3c6b1324f96af64dda45c0ee767c05d13642be6f6beed5aff.js",
+      "sha256": "3c04e5a5c5f5bde3c6b1324f96af64dda45c0ee767c05d13642be6f6beed5aff"
     },
     {
       "manifest": {
@@ -1566,8 +1570,8 @@
           }
         ]
       },
-      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/webdav-photos-f08626f80e5c7f7ca6f5650a5114d203a706f0917c306452e680b59a6e8e289c.js",
-      "sha256": "f08626f80e5c7f7ca6f5650a5114d203a706f0917c306452e680b59a6e8e289c"
+      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/webdav-photos-e7fed7edde94b65e24991eb52a48090c3b5410d3b156b7251cdc0ac4b016ad96.js",
+      "sha256": "e7fed7edde94b65e24991eb52a48090c3b5410d3b156b7251cdc0ac4b016ad96"
     },
     {
       "manifest": {
@@ -1948,8 +1952,8 @@
           }
         ]
       },
-      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/google-photos-023296e0eee3989e057db208f90ddfe1f9a968000035a27a44583c419c78c737.js",
-      "sha256": "023296e0eee3989e057db208f90ddfe1f9a968000035a27a44583c419c78c737"
+      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/google-photos-b50b5dcc620d56d0a21b402fadd3cbfc299b3dd07706738238c49ff567f3515a.js",
+      "sha256": "b50b5dcc620d56d0a21b402fadd3cbfc299b3dd07706738238c49ff567f3515a"
     },
     {
       "manifest": {
@@ -2180,8 +2184,8 @@
           }
         ]
       },
-      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/cast-receiver-967a4f1ea4f1b7e0384a8493e55b5cf615373745e896b687a9a804063d530e08.js",
-      "sha256": "967a4f1ea4f1b7e0384a8493e55b5cf615373745e896b687a9a804063d530e08"
+      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/cast-receiver-aac0b17d4feca1c9b6929aceba95f0ebe07ab1978f7e4b358bd6a8cea04856a9.js",
+      "sha256": "aac0b17d4feca1c9b6929aceba95f0ebe07ab1978f7e4b358bd6a8cea04856a9"
     }
   ]
 }

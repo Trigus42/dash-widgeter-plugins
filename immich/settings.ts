@@ -25,6 +25,7 @@ export const MIRROR_DEFAULT_CONFIG = {
 
 export const MIRROR_SETTINGS: WidgetSettingField[] = [
   { key: 'mirrorEnabled', label: 'Enable synchronization', type: 'boolean', section: 'Offline mirror',
+    requiresDatabaseVolume: { scope: 'retained', name: 'Immich.OfflinePhotos' },
     help: 'Disabling synchronization keeps downloaded media. Offline view filters apply on top of these download filters.' },
   { key: 'mirrorWarnOffline', label: 'Warn when Immich is unreachable', type: 'boolean', section: 'Offline mirror',
     help: 'Turn off for expected disconnects. Missing offline media, permission and storage errors still appear.' },

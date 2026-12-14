@@ -32091,14 +32091,25 @@ function castRelayHttpUrl(value) {
 }
 
 // src/plugins/cast-receiver/session/pairing.ts
-async function createPairingSession(baseUrl, signal, validateOrigin) {
+async function createPairingSession(baseUrl, signal, validateOrigin, castRelay) {
   const base = parseCastRelayUrl(baseUrl, "http");
   const requestStarted = performance.now();
-  const response = await fetch(new URL("/v1/rooms", base), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind: "createRoomRequest", mode: "anonymous" }), signal });
-  if (!response.ok) throw new Error(`Relay rejected room (${response.status})`);
-  const value = await response.json();
-  if (!validRoom(value)) throw new Error("Relay returned an invalid room");
-  const created = value;
+  let created;
+  if (castRelay) {
+    const value = await castRelay.createRoom(base.href);
+    signal.throwIfAborted();
+    if (value !== null) {
+      if (!validHostRoom(value)) throw new Error("Relay returned an invalid room");
+      created = value;
+    }
+  }
+  if (!created) {
+    const response = await fetch(new URL("/v1/rooms", base), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ kind: "createRoomRequest", mode: "anonymous" }), signal });
+    if (!response.ok) throw new Error(`Relay rejected room (${response.status})`);
+    const value = await response.json();
+    if (!validAnonymousRoom(value)) throw new Error("Relay returned an invalid room");
+    created = value;
+  }
   const websocket = new URL("/v1/socket", base);
   websocket.protocol = websocket.protocol === "https:" ? "wss:" : "ws:";
   await validateOrigin(websocket.href);
@@ -32106,10 +32117,11 @@ async function createPairingSession(baseUrl, signal, validateOrigin) {
   const roomJoinCode = parseRoomJoinCode(created.roomJoinCode);
   const deadline = requestStarted + created.lifetimeMs;
   if (deadline <= performance.now()) throw new Error("Relay room expired before use");
+  const owner = created.ownerCapability ? { ownerCapability: created.ownerCapability } : {};
   return {
-    options: { mode: "pairing", relayUrl: websocket.href, roomJoinCode, authCode, generation: created.generation, attachmentTicket: created.receiverAttachmentTicket, ownerCapability: created.ownerCapability },
+    options: { mode: "pairing", relayUrl: websocket.href, roomJoinCode, authCode, generation: created.generation, attachmentTicket: created.receiverAttachmentTicket, ...owner },
     roomId: created.roomId,
-    ownerCapability: created.ownerCapability,
+    ...owner,
     roomJoinCode,
     authCode,
     generation: created.generation,
@@ -32118,33 +32130,53 @@ async function createPairingSession(baseUrl, signal, validateOrigin) {
       return Promise.reject(new Error("Anonymous relay rooms cannot be renewed"));
     },
     async close() {
+      if (!created.ownerCapability) {
+        if (castRelay) await castRelay.deleteRoom(base.href, created.roomId);
+        return;
+      }
       const cleanup = await fetch(new URL(`/v1/rooms/${created.roomId}`, base), { method: "DELETE", headers: { authorization: `DashRoom ${created.ownerCapability}` } });
       if (!cleanup.ok && cleanup.status !== 404) throw new Error(`Relay cleanup failed (${cleanup.status})`);
     }
   };
 }
-function validRoom(value) {
+function validBaseRoom(room) {
+  return typeof room.roomId === "string" && /^[A-Za-z0-9_-]{43}$/.test(room.roomId) && typeof room.roomJoinCode === "string" && /^\d{6}$/.test(room.roomJoinCode) && typeof room.generation === "string" && /^[A-Za-z0-9_-]{43}$/.test(room.generation) && typeof room.receiverAttachmentTicket === "string" && /^[A-Za-z0-9_-]{43}$/.test(room.receiverAttachmentTicket) && validCastLifetime(room.lifetimeMs) && validCastLifetime(room.joinCodeLifetimeMs);
+}
+function validHostRoom(value) {
   if (!value || typeof value !== "object") return false;
   const room = value;
-  return room.kind === "anonymousRoomView" && typeof room.roomId === "string" && /^[A-Za-z0-9_-]{43}$/.test(room.roomId) && typeof room.roomJoinCode === "string" && /^\d{6}$/.test(room.roomJoinCode) && typeof room.generation === "string" && /^[A-Za-z0-9_-]{43}$/.test(room.generation) && typeof room.receiverAttachmentTicket === "string" && /^[A-Za-z0-9_-]{43}$/.test(room.receiverAttachmentTicket) && typeof room.ownerCapability === "string" && /^[A-Za-z0-9_-]{43}$/.test(room.ownerCapability) && validCastLifetime(room.lifetimeMs) && validCastLifetime(room.joinCodeLifetimeMs);
+  return validBaseRoom(room) && (room.ownerCapability === void 0 || typeof room.ownerCapability === "string" && /^[A-Za-z0-9_-]{43}$/.test(room.ownerCapability));
+}
+function validAnonymousRoom(value) {
+  if (!value || typeof value !== "object") return false;
+  const room = value;
+  return room.kind === "anonymousRoomView" && validBaseRoom(room) && typeof room.ownerCapability === "string" && /^[A-Za-z0-9_-]{43}$/.test(room.ownerCapability);
 }
 
 // src/plugins/cast-receiver/session/resume-lifecycle.ts
-async function provisionReceiverResume(relayUrl, room, peer, store, signal, expiresAt = Date.now() + MAX_CAST_RESUME_LIFETIME_MS) {
+async function provisionReceiverResume(relayUrl, room, peer, store, signal, expiresAt = Date.now() + MAX_CAST_RESUME_LIFETIME_MS, castRelay) {
   const base = castRelayHttpUrl(relayUrl);
   const lifetimeMs = Math.min(MAX_CAST_RESUME_LIFETIME_MS, expiresAt - Date.now());
   if (!validCastLifetime(lifetimeMs)) throw new Error("Receiver resume binding expired or has an invalid lifetime");
-  const response = await fetch(new URL("/v1/resume/provision", base), {
-    method: "POST",
-    headers: headers(room),
-    body: JSON.stringify({ kind: "provisionResumeRequest", roomId: room.roomId, bindingId: peer.bindingId, lifetimeMs }),
-    signal
-  });
-  if (!response.ok) throw new Error(`Relay resume provisioning failed (${response.status})`);
+  let provisionedValue;
+  if (!room.ownerCapability) {
+    if (!castRelay) throw new Error("Relay owner capability is required for direct resume calls");
+    provisionedValue = await castRelay.provisionResume(base.href, room.roomId, peer.bindingId, lifetimeMs);
+    signal.throwIfAborted();
+  } else {
+    const response = await fetch(new URL("/v1/resume/provision", base), {
+      method: "POST",
+      headers: headers(room),
+      body: JSON.stringify({ kind: "provisionResumeRequest", roomId: room.roomId, bindingId: peer.bindingId, lifetimeMs }),
+      signal
+    });
+    if (!response.ok) throw new Error(`Relay resume provisioning failed (${response.status})`);
+    provisionedValue = await response.json();
+  }
   let rollbackPromise;
-  const rollback = () => rollbackPromise ?? (rollbackPromise = revoke(base, room, peer.bindingId));
+  const rollback = () => rollbackPromise ?? (rollbackPromise = revoke(base, room, peer.bindingId, castRelay));
   try {
-    validateProvisioned(await response.json(), peer.bindingId, lifetimeMs);
+    validateProvisioned(provisionedValue, peer.bindingId, lifetimeMs);
   } catch (error62) {
     await rollback();
     throw error62;
@@ -32153,7 +32185,7 @@ async function provisionReceiverResume(relayUrl, room, peer, store, signal, expi
     bindingId: peer.bindingId,
     resumePassword: peer.resumePassword,
     roomId: room.roomId,
-    ownerCapability: room.ownerCapability,
+    ...room.ownerCapability ? { ownerCapability: room.ownerCapability } : {},
     expiresAt
   };
   const previous = await store.get();
@@ -32172,9 +32204,14 @@ function validateProvisioned(value, bindingId, requestedLifetimeMs) {
   if (record4.bindingId !== bindingId || !validCastLifetime(record4.lifetimeMs) || record4.lifetimeMs > requestedLifetimeMs) throw new Error("Relay returned an invalid resume binding");
 }
 function headers(room) {
+  if (!room.ownerCapability) throw new Error("Relay owner capability is required for direct resume calls");
   return { authorization: `DashRoom ${room.ownerCapability}`, "content-type": "application/json" };
 }
-async function revoke(base, room, bindingId) {
+async function revoke(base, room, bindingId, castRelay) {
+  if (!room.ownerCapability) {
+    await (castRelay == null ? void 0 : castRelay.revokeResume(base.href, bindingId).catch(() => void 0));
+    return;
+  }
   await fetch(new URL("/v1/resume/revoke", base), { method: "POST", headers: headers(room), body: JSON.stringify({ kind: "revokeResumeRequest", bindingId }) }).catch(() => void 0);
 }
 
@@ -32211,23 +32248,40 @@ function resumeError(status) {
 }
 
 // src/plugins/cast-receiver/session/resume-resource.ts
-async function reconnectReceiverResource(relayUrl, binding, store, signal, validateOrigin, authorizationCurrent) {
+async function requestReconnect(relayUrl, binding, signal, castRelay) {
+  const resumePassword = decode(binding.resumePassword);
+  if (binding.ownerCapability) return createResumeSession(relayUrl, binding.bindingId, resumePassword, binding.ownerCapability, signal);
+  if (!castRelay) throw new CastResumeLookupError("Cast resume authentication is unavailable", "rejected");
+  const base = castRelayHttpUrl(relayUrl);
+  const requestStarted = performance.now();
+  const result = await castRelay.reconnectResume(base.href, binding.bindingId);
+  signal.throwIfAborted();
+  if (!result.ok) throw new CastResumeLookupError(`Cast resume lookup failed (${result.status})`, result.authority);
+  if (!validCastLifetime(result.lifetimeMs) || requestStarted + result.lifetimeMs <= performance.now()) {
+    throw new CastResumeLookupError("Cast resume ticket expired before use", "transient");
+  }
+  const websocket = new URL("/v1/socket", base);
+  websocket.protocol = websocket.protocol === "https:" ? "wss:" : "ws:";
+  return { mode: "resume", relayUrl: websocket.href, attachmentTicket: result.ticket, generation: result.generation, resumeBindingId: binding.bindingId, resumePassword };
+}
+async function reconnectReceiverResource(relayUrl, binding, store, signal, validateOrigin, authorizationCurrent, castRelay) {
   if (!authorizationCurrent() || binding.expiresAt <= Date.now()) throw new CastResumeLookupError("Receiver authorization expired or revoked", "invalid");
   try {
-    const options = await createResumeSession(relayUrl, binding.bindingId, decode(binding.resumePassword), binding.ownerCapability, signal);
+    const options = await requestReconnect(relayUrl, binding, signal, castRelay);
     signal.throwIfAborted();
     if (!authorizationCurrent() || binding.expiresAt <= Date.now()) throw new CastResumeLookupError("Receiver authorization expired or revoked", "invalid");
     return options;
   } catch (error62) {
     if (!(error62 instanceof CastResumeLookupError) || error62.authority !== "not-found" || signal.aborted) throw error62;
   }
-  const room = await createPairingSession(relayUrl, signal, validateOrigin);
+  const room = await (castRelay ? createPairingSession(relayUrl, signal, validateOrigin, castRelay) : createPairingSession(relayUrl, signal, validateOrigin));
   try {
-    const provisioned = await provisionReceiverResume(relayUrl, room, binding, store, signal, binding.expiresAt);
+    const provisioned = await (castRelay ? provisionReceiverResume(relayUrl, room, binding, store, signal, binding.expiresAt, castRelay) : provisionReceiverResume(relayUrl, room, binding, store, signal, binding.expiresAt));
     signal.throwIfAborted();
     if (!authorizationCurrent() || binding.expiresAt <= Date.now()) throw new CastResumeLookupError("Receiver authorization expired or revoked", "invalid");
+    if (provisioned.binding.ownerCapability === void 0) delete binding.ownerCapability;
     Object.assign(binding, provisioned.binding);
-    const options = await createResumeSession(relayUrl, binding.bindingId, decode(binding.resumePassword), binding.ownerCapability, signal);
+    const options = await requestReconnect(relayUrl, binding, signal, castRelay);
     signal.throwIfAborted();
     if (!authorizationCurrent() || binding.expiresAt <= Date.now()) throw new CastResumeLookupError("Receiver authorization expired or revoked", "invalid");
     return options;
@@ -56279,8 +56333,13 @@ function createPluginReceiver(options, asset, onState, onResumeBinding, onResume
 async function discardUnconfirmedBinding(entry, removeBinding, bindingId = ((_a24) => (_a24 = entry.resumeBinding) == null ? void 0 : _a24.bindingId)()) {
   await Promise.all([bindingId ? removeBinding(bindingId) : Promise.resolve(), entry.room.close()]);
 }
-async function closeResumeRoom(relayUrl, binding) {
-  const response = await fetch(new URL(`/v1/rooms/${binding.roomId}`, castRelayHttpUrl(relayUrl)), { method: "DELETE", headers: { authorization: `DashRoom ${binding.ownerCapability}` } });
+async function closeResumeRoom(relayUrl, binding, castRelay) {
+  const base = castRelayHttpUrl(relayUrl);
+  if (!binding.ownerCapability) {
+    if (castRelay) await castRelay.deleteRoom(base.href, binding.roomId);
+    return;
+  }
+  const response = await fetch(new URL(`/v1/rooms/${binding.roomId}`, base), { method: "DELETE", headers: { authorization: `DashRoom ${binding.ownerCapability}` } });
   if (!response.ok && response.status !== 404) throw new Error(`Relay cleanup failed (${response.status})`);
 }
 function retireReceiver(entry, connected) {
@@ -56291,12 +56350,12 @@ function retireReceiver(entry, connected) {
   connected.delete(entry);
   (_a24 = entry.receiver) == null ? void 0 : _a24.close();
 }
-async function closeRevokedReceivers(entries, bindings, relayUrl, removeBinding) {
+async function closeRevokedReceivers(entries, bindings, relayUrl, removeBinding, castRelay) {
   const dormant = bindings.filter((binding) => !entries.some((entry) => {
     var _a24;
     return ((_a24 = entry.resumeBinding) == null ? void 0 : _a24.bindingId) === binding.bindingId;
   }));
-  await Promise.all([...entries.map((entry) => entry.room.close()), ...dormant.map((binding) => closeResumeRoom(relayUrl, binding)), ...bindings.map((binding) => removeBinding(binding.bindingId))]);
+  await Promise.all([...entries.map((entry) => entry.room.close()), ...dormant.map((binding) => closeResumeRoom(relayUrl, binding, castRelay)), ...bindings.map((binding) => removeBinding(binding.bindingId))]);
 }
 
 // src/plugins/cast-receiver/session/session-publication.ts
@@ -56497,7 +56556,7 @@ function createScreenSession(context2) {
   let observedDecisionVersion = 0;
   let resumeGeneration = 0;
   const sessionId = crypto.randomUUID();
-  const closeResumeRoom2 = (binding) => closeResumeRoom(config2.relayUrl, binding);
+  const closeResumeRoom2 = (binding) => closeResumeRoom(config2.relayUrl, binding, context2.castRelay);
   const publish = (patch) => publishSessionState(context2, sessionId, state, patch, listeners);
   const platform = new ReceiverPlatformHandler((request) => context2.platform.request(request), (record4) => context2.telemetry.ingest(record4));
   const authenticatedMessage = createAuthenticatedHandler({
@@ -56553,7 +56612,7 @@ function createScreenSession(context2) {
         delete state.sas;
         delete state.sasTrusted;
         publish({ peerCount: 0, command: null, stream: null, status: "disconnected", pairingVisible: false });
-        void closeRevokedReceivers(revokedEntries, bindings, config2.relayUrl, (id) => context2.castResume.delete(id)).catch(report);
+        void closeRevokedReceivers(revokedEntries, bindings, config2.relayUrl, (id) => context2.castResume.delete(id), context2.castRelay).catch(report);
         return;
       }
       if (!sasOwner || record4.action !== "sas" || record4.sas !== state.sas || record4.decision !== "dismiss") return;
@@ -56699,7 +56758,7 @@ function createScreenSession(context2) {
     resumeAuthorities.set(binding.bindingId, binding);
     const listen2 = async () => {
       try {
-        const options = await reconnectReceiverResource(config2.relayUrl, binding, context2.castResume, recoverySignal, (url2) => context2.validateNativeOrigin("signaling", url2), () => !controller.signal.aborted);
+        const options = await (context2.castRelay ? reconnectReceiverResource(config2.relayUrl, binding, context2.castResume, recoverySignal, (url2) => context2.validateNativeOrigin("signaling", url2), () => !controller.signal.aborted, context2.castRelay) : reconnectReceiverResource(config2.relayUrl, binding, context2.castResume, recoverySignal, (url2) => context2.validateNativeOrigin("signaling", url2), () => !controller.signal.aborted));
         if (disposed || generation !== resumeGeneration || recoverySignal.aborted || binding.expiresAt <= Date.now()) return;
         const asset = await context2.secureWebRtcCryptoAsset();
         if (disposed || generation !== resumeGeneration || recoverySignal.aborted || binding.expiresAt <= Date.now()) return;
@@ -56778,7 +56837,7 @@ function createScreenSession(context2) {
   };
   const allocate = async () => {
     if (disposed || pairing) return;
-    const room = await createPairingSession(config2.relayUrl, abort.signal, (url2) => context2.validateNativeOrigin("signaling", url2));
+    const room = await (context2.castRelay ? createPairingSession(config2.relayUrl, abort.signal, (url2) => context2.validateNativeOrigin("signaling", url2), context2.castRelay) : createPairingSession(config2.relayUrl, abort.signal, (url2) => context2.validateNativeOrigin("signaling", url2)));
     if (disposed) {
       await room.close();
       return;
@@ -56845,7 +56904,7 @@ function createScreenSession(context2) {
     const installBinding = async (binding) => {
       if (disposed || entry.retired) throw new Error("Cast receiver binding was revoked");
       const generation = resumeGeneration;
-      const provisioned = await provisionReceiverResume(config2.relayUrl, room, binding, context2.castResume, abort.signal);
+      const provisioned = await (context2.castRelay ? provisionReceiverResume(config2.relayUrl, room, binding, context2.castResume, abort.signal, void 0, context2.castRelay) : provisionReceiverResume(config2.relayUrl, room, binding, context2.castResume, abort.signal));
       if (disposed || entry.retired || generation !== resumeGeneration) {
         await discardUnconfirmedBinding(entry, (id) => context2.castResume.delete(id), binding.bindingId);
         throw new Error("Cast receiver binding was revoked");

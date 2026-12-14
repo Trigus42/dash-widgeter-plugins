@@ -30841,6 +30841,7 @@ function usePhotoData(context, backend, staleTimeMs) {
     key: ["photoframe-mirror-sync", (mirror == null ? void 0 : mirror.policyKey) ?? "disabled"],
     fetcher: () => mirror.sync(signal.current),
     enabled: Boolean((mirror == null ? void 0 : mirror.enabled) && backend.isConfigured()),
+    networkMode: "always",
     staleTimeMs: 6e4,
     refetchIntervalMs: 6e4,
     reportStatus: false,
