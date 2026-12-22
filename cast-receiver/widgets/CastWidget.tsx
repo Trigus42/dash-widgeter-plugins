@@ -25,12 +25,16 @@ export function CastWidget({ context }: ReactWidgetProps): React.JSX.Element {
     ? { ...config, ...receiver.command, adapter: receiver.command.adapter ?? 'video', outputMode: receiver.queue.outputMode }
     : { ...config, outputMode: receiver.queue.outputMode }, [config, receiver.command, receiver.queue.outputMode]);
   const target = useMemo(() => resolveCastTarget(effectiveConfig), [effectiveConfig]);
+  const selected = receiver.queue.items.find((item) => item.id === receiver.queue.currentItemId);
+  const playbackId = receiver.command && selected && receiver.command.sourceKind === selected.command.sourceKind
+    && receiver.command.sourceUrl === selected.command.sourceUrl ? selected.id : undefined;
   const paused = effectiveConfig.paused ?? false;
   const volume = effectiveConfig.volume ?? 1;
   const liveMedia = Boolean(receiver.stream || receiver.relayMedia);
   const mediaPresentation = useMemo<MediaPresentation | null>(() => target.kind === 'media' ? {
     provider: 'media', adapter: target.adapter, src: target.url, paused, muted: effectiveConfig.muted, volume, outputMode: effectiveConfig.outputMode,
-  } : null, [effectiveConfig.muted, effectiveConfig.outputMode, paused, target, volume]);
+    ...(playbackId ? { playbackId } : {}),
+  } : null, [effectiveConfig.muted, effectiveConfig.outputMode, paused, target, volume, playbackId]);
   const hasVisiblePresentation = effectiveConfig.outputMode !== 'audio-only' && (
     receiver.stream ? receiver.stream.getVideoTracks().length > 0 : receiver.relayMedia ? receiver.relayMedia.hasVideo
       : mediaPresentation ? isForegroundPresentation(mediaPresentation) : target.kind !== 'idle'
@@ -51,6 +55,7 @@ export function CastWidget({ context }: ReactWidgetProps): React.JSX.Element {
   useEffect(() => {
     const next = liveMedia ? null : target.kind === 'youtube'
       ? { provider: 'youtube' as const, ...(target.videoId ? { videoId: target.videoId } : {}), muted: effectiveConfig.muted, paused, volume, outputMode: effectiveConfig.outputMode,
+        ...(playbackId ? { playbackId } : {}),
         ...(target.playlistId ? { playlistId: target.playlistId } : {}), ...(target.index ? { index: target.index } : {}) }
       : target.kind === 'website' ? { provider: 'website' as const, url: target.url, outputMode: effectiveConfig.outputMode } : mediaPresentation;
     const updatePresentation = async (): Promise<void> => {
@@ -61,7 +66,7 @@ export function CastWidget({ context }: ReactWidgetProps): React.JSX.Element {
       context.telemetry.disclose({ operation: 'cast.presentation.update', category: 'dependency_transport', cause, publicMessage: publicFailure('dependency_transport', 'The plugin service is temporarily unavailable.').message });
     });
     return undefined;
-  }, [context, effectiveConfig.muted, effectiveConfig.outputMode, hasVisiblePresentation, liveMedia, mediaPresentation, paused, target, volume]);
+  }, [context, effectiveConfig.muted, effectiveConfig.outputMode, hasVisiblePresentation, liveMedia, mediaPresentation, paused, target, volume, playbackId]);
   if (liveMedia) {
     const media = <LivePlayback context={context} stream={receiver.stream} {...(receiver.relayMedia ? { relayUrl: receiver.relayMedia.url, relayHasAudio: receiver.relayMedia.hasAudio } : {})}
       paused={paused} volume={volume} muted={effectiveConfig.muted || effectiveConfig.outputMode === 'video-only'} visible={hasVisiblePresentation}

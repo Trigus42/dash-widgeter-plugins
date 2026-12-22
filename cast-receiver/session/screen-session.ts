@@ -12,6 +12,7 @@ import { closeResumeRoom as closeResumeRoomAt, closeRevokedReceivers, discardUnc
 import { publishSessionState, type ScreenSession, type TimerHandle } from './session-publication';
 import { createAuthenticatedHandler } from './authenticated-handler';
 import { ReceiverPlatformHandler } from './platform-handler';
+import { createQueueCompletion } from './queue-completion';
 
 const CAST_UNAVAILABLE_MESSAGE = publicFailure('dependency_transport', 'The plugin service is temporarily unavailable.').message;
 export function createScreenSession(context: GuestWidgetContext): ScreenSession {
@@ -44,6 +45,10 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
   const publish = (patch: Partial<ScreenSession['state']>): void => { if (!disposed) publishSessionState(context, sessionId, state, patch, listeners); };
   const platform = new ReceiverPlatformHandler((request) => context.platform.request(request), (record) => context.telemetry.ingest(record));
   const authenticatedMessage = createAuthenticatedHandler({ state, connected, telemetry: context.telemetry, platform,
+    resolvePlaylist: (source, requestId) => context.resolveCastPlaylist(source, requestId),
+    cancelPlaylist: (requestId) => context.cancelCastPlaylist(requestId),
+    resolveVideoTitle: (source, requestId) => context.resolveCastVideoTitle(source, requestId),
+    cancelVideoTitle: (requestId) => context.cancelCastVideoTitle(requestId),
     current: (entry) => !disposed && entries.has(entry) && !entry.retired && entry.trusted,
     publish, advanceEpoch: () => ++authoritativeEpoch,
     revokeLivePresenter: () => {
@@ -56,8 +61,10 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
     publish({ status: 'error', error: CAST_UNAVAILABLE_MESSAGE });
   };
   const enqueue = (operation: () => Promise<void>): void => { lifecycle = lifecycle.then(operation).catch(report); };
+  const completeQueue = createQueueCompletion(() => state.queue, connected, authenticatedMessage);
   const dismissalInterval = context.getCastState ? window.setInterval(() => {
     void context.getCastState().then((hostState) => {
+      if (!disposed) completeQueue(hostState?.endedItemId);
       const action = hostState?.resumeAuthorityCurrent === false && !resumeRevoked ? { action: 'unlink', version: observedDecisionVersion + 1 } : hostState?.sasDecision;
       if (disposed || !action || typeof action !== 'object') return;
       const record = action as Record<string, unknown>;
@@ -68,7 +75,7 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
         recoveryControllers.forEach((controller) => controller.abort()); recoveryControllers.clear();
         const revokedEntries = [...entries].filter((entry) => entry !== pairing);
         const bindings = [...resumeAuthorities.values()];
-        revokedEntries.forEach((entry) => { platform.retire(entry); retireReceiver(entry, connected); });
+        revokedEntries.forEach((entry) => { platform.retire(entry); authenticatedMessage.retire(entry); retireReceiver(entry, connected); });
         resumeEntries.clear(); resumeAuthorities.clear(); listeningBindings.clear(); livePresenter = undefined; sasOwner = undefined; clearTimeout(sasTimer);
         revokedEntries.forEach((entry) => entries.delete(entry));
         delete state.sas; delete state.sasTrusted;
@@ -78,14 +85,14 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
       }
       if (!sasOwner || record.action !== 'sas' || record.sas !== state.sas || record.decision !== 'dismiss') return;
       const entry = sasOwner; sasOwner = undefined; clearTimeout(sasTimer);
-      platform.retire(entry); entry.receiver?.confirmSas(false); entry.trusted = false;
+      platform.retire(entry); authenticatedMessage.retire(entry); entry.receiver?.confirmSas(false); entry.trusted = false;
       delete state.sas; delete state.sasTrusted; publish({});
     }).catch(report);
   }, 200) : undefined;
   const applyConnection = (entry: ReceiverEntry, expectedGeneration: string, event: { generation: string; trusted: boolean }): void => {
     if (disposed || entry.retired || event.generation !== expectedGeneration) return;
     entry.trusted = event.trusted;
-    if (!event.trusted) platform.retire(entry);
+    if (!event.trusted) { platform.retire(entry); authenticatedMessage.retire(entry); }
     if (event.trusted) {
       entry.confirmed = true;
       if (!sasOwner || sasOwner === entry) { delete state.sas; publish({ sasTrusted: true }); }
@@ -118,7 +125,7 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
       sasOwner = entry; delete state.sasTrusted; clearTimeout(sasTimer);
       sasTimer = setTimeout(() => {
         if (sasOwner !== entry) return;
-        sasOwner = undefined; platform.retire(entry); entry.receiver?.confirmSas(false); entry.trusted = false; delete state.sas; delete state.sasTrusted; publish({});
+        sasOwner = undefined; platform.retire(entry); authenticatedMessage.retire(entry); entry.receiver?.confirmSas(false); entry.trusted = false; delete state.sas; delete state.sasTrusted; publish({});
       }, config.sasTimeoutSeconds * 1_000);
     }
     if (sasOwner === entry && latest.sasTrusted === true) {
@@ -141,7 +148,7 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
     recoveryControllers.get(bindingId)?.abort(); recoveryControllers.delete(bindingId);
     const binding = resumeAuthorities.get(bindingId); resumeAuthorities.delete(bindingId);
     const rooms: Promise<void>[] = [];
-    for (const owner of entries) if (owner.resumeBinding?.bindingId === bindingId) platform.retire(owner);
+    for (const owner of entries) if (owner.resumeBinding?.bindingId === bindingId) { platform.retire(owner); authenticatedMessage.retire(owner); }
     for (const entry of entries) if (entry.resumeBinding?.bindingId === bindingId) {
       entry.retired = true; entry.bindingAbort?.abort(); connected.delete(entry); clearDisconnectedMedia(entry); entry.receiver?.close(); entries.delete(entry);
       rooms.push(entry.room.close());
@@ -152,7 +159,7 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
       rooms.length === 0 && binding ? closeResumeRoom(binding) : Promise.resolve()]);
   };
   const disposeEntry = async (entry: ReceiverEntry): Promise<void> => {
-    platform.retire(entry);
+    platform.retire(entry); authenticatedMessage.retire(entry);
     entry.retired = true; entry.bindingAbort?.abort(); connected.delete(entry); if (pairing === entry) pairing = undefined;
     if (sasOwner === entry) { sasOwner = undefined; clearTimeout(sasTimer); delete state.sas; delete state.sasTrusted; }
     clearDisconnectedMedia(entry); entry.receiver?.close();
@@ -181,14 +188,14 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
           if (disposed || entry.retired) return; entry.state = next;
           if (next.peerCount > 0 && !entry.connected) { entry.connected = true; connected.add(entry); entry.receiver?.send?.({ type: 'queue-snapshot', snapshot: state.queue, conflict: false, pairingVisible: state.pairingVisible }); }
           if (next.peerCount === 0 && (entry.connected || next.status === 'error')) {
-            platform.retire(entry); entry.retired = true; entry.bindingAbort?.abort(); entry.connected = false; connected.delete(entry); entries.delete(entry); resumeEntries.delete(binding.bindingId); listeningBindings.delete(binding.bindingId);
+            platform.retire(entry); authenticatedMessage.retire(entry); entry.retired = true; entry.bindingAbort?.abort(); entry.connected = false; connected.delete(entry); entries.delete(entry); resumeEntries.delete(binding.bindingId); listeningBindings.delete(binding.bindingId);
             if (sasOwner === entry) { sasOwner = undefined; clearTimeout(sasTimer); }
             clearDisconnectedMedia(entry); entry.receiver?.close(); publish({ peerCount: connected.size, status: state.command || state.stream || state.relayMedia ? 'casting' : connected.size ? 'paired' : 'disconnected' });
             if (binding.expiresAt <= Date.now()) { void mutateBindings(() => context.castResume.delete(binding.bindingId)).catch(report); resumeAuthorities.delete(binding.bindingId); return; }
             if (!disposed && generation === resumeGeneration && !recoverySignal.aborted) void listen(); return;
           }
           aggregate(entry);
-        }, undefined, context.castResume ? (bindingId) => bindingId === binding.bindingId ? revokeBinding(bindingId) : Promise.reject(new Error('Cast resume binding does not belong to this sender')) : undefined, authenticatedMessage(entry), (event) => { if (disposed || entry.retired || event.generation !== options.generation) return; entry.trusted = event.trusted; if (!event.trusted) platform.retire(entry); if (event.trusted && !sasOwner) publish({ sasTrusted: true }); }, (record) => context.telemetry.ingest(record));
+        }, undefined, context.castResume ? (bindingId) => bindingId === binding.bindingId ? revokeBinding(bindingId) : Promise.reject(new Error('Cast resume binding does not belong to this sender')) : undefined, authenticatedMessage(entry), (event) => { if (disposed || entry.retired || event.generation !== options.generation) return; entry.trusted = event.trusted; if (!event.trusted) { platform.retire(entry); authenticatedMessage.retire(entry); } if (event.trusted && !sasOwner) publish({ sasTrusted: true }); }, (record) => context.telemetry.ingest(record));
         await entry.receiver.listening;
       } catch (cause) {
         listeningBindings.delete(binding.bindingId);
@@ -230,7 +237,7 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
         if (entry.trusted) entry.receiver?.send?.({ type: 'queue-snapshot', snapshot: state.queue, conflict: false, pairingVisible: state.pairingVisible });
         if (pairing === entry) { pairing = undefined; clearTimeout(renewal); enqueue(allocate); } }
       if (next.peerCount === 0 && entry.connected) {
-        platform.retire(entry); entry.retired = true; entry.bindingAbort?.abort(); entry.connected = false; connected.delete(entry);
+        platform.retire(entry); authenticatedMessage.retire(entry); entry.retired = true; entry.bindingAbort?.abort(); entry.connected = false; connected.delete(entry);
         if (sasOwner === entry) { sasOwner = undefined; clearTimeout(sasTimer); delete state.sas; delete state.sasTrusted; }
         clearDisconnectedMedia(entry); entry.receiver?.close(); entries.delete(entry); const generation = resumeGeneration; const settle = entry.bindingInstall ?? Promise.resolve();
         void settle.then(async () => {
@@ -282,7 +289,7 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
   };
   if (!config.relayUrl) report('Configure and approve a signaling origin.'); else { enqueue(resume); enqueue(allocate); }
   return { state, subscribe(listener) { listeners.add(listener); listener({ ...state }); return () => listeners.delete(listener); },
-    close() { disposed = true; platform.close(); abort.abort(); recoveryControllers.clear(); clearInterval(dismissalInterval); clearTimeout(renewal); clearTimeout(sasTimer);
+    close() { disposed = true; authenticatedMessage.dispose(); platform.close(); abort.abort(); recoveryControllers.clear(); clearInterval(dismissalInterval); clearTimeout(renewal); clearTimeout(sasTimer);
       for (const entry of entries) { entry.bindingAbort?.abort(); entry.receiver?.close(); if (!entry.confirmed) void mutateBindings(() => discardUnconfirmedBinding(entry, (id) => context.castResume.delete(id))).catch(report); }
       state.stream = null; state.relayMedia = null; entries.clear(); resumeEntries.clear(); resumeAuthorities.clear(); listeningBindings.clear(); connected.clear(); pairing = undefined; livePresenter = undefined; sasOwner = undefined; listeners.clear(); } };
 }
