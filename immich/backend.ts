@@ -109,21 +109,31 @@ export async function loadImmichOptions(
   const store = source ? new MirrorStore(await context.volume.database.retained(OFFLINE_PHOTOS_VOLUME)) : null;
   if (fieldKey === 'mirrorStatus') {
     const status = store ? await readMirrorStatus(store, source)
-      : { matching: 0, targeted: 0, downloaded: 0, bytes: 0, syncedAt: null };
+      : { phase: 'idle' as const, matching: 0, targeted: 0, downloaded: 0, bytes: 0, syncedAt: null };
     const percent = status.targeted > 0 ? Math.min(100, Math.floor(status.downloaded / status.targeted * 100)) : 0;
     return [
-      { label: 'Matching media', value: String(status.matching) },
-      { label: 'Downloaded / targeted', value: `${status.downloaded} / ${status.targeted} (${percent}%)` },
+      { label: 'Status', value: status.phase === 'scanning' ? 'Scanning media'
+        : status.phase === 'downloading' ? 'Downloading media' : status.syncedAt ? 'Synchronized' : 'Not synchronized' },
+      { label: 'Matching media', value: status.phase === 'scanning' ? 'Scanning media' : String(status.matching) },
+      { label: 'Downloaded / targeted', value: status.phase === 'scanning' ? 'Waiting for scan'
+        : `${status.downloaded} / ${status.targeted} (${percent}%)` },
       { label: 'Stored media', value: `${(status.bytes / 1024 ** 2).toFixed(1)} MB` },
       { label: 'Last synchronization', value: status.syncedAt ? new Date(status.syncedAt).toLocaleString() : 'Not synchronized' },
     ];
   }
   if (!source || !store) throw new Error('Enter the server URL first.');
   const catalog = await readMirrorCatalog(store, source);
+  const service = new ImmichService({ request: (req) => context.http(req) }, config);
+  if ((fieldKey === 'albums' || fieldKey === 'mirrorAlbums') && config.apiKey) {
+    try {
+      return await service.listAlbums();
+    } catch (error) {
+      if (!catalog) throw error;
+      return catalog.albums;
+    }
+  }
   if (catalog) return readMirrorOptions(store, source, fieldKey);
   if (!config.apiKey) throw new Error('Enter the API key first.');
-  const service = new ImmichService({ request: (req) => context.http(req) }, config);
-  if (fieldKey === 'albums' || fieldKey === 'mirrorAlbums') return service.listAlbums();
   if (fieldKey === 'people' || fieldKey === 'mirrorPeople') return service.listPeople();
   return service.listTags();
 }

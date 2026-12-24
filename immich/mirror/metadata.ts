@@ -4,6 +4,7 @@ import type { MirrorCatalog } from '../model/types';
 import { isMirrorCatalog } from './validation';
 
 export interface ImmichMirrorStatus {
+  phase: 'idle' | 'scanning' | 'downloading';
   matching: number;
   targeted: number;
   downloaded: number;
@@ -29,9 +30,13 @@ export async function readMirrorOptions(mirror: MirrorStore, source: string, fie
 }
 
 export async function readMirrorStatus(mirror: MirrorStore, source: string): Promise<ImmichMirrorStatus> {
-  const [value, stats] = await Promise.all([mirror.metadata.get(source, 'status'), mirror.stats(source)]);
+  const [value, progress, stats] = await Promise.all([
+    mirror.metadata.get(source, 'status'), mirror.metadata.get(source, 'progress'), mirror.stats(source),
+  ]);
   const status = value && typeof value === 'object' && !Array.isArray(value) ? value : {};
-  return { matching: typeof status.matching === 'number' ? status.matching : 0,
+  const phase = progress && typeof progress === 'object' && !Array.isArray(progress) ? progress.phase : null;
+  return { phase: phase === 'scanning' || phase === 'downloading' ? phase : 'idle',
+    matching: typeof status.matching === 'number' ? status.matching : 0,
     targeted: typeof status.targeted === 'number' ? status.targeted : 0,
     syncedAt: typeof status.syncedAt === 'number' ? status.syncedAt : null,
     downloaded: stats.count, bytes: stats.bytes };

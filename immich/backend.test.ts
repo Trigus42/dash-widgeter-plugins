@@ -3,8 +3,60 @@ import type { GuestWidgetContext, OptionsContext } from '@/sandbox/sdk';
 import { ImmichBackend, loadImmichOptions } from './backend';
 import { asset, mirrorFixture } from './mirror/sync.fixture';
 import { ImmichMirror } from './mirror/sync';
+import { metadataKey } from './mirror/store';
 
 describe('offline Immich selectors', () => {
+  it('shows scanning instead of an unknown zero target, then displays download counts', async () => {
+    const fixture = mirrorFixture();
+    const entered = Promise.withResolvers<void>();
+    const release = Promise.withResolvers<void>();
+    const http = fixture.context.http.bind(fixture.context);
+    fixture.context.http = async (request) => {
+      if (request.url.endsWith('/users/me')) { entered.resolve(); await release.promise; }
+      return http(request);
+    };
+    const mirror = new ImmichMirror(fixture.context, fixture.config);
+    const syncing = mirror.sync();
+    await entered.promise;
+    try {
+      const rows = await loadImmichOptions(fixture.context as unknown as OptionsContext, 'mirrorStatus', fixture.config);
+      expect(rows).toContainEqual({ label: 'Status', value: 'Scanning media' });
+      expect(rows).toContainEqual({ label: 'Downloaded / targeted', value: 'Waiting for scan' });
+      expect(rows.some((row) => row.value === '0 / 0 (0%)')).toBe(false);
+    } finally { release.resolve(); }
+    await syncing;
+    const rows = await loadImmichOptions(fixture.context as unknown as OptionsContext, 'mirrorStatus', fixture.config);
+    expect(rows).toContainEqual({ label: 'Status', value: 'Synchronized' });
+    expect(rows).toContainEqual({ label: 'Downloaded / targeted', value: '3 / 3 (100%)' });
+  });
+
+  it('clears scanning on cancellation before the next synchronization starts', async () => {
+    const fixture = mirrorFixture();
+    const entered = Promise.withResolvers<void>();
+    const release = Promise.withResolvers<void>();
+    const http = fixture.context.http.bind(fixture.context);
+    fixture.context.http = async (request) => {
+      if (request.url.endsWith('/users/me')) { entered.resolve(); await release.promise; }
+      return http(request);
+    };
+    const mirror = new ImmichMirror(fixture.context, fixture.config);
+    const syncing = mirror.sync();
+    const rejected = expect(syncing).rejects.toMatchObject({ kind: 'canceled' });
+    await entered.promise;
+    mirror.cancel(); release.resolve(); await rejected;
+    expect((await new ImmichMirror(fixture.context, fixture.config).status()).phase).toBe('idle');
+  });
+
+  it('clears the scanning indicator after a failed scan without discarding retained metadata', async () => {
+    const fixture = mirrorFixture();
+    const mirror = new ImmichMirror(fixture.context, fixture.config);
+    await mirror.sync();
+    fixture.failScan();
+    await expect(mirror.sync()).rejects.toBeDefined();
+    expect((await mirror.status()).phase).toBe('idle');
+    expect(await fixture.volume.get(metadataKey(mirror.source(), 'status'))).not.toBeNull();
+    expect((await mirror.readAssets()).length).toBe(3);
+  });
   it.each(['albums', 'people', 'tags', 'mirrorAlbums', 'mirrorPeople', 'mirrorTags'])(
     'keeps an empty mirrored %s catalog usable without server access', async (field) => {
       const http = vi.fn();
@@ -16,6 +68,39 @@ describe('offline Immich selectors', () => {
       expect(http).not.toHaveBeenCalled();
     },
   );
+
+  it.each(['albums', 'mirrorAlbums'])('refreshes %s beyond the retained catalog, including shared albums', async (field) => {
+    const http = vi.fn().mockResolvedValue({ ok: true, status: 200, headers: {}, data: [
+      { id: 'owned', albumName: 'My album' }, { id: 'shared', albumName: 'Family album' },
+    ] });
+    const context = { http, volume: { database: { retained: async () => ({
+      get: async (key: string) => ({ key, bytes: 0,
+        value: { albums: [{ value: 'owned', label: 'My album' }], people: [], tags: [], memberships: {} } }),
+    }) } } } as unknown as OptionsContext;
+    await expect(loadImmichOptions(context, field,
+      { serverUrl: 'https://photos.example', apiKey: '{{secret:apiKey}}' })).resolves.toEqual([
+      { value: 'owned', label: 'My album' }, { value: 'shared', label: 'Family album' },
+    ]);
+    expect(http).toHaveBeenCalledWith(expect.objectContaining({ url: 'https://photos.example/api/albums', method: 'GET' }));
+  });
+
+  it.each(['albums', 'mirrorAlbums'])('preserves offline %s when the server cannot refresh', async (field) => {
+    const http = vi.fn().mockResolvedValue({ ok: false, status: 503, headers: {}, data: null });
+    const context = { http, volume: { database: { retained: async () => ({
+      get: async (key: string) => ({ key, bytes: 0,
+        value: { albums: [{ value: 'shared', label: 'Family album' }], people: [], tags: [], memberships: {} } }),
+    }) } } } as unknown as OptionsContext;
+    await expect(loadImmichOptions(context, field,
+      { serverUrl: 'https://photos.example', apiKey: '{{secret:apiKey}}' }))
+      .resolves.toEqual([{ value: 'shared', label: 'Family album' }]);
+  });
+
+  it.each(['albums', 'mirrorAlbums'])('reports %s refresh failures without a retained catalog', async (field) => {
+    const http = vi.fn().mockResolvedValue({ ok: false, status: 403, headers: {}, data: null });
+    const context = { http, volume: { database: { retained: async () => ({ get: async () => null }) } } } as unknown as OptionsContext;
+    await expect(loadImmichOptions(context, field,
+      { serverUrl: 'https://photos.example', apiKey: '{{secret:apiKey}}' })).rejects.toMatchObject({ kind: 'permission' });
+  });
 
   it('uses retained face and album metadata without network even when called directly', async () => {
     const fixture = mirrorFixture([asset('offline')]);

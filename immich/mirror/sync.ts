@@ -80,7 +80,7 @@ export class ImmichMirror {
   }
 
   async status(): Promise<ImmichMirrorStatus> {
-    if (!this.server) return { matching: 0, targeted: 0, downloaded: 0, bytes: 0, syncedAt: null };
+    if (!this.server) return { phase: 'idle', matching: 0, targeted: 0, downloaded: 0, bytes: 0, syncedAt: null };
     return readMirrorStatus(await this.store(), this.server);
   }
 
@@ -90,13 +90,19 @@ export class ImmichMirror {
     const config = readMirrorConfig(this.rawConfig);
     if (!config.enabled || !this.server) return this.readAssets(signal);
     try {
-      const store = await this.store(signal);
+      const volume = await this.context.volume.database.retained(OFFLINE_PHOTOS_VOLUME);
+      this.assertCurrent(signal);
+      const store = new MirrorStore(guardedVolume(volume, () => this.assertCurrent(signal), signal));
       return await store.volume.withLock(`sync:${this.server}`, async () => {
-        await this.synchronize(config, store, () => this.assertCurrent(signal));
-        this.assertCurrent(signal);
-        const assets = await this.readAssets(signal);
-        this.assertCurrent(signal);
-        return assets;
+        try {
+          await store.metadata.put(this.server, 'progress', { phase: 'scanning' });
+          await this.synchronize(config, store, () => this.assertCurrent(signal));
+          this.assertCurrent(signal);
+          return await this.readAssets(signal);
+        } finally {
+          // Cleanup stays inside the lock, including cancellation, before a successor can publish progress.
+          await new MirrorStore(volume).metadata.put(this.server, 'progress', { phase: 'idle' });
+        }
       });
     } catch (error) {
       const failure = error instanceof MirrorSyncError ? error : new MirrorSyncError(
@@ -133,6 +139,7 @@ export class ImmichMirror {
       status: { matching: matching.length, targeted: candidates.length, syncedAt },
       catalog: catalogValue(catalog), owner: { id: owner },
     }, outside);
+    await store.metadata.put(this.server, 'progress', { phase: 'downloading' });
     const retained = entries.filter((entry) => allowed.has(entry.key));
     const target = await this.downloadTargets(api, candidates, catalog, retained, config, store);
     const obsolete = retained.filter((entry) => !target.has(entry.key)).map((entry) => entry.key);

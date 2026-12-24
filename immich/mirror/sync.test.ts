@@ -220,7 +220,7 @@ describe('durable Immich mirror', () => {
     fixture.failMedia('a');
     const mirror = new ImmichMirror(fixture.context, fixture.config);
     await expect(mirror.sync()).rejects.toMatchObject({ kind: 'unreachable' });
-    expect(await mirror.status()).toEqual({ matching: 1, targeted: 1, downloaded: 0, bytes: 0, syncedAt: null });
+    expect(await mirror.status()).toEqual({ phase: 'idle', matching: 1, targeted: 1, downloaded: 0, bytes: 0, syncedAt: null });
     expect(await mirror.options('albums')).toEqual([{ value: 'album', label: 'Travel' }]);
   });
 
