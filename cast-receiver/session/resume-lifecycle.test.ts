@@ -25,7 +25,7 @@ describe('receiver resume lifecycle', () => {
 
   it('allows independent provisioning while another sender relay request is blocked', async () => {
     const blocked = Promise.withResolvers<{ bindingId: string; lifetimeMs: number }>();
-    const relay = { createRoom: vi.fn(), deleteRoom: vi.fn(), reconnectResume: vi.fn(), provisionResume: vi.fn(async (_url: string, _room: string, id: string) => id === peer.bindingId ? blocked.promise : { bindingId: id, lifetimeMs: 60_000 }), revokeResume: vi.fn(async () => {}) };
+    const relay = { createRoom: vi.fn(), deleteRoom: vi.fn(), reconnectResume: vi.fn(), registerResume: vi.fn(), provisionResume: vi.fn(async (_url: string, _room: string, id: string) => id === peer.bindingId ? blocked.promise : { bindingId: id, lifetimeMs: 60_000 }), revokeResume: vi.fn(async () => {}) };
     let stored: ReceiverResumeBinding[] = []; let chain = Promise.resolve();
     const serialize = <T>(operation: () => Promise<T>): Promise<T> => { const pending = chain.then(operation); chain = pending.then(() => {}, () => {}); return pending; };
     const store = { get: async () => [...stored], replace: async (next: ReceiverResumeBinding[]) => { stored = next; } };
@@ -51,7 +51,7 @@ describe('receiver resume lifecycle', () => {
 
   it('rolls back a host relay response arriving after session cancellation', async () => {
     const controller = new AbortController(); const result = Promise.withResolvers<{ bindingId: string; lifetimeMs: number }>();
-    const relay = { createRoom: vi.fn(), deleteRoom: vi.fn(), reconnectResume: vi.fn(), provisionResume: vi.fn(() => result.promise), revokeResume: vi.fn(async () => {}) };
+    const relay = { createRoom: vi.fn(), deleteRoom: vi.fn(), reconnectResume: vi.fn(), registerResume: vi.fn(), provisionResume: vi.fn(() => result.promise), revokeResume: vi.fn(async () => {}) };
     const store = { get: vi.fn(), replace: vi.fn() };
     const provision = provisionReceiverResume('https://relay.example', { roomId: room.roomId }, peer, store, controller.signal, undefined, relay);
     controller.abort(); result.resolve({ bindingId: peer.bindingId, lifetimeMs: 60_000 });
@@ -123,7 +123,7 @@ describe('receiver resume lifecycle', () => {
     const now = 1_700_000_000_000; vi.spyOn(Date, 'now').mockReturnValue(now);
     const fetchSpy = vi.fn(); vi.stubGlobal('fetch', fetchSpy);
     const castRelay = {
-      createRoom: vi.fn(), deleteRoom: vi.fn(), reconnectResume: vi.fn(),
+      createRoom: vi.fn(), deleteRoom: vi.fn(), reconnectResume: vi.fn(), registerResume: vi.fn(),
       provisionResume: vi.fn(async () => ({ bindingId: peer.bindingId, lifetimeMs: 10_000 })),
       revokeResume: vi.fn(async () => undefined),
     };

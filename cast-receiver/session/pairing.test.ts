@@ -59,7 +59,7 @@ describe('createPairingSession', () => {
   });
   it('deletes a host room whose creation completes after cancellation', async () => {
     const controller = new AbortController(); const result = Promise.withResolvers<Omit<typeof room, 'kind' | 'ownerCapability'>>();
-    const relay = { createRoom: vi.fn(() => result.promise), deleteRoom: vi.fn(async () => {}), provisionResume: vi.fn(), reconnectResume: vi.fn(), revokeResume: vi.fn() };
+    const relay = { createRoom: vi.fn(() => result.promise), deleteRoom: vi.fn(async () => {}), provisionResume: vi.fn(), registerResume: vi.fn(), reconnectResume: vi.fn(), revokeResume: vi.fn() };
     const pending = createPairingSession('https://relay.example', controller.signal, vi.fn(), relay);
     controller.abort(); result.resolve(room);
     await expect(pending).rejects.toMatchObject({ name: 'AbortError' });
@@ -108,7 +108,7 @@ describe('createPairingSession', () => {
     const castRelay = {
       createRoom: vi.fn(async () => ({ roomId: capability('R'), roomJoinCode: '654321', generation: capability('G'), lifetimeMs: 60_000, joinCodeLifetimeMs: 30_000, receiverAttachmentTicket: capability('T') })),
       deleteRoom: vi.fn(async () => undefined),
-      provisionResume: vi.fn(), reconnectResume: vi.fn(), revokeResume: vi.fn(),
+      provisionResume: vi.fn(), registerResume: vi.fn(), reconnectResume: vi.fn(), revokeResume: vi.fn(),
     };
     const session = await createPairingSession('https://relay.example', new AbortController().signal, async () => undefined, castRelay);
     expect(fetchSpy).not.toHaveBeenCalled();
@@ -119,7 +119,7 @@ describe('createPairingSession', () => {
   });
   it('falls back to anonymous room creation when host castRelay has no auth token', async () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(new Response(JSON.stringify(room), { status: 201 }))));
-    const castRelay = { createRoom: vi.fn(async () => null), deleteRoom: vi.fn(), provisionResume: vi.fn(), reconnectResume: vi.fn(), revokeResume: vi.fn() };
+    const castRelay = { createRoom: vi.fn(async () => null), deleteRoom: vi.fn(), provisionResume: vi.fn(), registerResume: vi.fn(), reconnectResume: vi.fn(), revokeResume: vi.fn() };
     const session = await createPairingSession('https://relay.example', new AbortController().signal, async () => undefined, castRelay);
     expect(castRelay.createRoom).toHaveBeenCalledWith('https://relay.example/');
     expect(session.ownerCapability).toBe(capability('O'));

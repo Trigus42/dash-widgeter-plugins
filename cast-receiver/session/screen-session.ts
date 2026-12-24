@@ -1,6 +1,7 @@
 import type { GuestWidgetContext } from '@/sandbox/sdk';
 import type { SpakeRuntimeAsset } from '@/core/cast/crypto/runtime';
 import { retryResumeRendezvous } from '@/core/cast/setup/resume-retry';
+import { CastResumeLookupError } from '@/core/cast/setup/receiver-client';
 import { createPairingSession } from './pairing';
 import { provisionReceiverResume } from './resume-lifecycle';
 import { reconnectReceiverResource } from './resume-resource';
@@ -166,7 +167,7 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
     resumeEntries.delete(bindingId); listeningBindings.delete(bindingId);
     publish({ peerCount: connected.size });
     await Promise.all([mutateBindings(() => context.castResume.delete(bindingId)), ...rooms,
-      rooms.length === 0 && binding ? closeResumeRoom(binding) : Promise.resolve()]);
+      binding ? closeResumeRoom(binding) : Promise.resolve()]);
   };
   const disposeEntry = async (entry: ReceiverEntry): Promise<void> => {
     platform.retire(entry); authenticatedMessage.retire(entry);
@@ -215,7 +216,12 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
         await entry.receiver.listening;
       } catch (cause) {
         listeningBindings.delete(binding.bindingId);
-        if (!recoverySignal.aborted) context.telemetry.failure({ operation: 'cast.resume.listen', category: 'dependency_transport', cause });
+        if (!recoverySignal.aborted && cause instanceof CastResumeLookupError && (cause.authority === 'not-found' || cause.authority === 'transient')
+          && binding.expiresAt > Date.now() && generation === resumeGeneration) {
+          const timer = setTimeout(() => { recoverySignal.removeEventListener('abort', cancel); if (!recoverySignal.aborted) void startResumeBinding(binding).catch(report); }, 1_000);
+          const cancel = (): void => clearTimeout(timer);
+          recoverySignal.addEventListener('abort', cancel, { once: true });
+        } else if (!recoverySignal.aborted) context.telemetry.failure({ operation: 'cast.resume.listen', category: 'dependency_transport', cause });
       }
     };
     await listen();

@@ -25,7 +25,13 @@ export async function discardUnconfirmedBinding(entry: ReceiverEntry, removeBind
 
 export async function closeResumeRoom(relayUrl: string, binding: ReceiverResumeBinding, castRelay?: GuestWidgetContext['castRelay']): Promise<void> {
   const base = castRelayHttpUrl(relayUrl);
-  if (!binding.ownerCapability) { if (castRelay) await castRelay.deleteRoom(base.href, binding.roomId); return; }
+  if (!binding.ownerCapability) {
+    if (castRelay) { await castRelay.revokeResume(base.href, binding.bindingId); await castRelay.deleteRoom(base.href, binding.roomId); }
+    return;
+  }
+  const revoked = await fetch(new URL('/v1/resume/revoke', base), { method: 'POST', headers: { authorization: `DashRoom ${binding.ownerCapability}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ kind: 'revokeResumeRequest', bindingId: binding.bindingId }) });
+  if (!revoked.ok && revoked.status !== 404) throw new Error(`Relay resume cleanup failed (${revoked.status})`);
   const response = await fetch(new URL(`/v1/rooms/${binding.roomId}`, base), { method: 'DELETE', headers: { authorization: `DashRoom ${binding.ownerCapability}` } });
   if (!response.ok && response.status !== 404) throw new Error(`Relay cleanup failed (${response.status})`);
 }
@@ -35,6 +41,5 @@ export function retireReceiver(entry: ReceiverEntry, connected: Set<ReceiverEntr
 }
 
 export async function closeRevokedReceivers(entries: ReceiverEntry[], bindings: ReceiverResumeBinding[], relayUrl: string, removeBinding: (id: string) => Promise<void>, castRelay?: GuestWidgetContext['castRelay']): Promise<void> {
-  const dormant = bindings.filter((binding) => !entries.some((entry) => entry.resumeBinding?.bindingId === binding.bindingId));
-  await Promise.all([...entries.map((entry) => entry.room.close()), ...dormant.map((binding) => closeResumeRoom(relayUrl, binding, castRelay)), ...bindings.map((binding) => removeBinding(binding.bindingId))]);
+  await Promise.all([...entries.map((entry) => entry.room.close()), ...bindings.map((binding) => closeResumeRoom(relayUrl, binding, castRelay)), ...bindings.map((binding) => removeBinding(binding.bindingId))]);
 }

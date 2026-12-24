@@ -524,7 +524,8 @@ describe('screen session room lifecycle', () => {
     expect(session.state.peerCount).toBe(1);
     await expect(revokes[1]!('a'.repeat(43))).rejects.toThrow('does not belong');
     await revokes[0]!('a'.repeat(43));
-    expect(vi.mocked(fetch).mock.calls[0]?.[0]).toEqual(new URL(`https://relay.example/v1/rooms/${rooms[0]!.roomId}`));
+    expect(vi.mocked(fetch).mock.calls[0]?.[0]).toEqual(new URL('https://relay.example/v1/resume/revoke'));
+    expect(vi.mocked(fetch).mock.calls[1]?.[0]).toEqual(new URL(`https://relay.example/v1/rooms/${rooms[0]!.roomId}`));
     expect(rooms[1]!.close).not.toHaveBeenCalled();
     expect(deleteBinding).toHaveBeenCalledWith('a'.repeat(43));
     states[1]!({ status: 'disconnected', command: null, presentationEpoch: 0, stream: null, peerCount: 0, error: null });
