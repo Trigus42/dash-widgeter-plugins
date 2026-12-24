@@ -1,12 +1,21 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MAX_CAST_RESUME_LIFETIME_MS } from '@/cast-protocol/lifetime';
 import { createPairingSession } from './pairing';
+import { castRelayHttpUrl } from '@/core/cast/setup/setup-url';
 
 const capability = (character: string) => character.repeat(43);
 const room = { kind: 'anonymousRoomView', roomId: capability('R'), roomJoinCode: '123456', generation: capability('G'), lifetimeMs: 60_000, joinCodeLifetimeMs: 30_000, receiverAttachmentTicket: capability('T'), ownerCapability: capability('O') };
 
 describe('createPairingSession', () => {
   afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+  it('creates a room using the normalized WebSocket relay origin', async () => {
+    const fetcher = vi.fn<typeof fetch>(async () => new Response(JSON.stringify(room), { status: 201 }));
+    vi.stubGlobal('fetch', fetcher);
+    const session = await createPairingSession(castRelayHttpUrl('wss://relay.example').href,
+      new AbortController().signal, vi.fn(async () => {}));
+    expect(fetcher.mock.calls[0]?.[0]).toEqual(new URL('https://relay.example/v1/rooms'));
+    expect(session.options.relayUrl).toBe('wss://relay.example/v1/socket');
+  });
   it('generates PAKE authentication locally and validates the socket origin', async () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(new Response(JSON.stringify(room), { status: 201 }))));
     vi.stubGlobal('crypto', { getRandomValues: (value: Uint32Array) => { value[0] = 384910; return value; } });
@@ -17,6 +26,13 @@ describe('createPairingSession', () => {
     if (result.options.mode !== 'pairing') throw new Error('pairing mode required');
     expect(result.options.ownerCapability).toBe(capability('O'));
   });
+  it('preserves denied origin when cleanup also loses transport', async () => {
+    const failure = new Error('Origin not approved');
+    const cleanup = new TypeError('Failed to fetch');
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce(new Response(JSON.stringify(room), { status: 201 })).mockRejectedValueOnce(cleanup));
+    await expect(createPairingSession('https://relay.example', new AbortController().signal, async () => { throw failure; }))
+      .rejects.toMatchObject({ name: 'AggregateError', message: failure.message, cause: failure, errors: [failure, cleanup] });
+  });
   it('rejects anonymous renewal without extending lifetime', async () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(new Response(JSON.stringify(room), { status: 201 }))));
     const result = await createPairingSession('https://relay.example', new AbortController().signal, vi.fn(() => Promise.resolve()));
@@ -26,7 +42,10 @@ describe('createPairingSession', () => {
     const fetcher = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify(room), { status: 201 })).mockResolvedValueOnce(new Response(null, { status: 204 }));
     vi.stubGlobal('fetch', fetcher);
     await expect(createPairingSession('https://relay.example', new AbortController().signal, vi.fn(() => Promise.reject(new Error('not approved'))))).rejects.toThrow('not approved');
-    expect(fetcher.mock.calls[1]).toEqual([new URL(`https://relay.example/v1/rooms/${room.roomId}`), { method: 'DELETE', headers: { authorization: `DashRoom ${room.ownerCapability}` } }]);
+    expect(fetcher.mock.calls[1]?.[0]).toEqual(new URL(`https://relay.example/v1/rooms/${room.roomId}`));
+    const cleanup = fetcher.mock.calls[1]?.[1] as RequestInit;
+    expect(cleanup.headers).toEqual({ authorization: `DashRoom ${room.ownerCapability}` });
+    expect(cleanup.signal).toBeInstanceOf(AbortSignal);
   });
   it.each([-7, 7])('subtracts transport, decoding and origin approval elapsed time despite %i days of wall clock skew', async (days) => {
     let now = 1_000; vi.stubGlobal('performance', { now: () => now });

@@ -13,12 +13,14 @@ import { publishSessionState, type ScreenSession, type TimerHandle } from './ses
 import { createAuthenticatedHandler } from './authenticated-handler';
 import { ReceiverPlatformHandler } from './platform-handler';
 import { createQueueCompletion } from './queue-completion';
+import { createPairingRecovery } from './pairing-recovery';
+import { castRelayHttpUrl } from '@/core/cast/setup/setup-url';
 
 const CAST_UNAVAILABLE_MESSAGE = publicFailure('dependency_transport', 'The plugin service is temporarily unavailable.').message;
 export function createScreenSession(context: GuestWidgetContext): ScreenSession {
   const config = readCastConfig(context.config);
   const state: ScreenSession['state'] = { status: 'connecting', command: null, presentationEpoch: 0, stream: null, peerCount: 0, error: null,
-    roomJoinCode: '', authCode: '', relayUrl: config.relayUrl, senderUrl: config.senderUrl, queue: createCastQueueSnapshot(config.autoplay), pairingReveal: 0, pairingVisible: false };
+    roomJoinCode: '', authCode: '', relayUrl: config.relayUrl, senderUrl: config.senderUrl, queue: createCastQueueSnapshot(config.autoplay), pairingReveal: 0, pairingVisible: false, pairingStatus: 'loading' };
   const listeners = new Set<(state: ScreenSession['state']) => void>();
   const listeningBindings = new Set<string>();
   const pendingBindingInstalls = new Map<string, { entry: ReceiverEntry; install: Promise<void> }>();
@@ -42,7 +44,11 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
   let resumeRevoked = false;
   const sessionId = crypto.randomUUID();
   const closeResumeRoom = (binding: NonNullable<ReceiverEntry['resumeBinding']>): Promise<void> => closeResumeRoomAt(config.relayUrl, binding, context.castRelay);
-  const publish = (patch: Partial<ScreenSession['state']>): void => { if (!disposed) publishSessionState(context, sessionId, state, patch, listeners); };
+  const publish = (patch: Partial<ScreenSession['state']>): void => {
+    if (!disposed) publishSessionState(context, sessionId, state, { ...patch,
+      ...(!sasOwner ? { roomJoinCode: (patch.pairingStatus ?? state.pairingStatus) === 'ready' ? pairing?.room.roomJoinCode ?? '' : '',
+        authCode: (patch.pairingStatus ?? state.pairingStatus) === 'ready' ? pairing?.room.authCode ?? '' : '' } : {}) }, listeners);
+  };
   const platform = new ReceiverPlatformHandler((request) => context.platform.request(request), (record) => context.telemetry.ingest(record));
   const authenticatedMessage = createAuthenticatedHandler({ state, connected, telemetry: context.telemetry, platform,
     resolvePlaylist: (source, requestId) => context.resolveCastPlaylist(source, requestId),
@@ -58,7 +64,7 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
   const report = (cause: unknown): void => {
     if (disposed) { context.telemetry.failure({ operation: 'cast.session.cleanup', category: 'dependency_transport', cause }); return; }
     context.telemetry.disclose({ operation: 'cast.session', category: 'dependency_transport', cause, publicMessage: CAST_UNAVAILABLE_MESSAGE });
-    publish({ status: 'error', error: CAST_UNAVAILABLE_MESSAGE });
+    publish({ status: 'error', error: CAST_UNAVAILABLE_MESSAGE, ...(!pairing && !sasOwner ? { roomJoinCode: '', authCode: '' } : {}) });
   };
   const enqueue = (operation: () => Promise<void>): void => { lifecycle = lifecycle.then(operation).catch(report); };
   const completeQueue = createQueueCompletion(() => state.queue, connected, authenticatedMessage);
@@ -70,6 +76,7 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
       const record = action as Record<string, unknown>;
       if (!Number.isSafeInteger(record.version) || Number(record.version) <= observedDecisionVersion) return;
       observedDecisionVersion = Number(record.version);
+      if (record.action === 'pairing') { if (!pairing && !sasOwner && validRelay) pairingRecovery.request(); return; }
       if (record.action === 'unlink') {
         resumeRevoked = true; resumeGeneration += 1;
         recoveryControllers.forEach((controller) => controller.abort()); recoveryControllers.clear();
@@ -95,7 +102,8 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
     if (!event.trusted) { platform.retire(entry); authenticatedMessage.retire(entry); }
     if (event.trusted) {
       entry.confirmed = true;
-      if (!sasOwner || sasOwner === entry) { delete state.sas; publish({ sasTrusted: true }); }
+      if (!sasOwner || sasOwner === entry) { delete state.sas; publish({ sasTrusted: true,
+        ...(!pairing ? { roomJoinCode: '', authCode: '' } : {}) }); }
       entry.receiver?.send?.({ type: 'queue-snapshot', snapshot: state.queue, conflict: false, pairingVisible: state.pairingVisible });
     }
   };
@@ -130,12 +138,14 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
     }
     if (sasOwner === entry && latest.sasTrusted === true) {
       sasOwner = undefined; clearTimeout(sasTimer); delete state.sas;
-      publish({ sasTrusted: true }); context.reportStatus(latest.error ? 'error' : 'ok', latest.error ?? ''); return;
+      publish({ sasTrusted: true, ...(!pairing ? { roomJoinCode: '', authCode: '' } : {}) });
+      context.reportStatus(latest.error ? 'error' : 'ok', latest.error ?? ''); return;
     }
     if (sasOwner === entry && !latest.sas) { sasOwner = undefined; clearTimeout(sasTimer); delete state.sas; delete state.sasTrusted; }
     const ownedSas = sasOwner?.state.sas;
     if (!ownedSas) { delete state.sas; if (state.sasTrusted !== true) delete state.sasTrusted; }
-    publish({ ...(ownedSas ? { sas: ownedSas } : {}),
+    publish({ ...(ownedSas && sasOwner ? { sas: ownedSas,
+      ...(!pairing ? { roomJoinCode: sasOwner.room.roomJoinCode, authCode: sasOwner.room.authCode } : {}) } : {}),
       ...(ownedSas && sasOwner?.state.sasTrusted !== undefined ? { sasTrusted: sasOwner.state.sasTrusted } : {}) });
     context.reportStatus(latest.error ? 'error' : 'ok', latest.error ?? '');
   };
@@ -160,12 +170,18 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
   };
   const disposeEntry = async (entry: ReceiverEntry): Promise<void> => {
     platform.retire(entry); authenticatedMessage.retire(entry);
-    entry.retired = true; entry.bindingAbort?.abort(); connected.delete(entry); if (pairing === entry) pairing = undefined;
+    const wasPairing = pairing === entry;
+    entry.retired = true; entry.bindingAbort?.abort(); connected.delete(entry); if (wasPairing) pairing = undefined;
     if (sasOwner === entry) { sasOwner = undefined; clearTimeout(sasTimer); delete state.sas; delete state.sasTrusted; }
     clearDisconnectedMedia(entry); entry.receiver?.close();
-    publish({ peerCount: connected.size, status: state.command || state.stream || state.relayMedia ? 'casting' : connected.size > 0 ? 'paired' : 'disconnected' });
+    publish({ peerCount: connected.size, status: state.command || state.stream || state.relayMedia ? 'casting' : connected.size > 0 ? 'paired' : 'disconnected',
+      ...(wasPairing ? { roomJoinCode: '', authCode: '' } : {}) });
     entries.delete(entry);
-    await entry.room.close();
+    if (!wasPairing) { await entry.room.close(); return; }
+    const cleanup = new AbortController();
+    const signal = AbortSignal.any([abort.signal, cleanup.signal]);
+    const recovery = createPairingRecovery(async () => { await entry.room.close(); cleanup.abort(); }, reportPairingCleanup, signal);
+    recovery.request();
   };
   const startResumeBinding = async (binding: NonNullable<ReceiverEntry['resumeBinding']>): Promise<void> => {
     if (disposed || resumeRevoked || listeningBindings.has(binding.bindingId)) return;
@@ -216,26 +232,27 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
   };
   const allocate = async (): Promise<void> => {
     if (disposed || pairing) return;
+    const asset: SpakeRuntimeAsset = await context.secureWebRtcCryptoAsset();
+    if (disposed) return;
     const room = await (context.castRelay ? createPairingSession(config.relayUrl, abort.signal, (url) => context.validateNativeOrigin('signaling', url), context.castRelay) : createPairingSession(config.relayUrl, abort.signal, (url) => context.validateNativeOrigin('signaling', url)));
-    if (disposed) { await room.close(); return; }
-    let asset: SpakeRuntimeAsset;
-    try { asset = await context.secureWebRtcCryptoAsset(); }
-    catch (error) { await room.close(); throw error; }
     if (disposed) { await room.close(); return; }
     const initialState: ReceiverState = { status: 'connecting', command: null, presentationEpoch: 0, stream: null, peerCount: 0, error: null };
     const pendingStates: ReceiverState[] = [];
+    let preparing = true, setupFailure: TypeError | undefined;
     const entry: ReceiverEntry = { room, state: initialState, connected: false, trusted: false, revokedEpoch: 0, epochOffset: authoritativeEpoch };
     entries.add(entry);
     const applyState = (next: ReceiverState): void => {
       if (disposed || entry.retired) return; entry.state = next;
       if (next.status === 'error' && next.peerCount === 0 && !entry.connected) {
-        if (pairing === entry) { clearTimeout(renewal); pairing = undefined; }
-        void disposeEntry(entry).catch(report);
-        enqueue(allocate); return;
+        if (pairing === entry) clearTimeout(renewal);
+        void disposeEntry(entry).catch(reportPairingCleanup);
+        const cause = new TypeError('Cast relay connection failed', { cause: next.error });
+        if (preparing) setupFailure = cause; else pairingRecovery.failed(cause);
+        return;
       }
       if (next.peerCount > 0 && !entry.connected) { entry.connected = true; connected.add(entry);
         if (entry.trusted) entry.receiver?.send?.({ type: 'queue-snapshot', snapshot: state.queue, conflict: false, pairingVisible: state.pairingVisible });
-        if (pairing === entry) { pairing = undefined; clearTimeout(renewal); enqueue(allocate); } }
+        if (pairing === entry) { pairing = undefined; clearTimeout(renewal); pairingRecovery.request(); } }
       if (next.peerCount === 0 && entry.connected) {
         platform.retire(entry); authenticatedMessage.retire(entry); entry.retired = true; entry.bindingAbort?.abort(); entry.connected = false; connected.delete(entry);
         if (sasOwner === entry) { sasOwner = undefined; clearTimeout(sasTimer); delete state.sas; delete state.sasTrusted; }
@@ -282,12 +299,45 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
     }, (record) => context.telemetry.ingest(record));
     pairing = entry; initialized = true; pendingStates.forEach(applyState);
     for (const event of pendingConnectionEvents.get(entry) ?? []) applyConnection(entry, room.options.generation, event);
-    pendingConnectionEvents.delete(entry); if (pairing === entry) publish({ roomJoinCode: room.roomJoinCode, authCode: room.authCode, error: null });
-    if (pairing === entry) { clearTimeout(renewal); renewal = setTimeout(() => enqueue(async () => {
-      if (pairing === entry) { await disposeEntry(entry); await allocate(); }
-    }), Math.max(0, room.deadline - performance.now())); }
+    pendingConnectionEvents.delete(entry);
+    const expired = Promise.withResolvers<void>();
+    let deadlineExpired = false;
+    const cancelled = (): void => expired.resolve();
+    abort.signal.addEventListener('abort', cancelled, { once: true });
+    if (pairing === entry) { clearTimeout(renewal); renewal = setTimeout(() => {
+      deadlineExpired = true; expired.resolve();
+      if (pairing === entry) { void disposeEntry(entry).catch(reportPairingCleanup); pairingRecovery.request(); }
+    }, Math.max(0, room.deadline - performance.now())); }
+    try {
+      await Promise.race([entry.receiver.listening, expired.promise.then(() => { throw new DOMException('Pairing room expired before receiver readiness', 'TimeoutError'); })]);
+      if (setupFailure) throw setupFailure;
+    } catch (cause) {
+      if (!entry.retired) void disposeEntry(entry).catch(reportPairingCleanup);
+      if (deadlineExpired) throw new DOMException('Pairing room expired before receiver readiness', 'TimeoutError');
+      if (cause instanceof Error && /^Cast relay (?:connection failed|closed before)/.test(cause.message))
+        throw new TypeError('Cast relay connection failed', { cause });
+      throw cause;
+    } finally { preparing = false; abort.signal.removeEventListener('abort', cancelled); }
+    if (disposed || entry.retired) return;
+    if (pairing === entry) publish({ roomJoinCode: room.roomJoinCode, authCode: room.authCode, pairingStatus: 'ready', error: null,
+      status: state.command || state.stream || state.relayMedia ? 'casting' : connected.size > 0 ? 'paired' : 'connecting' });
   };
-  if (!config.relayUrl) report('Configure and approve a signaling origin.'); else { enqueue(resume); enqueue(allocate); }
+  const reportPairingCleanup = (cause: unknown): void => {
+    context.telemetry.failure({ operation: 'cast.session.cleanup', category: 'dependency_transport', cause });
+  };
+  let validRelay = false;
+  try { if (config.relayUrl) {
+    config.relayUrl = castRelayHttpUrl(config.relayUrl).href;
+    state.relayUrl = config.relayUrl; validRelay = true;
+  } }
+  catch (cause) { report(cause); publish({ pairingStatus: 'failed' }); }
+  const pairingRecovery = createPairingRecovery(() => {
+    const pending = lifecycle.then(() => validRelay ? allocate() : Promise.resolve());
+    lifecycle = pending.catch(() => undefined);
+    return pending;
+  }, report, abort.signal, (pairingStatus) => { if (!pairing || pairingStatus === 'ready') publish({ pairingStatus }); });
+  if (!config.relayUrl) { report('Configure and approve a signaling origin.'); publish({ pairingStatus: 'failed' }); }
+  else if (validRelay) { enqueue(resume); pairingRecovery.request(); }
   return { state, subscribe(listener) { listeners.add(listener); listener({ ...state }); return () => listeners.delete(listener); },
     close() { disposed = true; authenticatedMessage.dispose(); platform.close(); abort.abort(); recoveryControllers.clear(); clearInterval(dismissalInterval); clearTimeout(renewal); clearTimeout(sasTimer);
       for (const entry of entries) { entry.bindingAbort?.abort(); entry.receiver?.close(); if (!entry.confirmed) void mutateBindings(() => discardUnconfirmedBinding(entry, (id) => context.castResume.delete(id))).catch(report); }

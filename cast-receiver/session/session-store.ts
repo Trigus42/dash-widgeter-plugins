@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { GuestWidgetContext } from '@/sandbox/sdk';
 import type { ReceiverState } from '../receiver';
+import type { CastPairingStatus } from '@/types';
 
 export interface CastSessionState extends ReceiverState {
   roomJoinCode: string;
@@ -9,6 +10,7 @@ export interface CastSessionState extends ReceiverState {
   senderUrl: string;
   pairingReveal: number;
   pairingVisible?: boolean;
+  pairingStatus?: CastPairingStatus;
   dismissSas?: number;
 }
 

@@ -12,7 +12,7 @@ import { LivePlayback } from './LivePlayback';
 export function CastWidget({ context }: ReactWidgetProps): React.JSX.Element {
   const config = useMemo(() => readCastConfig(context.config), [context.config]);
   const [receiver, setReceiver] = useState<ScreenSession['state']>(() => ({ status: 'connecting', command: null, presentationEpoch: 0, stream: null,
-    peerCount: 0, error: null, roomJoinCode: '', authCode: '', relayUrl: config.relayUrl, senderUrl: config.senderUrl, queue: createCastQueueSnapshot(config.autoplay), pairingReveal: 0, pairingVisible: false }));
+    peerCount: 0, error: null, roomJoinCode: '', authCode: '', relayUrl: config.relayUrl, senderUrl: config.senderUrl, queue: createCastQueueSnapshot(config.autoplay), pairingReveal: 0, pairingVisible: false, pairingStatus: 'loading' }));
   useEffect(() => { const sessionContext = { ...context, config: { ...config } }; const session = createScreenSession(sessionContext); const unsubscribe = session.subscribe(setReceiver);
     return () => { unsubscribe(); session.close(); };
     // Session identity changes only with its connection settings; other render context updates must preserve the live peer.

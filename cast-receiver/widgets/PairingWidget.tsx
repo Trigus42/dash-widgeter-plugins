@@ -22,7 +22,8 @@ export function PairingWidget({ context }: ReactWidgetProps): React.JSX.Element 
   useEffect(() => { if (!receiver.senderUrl && !config.senderUrl) void context.castDefaultSenderUrl().then(setDefaultSenderUrl).catch((cause: unknown) => context.telemetry.disclose({ operation: 'cast.sender_url.load', category: 'dependency_transport', cause, publicMessage: publicFailure('dependency_transport', 'The plugin service is temporarily unavailable.').message })); }, [config.senderUrl, context, receiver.senderUrl]);
   useEffect(() => { if (receiver.dismissSas && receiver.dismissSas !== observedDismissal.current && receiver.sas) { observedDismissal.current = receiver.dismissSas; void context.dismissCastSas(); } }, [context, receiver]);
   useEffect(() => { if (receiver.sasTrusted === true && receiver.pairingReveal === 0) void context.setPairingDetails(null); }, [context, receiver.pairingReveal, receiver.sasTrusted]);
-  const details = useMemo(() => url && roomJoinCode && authCode ? { roomJoinCode, authCode, url, ...(receiver.sas ? { sas: receiver.sas } : {}) } : null, [authCode, receiver.sas, roomJoinCode, url]);
+  const details = useMemo(() => senderUrl ? { roomJoinCode, authCode, url: url || new URL('/', senderUrl).href,
+    ...(receiver.sas ? { sas: receiver.sas } : {}) } : null, [authCode, receiver.sas, roomJoinCode, url, senderUrl]);
   useEffect(() => { if (receiver.sas && receiver.sasTrusted !== true && details) void context.setPairingDetails(details); }, [context, details, receiver.sas, receiver.sasTrusted]);
   useEffect(() => { if (receiver.pairingVisible === false && !receiver.sas) void context.setPairingDetails(null); }, [context, receiver.pairingVisible, receiver.sas]);
   useEffect(() => {
