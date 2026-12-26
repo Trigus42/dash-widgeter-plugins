@@ -23,6 +23,15 @@ describe('receiver resume lifecycle', () => {
     expect(structuredClone(replace.mock.calls[0]?.[0])).toEqual([expectedBinding]);
   });
 
+  it.each([401, 503])('cancels a nonempty rejected provisioning response while preserving status %i', async (status) => {
+    const cancel = vi.fn();
+    const response = new Response(new ReadableStream({ start(controller) { controller.enqueue(new TextEncoder().encode('relay rejected provisioning')); }, cancel }), { status, headers: { 'cache-control': 'no-store' } });
+    const fetcher = vi.fn(async () => response); vi.stubGlobal('fetch', fetcher);
+    const store = { get: vi.fn(), replace: vi.fn() };
+    await expect(provisionReceiverResume('https://relay.example', room, peer, store, new AbortController().signal)).rejects.toThrow(`Relay resume provisioning failed (${status})`);
+    expect(cancel).toHaveBeenCalledOnce(); await expect(response.body!.getReader().read()).resolves.toEqual({ done: true, value: undefined });
+    expect(fetcher).toHaveBeenCalledOnce(); expect(store.get).not.toHaveBeenCalled(); expect(store.replace).not.toHaveBeenCalled();
+  });
   it('allows independent provisioning while another sender relay request is blocked', async () => {
     const blocked = Promise.withResolvers<{ bindingId: string; lifetimeMs: number }>();
     const relay = { createRoom: vi.fn(), deleteRoom: vi.fn(), reconnectResume: vi.fn(), registerResume: vi.fn(), provisionResume: vi.fn(async (_url: string, _room: string, id: string) => id === peer.bindingId ? blocked.promise : { bindingId: id, lifetimeMs: 60_000 }), revokeResume: vi.fn(async () => {}) };
@@ -60,12 +69,15 @@ describe('receiver resume lifecycle', () => {
     expect(relay.revokeResume).toHaveBeenCalledWith('https://relay.example/', peer.bindingId);
   });
 
-  it('revokes invalid successful responses without persisting', async () => {
-    const fetchMock = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({ bindingId: 'X'.repeat(43), lifetimeMs: 60_000 }), { status: 201 })).mockResolvedValueOnce(new Response(null, { status: 204 }));
+  it.each([200, 404, 401, 503])('revokes invalid successful responses without persisting and cancels the ignored status %i response', async (status) => {
+    const cancel = vi.fn();
+    const response = new Response(new ReadableStream({ start(controller) { controller.enqueue(new TextEncoder().encode('resume revoke')); }, cancel }), { status });
+    const fetchMock = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({ bindingId: 'X'.repeat(43), lifetimeMs: 60_000 }), { status: 201 })).mockResolvedValueOnce(response);
     vi.stubGlobal('fetch', fetchMock); const replace = vi.fn();
     await expect(provisionReceiverResume('https://relay.example', room, peer, { get: vi.fn(), replace }, new AbortController().signal)).rejects.toThrow(/invalid resume binding/);
     expect(replace).not.toHaveBeenCalled(); expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(fetchMock.mock.calls[1]?.[0]).toEqual(new URL('https://relay.example/v1/resume/revoke'));
+    expect(cancel).toHaveBeenCalledOnce(); await expect(response.body!.getReader().read()).resolves.toEqual({ done: true, value: undefined });
   });
 
   it('restores partial persistence and rollback is safe to repeat', async () => {

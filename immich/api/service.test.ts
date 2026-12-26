@@ -168,10 +168,14 @@ describe('ImmichService pool routing', () => {
 });
 
 describe('ImmichService.imageRequest', () => {
-  it('builds an edited original-image request with the api-key header and proxy', () => {
+  it.each([
+    ['original', 'original?edited=true'],
+    ['preview', 'thumbnail?size=preview&edited=true'],
+    ['thumbnail', 'thumbnail?size=thumbnail&edited=true'],
+  ] as const)('requests the edited %s representation with the api-key header and proxy', (size, representation) => {
     const req = service(stubHttp(() => ({ ok: true, status: 200, data: [] })).transport)
-      .imageRequest('asset-1', 'preview');
-    expect(req.url).toBe('http://immich.local/api/assets/asset-1/original?edited=true');
+      .imageRequest('asset/1', size);
+    expect(req.url).toBe(`http://immich.local/api/assets/asset%2F1/${representation}`);
     expect(req.headers?.['x-api-key']).toBe('{{secret:apiKey}}');
     expect(req.proxy).toBe('always');
     expect(req.method).toBe('GET');

@@ -22,6 +22,7 @@ import { cachedFaceBox } from './api/face-cache';
  * backend only knows how to list Immich assets and address their image bytes.
  */
 export class ImmichBackend implements PhotoBackend {
+  readonly preferredImageSize = 'original';
   private readonly service: ImmichService;
   private readonly configured: boolean;
   readonly mirror: PhotoMirror;
@@ -69,7 +70,7 @@ export class ImmichBackend implements PhotoBackend {
   async fetchAssets(count: number): Promise<PhotoAsset[]> {
     const assets = await this.service.fetchAssets(count);
     return assets.map((asset) => ({ ...asset,
-      imageCacheKey: `${this.source}:${asset.id}:${JSON.stringify([asset.checksum, asset.updatedAt,
+      imageCacheKey: `${this.source}:${asset.id}:edited-image-v2:${JSON.stringify([asset.checksum, asset.updatedAt,
         asset.fileModifiedAt, asset.thumbhash, asset.isEdited])}`,
       ...(asset.type.toUpperCase() === 'VIDEO' ? { directUrl: this.service.videoUrl(asset.id) } : {}),
     }));

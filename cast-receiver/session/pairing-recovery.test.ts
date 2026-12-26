@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { GuestWidgetContext } from '@/sandbox/sdk';
 import { createPairingRecovery } from './pairing-recovery';
+import { HttpResponseCleanupError } from '@/core/net/http-response';
 const mocks = vi.hoisted(() => ({ pairing: vi.fn(), receiver: vi.fn() }));
 vi.mock('./pairing', () => ({ createPairingSession: mocks.pairing }));
 vi.mock('../receiver', () => ({ createPluginReceiver: mocks.receiver }));
@@ -8,6 +9,29 @@ import { createScreenSession } from './screen-session';
 
 afterEach(() => { vi.useRealTimers(); vi.resetAllMocks(); });
 describe('pairing transport recovery', () => {
+  it.each([false, true])('retries primary transient failures with cleanup diagnostics across RPC=%s', async (rpc) => {
+    vi.useFakeTimers();
+    const aggregate = new HttpResponseCleanupError(new Error('Relay rejected room (503)'), new Error('Body cleanup failed'));
+    const failure = rpc ? { name: aggregate.name, message: aggregate.message } : aggregate;
+    const allocate = vi.fn().mockRejectedValueOnce(failure).mockResolvedValue(undefined);
+    const report = vi.fn(); const controller = new AbortController();
+    const recovery = createPairingRecovery(allocate, report, controller.signal);
+    try {
+      recovery.request(); await vi.advanceTimersByTimeAsync(100);
+      expect(allocate).toHaveBeenCalledTimes(2);
+      expect(report).toHaveBeenCalledWith(failure);
+    } finally { controller.abort(); }
+  });
+  it('does not retry denied pairing because body cleanup failed', async () => {
+    vi.useFakeTimers();
+    const failure = new HttpResponseCleanupError(new Error('Relay rejected room (403)'), new TypeError('Body cleanup failed'));
+    const allocate = vi.fn().mockRejectedValue(failure); const controller = new AbortController();
+    const recovery = createPairingRecovery(allocate, vi.fn(), controller.signal);
+    try {
+      recovery.request(); await vi.advanceTimersByTimeAsync(60_000);
+      expect(allocate).toHaveBeenCalledOnce();
+    } finally { controller.abort(); }
+  });
   it.each(['initial', 'receiver', 'expiry'] as const)('recovers %s failure after connectivity returns', async (mode) => {
     vi.useFakeTimers();
     let online = mode !== 'initial';

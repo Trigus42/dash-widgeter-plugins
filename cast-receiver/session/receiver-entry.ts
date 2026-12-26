@@ -1,6 +1,7 @@
 import type { CastSessionOptions } from '@/cast-protocol';
 import type { ReceiverResumeBinding } from '@/core/cast/setup/resume-binding';
 import { castRelayHttpUrl } from '@/core/cast/setup/setup-url';
+import { withHttpResponse } from '@/core/net/http-response';
 import type { GuestWidgetContext } from '@/sandbox/sdk';
 import type { PluginReceiver, ReceiverState } from '../receiver';
 
@@ -29,11 +30,13 @@ export async function closeResumeRoom(relayUrl: string, binding: ReceiverResumeB
     if (castRelay) { await castRelay.revokeResume(base.href, binding.bindingId); await castRelay.deleteRoom(base.href, binding.roomId); }
     return;
   }
-  const revoked = await fetch(new URL('/v1/resume/revoke', base), { method: 'POST', headers: { authorization: `DashRoom ${binding.ownerCapability}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ kind: 'revokeResumeRequest', bindingId: binding.bindingId }) });
-  if (!revoked.ok && revoked.status !== 404) throw new Error(`Relay resume cleanup failed (${revoked.status})`);
-  const response = await fetch(new URL(`/v1/rooms/${binding.roomId}`, base), { method: 'DELETE', headers: { authorization: `DashRoom ${binding.ownerCapability}` } });
-  if (!response.ok && response.status !== 404) throw new Error(`Relay cleanup failed (${response.status})`);
+  await withHttpResponse(await fetch(new URL('/v1/resume/revoke', base), { method: 'POST', headers: { authorization: `DashRoom ${binding.ownerCapability}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ kind: 'revokeResumeRequest', bindingId: binding.bindingId }) }), (revoked) => {
+    if (!revoked.ok && revoked.status !== 404) throw new Error(`Relay resume cleanup failed (${revoked.status})`);
+  });
+  await withHttpResponse(await fetch(new URL(`/v1/rooms/${binding.roomId}`, base), { method: 'DELETE', headers: { authorization: `DashRoom ${binding.ownerCapability}` } }), (response) => {
+    if (!response.ok && response.status !== 404) throw new Error(`Relay cleanup failed (${response.status})`);
+  });
 }
 
 export function retireReceiver(entry: ReceiverEntry, connected: Set<ReceiverEntry>): void {

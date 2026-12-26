@@ -197,9 +197,10 @@ export class ImmichService {
    * Build the request that returns an asset's image bytes. Pure — the shared
    * SDK engine executes it with `responseType: 'binary'`, caches, and decodes.
    */
-  imageRequest(assetId: string, _size: PhotoImageSize = 'preview'): HttpRequest {
+  imageRequest(assetId: string, size: PhotoImageSize = 'original'): HttpRequest {
+    const representation = size === 'original' ? 'original?edited=true' : `thumbnail?size=${size}&edited=true`;
     return {
-      url: `${this.base}/assets/${encodeURIComponent(assetId)}/original?edited=true`,
+      url: `${this.base}/assets/${encodeURIComponent(assetId)}/${representation}`,
       method: 'GET',
       headers: { 'x-api-key': this.config.apiKey },
       proxy: PROXY,

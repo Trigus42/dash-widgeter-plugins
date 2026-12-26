@@ -1,6 +1,7 @@
 import { MAX_CAST_RESUME_LIFETIME_MS, validCastLifetime } from '@/cast-protocol/lifetime';
 import type { ReceiverResumeBinding } from '@/core/cast/setup/resume-binding';
 import { castRelayHttpUrl } from '@/core/cast/setup/setup-url';
+import { withHttpResponse } from '@/core/net/http-response';
 import type { GuestWidgetContext } from '@/sandbox/sdk';
 
 type CastRelay = GuestWidgetContext['castRelay'];
@@ -28,10 +29,12 @@ export async function provisionReceiverResume(relayUrl: string, room: RoomAuthor
     if (!castRelay) throw new Error('Relay owner capability is required for direct resume calls');
     provisionedValue = await castRelay.provisionResume(base.href, room.roomId, peer.bindingId, lifetimeMs);
   } else {
-    const response = await fetch(new URL('/v1/resume/provision', base), { method: 'POST', headers: headers(room),
-      body: JSON.stringify({ kind: 'provisionResumeRequest', roomId: room.roomId, bindingId: peer.bindingId, lifetimeMs }), signal });
-    if (!response.ok) throw new Error(`Relay resume provisioning failed (${response.status})`);
-    provisionedValue = await response.json();
+    provisionedValue = await withHttpResponse(await fetch(new URL('/v1/resume/provision', base), { method: 'POST', headers: headers(room),
+      body: JSON.stringify({ kind: 'provisionResumeRequest', roomId: room.roomId, bindingId: peer.bindingId, lifetimeMs }), signal }), async (response) => {
+      if (!response.ok) throw new Error(`Relay resume provisioning failed (${response.status})`);
+      const value: unknown = await response.json();
+      return value;
+    });
   }
   let rollbackPromise: Promise<void> | undefined;
   const rollback = () => rollbackPromise ??= revoke(base, room, peer.bindingId, castRelay);
@@ -63,5 +66,6 @@ function headers(room: RoomAuthority): HeadersInit {
 }
 async function revoke(base: URL, room: RoomAuthority, bindingId: string, castRelay?: CastRelay): Promise<void> {
   if (!room.ownerCapability) { await castRelay?.revokeResume(base.href, bindingId).catch(() => undefined); return; }
-  await fetch(new URL('/v1/resume/revoke', base), { method: 'POST', headers: headers(room), body: JSON.stringify({ kind: 'revokeResumeRequest', bindingId }) }).catch(() => undefined);
+  await fetch(new URL('/v1/resume/revoke', base), { method: 'POST', headers: headers(room), body: JSON.stringify({ kind: 'revokeResumeRequest', bindingId }) })
+    .then((response) => withHttpResponse(response, () => undefined)).catch(() => undefined);
 }

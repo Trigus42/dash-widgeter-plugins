@@ -26,6 +26,27 @@ describe('createPairingSession', () => {
     if (result.options.mode !== 'pairing') throw new Error('pairing mode required');
     expect(result.options.ownerCapability).toBe(capability('O'));
   });
+  it.each([401, 503])('cancels a nonempty rejected room response while preserving status %i', async (status) => {
+    const cancel = vi.fn();
+    const response = new Response(new ReadableStream({ start(controller) { controller.enqueue(new TextEncoder().encode('relay rejected room')); }, cancel }), { status, headers: { 'cache-control': 'no-store' } });
+    const fetcher = vi.fn(async () => response); vi.stubGlobal('fetch', fetcher);
+    const validate = vi.fn(async () => {});
+    await expect(createPairingSession('https://relay.example', new AbortController().signal, validate)).rejects.toThrow(`Relay rejected room (${status})`);
+    expect(cancel).toHaveBeenCalledOnce(); await expect(response.body!.getReader().read()).resolves.toEqual({ done: true, value: undefined });
+    expect(fetcher).toHaveBeenCalledOnce(); expect(validate).not.toHaveBeenCalled();
+  });
+  it.each([200, 404, 401, 503])('cancels a nonempty room-close response while preserving status %i', async (status) => {
+    const cancel = vi.fn();
+    const response = new Response(new ReadableStream({ start(controller) { controller.enqueue(new TextEncoder().encode('room cleanup')); }, cancel }), { status });
+    const fetcher = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify(room), { status: 201 })).mockResolvedValueOnce(response);
+    vi.stubGlobal('fetch', fetcher);
+    const session = await createPairingSession('https://relay.example', new AbortController().signal, async () => {});
+    if (status === 200 || status === 404) await expect(session.close()).resolves.toBeUndefined();
+    else await expect(session.close()).rejects.toThrow(`Relay cleanup failed (${status})`);
+    expect(cancel).toHaveBeenCalledOnce(); await expect(response.body!.getReader().read()).resolves.toEqual({ done: true, value: undefined });
+    const cleanup = fetcher.mock.calls[1]?.[1] as RequestInit;
+    expect(cleanup.headers).toEqual({ authorization: `DashRoom ${room.ownerCapability}` });
+  });
   it('preserves denied origin when cleanup also loses transport', async () => {
     const failure = new Error('Origin not approved');
     const cleanup = new TypeError('Failed to fetch');
@@ -52,7 +73,7 @@ describe('createPairingSession', () => {
     vi.spyOn(Date, 'now').mockReturnValue(1_700_000_000_000 + days * 86_400_000);
     vi.stubGlobal('fetch', vi.fn(async () => {
       now += 10_000;
-      return { ok: true, json: async () => { now += 5_000; return room; } };
+      return { ok: true, body: null, json: async () => { now += 5_000; return room; } };
     }));
     const session = await createPairingSession('https://relay.example', new AbortController().signal, async () => { now += 5_000; });
     expect(session.deadline).toBe(31_000); expect(session.deadline - now).toBe(10_000);
@@ -77,19 +98,22 @@ describe('createPairingSession', () => {
     let now = 1_000; vi.stubGlobal('performance', { now: () => now });
     vi.stubGlobal('fetch', vi.fn(async () => {
       if (phase === 'transport') now += room.lifetimeMs;
-      return { ok: true, json: async () => { if (phase === 'decoding') now += room.lifetimeMs; return room; } };
+      return { ok: true, body: null, json: async () => { if (phase === 'decoding') now += room.lifetimeMs; return room; } };
     }));
     await expect(createPairingSession('https://relay.example', new AbortController().signal, async () => {
       if (phase === 'approval') now += room.lifetimeMs;
     })).rejects.toThrow(/expired before use/);
   });
   it('deletes a successful anonymous allocation with invalid metadata using its valid owner capability', async () => {
-    const fetcher = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({ ...room, roomJoinCode: 'invalid' }), { status: 201 })).mockResolvedValueOnce(new Response(null, { status: 204 }));
+    const cancel = vi.fn();
+    const response = new Response(new ReadableStream({ start(controller) { controller.enqueue(new TextEncoder().encode('room deleted')); }, cancel }), { status: 200 });
+    const fetcher = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({ ...room, roomJoinCode: 'invalid' }), { status: 201 })).mockResolvedValueOnce(response);
     vi.stubGlobal('fetch', fetcher);
     await expect(createPairingSession('https://relay.example', new AbortController().signal, async () => {})).rejects.toThrow('invalid room');
     expect(fetcher.mock.calls[1]?.[0]).toEqual(new URL(`https://relay.example/v1/rooms/${room.roomId}`));
     const cleanupInit = fetcher.mock.calls[1]?.[1] as RequestInit;
     expect(cleanupInit.headers).toEqual({ authorization: `DashRoom ${room.ownerCapability}` });
+    expect(cancel).toHaveBeenCalledOnce(); await expect(response.body!.getReader().read()).resolves.toEqual({ done: true, value: undefined });
   });
 
   it.each(['lifetimeMs', 'joinCodeLifetimeMs'])('rejects malformed %s durations', async (field) => {

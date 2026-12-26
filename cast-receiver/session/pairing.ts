@@ -1,6 +1,7 @@
 import { generateAuthCode, parseAuthCode, parseRoomJoinCode, type CastSessionOptions } from '@/cast-protocol';
 import { validCastLifetime } from '@/cast-protocol/lifetime';
 import { parseCastRelayUrl } from '@/core/cast/setup/setup-url';
+import { withHttpResponse } from '@/core/net/http-response';
 import type { GuestWidgetContext } from '@/sandbox/sdk';
 import { normalizeError } from '@/protocol/telemetry';
 
@@ -27,27 +28,30 @@ export async function createPairingSession(baseUrl: string, signal: AbortSignal,
     }
   }
   if (!created) {
-    const response = await fetch(new URL('/v1/rooms', base), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: 'createRoomRequest', mode: 'anonymous' }), signal });
-    if (!response.ok) throw new Error(`Relay rejected room (${response.status})`);
-    const value: unknown = await response.json();
-    if (!validAnonymousRoom(value)) {
-      const record = value && typeof value === 'object' ? value as Record<string, unknown> : {};
-      if (typeof record.roomId === 'string' && /^[A-Za-z0-9_-]{43}$/.test(record.roomId) && typeof record.ownerCapability === 'string' && /^[A-Za-z0-9_-]{43}$/.test(record.ownerCapability)) {
-        const roomId = record.roomId, ownerCapability = record.ownerCapability;
-        await preserveFailure(new Error('Relay returned an invalid room'), async () => {
-          const cleanup = await fetch(new URL(`/v1/rooms/${roomId}`, base), { method: 'DELETE', headers: { authorization: `DashRoom ${ownerCapability}` }, signal: AbortSignal.timeout(15_000) });
-          if (!cleanup.ok && cleanup.status !== 404) throw new Error(`Relay cleanup failed (${cleanup.status})`);
-        });
+    created = await withHttpResponse(await fetch(new URL('/v1/rooms', base), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: 'createRoomRequest', mode: 'anonymous' }), signal }), async (response) => {
+      if (!response.ok) throw new Error(`Relay rejected room (${response.status})`);
+      const value: unknown = await response.json();
+      if (!validAnonymousRoom(value)) {
+        const record = value && typeof value === 'object' ? value as Record<string, unknown> : {};
+        if (typeof record.roomId === 'string' && /^[A-Za-z0-9_-]{43}$/.test(record.roomId) && typeof record.ownerCapability === 'string' && /^[A-Za-z0-9_-]{43}$/.test(record.ownerCapability)) {
+          const roomId = record.roomId, ownerCapability = record.ownerCapability;
+          await preserveFailure(new Error('Relay returned an invalid room'), async () => {
+            await withHttpResponse(await fetch(new URL(`/v1/rooms/${roomId}`, base), { method: 'DELETE', headers: { authorization: `DashRoom ${ownerCapability}` }, signal: AbortSignal.timeout(15_000) }), (cleanup) => {
+              if (!cleanup.ok && cleanup.status !== 404) throw new Error(`Relay cleanup failed (${cleanup.status})`);
+            });
+          });
+        }
+        throw new Error('Relay returned an invalid room');
       }
-      throw new Error('Relay returned an invalid room');
-    }
-    created = value;
+      return value;
+    });
   }
   const websocket = new URL('/v1/socket', base); websocket.protocol = websocket.protocol === 'https:' ? 'wss:' : 'ws:';
   const close = async (): Promise<void> => {
     if (!created.ownerCapability) { if (castRelay) await castRelay.deleteRoom(base.href, created.roomId); return; }
-    const cleanup = await fetch(new URL(`/v1/rooms/${created.roomId}`, base), { method: 'DELETE', headers: { authorization: `DashRoom ${created.ownerCapability}` }, signal: AbortSignal.timeout(15_000) });
-    if (!cleanup.ok && cleanup.status !== 404) throw new Error(`Relay cleanup failed (${cleanup.status})`);
+    await withHttpResponse(await fetch(new URL(`/v1/rooms/${created.roomId}`, base), { method: 'DELETE', headers: { authorization: `DashRoom ${created.ownerCapability}` }, signal: AbortSignal.timeout(15_000) }), (cleanup) => {
+      if (!cleanup.ok && cleanup.status !== 404) throw new Error(`Relay cleanup failed (${cleanup.status})`);
+    });
   };
   const deadline = requestStarted + Math.min(created.lifetimeMs, created.joinCodeLifetimeMs);
   try {

@@ -107,6 +107,9 @@ describe('GooglePhotosService.imageRequest', () => {
     expect(preview.headers).toBeUndefined();
     const thumb = service.imageRequest('https://lh3.googleusercontent.com/x1', 'thumbnail');
     expect(thumb.url).toContain('=w640-h640');
+    const original = service.imageRequest('https://lh3.googleusercontent.com/x1', 'original');
+    expect(original.url).toBe('https://lh3.googleusercontent.com/x1=d');
+    expect(original.headers).toBeUndefined();
   });
 });
 

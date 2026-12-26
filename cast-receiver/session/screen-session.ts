@@ -16,6 +16,7 @@ import { ReceiverPlatformHandler } from './platform-handler';
 import { createQueueCompletion } from './queue-completion';
 import { createPairingRecovery } from './pairing-recovery';
 import { castRelayHttpUrl } from '@/core/cast/setup/setup-url';
+import { httpResponseFailure } from '@/core/net/http-response';
 
 const CAST_UNAVAILABLE_MESSAGE = publicFailure('dependency_transport', 'The plugin service is temporarily unavailable.').message;
 export function createScreenSession(context: GuestWidgetContext): ScreenSession {
@@ -216,7 +217,8 @@ export function createScreenSession(context: GuestWidgetContext): ScreenSession 
         await entry.receiver.listening;
       } catch (cause) {
         listeningBindings.delete(binding.bindingId);
-        if (!recoverySignal.aborted && cause instanceof CastResumeLookupError && (cause.authority === 'not-found' || cause.authority === 'transient')
+        const failure = httpResponseFailure(cause);
+        if (!recoverySignal.aborted && failure instanceof CastResumeLookupError && (failure.authority === 'not-found' || failure.authority === 'transient')
           && binding.expiresAt > Date.now() && generation === resumeGeneration) {
           const timer = setTimeout(() => { recoverySignal.removeEventListener('abort', cancel); if (!recoverySignal.aborted) void startResumeBinding(binding).catch(report); }, 1_000);
           const cancel = (): void => clearTimeout(timer);

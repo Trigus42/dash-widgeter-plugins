@@ -9,8 +9,43 @@ vi.mock('../receiver', () => ({ createPluginReceiver: mocks.receiver }));
 vi.mock('./resume-lifecycle', () => ({ provisionReceiverResume: mocks.provision }));
 vi.mock('@/core/cast/setup/receiver-client', () => ({ createResumeSession: mocks.resume }));
 import { createScreenSession } from './screen-session';
+import { closeResumeRoom } from './receiver-entry';
 
-afterEach(() => { vi.useRealTimers(); vi.resetAllMocks(); });
+afterEach(() => { vi.useRealTimers(); vi.resetAllMocks(); vi.unstubAllGlobals(); });
+
+describe('receiver resume room response cleanup', () => {
+  const binding: ReceiverResumeBinding = { bindingId: 'B'.repeat(43), resumePassword: 'P'.repeat(43), roomId: 'R'.repeat(43), ownerCapability: 'O'.repeat(43), expiresAt: Date.now() + 60_000 };
+  it.each([200, 404])('cancels both nonempty cleanup responses and accepts status %i', async (status) => {
+    const revokedCancel = vi.fn(), deletedCancel = vi.fn();
+    const revoked = new Response(new ReadableStream({ start(controller) { controller.enqueue(new TextEncoder().encode('resume revoked')); }, cancel: revokedCancel }), { status });
+    const deleted = new Response(new ReadableStream({ start(controller) { controller.enqueue(new TextEncoder().encode('room deleted')); }, cancel: deletedCancel }), { status });
+    const fetcher = vi.fn().mockResolvedValueOnce(revoked).mockImplementationOnce(async () => {
+      expect(revokedCancel).toHaveBeenCalledOnce(); return deleted;
+    });
+    vi.stubGlobal('fetch', fetcher);
+    await expect(closeResumeRoom('wss://relay.example', binding)).resolves.toBeUndefined();
+    await expect(revoked.body!.getReader().read()).resolves.toEqual({ done: true, value: undefined });
+    await expect(deleted.body!.getReader().read()).resolves.toEqual({ done: true, value: undefined }); expect(deletedCancel).toHaveBeenCalledOnce();
+    expect(fetcher.mock.calls[0]?.[0]).toEqual(new URL('https://relay.example/v1/resume/revoke'));
+    expect(fetcher.mock.calls[0]?.[1]).toMatchObject({ method: 'POST', headers: { authorization: `DashRoom ${binding.ownerCapability}` }, body: JSON.stringify({ kind: 'revokeResumeRequest', bindingId: binding.bindingId }) });
+    expect(fetcher.mock.calls[1]?.[0]).toEqual(new URL(`https://relay.example/v1/rooms/${binding.roomId}`));
+    expect(fetcher.mock.calls[1]?.[1]).toEqual({ method: 'DELETE', headers: { authorization: `DashRoom ${binding.ownerCapability}` } });
+  });
+  it.each([401, 503])('cancels a nonempty rejected revoke response and preserves status %i without deleting the room', async (status) => {
+    const cancel = vi.fn();
+    const response = new Response(new ReadableStream({ start(controller) { controller.enqueue(new TextEncoder().encode('resume revoke rejected')); }, cancel }), { status, headers: { 'cache-control': 'no-store' } });
+    const fetcher = vi.fn(async () => response); vi.stubGlobal('fetch', fetcher);
+    await expect(closeResumeRoom('wss://relay.example', binding)).rejects.toThrow(`Relay resume cleanup failed (${status})`);
+    expect(cancel).toHaveBeenCalledOnce(); await expect(response.body!.getReader().read()).resolves.toEqual({ done: true, value: undefined }); expect(fetcher).toHaveBeenCalledOnce();
+  });
+  it.each([401, 503])('cancels a nonempty rejected room deletion response and preserves status %i', async (status) => {
+    const cancel = vi.fn();
+    const response = new Response(new ReadableStream({ start(controller) { controller.enqueue(new TextEncoder().encode('room deletion rejected')); }, cancel }), { status, headers: { 'cache-control': 'no-store' } });
+    const fetcher = vi.fn().mockResolvedValueOnce(new Response(null, { status: 204 })).mockResolvedValueOnce(response); vi.stubGlobal('fetch', fetcher);
+    await expect(closeResumeRoom('wss://relay.example', binding)).rejects.toThrow(`Relay cleanup failed (${status})`);
+    expect(cancel).toHaveBeenCalledOnce(); await expect(response.body!.getReader().read()).resolves.toEqual({ done: true, value: undefined }); expect(fetcher).toHaveBeenCalledTimes(2);
+  });
+});
 
 describe('provisional receiver binding cleanup', () => {
   it('preserves an authorized binding when teardown follows disconnect before the continuation runs', async () => {

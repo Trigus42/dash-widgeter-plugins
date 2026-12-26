@@ -59,7 +59,7 @@ const settings: WidgetSettingField[] = [
 export const googlePhotosManifest: PluginManifest = {
   id: 'google-photos',
   name: 'Google Photos Frame',
-  version: '1.1.0',
+  version: '1.1.1',
   description: 'Digital photo frame backed by Google Photos, with offline caching',
   translations: { de: de.manifest },
   executionType: 'sandboxed',

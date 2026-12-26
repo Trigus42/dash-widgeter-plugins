@@ -1,10 +1,11 @@
 import { normalizeError } from '@/protocol/telemetry';
+import { httpResponseFailure } from '@/core/net/http-response';
 import type { TimerHandle } from './session-publication';
 import type { CastPairingStatus } from '@/types';
 
 /** Retry only transport failures; configuration and denied authority require user action. */
 function transient(error: unknown): boolean {
-  const detail = normalizeError(error);
+  const detail = normalizeError(httpResponseFailure(error));
   return detail?.name === 'TypeError' || detail?.name === 'TimeoutError'
     || /^(?:Relay rejected room|Relay cleanup failed) \((?:429|500|502|503|504)\)$/.test(detail?.message ?? '');
 }

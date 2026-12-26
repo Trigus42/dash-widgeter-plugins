@@ -140,7 +140,10 @@ describe('Immich random photo pool', () => {
     const [first] = await backend.fetchAssets(100);
     const [updated] = await backend.fetchAssets(100);
     expect(first).toMatchObject(asset);
-    expect(first?.imageCacheKey).toBeDefined();
+    expect(first?.imageCacheKey).toContain(':edited-image-v2:');
+    expect(backend.preferredImageSize).toBe('original');
+    expect(backend.imageRequest(first!, backend.preferredImageSize).url).toContain('/original?edited=true');
+    expect(backend.imageRequest(first!, 'preview').url).toContain('/thumbnail?size=preview&edited=true');
     expect(updated?.imageCacheKey).not.toBe(first?.imageCacheKey);
   });
 });

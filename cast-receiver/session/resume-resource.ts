@@ -4,6 +4,7 @@ import { validCastLifetime } from '@/cast-protocol/lifetime';
 import type { ReceiverResumeBinding } from '@/core/cast/setup/resume-binding';
 import { createResumeSession, CastResumeLookupError } from '@/core/cast/setup/receiver-client';
 import { castRelayHttpUrl } from '@/core/cast/setup/setup-url';
+import { httpResponseFailure } from '@/core/net/http-response';
 import type { GuestWidgetContext } from '@/sandbox/sdk';
 import type { HostCastResumeRegistration } from '@/types';
 import { createPairingSession } from './pairing';
@@ -92,7 +93,8 @@ export async function reconnectReceiverResource(relayUrl: string, binding: Recei
     if (!authorizationCurrent() || binding.expiresAt <= Date.now()) throw new CastResumeLookupError('Receiver authorization expired or revoked', 'invalid');
     return options;
   } catch (error) {
-    if (!(error instanceof CastResumeLookupError) || error.authority !== 'not-found' || signal.aborted) throw error;
+    const failure = httpResponseFailure(error);
+    if (!(failure instanceof CastResumeLookupError) || failure.authority !== 'not-found' || signal.aborted) throw error;
   }
   if (!binding.ownerCapability) {
     if (!castRelay) throw new CastResumeLookupError('Cast resume authentication is unavailable', 'rejected');

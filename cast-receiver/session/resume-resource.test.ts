@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ReceiverResumeBinding } from '@/core/cast/setup/resume-binding';
 import type * as ReceiverClient from '@/core/cast/setup/receiver-client';
 import { CastResumeLookupError } from '@/core/cast/setup/receiver-client';
+import { HttpResponseCleanupError } from '@/core/net/http-response';
 const mocks = vi.hoisted(() => ({ reconnect: vi.fn(), pairing: vi.fn(), provision: vi.fn() }));
 vi.mock('@/core/cast/setup/receiver-client', async (original) => ({ ...await original<typeof ReceiverClient>(), createResumeSession: mocks.reconnect }));
 vi.mock('./pairing', () => ({ createPairingSession: mocks.pairing }));
@@ -40,6 +41,31 @@ describe('receiver-authorized relay resource recovery', () => {
     expect(mocks.provision).toHaveBeenCalledWith('https://relay.example', room, expect.objectContaining({ bindingId: binding.bindingId, resumePassword: binding.resumePassword }), store, expect.any(AbortSignal), binding.expiresAt, undefined, expect.any(Function));
     expect(room.close).not.toHaveBeenCalled();
   });
+  it('repairs primary missing-room authority despite a secondary body cancellation failure', async () => {
+    vi.spyOn(Date, 'now').mockReturnValue(now);
+    const saved = { ...binding };
+    const store = { get: async () => [saved], replace: vi.fn(), delete: vi.fn() };
+    const room = { roomId: 'N'.repeat(43), ownerCapability: 'M'.repeat(43), close: vi.fn() };
+    const options = { mode: 'resume', generation: 'fresh-generation' };
+    mocks.reconnect.mockRejectedValueOnce(new HttpResponseCleanupError(new CastResumeLookupError('Missing room', 'not-found'), new Error('Body failed')))
+      .mockResolvedValueOnce(options);
+    mocks.pairing.mockResolvedValue(room);
+    mocks.provision.mockResolvedValue({ binding: { ...saved, roomId: room.roomId, ownerCapability: room.ownerCapability } });
+    await expect(reconnectReceiverResource('https://relay.example', saved, store, new AbortController().signal, vi.fn(), () => true)).resolves.toEqual(options);
+    expect(saved.bindingId).toBe(binding.bindingId);
+    expect(saved.resumePassword).toBe(binding.resumePassword);
+    expect(mocks.pairing).toHaveBeenCalledOnce();
+  });
+  it.each(['invalid', 'rejected'] as const)('does not repair primary %s authority when cancellation fails', async (authority) => {
+    vi.spyOn(Date, 'now').mockReturnValue(now);
+    const failure = new HttpResponseCleanupError(new CastResumeLookupError('Authorization failed', authority), new TypeError('Body failed'));
+    mocks.reconnect.mockRejectedValue(failure);
+    await expect(reconnectReceiverResource('https://relay.example', { ...binding }, { get: vi.fn(), replace: vi.fn(), delete: vi.fn() },
+      new AbortController().signal, vi.fn(), () => true)).rejects.toBe(failure);
+    expect(mocks.pairing).not.toHaveBeenCalled();
+    expect(mocks.provision).not.toHaveBeenCalled();
+  });
+
   const authenticated = (): ReceiverResumeBinding => ({ bindingId: binding.bindingId, resumePassword: binding.resumePassword, roomId: binding.roomId, expiresAt: binding.expiresAt });
   const relay = () => ({
     createRoom: vi.fn(), deleteRoom: vi.fn(), provisionResume: vi.fn(),

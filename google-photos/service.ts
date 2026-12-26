@@ -134,13 +134,14 @@ export class GooglePhotosService {
 
   /**
    * Build the request for an item's image bytes. Google Photos baseUrls are
-   * pre-signed (no auth) and take a `=w{W}-h{H}` size suffix. Pure — the SDK
+   * pre-signed (no auth) and take `=w{W}-h{H}` or `=d` for originals. Pure — the SDK
    * engine runs it with `responseType: 'binary'`, caches and decodes.
    */
   imageRequest(baseUrl: string, size: PhotoImageSize): HttpRequest {
     const dim = size === 'thumbnail' ? THUMBNAIL : PREVIEW;
+    const suffix = size === 'original' ? 'd' : `w${dim.w}-h${dim.h}`;
     return {
-      url: `${baseUrl}=w${dim.w}-h${dim.h}`,
+      url: `${baseUrl}=${suffix}`,
       method: 'GET',
       proxy: PROXY,
     };
