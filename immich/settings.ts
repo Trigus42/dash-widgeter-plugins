@@ -20,7 +20,7 @@ export const MIRROR_DEFAULT_CONFIG = {
   mirrorEnabled: false, mirrorWarnOffline: true, mirrorLimitMode: 'count', mirrorLimitValue: 1000,
   mirrorQuality: 'original', mirrorPoolMode: 'random', mirrorAlbums: { include: [], exclude: [] },
   mirrorPeople: { include: [], exclude: [] }, mirrorTags: { include: [], exclude: [] },
-  mirrorRating: 0, mirrorShowVideos: false, mirrorOnlyWithPersons: false,
+  mirrorRating: 0, mirrorShowVideos: false, mirrorOnlyWithPersons: false, mirrorDownloadConcurrency: 1,
 };
 
 export const MIRROR_SETTINGS: WidgetSettingField[] = [
@@ -40,6 +40,9 @@ export const MIRROR_SETTINGS: WidgetSettingField[] = [
     help: 'Full resolution downloads photos with Immich edits applied. Reduced resolution uses the smaller image from Immich’s photo viewer; its size and quality follow your server settings.', options: [
     { label: 'Full resolution', value: 'original' }, { label: 'Reduced resolution', value: 'preview' },
   ] },
+  { key: 'mirrorDownloadConcurrency', label: 'Fallback parallel downloads', type: 'select', section: 'Offline mirror',
+    help: 'Used in browsers and apps without automatic resource budgeting. Supported native apps automatically adjust parallel downloads and ignore this setting. Stored-size limits always download one at a time.',
+    options: [1, 2, 3, 4].map((value) => ({ label: String(value), value: String(value) })) },
   ...SOURCE_SETTINGS.map((field) => ({ ...field, key: `mirror${field.key[0]!.toUpperCase()}${field.key.slice(1)}`,
     section: 'Offline mirror', group: 'Download filters' })),
 ];

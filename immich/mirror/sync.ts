@@ -141,7 +141,7 @@ export class ImmichMirror {
     }, outside);
     await store.metadata.put(this.server, 'progress', { phase: 'downloading' });
     const retained = entries.filter((entry) => allowed.has(entry.key));
-    const target = await this.downloadTargets(api, candidates, catalog, retained, config, store);
+    const target = await this.downloadTargets(api, candidates, catalog, retained, config, store, assertCurrent);
     const obsolete = retained.filter((entry) => !target.has(entry.key)).map((entry) => entry.key);
     if (obsolete.length) await store.delete(this.currentSource, obsolete);
     await store.metadata.put(this.currentSource, 'status', {
@@ -179,16 +179,32 @@ export class ImmichMirror {
       bytes: blob?.size ?? previous!.bytes, blob };
   }
 
+  private async downloadConcurrency(config: MirrorConfig, assertCurrent: () => void): Promise<number> {
+    assertCurrent();
+    try {
+      const budget = await this.context.resources.downloadBudget();
+      assertCurrent();
+      return config.mode === 'bytes' ? 1 : budget.adaptive ? budget.maxConcurrent : config.downloadConcurrency;
+    } catch (error) {
+      assertCurrent();
+      if (error instanceof MirrorSyncError && error.kind === 'canceled') throw error;
+      if (error instanceof Error && error.name === 'AbortError') throw new MirrorSyncError('canceled');
+      this.context.telemetry.failure({ operation: 'immich.mirror.downloadBudget', category: 'internal', cause: error,
+        publicMessage: 'Unable to sample download resources; continuing with one download at a time.' });
+      return 1;
+    }
+  }
+
   private async downloadTargets(api: ImmichMirrorService, candidates: ImmichAsset[], catalog: MirrorCatalog,
-    entries: MirrorEntry[], config: MirrorConfig, store: MirrorStore): Promise<Set<string>> {
+    entries: MirrorEntry[], config: MirrorConfig, store: MirrorStore, assertCurrent: () => void): Promise<Set<string>> {
     const existing = new Map(entries.map((entry) => [entry.key, entry]));
     const target = new Set<string>();
     let bytes = 0;
-    // Four complete media responses bound memory; byte packing must remain sequential.
-    const concurrency = config.mode === 'bytes' ? 1 : 4;
-    for (let offset = 0; offset < candidates.length; offset += concurrency) {
+    for (let offset = 0; offset < candidates.length;) {
       if (config.mode === 'bytes' && bytes === config.limit) break;
+      const concurrency = await this.downloadConcurrency(config, assertCurrent);
       const batch = candidates.slice(offset, offset + concurrency);
+      offset += batch.length;
       const remaining = config.mode === 'bytes' ? config.limit - bytes : Infinity;
       // Keep the synchronization lock until every in-flight request settles, even on failure.
       const prepared = await Promise.allSettled(batch.map((candidate) =>

@@ -35,6 +35,8 @@
     "Stored media size (MB)": "Mediengröße (MB)",
     "Limit value": "Limitwert",
     "Count, percent (0–100), or MB according to Download limit. The subset stays stable across synchronizations.": "Anzahl, Prozent (0–100) oder MB je nach Downloadlimit. Die Auswahl bleibt über Synchronisierungen hinweg stabil.",
+    "Fallback parallel downloads": "Parallele Downloads ohne Automatik",
+    "Used in browsers and apps without automatic resource budgeting. Supported native apps automatically adjust parallel downloads and ignore this setting. Stored-size limits always download one at a time.": "Gilt in Browsern und Apps ohne automatische Ressourcenplanung. Unterstützte native Apps passen parallele Downloads automatisch an und ignorieren diese Einstellung. Bei Begrenzung nach Mediengröße wird immer einzeln heruntergeladen.",
     "Download quality": "Downloadqualität",
     "Reduced resolution": "Reduzierte Auflösung",
     "Full resolution": "Volle Auflösung",

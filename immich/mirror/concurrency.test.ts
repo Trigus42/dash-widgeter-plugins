@@ -34,6 +34,7 @@ describe('shared retained volume synchronization', () => {
   it('overlaps four transfers but commits stable targets in order', async () => {
     const values = stableAssetOrder(Array.from({ length: 5 }, (_, index) => asset(`photo-${index}`)));
     const fixture = mirrorFixture(values);
+    fixture.context.resources.downloadBudget = async () => ({ adaptive: true, maxConcurrent: 4 });
     const http = fixture.context.http.bind(fixture.context);
     const first = Promise.withResolvers<void>(); const second = Promise.withResolvers<void>();
     const entered = Promise.withResolvers<void>(); const secondPrepared = Promise.withResolvers<void>();
@@ -70,6 +71,7 @@ describe('shared retained volume synchronization', () => {
   it('settles an in-flight peer before releasing a failed synchronization lock', async () => {
     const values = stableAssetOrder(Array.from({ length: 5 }, (_, index) => asset(`peer-${index}`)));
     const fixture = mirrorFixture(values);
+    fixture.context.resources.downloadBudget = async () => ({ adaptive: true, maxConcurrent: 4 });
     fixture.failMedia(values[0]!.id);
     const http = fixture.context.http.bind(fixture.context);
     const peer = Promise.withResolvers<void>(); const failed = Promise.withResolvers<void>();
@@ -101,6 +103,7 @@ describe('shared retained volume synchronization', () => {
 
   it.each(['cancel', 'signal'] as const)('fences all four overlapping transfers after %s', async (mode) => {
     const fixture = mirrorFixture(Array.from({ length: 5 }, (_, index) => asset(`canceled-${index}`)));
+    fixture.context.resources.downloadBudget = async () => ({ adaptive: true, maxConcurrent: 4 });
     const http = fixture.context.http.bind(fixture.context);
     const entered = Promise.withResolvers<void>(); const resume = Promise.withResolvers<void>();
     let active = 0;

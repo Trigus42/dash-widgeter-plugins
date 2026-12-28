@@ -7,6 +7,7 @@ export interface MirrorConfig {
   quality: 'preview' | 'original';
   mode: MirrorLimitMode;
   limit: number;
+  downloadConcurrency: number;
   download: ImmichConfig;
 }
 
@@ -26,9 +27,13 @@ export function readMirrorConfig(raw: Record<string, unknown>): MirrorConfig {
     || raw.mirrorLimitMode === 'bytes' ? raw.mirrorLimitMode : 'count';
   const value = typeof raw.mirrorLimitValue === 'number' && Number.isFinite(raw.mirrorLimitValue)
     ? Math.max(0, raw.mirrorLimitValue) : 1000;
+  const concurrency = typeof raw.mirrorDownloadConcurrency === 'string' && /^[1-4]$/.test(raw.mirrorDownloadConcurrency)
+    ? Number(raw.mirrorDownloadConcurrency) : raw.mirrorDownloadConcurrency;
   return { enabled: raw.mirrorEnabled === true, quality: raw.mirrorQuality === 'preview' ? 'preview' : 'original',
     mode, limit: mode === 'bytes' ? Math.floor(value * 1024 ** 2)
       : mode === 'percent' ? Math.min(100, value) : Math.floor(value),
+    downloadConcurrency: typeof concurrency === 'number' && Number.isFinite(concurrency)
+      ? Math.max(1, Math.min(4, Math.floor(concurrency))) : 1,
     download: readImmichConfig({ serverUrl: raw.serverUrl, apiKey: raw.apiKey,
       poolMode: raw.mirrorPoolMode, albums: raw.mirrorAlbums, people: raw.mirrorPeople,
       tags: raw.mirrorTags, rating: raw.mirrorRating, showVideos: raw.mirrorShowVideos,

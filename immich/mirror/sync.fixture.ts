@@ -20,6 +20,7 @@ export function mirrorFixture(initial = [asset('a'), asset('b'), asset('c')]) {
   const deletes: string[] = [];
   const updates: string[] = [];
   const failures: string[] = [];
+  const failureDetails: Array<{ operation?: string; category?: string; cause?: unknown; publicMessage?: string }> = [];
   let assets = initial;
   let owner = 'first-account';
   let failScan = false;
@@ -120,11 +121,14 @@ export function mirrorFixture(initial = [asset('a'), asset('b'), asset('c')]) {
     return reply(sized);
   });
   const context = { volume: { database: { retained: () => Promise.resolve(volume) } }, http,
-    telemetry: { failure: (input: { publicMessage?: string }) => failures.push(input.publicMessage ?? '') },
+    resources: { downloadBudget: () => Promise.resolve({ adaptive: false, maxConcurrent: 1 }) },
+    telemetry: { failure: (input: typeof failureDetails[number]) => {
+      failureDetails.push(input); failures.push(input.publicMessage ?? '');
+    } },
   } as unknown as GuestWidgetContext;
   const config: Record<string, unknown> = { serverUrl: 'https://immich.example', apiKey: '{{secret:apiKey}}',
     mirrorEnabled: true, mirrorLimitMode: 'all' };
-  return { context, config, calls, writes, deletes, updates, volume, store, failures, sizes, faces, albumMemberships,
+  return { context, config, calls, writes, deletes, updates, volume, store, failures, failureDetails, sizes, faces, albumMemberships,
     setAssets: (value: ImmichAsset[]) => { assets = value; }, setOwner: (value: string) => { owner = value; },
     failScan: () => { failScan = true; }, failMedia: (id: string) => { failMedia = id; },
     omitFromScan: (id: string) => { omitted.add(id); }, failMembership: () => { failMembership = true; },
