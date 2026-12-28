@@ -20,6 +20,16 @@ import { MirrorSyncError } from '../mirror/errors';
 
 interface ProxyErrorEnvelope { error?: { code?: string } }
 
+type ImmichSearchFilter = {
+  type?: { in: string[] };
+  rating?: { ge: number };
+  hasPeople?: { eq: boolean };
+  isFavorite?: { eq: boolean };
+  albumIds?: { any?: string[]; none?: string[] };
+  personIds?: { any?: string[]; none?: string[] };
+  tagIds?: { any?: string[]; none?: string[] };
+};
+
 function responseFailure(response: HttpResponse<unknown>): MirrorSyncError {
   const envelope = response.data && typeof response.data === 'object' ? response.data as ProxyErrorEnvelope : undefined;
   const code = response.headers['x-dash-proxy-error'] ?? envelope?.error?.code;
@@ -116,9 +126,9 @@ export class ImmichService {
    * rating, or id arrays) triggers an HTTP 400 validation error on Immich server.
    * All criteria are packaged inside `filter`.
    */
-  private buildSearchFilter(extraFilter: Record<string, unknown> = {}): Record<string, unknown> {
+  private buildSearchFilter(extraFilter: ImmichSearchFilter = {}): ImmichSearchFilter {
     const c = this.config;
-    const filter: Record<string, unknown> = { ...extraFilter };
+    const filter: ImmichSearchFilter = { ...extraFilter };
 
     if (!c.showVideos) {
       filter.type = { in: ['IMAGE'] };
@@ -165,10 +175,10 @@ export class ImmichService {
     return result;
   }
 
-  private async fetchRandom(count: number, extraFilter: Record<string, unknown> = {}): Promise<ImmichAsset[]> {
+  private async fetchRandom(count: number, extraFilter: ImmichSearchFilter = {}): Promise<ImmichAsset[]> {
     const filter = this.buildSearchFilter(extraFilter);
     const hasFilter = Object.keys(filter).length > 0;
-    const body: Record<string, unknown> = {
+    const body: { size: number; withExif: boolean; withPeople: boolean; filter?: ImmichSearchFilter } = {
       size: count,
       withExif: true,
       withPeople: true,

@@ -94,7 +94,7 @@ var require_react_development = __commonJS({
         this.refs = emptyObject;
         this.updater = updater || ReactNoopUpdateQueue;
       }
-      function noop2() {
+      function noop3() {
       }
       function testStringCoercion(value) {
         return "" + value;
@@ -266,19 +266,19 @@ var require_react_development = __commonJS({
         return newKey;
       }
       function validateChildKeys(node) {
-        isValidElement2(node) ? node._store && (node._store.validated = 1) : "object" === typeof node && null !== node && node.$$typeof === REACT_LAZY_TYPE && ("fulfilled" === node._payload.status ? isValidElement2(node._payload.value) && node._payload.value._store && (node._payload.value._store.validated = 1) : node._store && (node._store.validated = 1));
+        isValidElement3(node) ? node._store && (node._store.validated = 1) : "object" === typeof node && null !== node && node.$$typeof === REACT_LAZY_TYPE && ("fulfilled" === node._payload.status ? isValidElement3(node._payload.value) && node._payload.value._store && (node._payload.value._store.validated = 1) : node._store && (node._store.validated = 1));
       }
-      function isValidElement2(object2) {
-        return "object" === typeof object2 && null !== object2 && object2.$$typeof === REACT_ELEMENT_TYPE;
+      function isValidElement3(object) {
+        return "object" === typeof object && null !== object && object.$$typeof === REACT_ELEMENT_TYPE;
       }
-      function escape(key) {
+      function escape2(key) {
         var escaperLookup = { "=": "=0", ":": "=2" };
         return "$" + key.replace(/[=:]/g, function(match) {
           return escaperLookup[match];
         });
       }
-      function getElementKey(element, index) {
-        return "object" === typeof element && null !== element && null != element.key ? (checkKeyStringCoercion(element.key), escape("" + element.key)) : index.toString(36);
+      function getElementKey(element, index2) {
+        return "object" === typeof element && null !== element && null != element.key ? (checkKeyStringCoercion(element.key), escape2("" + element.key)) : index2.toString(36);
       }
       function resolveThenable(thenable) {
         switch (thenable.status) {
@@ -287,7 +287,7 @@ var require_react_development = __commonJS({
           case "rejected":
             throw thenable.reason;
           default:
-            switch ("string" === typeof thenable.status ? thenable.then(noop2, noop2) : (thenable.status = "pending", thenable.then(
+            switch ("string" === typeof thenable.status ? thenable.then(noop3, noop3) : (thenable.status = "pending", thenable.then(
               function(fulfilledValue) {
                 "pending" === thenable.status && (thenable.status = "fulfilled", thenable.value = fulfilledValue);
               },
@@ -337,13 +337,13 @@ var require_react_development = __commonJS({
           var childKey = "" === nameSoFar ? "." + getElementKey(invokeCallback, 0) : nameSoFar;
           isArrayImpl(callback) ? (escapedPrefix = "", null != childKey && (escapedPrefix = childKey.replace(userProvidedKeyEscapeRegex, "$&/") + "/"), mapIntoArray(callback, array, escapedPrefix, "", function(c24) {
             return c24;
-          })) : null != callback && (isValidElement2(callback) && (null != callback.key && (invokeCallback && invokeCallback.key === callback.key || checkKeyStringCoercion(callback.key)), escapedPrefix = cloneAndReplaceKey(
+          })) : null != callback && (isValidElement3(callback) && (null != callback.key && (invokeCallback && invokeCallback.key === callback.key || checkKeyStringCoercion(callback.key)), escapedPrefix = cloneAndReplaceKey(
             callback,
             escapedPrefix + (null == callback.key || invokeCallback && invokeCallback.key === callback.key ? "" : ("" + callback.key).replace(
               userProvidedKeyEscapeRegex,
               "$&/"
             ) + "/") + childKey
-          ), "" !== nameSoFar && null != invokeCallback && isValidElement2(invokeCallback) && null == invokeCallback.key && invokeCallback._store && !invokeCallback._store.validated && (escapedPrefix._store.validated = 2), callback = escapedPrefix), array.push(callback));
+          ), "" !== nameSoFar && null != invokeCallback && isValidElement3(invokeCallback) && null == invokeCallback.key && invokeCallback._store && !invokeCallback._store.validated && (escapedPrefix._store.validated = 2), callback = escapedPrefix), array.push(callback));
           return 1;
         }
         invokeCallback = 0;
@@ -422,7 +422,7 @@ var require_react_development = __commonJS({
                 payload._status = 2;
                 payload._result = error;
                 var _ioInfo2 = payload._ioInfo;
-                null != _ioInfo2 && (_ioInfo2.end = performance.now(), _ioInfo2.value.then(noop2, noop2), rejectDebugValue(error), _ioInfo2.value.status = "rejected", _ioInfo2.value.reason = error);
+                null != _ioInfo2 && (_ioInfo2.end = performance.now(), _ioInfo2.value.then(noop3, noop3), rejectDebugValue(error), _ioInfo2.value.status = "rejected", _ioInfo2.value.reason = error);
                 void 0 === thenable.status && (thenable.status = "rejected", thenable.reason = error);
               }
             }
@@ -462,7 +462,7 @@ var require_react_development = __commonJS({
         try {
           var returnValue = scope(), onStartTransitionFinish = ReactSharedInternals.S;
           null !== onStartTransitionFinish && onStartTransitionFinish(currentTransition, returnValue);
-          "object" === typeof returnValue && null !== returnValue && "function" === typeof returnValue.then && (ReactSharedInternals.asyncTransitions++, returnValue.then(releaseAsyncTransition, releaseAsyncTransition), returnValue.then(noop2, reportGlobalError));
+          "object" === typeof returnValue && null !== returnValue && "function" === typeof returnValue.then && (ReactSharedInternals.asyncTransitions++, returnValue.then(releaseAsyncTransition, releaseAsyncTransition), returnValue.then(noop3, reportGlobalError));
         } catch (error) {
           reportGlobalError(error);
         } finally {
@@ -677,7 +677,7 @@ var require_react_development = __commonJS({
           }) || [];
         },
         only: function(children) {
-          if (!isValidElement2(children))
+          if (!isValidElement3(children))
             throw Error(
               "React.Children.only expected to receive a single React element child."
             );
@@ -914,7 +914,7 @@ var require_react_development = __commonJS({
         });
         return elementType;
       };
-      exports.isValidElement = isValidElement2;
+      exports.isValidElement = isValidElement3;
       exports.lazy = function(ctor) {
         ctor = { _status: -1, _result: ctor };
         var lazyType = {
@@ -1021,8 +1021,8 @@ var require_react_development = __commonJS({
       exports.useOptimistic = function(passthrough, reducer) {
         return resolveDispatcher().useOptimistic(passthrough, reducer);
       };
-      exports.useReducer = function(reducer, initialArg, init) {
-        return resolveDispatcher().useReducer(reducer, initialArg, init);
+      exports.useReducer = function(reducer, initialArg, init2) {
+        return resolveDispatcher().useReducer(reducer, initialArg, init2);
       };
       exports.useRef = function(initialValue) {
         return resolveDispatcher().useRef(initialValue);
@@ -1120,12 +1120,12 @@ var require_scheduler_development = __commonJS({
         }
       }
       function push(heap, node) {
-        var index = heap.length;
+        var index2 = heap.length;
         heap.push(node);
-        a: for (; 0 < index; ) {
-          var parentIndex = index - 1 >>> 1, parent = heap[parentIndex];
+        a: for (; 0 < index2; ) {
+          var parentIndex = index2 - 1 >>> 1, parent = heap[parentIndex];
           if (0 < compare(parent, node))
-            heap[parentIndex] = node, heap[index] = parent, index = parentIndex;
+            heap[parentIndex] = node, heap[index2] = parent, index2 = parentIndex;
           else break a;
         }
       }
@@ -1137,12 +1137,12 @@ var require_scheduler_development = __commonJS({
         var first = heap[0], last = heap.pop();
         if (last !== first) {
           heap[0] = last;
-          a: for (var index = 0, length = heap.length, halfLength = length >>> 1; index < halfLength; ) {
-            var leftIndex = 2 * (index + 1) - 1, left = heap[leftIndex], rightIndex = leftIndex + 1, right = heap[rightIndex];
+          a: for (var index2 = 0, length = heap.length, halfLength = length >>> 1; index2 < halfLength; ) {
+            var leftIndex = 2 * (index2 + 1) - 1, left = heap[leftIndex], rightIndex = leftIndex + 1, right = heap[rightIndex];
             if (0 > compare(left, last))
-              rightIndex < length && 0 > compare(right, left) ? (heap[index] = right, heap[rightIndex] = last, index = rightIndex) : (heap[index] = left, heap[leftIndex] = last, index = leftIndex);
+              rightIndex < length && 0 > compare(right, left) ? (heap[index2] = right, heap[rightIndex] = last, index2 = rightIndex) : (heap[index2] = left, heap[leftIndex] = last, index2 = leftIndex);
             else if (rightIndex < length && 0 > compare(right, last))
-              heap[index] = right, heap[rightIndex] = last, index = rightIndex;
+              heap[index2] = right, heap[rightIndex] = last, index2 = rightIndex;
             else break a;
           }
         }
@@ -1334,7 +1334,7 @@ var require_react_dom_development = __commonJS({
   "src/node_modules/react-dom/cjs/react-dom.development.js"(exports) {
     "use strict";
     (function() {
-      function noop2() {
+      function noop3() {
       }
       function testStringCoercion(value) {
         return "" + value;
@@ -1383,25 +1383,25 @@ var require_react_dom_development = __commonJS({
         return dispatcher;
       }
       "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-      var React = require_react(), Internals = {
+      var React3 = require_react(), Internals = {
         d: {
-          f: noop2,
+          f: noop3,
           r: function() {
             throw Error(
               "Invalid form element. requestFormReset must be passed a form that was rendered by React."
             );
           },
-          D: noop2,
-          C: noop2,
-          L: noop2,
-          m: noop2,
-          X: noop2,
-          S: noop2,
-          M: noop2
+          D: noop3,
+          C: noop3,
+          L: noop3,
+          m: noop3,
+          X: noop3,
+          S: noop3,
+          M: noop3
         },
         p: 0,
         findDOMNode: null
-      }, REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_RECOVERABLE_TYPE = Symbol.for("react.recoverable"), REACT_OPTIMISTIC_KEY = Symbol.for("react.optimistic_key"), ReactSharedInternals = React.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+      }, REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_RECOVERABLE_TYPE = Symbol.for("react.recoverable"), REACT_OPTIMISTIC_KEY = Symbol.for("react.optimistic_key"), ReactSharedInternals = React3.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
       "function" === typeof Map && null != Map.prototype && "function" === typeof Map.prototype.forEach && "function" === typeof Set && null != Set.prototype && "function" === typeof Set.prototype.clear && "function" === typeof Set.prototype.forEach || console.error(
         "React depends on Map and Set built-in types. Make sure that you load a polyfill in older browsers. https://reactjs.org/link/react-polyfills"
       );
@@ -1607,10 +1607,10 @@ var require_react_dom_client_development = __commonJS({
           fiber = fiber.next, id--;
         return fiber;
       }
-      function copyWithSetImpl(obj, path, index, value) {
-        if (index >= path.length) return value;
-        var key = path[index], updated = isArrayImpl(obj) ? obj.slice() : assign({}, obj);
-        updated[key] = copyWithSetImpl(obj[key], path, index + 1, value);
+      function copyWithSetImpl(obj, path, index2, value) {
+        if (index2 >= path.length) return value;
+        var key = path[index2], updated = isArrayImpl(obj) ? obj.slice() : assign({}, obj);
+        updated[key] = copyWithSetImpl(obj[key], path, index2 + 1, value);
         return updated;
       }
       function copyWithRename(obj, oldPath, newPath) {
@@ -1627,21 +1627,21 @@ var require_react_dom_client_development = __commonJS({
           return copyWithRenameImpl(obj, oldPath, newPath, 0);
         }
       }
-      function copyWithRenameImpl(obj, oldPath, newPath, index) {
-        var oldKey = oldPath[index], updated = isArrayImpl(obj) ? obj.slice() : assign({}, obj);
-        index + 1 === oldPath.length ? (updated[newPath[index]] = updated[oldKey], isArrayImpl(updated) ? updated.splice(oldKey, 1) : delete updated[oldKey]) : updated[oldKey] = copyWithRenameImpl(
+      function copyWithRenameImpl(obj, oldPath, newPath, index2) {
+        var oldKey = oldPath[index2], updated = isArrayImpl(obj) ? obj.slice() : assign({}, obj);
+        index2 + 1 === oldPath.length ? (updated[newPath[index2]] = updated[oldKey], isArrayImpl(updated) ? updated.splice(oldKey, 1) : delete updated[oldKey]) : updated[oldKey] = copyWithRenameImpl(
           obj[oldKey],
           oldPath,
           newPath,
-          index + 1
+          index2 + 1
         );
         return updated;
       }
-      function copyWithDeleteImpl(obj, path, index) {
-        var key = path[index], updated = isArrayImpl(obj) ? obj.slice() : assign({}, obj);
-        if (index + 1 === path.length)
+      function copyWithDeleteImpl(obj, path, index2) {
+        var key = path[index2], updated = isArrayImpl(obj) ? obj.slice() : assign({}, obj);
+        if (index2 + 1 === path.length)
           return isArrayImpl(updated) ? updated.splice(key, 1) : delete updated[key], updated;
-        updated[key] = copyWithDeleteImpl(obj[key], path, index + 1);
+        updated[key] = copyWithDeleteImpl(obj[key], path, index2 + 1);
         return updated;
       }
       function shouldSuspendImpl() {
@@ -1660,7 +1660,7 @@ var require_react_dom_client_development = __commonJS({
           "Context can only be read while React is rendering. In classes, you can read it in the render method or getDerivedStateFromProps. In function components, you can read it directly in the function body, but not inside Hooks like useReducer() or useMemo()."
         );
       }
-      function noop2() {
+      function noop3() {
       }
       function warnForMissingKey() {
       }
@@ -2604,8 +2604,8 @@ var require_react_dom_client_development = __commonJS({
         var allEntangledLanes = root2.entangledLanes;
         if (0 !== allEntangledLanes)
           for (root2 = root2.entanglements, allEntangledLanes &= renderLanes2; 0 < allEntangledLanes; ) {
-            var index = 31 - clz32(allEntangledLanes), lane = 1 << index;
-            renderLanes2 |= root2[index];
+            var index2 = 31 - clz32(allEntangledLanes), lane = 1 << index2;
+            renderLanes2 |= root2[index2];
             allEntangledLanes &= ~lane;
           }
         return renderLanes2;
@@ -2679,13 +2679,13 @@ var require_react_dom_client_development = __commonJS({
         root2.shellSuspendCounter = 0;
         var entanglements = root2.entanglements, expirationTimes = root2.expirationTimes, hiddenUpdates = root2.hiddenUpdates;
         for (remainingLanes = previouslyPendingLanes & ~remainingLanes; 0 < remainingLanes; ) {
-          var index = 31 - clz32(remainingLanes), lane = 1 << index;
-          entanglements[index] = 0;
-          expirationTimes[index] = -1;
-          var hiddenUpdatesForLane = hiddenUpdates[index];
+          var index2 = 31 - clz32(remainingLanes), lane = 1 << index2;
+          entanglements[index2] = 0;
+          expirationTimes[index2] = -1;
+          var hiddenUpdatesForLane = hiddenUpdates[index2];
           if (null !== hiddenUpdatesForLane)
-            for (hiddenUpdates[index] = null, index = 0; index < hiddenUpdatesForLane.length; index++) {
-              var update = hiddenUpdatesForLane[index];
+            for (hiddenUpdates[index2] = null, index2 = 0; index2 < hiddenUpdatesForLane.length; index2++) {
+              var update = hiddenUpdatesForLane[index2];
               null !== update && (update.lane &= -536870913);
             }
           remainingLanes &= ~lane;
@@ -2703,8 +2703,8 @@ var require_react_dom_client_development = __commonJS({
       function markRootEntangled(root2, entangledLanes) {
         var rootEntangledLanes = root2.entangledLanes |= entangledLanes;
         for (root2 = root2.entanglements; rootEntangledLanes; ) {
-          var index = 31 - clz32(rootEntangledLanes), lane = 1 << index;
-          lane & entangledLanes | root2[index] & entangledLanes && (root2[index] |= entangledLanes);
+          var index2 = 31 - clz32(rootEntangledLanes), lane = 1 << index2;
+          lane & entangledLanes | root2[index2] & entangledLanes && (root2[index2] |= entangledLanes);
           rootEntangledLanes &= ~lane;
         }
       }
@@ -2755,21 +2755,21 @@ var require_react_dom_client_development = __commonJS({
       function addFiberToLanesMap(root2, fiber, lanes) {
         if (isDevToolsPresent)
           for (root2 = root2.pendingUpdatersLaneMap; 0 < lanes; ) {
-            var index = 31 - clz32(lanes), lane = 1 << index;
-            root2[index].add(fiber);
+            var index2 = 31 - clz32(lanes), lane = 1 << index2;
+            root2[index2].add(fiber);
             lanes &= ~lane;
           }
       }
       function movePendingFibersToMemoized(root2, lanes) {
         if (isDevToolsPresent)
           for (var pendingUpdatersLaneMap = root2.pendingUpdatersLaneMap, memoizedUpdaters = root2.memoizedUpdaters; 0 < lanes; ) {
-            var index = 31 - clz32(lanes);
-            root2 = 1 << index;
-            index = pendingUpdatersLaneMap[index];
-            0 < index.size && (index.forEach(function(fiber) {
+            var index2 = 31 - clz32(lanes);
+            root2 = 1 << index2;
+            index2 = pendingUpdatersLaneMap[index2];
+            0 < index2.size && (index2.forEach(function(fiber) {
               var alternate = fiber.alternate;
               null !== alternate && memoizedUpdaters.has(alternate) || memoizedUpdaters.add(fiber);
-            }), index.clear());
+            }), index2.clear());
             lanes &= ~root2;
           }
       }
@@ -2978,11 +2978,11 @@ var require_react_dom_client_development = __commonJS({
           valueField
         );
         if (!node.hasOwnProperty(valueField) && "undefined" !== typeof descriptor && "function" === typeof descriptor.get && "function" === typeof descriptor.set) {
-          var get = descriptor.get, set = descriptor.set;
+          var get2 = descriptor.get, set = descriptor.set;
           Object.defineProperty(node, valueField, {
             configurable: true,
             get: function() {
-              return get.call(this);
+              return get2.call(this);
             },
             set: function(value) {
               checkFormFieldValueStringCoercion(value);
@@ -3087,7 +3087,7 @@ var require_react_dom_client_development = __commonJS({
         node.defaultValue !== "" + value && (node.defaultValue = "" + value);
       }
       function validateOptionProps(element, props) {
-        null == props.value && ("object" === typeof props.children && null !== props.children ? React.Children.forEach(props.children, function(child) {
+        null == props.value && ("object" === typeof props.children && null !== props.children ? React3.Children.forEach(props.children, function(child) {
           null == child || "string" === typeof child || "number" === typeof child || "bigint" === typeof child || didWarnInvalidChild || (didWarnInvalidChild = true, console.error(
             "Cannot infer the option value of complex children. Pass a `value` prop or use a plain string as children to <option>."
           ));
@@ -3234,8 +3234,8 @@ var require_react_dom_client_development = __commonJS({
         }
         return indentation(indent) + describeTextNode(clientText, maxLength) + "\n";
       }
-      function objectName(object2) {
-        return Object.prototype.toString.call(object2).replace(/^\[object (.*)\]$/, function(m, p0) {
+      function objectName(object) {
+        return Object.prototype.toString.call(object).replace(/^\[object (.*)\]$/, function(m, p0) {
           return p0;
         });
       }
@@ -4402,13 +4402,13 @@ var require_react_dom_client_development = __commonJS({
         topLevelEventsToReactNames.set(domEventName, reactName);
         registerTwoPhaseEvent(reactName, [domEventName]);
       }
-      function getViewTransitionName(props, instance) {
+      function getViewTransitionName(props, instance2) {
         if (null != props.name && "auto" !== props.name) return props.name;
-        if (null !== instance.autoName) return instance.autoName;
+        if (null !== instance2.autoName) return instance2.autoName;
         props = pendingEffectsRoot.identifierPrefix;
         var globalClientId = globalClientIdCounter$1++;
         props = "_" + props + "t_" + globalClientId.toString(32) + "_";
-        return instance.autoName = props;
+        return instance2.autoName = props;
       }
       function getClassNameByType(classByType) {
         if (null == classByType || "string" === typeof classByType)
@@ -4446,11 +4446,11 @@ var require_react_dom_client_development = __commonJS({
         }
         return kind;
       }
-      function addObjectToProperties(object2, properties, indent, prefix10) {
-        if (!ArrayBuffer.isView(object2)) {
+      function addObjectToProperties(object, properties, indent, prefix10) {
+        if (!ArrayBuffer.isView(object)) {
           var addedProperties = 0, key;
-          for (key in object2)
-            if (hasOwnProperty.call(object2, key) && "_" !== key[0] && (addedProperties++, addValueToProperties(key, object2[key], properties, indent, prefix10), addedProperties >= OBJECT_WIDTH_LIMIT)) {
+          for (key in object)
+            if (hasOwnProperty.call(object, key) && "_" !== key[0] && (addedProperties++, addValueToProperties(key, object[key], properties, indent, prefix10), addedProperties >= OBJECT_WIDTH_LIMIT)) {
               properties.push([
                 prefix10 + "\xA0\xA0".repeat(indent) + "Only " + OBJECT_WIDTH_LIMIT + " properties are shown. React will not log more properties of this object.",
                 ""
@@ -5358,7 +5358,7 @@ var require_react_dom_client_development = __commonJS({
         treeForkProvider = workInProgress2;
         treeForkCount = totalChildren;
       }
-      function pushTreeId(workInProgress2, totalChildren, index) {
+      function pushTreeId(workInProgress2, totalChildren, index2) {
         warnIfNotHydrating();
         idStack[idStackIndex++] = treeContextId;
         idStack[idStackIndex++] = treeContextOverflow;
@@ -5368,17 +5368,17 @@ var require_react_dom_client_development = __commonJS({
         workInProgress2 = treeContextOverflow;
         var baseLength = 32 - clz32(baseIdWithLeadingBit) - 1;
         baseIdWithLeadingBit &= ~(1 << baseLength);
-        index += 1;
+        index2 += 1;
         var length = 32 - clz32(totalChildren) + baseLength;
         if (30 < length) {
           var numberOfOverflowBits = baseLength - baseLength % 5;
           length = (baseIdWithLeadingBit & (1 << numberOfOverflowBits) - 1).toString(32);
           baseIdWithLeadingBit >>= numberOfOverflowBits;
           baseLength -= numberOfOverflowBits;
-          treeContextId = 1 << 32 - clz32(totalChildren) + baseLength | index << baseLength | baseIdWithLeadingBit;
+          treeContextId = 1 << 32 - clz32(totalChildren) + baseLength | index2 << baseLength | baseIdWithLeadingBit;
           treeContextOverflow = length + workInProgress2;
         } else
-          treeContextId = 1 << length | index << baseLength | baseIdWithLeadingBit, treeContextOverflow = workInProgress2;
+          treeContextId = 1 << length | index2 << baseLength | baseIdWithLeadingBit, treeContextOverflow = workInProgress2;
       }
       function pushMaterializedTreeId(workInProgress2) {
         warnIfNotHydrating();
@@ -6014,13 +6014,13 @@ var require_react_dom_client_development = __commonJS({
         thenable = thenable.status;
         return "fulfilled" === thenable || "rejected" === thenable;
       }
-      function trackUsedThenable(thenableState2, thenable, index, fiber) {
+      function trackUsedThenable(thenableState2, thenable, index2, fiber) {
         null !== ReactSharedInternals.actQueue && (ReactSharedInternals.didUsePromise = true);
         var trackedThenables = thenableState2.thenables;
-        index = trackedThenables[index];
-        void 0 === index ? trackedThenables.push(thenable) : index !== thenable && (thenableState2.didWarnAboutUncachedPromise || (thenableState2.didWarnAboutUncachedPromise = true, console.error(
+        index2 = trackedThenables[index2];
+        void 0 === index2 ? trackedThenables.push(thenable) : index2 !== thenable && (thenableState2.didWarnAboutUncachedPromise || (thenableState2.didWarnAboutUncachedPromise = true, console.error(
           "A component was suspended by an uncached promise. Creating promises inside a Client Component or hook is not yet supported, except via a Suspense-compatible library or framework."
-        )), thenable.then(noop$1, noop$1), thenable = index);
+        )), thenable.then(noop$1, noop$1), thenable = index2);
         if (void 0 === thenable._debugInfo) {
           thenableState2 = performance.now();
           trackedThenables = thenable.displayName;
@@ -6152,10 +6152,10 @@ var require_react_dom_client_development = __commonJS({
         }
       }
       function unwrapThenable(thenable) {
-        var index = thenableIndexCounter$1;
+        var index2 = thenableIndexCounter$1;
         thenableIndexCounter$1 += 1;
         null === thenableState$1 && (thenableState$1 = createThenableState());
-        return trackUsedThenable(thenableState$1, thenable, index, null);
+        return trackUsedThenable(thenableState$1, thenable, index2, null);
       }
       function coerceRef(workInProgress2, element) {
         element = element.props.ref;
@@ -6833,13 +6833,13 @@ var require_react_dom_client_development = __commonJS({
           }
         };
       }
-      function validateSuspenseListNestedChild(childSlot, index) {
+      function validateSuspenseListNestedChild(childSlot, index2) {
         var isAnArray = isArrayImpl(childSlot);
         childSlot = !isAnArray && "function" === typeof getIteratorFn(childSlot);
         return isAnArray || childSlot ? (isAnArray = isAnArray ? "array" : "iterable", console.error(
           "A nested %s was passed to row #%s in <SuspenseList />. Wrap it in an additional SuspenseList to configure its revealOrder: <SuspenseList revealOrder=...> ... <SuspenseList revealOrder=...>{%s}</SuspenseList> ... </SuspenseList>",
           isAnArray,
-          index,
+          index2,
           isAnArray
         ), false) : true;
       }
@@ -6971,21 +6971,21 @@ var require_react_dom_client_development = __commonJS({
               a: {
                 updateLane = workInProgress2;
                 var partialState = pendingQueue;
-                var nextProps = props, instance = instance$jscomp$0;
+                var nextProps = props, instance2 = instance$jscomp$0;
                 switch (partialState.tag) {
                   case ReplaceState:
                     partialState = partialState.payload;
                     if ("function" === typeof partialState) {
                       isDisallowedContextReadInDEV = true;
                       var nextState = partialState.call(
-                        instance,
+                        instance2,
                         newState,
                         nextProps
                       );
                       if (updateLane.mode & StrictLegacyMode) {
                         setIsStrictModeForDevtools(true);
                         try {
-                          partialState.call(instance, newState, nextProps);
+                          partialState.call(instance2, newState, nextProps);
                         } finally {
                           setIsStrictModeForDevtools(false);
                         }
@@ -7003,14 +7003,14 @@ var require_react_dom_client_development = __commonJS({
                     if ("function" === typeof nextState) {
                       isDisallowedContextReadInDEV = true;
                       partialState = nextState.call(
-                        instance,
+                        instance2,
                         newState,
                         nextProps
                       );
                       if (updateLane.mode & StrictLegacyMode) {
                         setIsStrictModeForDevtools(true);
                         try {
-                          nextState.call(instance, newState, nextProps);
+                          nextState.call(instance2, newState, nextProps);
                         } finally {
                           setIsStrictModeForDevtools(false);
                         }
@@ -7391,20 +7391,20 @@ var require_react_dom_client_development = __commonJS({
         return { lastEffect: null, events: null, stores: null, memoCache: null };
       }
       function useThenable(thenable) {
-        var index = thenableIndexCounter;
+        var index2 = thenableIndexCounter;
         thenableIndexCounter += 1;
         null === thenableState && (thenableState = createThenableState());
         thenable = trackUsedThenable(
           thenableState,
           thenable,
-          index,
+          index2,
           currentlyRenderingFiber
         );
-        index = currentlyRenderingFiber;
-        null === (null === workInProgressHook ? index.memoizedState : workInProgressHook.next) && (index = index.alternate, ReactSharedInternals.H = null !== index && null !== index.memoizedState ? HooksDispatcherOnUpdateInDEV : HooksDispatcherOnMountInDEV);
+        index2 = currentlyRenderingFiber;
+        null === (null === workInProgressHook ? index2.memoizedState : workInProgressHook.next) && (index2 = index2.alternate, ReactSharedInternals.H = null !== index2 && null !== index2.memoizedState ? HooksDispatcherOnUpdateInDEV : HooksDispatcherOnMountInDEV);
         return thenable;
       }
-      function use(usable) {
+      function use2(usable) {
         if (null !== usable && "object" === typeof usable) {
           if ("function" === typeof usable.then) return useThenable(usable);
           if (usable.$$typeof === REACT_RECOVERABLE_TYPE) return;
@@ -7443,14 +7443,14 @@ var require_react_dom_client_development = __commonJS({
       function basicStateReducer(state, action) {
         return "function" === typeof action ? action(state) : action;
       }
-      function mountReducer(reducer, initialArg, init) {
+      function mountReducer(reducer, initialArg, init2) {
         var hook = mountWorkInProgressHook();
-        if (void 0 !== init) {
-          var initialState = init(initialArg);
+        if (void 0 !== init2) {
+          var initialState = init2(initialArg);
           if (shouldDoubleInvokeUserFnsInHooksDEV) {
             setIsStrictModeForDevtools(true);
             try {
-              init(initialArg);
+              init2(initialArg);
             } finally {
               setIsStrictModeForDevtools(false);
             }
@@ -8250,7 +8250,7 @@ var require_react_dom_client_development = __commonJS({
           queue,
           pendingState,
           NotPendingTransition,
-          null === action ? noop2 : function() {
+          null === action ? noop3 : function() {
             requestFormReset$1(formFiber);
             return action(formData);
           }
@@ -8500,9 +8500,9 @@ var require_react_dom_client_development = __commonJS({
         0 === workInProgress2.lanes && (workInProgress2.updateQueue.baseState = prevState);
       }
       function checkShouldComponentUpdate(workInProgress2, ctor, oldProps, newProps, oldState, newState, nextContext) {
-        var instance = workInProgress2.stateNode;
-        if ("function" === typeof instance.shouldComponentUpdate) {
-          oldProps = instance.shouldComponentUpdate(
+        var instance2 = workInProgress2.stateNode;
+        if ("function" === typeof instance2.shouldComponentUpdate) {
+          oldProps = instance2.shouldComponentUpdate(
             newProps,
             newState,
             nextContext
@@ -8510,7 +8510,7 @@ var require_react_dom_client_development = __commonJS({
           if (workInProgress2.mode & StrictLegacyMode) {
             setIsStrictModeForDevtools(true);
             try {
-              oldProps = instance.shouldComponentUpdate(
+              oldProps = instance2.shouldComponentUpdate(
                 newProps,
                 newState,
                 nextContext
@@ -8527,16 +8527,16 @@ var require_react_dom_client_development = __commonJS({
         }
         return ctor.prototype && ctor.prototype.isPureReactComponent ? !shallowEqual2(oldProps, newProps) || !shallowEqual2(oldState, newState) : true;
       }
-      function callComponentWillReceiveProps(workInProgress2, instance, newProps, nextContext) {
-        var oldState = instance.state;
-        "function" === typeof instance.componentWillReceiveProps && instance.componentWillReceiveProps(newProps, nextContext);
-        "function" === typeof instance.UNSAFE_componentWillReceiveProps && instance.UNSAFE_componentWillReceiveProps(newProps, nextContext);
-        instance.state !== oldState && (workInProgress2 = getComponentNameFromFiber(workInProgress2) || "Component", didWarnAboutStateAssignmentForComponent.has(workInProgress2) || (didWarnAboutStateAssignmentForComponent.add(workInProgress2), console.error(
+      function callComponentWillReceiveProps(workInProgress2, instance2, newProps, nextContext) {
+        var oldState = instance2.state;
+        "function" === typeof instance2.componentWillReceiveProps && instance2.componentWillReceiveProps(newProps, nextContext);
+        "function" === typeof instance2.UNSAFE_componentWillReceiveProps && instance2.UNSAFE_componentWillReceiveProps(newProps, nextContext);
+        instance2.state !== oldState && (workInProgress2 = getComponentNameFromFiber(workInProgress2) || "Component", didWarnAboutStateAssignmentForComponent.has(workInProgress2) || (didWarnAboutStateAssignmentForComponent.add(workInProgress2), console.error(
           "%s.componentWillReceiveProps(): Assigning directly to this.state is deprecated (except inside a component's constructor). Use setState instead.",
           workInProgress2
         )), classComponentUpdater.enqueueReplaceState(
-          instance,
-          instance.state,
+          instance2,
+          instance2.state,
           null
         ));
       }
@@ -11158,11 +11158,11 @@ var require_react_dom_client_development = __commonJS({
       function commitClassCallbacks(finishedWork) {
         var updateQueue = finishedWork.updateQueue;
         if (null !== updateQueue) {
-          var instance = finishedWork.stateNode;
-          finishedWork.type.defaultProps || "ref" in finishedWork.memoizedProps || didWarnAboutReassigningProps || (instance.props !== finishedWork.memoizedProps && console.error(
+          var instance2 = finishedWork.stateNode;
+          finishedWork.type.defaultProps || "ref" in finishedWork.memoizedProps || didWarnAboutReassigningProps || (instance2.props !== finishedWork.memoizedProps && console.error(
             "Expected %s props to match memoized props before processing the update queue. This might either be because of a bug in React, or because a component reassigns its own `this.props`. Please file an issue.",
             getComponentNameFromFiber(finishedWork) || "instance"
-          ), instance.state !== finishedWork.memoizedState && console.error(
+          ), instance2.state !== finishedWork.memoizedState && console.error(
             "Expected %s state to match memoized state before processing the update queue. This might either be because of a bug in React, or because a component reassigns its own `this.state`. Please file an issue.",
             getComponentNameFromFiber(finishedWork) || "instance"
           ));
@@ -11171,15 +11171,15 @@ var require_react_dom_client_development = __commonJS({
               finishedWork,
               commitCallbacks,
               updateQueue,
-              instance
+              instance2
             );
           } catch (error) {
             captureCommitPhaseError(finishedWork, finishedWork.return, error);
           }
         }
       }
-      function callGetSnapshotBeforeUpdates(instance, prevProps, prevState) {
-        return instance.getSnapshotBeforeUpdate(prevProps, prevState);
+      function callGetSnapshotBeforeUpdates(instance2, prevProps, prevState) {
+        return instance2.getSnapshotBeforeUpdate(prevProps, prevState);
       }
       function commitClassSnapshot(finishedWork, current2) {
         var prevProps = current2.memoizedProps, prevState = current2.memoizedState;
@@ -11215,24 +11215,24 @@ var require_react_dom_client_development = __commonJS({
           captureCommitPhaseError(finishedWork, finishedWork.return, error);
         }
       }
-      function safelyCallComponentWillUnmount(current2, nearestMountedAncestor, instance) {
-        instance.props = resolveClassComponentProps(
+      function safelyCallComponentWillUnmount(current2, nearestMountedAncestor, instance2) {
+        instance2.props = resolveClassComponentProps(
           current2.type,
           current2.memoizedProps
         );
-        instance.state = current2.memoizedState;
+        instance2.state = current2.memoizedState;
         shouldProfile(current2) ? (startEffectTimer(), runWithFiberInDEV(
           current2,
           callComponentWillUnmountInDEV,
           current2,
           nearestMountedAncestor,
-          instance
+          instance2
         ), recordEffectDuration()) : runWithFiberInDEV(
           current2,
           callComponentWillUnmountInDEV,
           current2,
           nearestMountedAncestor,
-          instance
+          instance2
         );
       }
       function commitAttachRef(finishedWork) {
@@ -11375,12 +11375,12 @@ var require_react_dom_client_development = __commonJS({
         return fiber && 7 === fiber.tag && null !== fiber.stateNode;
       }
       function commitHostMount(finishedWork) {
-        var type = finishedWork.type, props = finishedWork.memoizedProps, instance = finishedWork.stateNode;
+        var type = finishedWork.type, props = finishedWork.memoizedProps, instance2 = finishedWork.stateNode;
         try {
           runWithFiberInDEV(
             finishedWork,
             commitMount,
-            instance,
+            instance2,
             type,
             props,
             finishedWork
@@ -11716,8 +11716,8 @@ var require_react_dom_client_development = __commonJS({
           for (parent = parent.child; null !== parent; ) {
             if (22 !== parent.tag || null === parent.memoizedState) {
               if (30 === parent.tag && 0 !== (parent.flags & 18874368)) {
-                var instance = parent.stateNode;
-                null !== instance.paired && (instance.paired = null, restoreViewTransitionOnHostInstances(parent.child, false));
+                var instance2 = parent.stateNode;
+                null !== instance2.paired && (instance2.paired = null, restoreViewTransitionOnHostInstances(parent.child, false));
               }
               restorePairedViewTransitions(parent);
             }
@@ -12200,8 +12200,8 @@ var require_react_dom_client_development = __commonJS({
           case 5:
           case 26:
             try {
-              var instance = fiber.stateNode;
-              isHidden ? runWithFiberInDEV(fiber, hideInstance, instance) : runWithFiberInDEV(
+              var instance2 = fiber.stateNode;
+              isHidden ? runWithFiberInDEV(fiber, hideInstance, instance2) : runWithFiberInDEV(
                 fiber,
                 unhideInstance,
                 fiber.stateNode,
@@ -13054,11 +13054,11 @@ var require_react_dom_client_development = __commonJS({
             break;
           case 1:
             safelyDetachRef(finishedWork, finishedWork.return);
-            var instance = finishedWork.stateNode;
-            "function" === typeof instance.componentWillUnmount && safelyCallComponentWillUnmount(
+            var instance2 = finishedWork.stateNode;
+            "function" === typeof instance2.componentWillUnmount && safelyCallComponentWillUnmount(
               finishedWork,
               finishedWork.return,
-              instance
+              instance2
             );
             recursivelyTraverseDisappearLayoutEffects(
               finishedWork,
@@ -13086,8 +13086,8 @@ var require_react_dom_client_development = __commonJS({
             break;
           case 26:
             safelyDetachRef(finishedWork, finishedWork.return);
-            instance = finishedWork.stateNode;
-            null !== finishedWork.memoizedState || null === instance || offscreenSubtreeWasHidden || instance.parentNode.removeChild(instance);
+            instance2 = finishedWork.stateNode;
+            null !== finishedWork.memoizedState || null === instance2 || offscreenSubtreeWasHidden || instance2.parentNode.removeChild(instance2);
             recursivelyTraverseDisappearLayoutEffects(
               finishedWork,
               layoutEffectTraversalFlags
@@ -13190,11 +13190,11 @@ var require_react_dom_client_development = __commonJS({
             commitFragmentInstanceInsertionEffects(finishedWork);
             break;
           case 26:
-            var instance = finishedWork.stateNode;
-            null !== finishedWork.memoizedState || null === instance || offscreenSubtreeIsHidden || mountHoistable(
-              getHoistableRoot(instance.ownerDocument),
+            var instance2 = finishedWork.stateNode;
+            null !== finishedWork.memoizedState || null === instance2 || offscreenSubtreeIsHidden || mountHoistable(
+              getHoistableRoot(instance2.ownerDocument),
               finishedWork.type,
-              instance
+              instance2
             );
             recursivelyTraverseReappearLayoutEffects(
               finishedRoot,
@@ -13903,8 +13903,8 @@ var require_react_dom_client_development = __commonJS({
             recursivelyTraverseDisconnectPassiveEffects(finishedWork);
             break;
           case 22:
-            var instance = finishedWork.stateNode;
-            instance._visibility & OffscreenPassiveEffectsConnected && (instance._visibility &= ~OffscreenPassiveEffectsConnected, recursivelyTraverseDisconnectPassiveEffects(finishedWork));
+            var instance2 = finishedWork.stateNode;
+            instance2._visibility & OffscreenPassiveEffectsConnected && (instance2._visibility &= ~OffscreenPassiveEffectsConnected, recursivelyTraverseDisconnectPassiveEffects(finishedWork));
             break;
           default:
             recursivelyTraverseDisconnectPassiveEffects(finishedWork);
@@ -14009,12 +14009,12 @@ var require_react_dom_client_development = __commonJS({
       }
       function scheduleViewTransitionEvent(fiber, callback) {
         if (null != callback) {
-          var state = fiber.stateNode, instance = state.ref;
-          null === instance && (instance = state.ref = createViewTransitionInstance(
+          var state = fiber.stateNode, instance2 = state.ref;
+          null === instance2 && (instance2 = state.ref = createViewTransitionInstance(
             getViewTransitionName(fiber.memoizedProps, state)
           ));
           null === pendingViewTransitionEvents && (pendingViewTransitionEvents = []);
-          pendingViewTransitionEvents.push(callback.bind(null, instance));
+          pendingViewTransitionEvents.push(callback.bind(null, instance2));
         }
       }
       function scheduleUpdateOnFiber(root2, fiber, lane) {
@@ -14426,8 +14426,8 @@ var require_react_dom_client_development = __commonJS({
         didAttemptEntireTree && (root2.warmLanes |= suspendedLanes);
         didAttemptEntireTree = root2.expirationTimes;
         for (var lanes = suspendedLanes; 0 < lanes; ) {
-          var index = 31 - clz32(lanes), lane = 1 << index;
-          didAttemptEntireTree[index] = -1;
+          var index2 = 31 - clz32(lanes), lane = 1 << index2;
+          didAttemptEntireTree[index2] = -1;
           lanes &= ~lane;
         }
         0 !== spawnedLane && markSpawnedDeferredLane(root2, spawnedLane, suspendedLanes);
@@ -15673,18 +15673,18 @@ var require_react_dom_client_development = __commonJS({
               return;
             }
             if (1 === nearestMountedAncestor.tag) {
-              var instance = nearestMountedAncestor.stateNode;
-              if ("function" === typeof nearestMountedAncestor.type.getDerivedStateFromError || "function" === typeof instance.componentDidCatch && (null === legacyErrorBoundariesThatAlreadyFailed || !legacyErrorBoundariesThatAlreadyFailed.has(instance))) {
+              var instance2 = nearestMountedAncestor.stateNode;
+              if ("function" === typeof nearestMountedAncestor.type.getDerivedStateFromError || "function" === typeof instance2.componentDidCatch && (null === legacyErrorBoundariesThatAlreadyFailed || !legacyErrorBoundariesThatAlreadyFailed.has(instance2))) {
                 sourceFiber = createCapturedValueAtFiber(error, sourceFiber);
                 recordEffectError(sourceFiber);
                 error = createClassErrorUpdate(2);
-                instance = enqueueUpdate(nearestMountedAncestor, error, 2);
-                null !== instance && (initializeClassErrorUpdate(
+                instance2 = enqueueUpdate(nearestMountedAncestor, error, 2);
+                null !== instance2 && (initializeClassErrorUpdate(
                   error,
-                  instance,
+                  instance2,
                   nearestMountedAncestor,
                   sourceFiber
-                ), markRootUpdated$1(instance, 2), ensureRootIsScheduled(instance));
+                ), markRootUpdated$1(instance2, 2), ensureRootIsScheduled(instance2));
                 return;
               }
             }
@@ -15891,10 +15891,10 @@ var require_react_dom_client_development = __commonJS({
       }
       function scheduleTaskForRootDuringMicrotask(root2, currentTime) {
         for (var suspendedLanes = root2.suspendedLanes, pingedLanes = root2.pingedLanes, expirationTimes = root2.expirationTimes, lanes = root2.pendingLanes & -62914561; 0 < lanes; ) {
-          var index = 31 - clz32(lanes), lane = 1 << index, expirationTime = expirationTimes[index];
+          var index2 = 31 - clz32(lanes), lane = 1 << index2, expirationTime = expirationTimes[index2];
           if (-1 === expirationTime) {
             if (0 === (lane & suspendedLanes) || 0 !== (lane & pingedLanes))
-              expirationTimes[index] = computeExpirationTime(lane, currentTime);
+              expirationTimes[index2] = computeExpirationTime(lane, currentTime);
           } else expirationTime <= currentTime && (root2.expiredLanes |= lane);
           lanes &= ~lane;
         }
@@ -16070,35 +16070,35 @@ var require_react_dom_client_development = __commonJS({
             _dispatchQueue$i = _dispatchQueue$i.listeners;
             if (eventSystemFlags)
               for (var i$jscomp$0 = _dispatchQueue$i.length - 1; 0 <= i$jscomp$0; i$jscomp$0--) {
-                var _dispatchListeners$i = _dispatchQueue$i[i$jscomp$0], instance = _dispatchListeners$i.instance, currentTarget = _dispatchListeners$i.currentTarget;
+                var _dispatchListeners$i = _dispatchQueue$i[i$jscomp$0], instance2 = _dispatchListeners$i.instance, currentTarget = _dispatchListeners$i.currentTarget;
                 _dispatchListeners$i = _dispatchListeners$i.listener;
-                if (instance !== previousInstance && event.isPropagationStopped())
+                if (instance2 !== previousInstance && event.isPropagationStopped())
                   break a;
-                null !== instance ? runWithFiberInDEV(
-                  instance,
+                null !== instance2 ? runWithFiberInDEV(
+                  instance2,
                   executeDispatch,
                   event,
                   _dispatchListeners$i,
                   currentTarget
                 ) : executeDispatch(event, _dispatchListeners$i, currentTarget);
-                previousInstance = instance;
+                previousInstance = instance2;
               }
             else
               for (i$jscomp$0 = 0; i$jscomp$0 < _dispatchQueue$i.length; i$jscomp$0++) {
                 _dispatchListeners$i = _dispatchQueue$i[i$jscomp$0];
-                instance = _dispatchListeners$i.instance;
+                instance2 = _dispatchListeners$i.instance;
                 currentTarget = _dispatchListeners$i.currentTarget;
                 _dispatchListeners$i = _dispatchListeners$i.listener;
-                if (instance !== previousInstance && event.isPropagationStopped())
+                if (instance2 !== previousInstance && event.isPropagationStopped())
                   break a;
-                null !== instance ? runWithFiberInDEV(
-                  instance,
+                null !== instance2 ? runWithFiberInDEV(
+                  instance2,
                   executeDispatch,
                   event,
                   _dispatchListeners$i,
                   currentTarget
                 ) : executeDispatch(event, _dispatchListeners$i, currentTarget);
-                previousInstance = instance;
+                previousInstance = instance2;
               }
           }
         }
@@ -16288,19 +16288,19 @@ var require_react_dom_client_development = __commonJS({
               }
               var inCapturePhase = 0 !== (eventSystemFlags & 4), accumulateTargetOnly = !inCapturePhase && ("scroll" === domEventName || "scrollend" === domEventName), reactEventName = inCapturePhase ? null !== reactName ? reactName + "Capture" : null : reactName;
               inCapturePhase = [];
-              for (var instance = targetInst, lastHostComponent; null !== instance; ) {
-                var _instance2 = instance;
+              for (var instance2 = targetInst, lastHostComponent; null !== instance2; ) {
+                var _instance2 = instance2;
                 lastHostComponent = _instance2.stateNode;
                 _instance2 = _instance2.tag;
-                5 !== _instance2 && 26 !== _instance2 && 27 !== _instance2 || null === lastHostComponent || null === reactEventName || (_instance2 = getListener(instance, reactEventName), null != _instance2 && inCapturePhase.push(
+                5 !== _instance2 && 26 !== _instance2 && 27 !== _instance2 || null === lastHostComponent || null === reactEventName || (_instance2 = getListener(instance2, reactEventName), null != _instance2 && inCapturePhase.push(
                   createDispatchListener(
-                    instance,
+                    instance2,
                     _instance2,
                     lastHostComponent
                   )
                 ));
                 if (accumulateTargetOnly) break;
-                instance = instance.return;
+                instance2 = instance2.return;
               }
               0 < inCapturePhase.length && (reactName = new SyntheticEventCtor(
                 reactName,
@@ -16330,14 +16330,14 @@ var require_react_dom_client_development = __commonJS({
                   inCapturePhase = SyntheticMouseEvent;
                   _instance2 = "onMouseLeave";
                   reactEventName = "onMouseEnter";
-                  instance = "mouse";
+                  instance2 = "mouse";
                   if ("pointerout" === domEventName || "pointerover" === domEventName)
-                    inCapturePhase = SyntheticPointerEvent, _instance2 = "onPointerLeave", reactEventName = "onPointerEnter", instance = "pointer";
+                    inCapturePhase = SyntheticPointerEvent, _instance2 = "onPointerLeave", reactEventName = "onPointerEnter", instance2 = "pointer";
                   accumulateTargetOnly = null == reactName ? reactEventType : getNodeFromInstance(reactName);
                   lastHostComponent = null == SyntheticEventCtor ? reactEventType : getNodeFromInstance(SyntheticEventCtor);
                   reactEventType = new inCapturePhase(
                     _instance2,
-                    instance + "leave",
+                    instance2 + "leave",
                     reactName,
                     nativeEvent,
                     nativeEventTarget
@@ -16347,7 +16347,7 @@ var require_react_dom_client_development = __commonJS({
                   _instance2 = null;
                   getClosestInstanceFromNode(nativeEventTarget) === targetInst && (inCapturePhase = new inCapturePhase(
                     reactEventName,
-                    instance + "enter",
+                    instance2 + "enter",
                     SyntheticEventCtor,
                     nativeEvent,
                     nativeEventTarget
@@ -16488,9 +16488,9 @@ var require_react_dom_client_development = __commonJS({
           processDispatchQueue(dispatchQueue, eventSystemFlags);
         });
       }
-      function createDispatchListener(instance, listener, currentTarget) {
+      function createDispatchListener(instance2, listener, currentTarget) {
         return {
-          instance,
+          instance: instance2,
           listener,
           currentTarget
         };
@@ -18468,9 +18468,9 @@ var require_react_dom_client_development = __commonJS({
       function hideDehydratedBoundary(suspenseInstance) {
         hideOrUnhideDehydratedBoundary(suspenseInstance, true);
       }
-      function hideInstance(instance) {
-        instance = instance.style;
-        "function" === typeof instance.setProperty ? instance.setProperty("display", "none", "important") : instance.display = "none";
+      function hideInstance(instance2) {
+        instance2 = instance2.style;
+        "function" === typeof instance2.setProperty ? instance2.setProperty("display", "none", "important") : instance2.display = "none";
       }
       function hideTextInstance(textInstance) {
         textInstance.nodeValue = "";
@@ -18478,18 +18478,18 @@ var require_react_dom_client_development = __commonJS({
       function unhideDehydratedBoundary(dehydratedInstance) {
         hideOrUnhideDehydratedBoundary(dehydratedInstance, false);
       }
-      function unhideInstance(instance, props) {
+      function unhideInstance(instance2, props) {
         props = props[STYLE];
         props = void 0 !== props && null !== props && props.hasOwnProperty("display") ? props.display : null;
-        instance.style.display = null == props || "boolean" === typeof props ? "" : ("" + props).trim();
+        instance2.style.display = null == props || "boolean" === typeof props ? "" : ("" + props).trim();
       }
       function unhideTextInstance(textInstance, text) {
         textInstance.nodeValue = text;
       }
-      function warnForBlockInsideInline(instance) {
-        for (var nextNode = instance.firstChild; null != nextNode; ) {
+      function warnForBlockInsideInline(instance2) {
+        for (var nextNode = instance2.firstChild; null != nextNode; ) {
           if (1 === nextNode.nodeType && "block" === getComputedStyle(nextNode).display) {
-            var fiber = getInstanceFromNode(nextNode) || getInstanceFromNode(instance);
+            var fiber = getInstanceFromNode(nextNode) || getInstanceFromNode(instance2);
             runWithFiberInDEV(
               fiber,
               function(parentTag, childTag) {
@@ -18499,44 +18499,44 @@ var require_react_dom_client_development = __commonJS({
                   childTag.toLocaleLowerCase()
                 );
               },
-              instance.tagName,
+              instance2.tagName,
               nextNode.tagName
             );
             break;
           }
           if (null != nextNode.firstChild) nextNode = nextNode.firstChild;
           else {
-            if (nextNode === instance) break;
-            for (; null == nextNode.nextSibling && null != nextNode.parentNode && nextNode.parentNode !== instance; )
+            if (nextNode === instance2) break;
+            for (; null == nextNode.nextSibling && null != nextNode.parentNode && nextNode.parentNode !== instance2; )
               nextNode = nextNode.parentNode;
             nextNode = nextNode.nextSibling;
           }
         }
       }
-      function applyViewTransitionName(instance, name, className) {
+      function applyViewTransitionName(instance2, name, className) {
         name = CSS.escape(name) !== name ? "r-" + btoa(name).replace(/=/g, "") : name;
-        instance.style.viewTransitionName = name;
-        null != className && (instance.style.viewTransitionClass = className);
-        className = getComputedStyle(instance);
+        instance2.style.viewTransitionName = name;
+        null != className && (instance2.style.viewTransitionClass = className);
+        className = getComputedStyle(instance2);
         if ("inline" === className.display) {
-          name = instance.getClientRects();
+          name = instance2.getClientRects();
           if (1 === name.length) var JSCompiler_inline_result = 1;
           else
             for (var i = JSCompiler_inline_result = 0; i < name.length; i++) {
               var rect = name[i];
               0 < rect.width && 0 < rect.height && JSCompiler_inline_result++;
             }
-          1 === JSCompiler_inline_result ? (instance = instance.style, instance.display = 1 === name.length ? "inline-block" : "block", instance.marginTop = "-" + className.paddingTop, instance.marginBottom = "-" + className.paddingBottom) : warnForBlockInsideInline(instance);
+          1 === JSCompiler_inline_result ? (instance2 = instance2.style, instance2.display = 1 === name.length ? "inline-block" : "block", instance2.marginTop = "-" + className.paddingTop, instance2.marginBottom = "-" + className.paddingBottom) : warnForBlockInsideInline(instance2);
         }
       }
-      function restoreViewTransitionName(instance, props) {
-        instance = instance.style;
+      function restoreViewTransitionName(instance2, props) {
+        instance2 = instance2.style;
         props = props[STYLE];
         var viewTransitionName = null != props ? props.hasOwnProperty("viewTransitionName") ? props.viewTransitionName : props.hasOwnProperty("view-transition-name") ? props["view-transition-name"] : null : null;
-        instance.viewTransitionName = null == viewTransitionName || "boolean" === typeof viewTransitionName ? "" : ("" + viewTransitionName).trim();
+        instance2.viewTransitionName = null == viewTransitionName || "boolean" === typeof viewTransitionName ? "" : ("" + viewTransitionName).trim();
         viewTransitionName = null != props ? props.hasOwnProperty("viewTransitionClass") ? props.viewTransitionClass : props.hasOwnProperty("view-transition-class") ? props["view-transition-class"] : null : null;
-        instance.viewTransitionClass = null == viewTransitionName || "boolean" === typeof viewTransitionName ? "" : ("" + viewTransitionName).trim();
-        "inline-block" === instance.display && (null == props ? instance.display = instance.margin = "" : (viewTransitionName = props.display, instance.display = null == viewTransitionName || "boolean" === typeof viewTransitionName ? "" : viewTransitionName, viewTransitionName = props.margin, null != viewTransitionName ? instance.margin = viewTransitionName : (viewTransitionName = props.hasOwnProperty("marginTop") ? props.marginTop : props["margin-top"], instance.marginTop = null == viewTransitionName || "boolean" === typeof viewTransitionName ? "" : viewTransitionName, props = props.hasOwnProperty("marginBottom") ? props.marginBottom : props["margin-bottom"], instance.marginBottom = null == props || "boolean" === typeof props ? "" : props)));
+        instance2.viewTransitionClass = null == viewTransitionName || "boolean" === typeof viewTransitionName ? "" : ("" + viewTransitionName).trim();
+        "inline-block" === instance2.display && (null == props ? instance2.display = instance2.margin = "" : (viewTransitionName = props.display, instance2.display = null == viewTransitionName || "boolean" === typeof viewTransitionName ? "" : viewTransitionName, viewTransitionName = props.margin, null != viewTransitionName ? instance2.margin = viewTransitionName : (viewTransitionName = props.hasOwnProperty("marginTop") ? props.marginTop : props["margin-top"], instance2.marginTop = null == viewTransitionName || "boolean" === typeof viewTransitionName ? "" : viewTransitionName, props = props.hasOwnProperty("marginBottom") ? props.marginBottom : props["margin-bottom"], instance2.marginBottom = null == props || "boolean" === typeof props ? "" : props)));
       }
       function createMeasurement(rect, computedStyle, element) {
         element = element.ownerDocument.defaultView;
@@ -18547,20 +18547,20 @@ var require_react_dom_client_development = __commonJS({
           view: 0 <= rect.bottom && 0 <= rect.right && rect.top <= element.innerHeight && rect.left <= element.innerWidth
         };
       }
-      function measureInstance(instance) {
-        var rect = instance.getBoundingClientRect(), computedStyle = getComputedStyle(instance);
-        return createMeasurement(rect, computedStyle, instance);
+      function measureInstance(instance2) {
+        var rect = instance2.getBoundingClientRect(), computedStyle = getComputedStyle(instance2);
+        return createMeasurement(rect, computedStyle, instance2);
       }
-      function measureClonedInstance(instance) {
-        var measuredRect = instance.getBoundingClientRect();
+      function measureClonedInstance(instance2) {
+        var measuredRect = instance2.getBoundingClientRect();
         measuredRect = new DOMRect(
           measuredRect.x + 2e4,
           measuredRect.y + 2e4,
           measuredRect.width,
           measuredRect.height
         );
-        var computedStyle = getComputedStyle(instance);
-        return createMeasurement(measuredRect, computedStyle, instance);
+        var computedStyle = getComputedStyle(instance2);
+        return createMeasurement(measuredRect, computedStyle, instance2);
       }
       function customizeViewTransitionError(error, ignoreAbort) {
         if ("object" === typeof error && null !== error)
@@ -18773,11 +18773,11 @@ var require_react_dom_client_development = __commonJS({
         observer2.unobserve(child);
         return false;
       }
-      function schedulePendingIntersectionUnobserve(fragmentInstance, observer2, instance) {
+      function schedulePendingIntersectionUnobserve(fragmentInstance, observer2, instance2) {
         pendingIntersectionUnobserves.push({
           fragmentInstance,
           observer: observer2,
-          instance
+          instance: instance2
         });
         intersectionUnobserveScheduled || (intersectionUnobserveScheduled = true, requestPostPaintCallback(function() {
           intersectionUnobserveScheduled = false;
@@ -18867,9 +18867,9 @@ var require_react_dom_client_development = __commonJS({
         addFragmentHandleToInstance(child, fragmentInstance);
         return false;
       }
-      function addFragmentHandleToInstance(instance, fragmentInstance) {
-        null == instance.reactFragments && (instance.reactFragments = /* @__PURE__ */ new Set());
-        instance.reactFragments.add(fragmentInstance);
+      function addFragmentHandleToInstance(instance2, fragmentInstance) {
+        null == instance2.reactFragments && (instance2.reactFragments = /* @__PURE__ */ new Set());
+        instance2.reactFragments.add(fragmentInstance);
       }
       function commitNewChildToFragmentInstance(childInstance, fragmentInstance) {
         var eventListeners = fragmentInstance._eventListeners;
@@ -18933,77 +18933,77 @@ var require_react_dom_client_development = __commonJS({
           container.removeChild(node);
         }
       }
-      function canHydrateInstance(instance, type, props, inRootOrSingleton) {
-        for (; 1 === instance.nodeType; ) {
+      function canHydrateInstance(instance2, type, props, inRootOrSingleton) {
+        for (; 1 === instance2.nodeType; ) {
           var anyProps = props;
-          if (instance.nodeName.toLowerCase() !== type.toLowerCase()) {
-            if (!inRootOrSingleton && ("INPUT" !== instance.nodeName || "hidden" !== instance.type))
+          if (instance2.nodeName.toLowerCase() !== type.toLowerCase()) {
+            if (!inRootOrSingleton && ("INPUT" !== instance2.nodeName || "hidden" !== instance2.type))
               break;
           } else if (!inRootOrSingleton)
-            if ("input" === type && "hidden" === instance.type) {
+            if ("input" === type && "hidden" === instance2.type) {
               checkAttributeStringCoercion(anyProps.name, "name");
               var name = null == anyProps.name ? null : "" + anyProps.name;
-              if ("hidden" === anyProps.type && instance.getAttribute("name") === name)
-                return instance;
-            } else return instance;
-          else if (!instance[internalHoistableMarker])
+              if ("hidden" === anyProps.type && instance2.getAttribute("name") === name)
+                return instance2;
+            } else return instance2;
+          else if (!instance2[internalHoistableMarker])
             switch (type) {
               case "meta":
-                if (!instance.hasAttribute("itemprop")) break;
-                return instance;
+                if (!instance2.hasAttribute("itemprop")) break;
+                return instance2;
               case "link":
-                name = instance.getAttribute("rel");
-                if ("stylesheet" === name && instance.hasAttribute("data-precedence"))
+                name = instance2.getAttribute("rel");
+                if ("stylesheet" === name && instance2.hasAttribute("data-precedence"))
                   break;
-                else if (name !== anyProps.rel || instance.getAttribute("href") !== (null == anyProps.href || "" === anyProps.href ? null : anyProps.href) || instance.getAttribute("crossorigin") !== (null == anyProps.crossOrigin ? null : anyProps.crossOrigin) || instance.getAttribute("title") !== (null == anyProps.title ? null : anyProps.title))
+                else if (name !== anyProps.rel || instance2.getAttribute("href") !== (null == anyProps.href || "" === anyProps.href ? null : anyProps.href) || instance2.getAttribute("crossorigin") !== (null == anyProps.crossOrigin ? null : anyProps.crossOrigin) || instance2.getAttribute("title") !== (null == anyProps.title ? null : anyProps.title))
                   break;
-                return instance;
+                return instance2;
               case "style":
-                if (instance.hasAttribute("data-precedence")) break;
-                return instance;
+                if (instance2.hasAttribute("data-precedence")) break;
+                return instance2;
               case "script":
-                name = instance.getAttribute("src");
-                if ((name !== (null == anyProps.src ? null : anyProps.src) || instance.getAttribute("type") !== (null == anyProps.type ? null : anyProps.type) || instance.getAttribute("crossorigin") !== (null == anyProps.crossOrigin ? null : anyProps.crossOrigin)) && name && instance.hasAttribute("async") && !instance.hasAttribute("itemprop"))
+                name = instance2.getAttribute("src");
+                if ((name !== (null == anyProps.src ? null : anyProps.src) || instance2.getAttribute("type") !== (null == anyProps.type ? null : anyProps.type) || instance2.getAttribute("crossorigin") !== (null == anyProps.crossOrigin ? null : anyProps.crossOrigin)) && name && instance2.hasAttribute("async") && !instance2.hasAttribute("itemprop"))
                   break;
-                return instance;
+                return instance2;
               default:
-                return instance;
+                return instance2;
             }
-          instance = getNextHydratable(instance.nextSibling);
-          if (null === instance) break;
+          instance2 = getNextHydratable(instance2.nextSibling);
+          if (null === instance2) break;
         }
         return null;
       }
-      function canHydrateTextInstance(instance, text, inRootOrSingleton) {
+      function canHydrateTextInstance(instance2, text, inRootOrSingleton) {
         if ("" === text) return null;
-        for (; 3 !== instance.nodeType; ) {
-          if ((1 !== instance.nodeType || "INPUT" !== instance.nodeName || "hidden" !== instance.type) && !inRootOrSingleton)
+        for (; 3 !== instance2.nodeType; ) {
+          if ((1 !== instance2.nodeType || "INPUT" !== instance2.nodeName || "hidden" !== instance2.type) && !inRootOrSingleton)
             return null;
-          instance = getNextHydratable(instance.nextSibling);
-          if (null === instance) return null;
+          instance2 = getNextHydratable(instance2.nextSibling);
+          if (null === instance2) return null;
         }
-        return instance;
+        return instance2;
       }
-      function canHydrateHydrationBoundary(instance, inRootOrSingleton) {
-        for (; 8 !== instance.nodeType; ) {
-          if ((1 !== instance.nodeType || "INPUT" !== instance.nodeName || "hidden" !== instance.type) && !inRootOrSingleton)
+      function canHydrateHydrationBoundary(instance2, inRootOrSingleton) {
+        for (; 8 !== instance2.nodeType; ) {
+          if ((1 !== instance2.nodeType || "INPUT" !== instance2.nodeName || "hidden" !== instance2.type) && !inRootOrSingleton)
             return null;
-          instance = getNextHydratable(instance.nextSibling);
-          if (null === instance) return null;
+          instance2 = getNextHydratable(instance2.nextSibling);
+          if (null === instance2) return null;
         }
-        return instance;
+        return instance2;
       }
-      function isSuspenseInstancePending(instance) {
-        return instance.data === SUSPENSE_PENDING_START_DATA || instance.data === SUSPENSE_QUEUED_START_DATA;
+      function isSuspenseInstancePending(instance2) {
+        return instance2.data === SUSPENSE_PENDING_START_DATA || instance2.data === SUSPENSE_QUEUED_START_DATA;
       }
-      function isSuspenseInstanceFallback(instance) {
-        return instance.data === SUSPENSE_FALLBACK_START_DATA || instance.data === SUSPENSE_PENDING_START_DATA && instance.ownerDocument.readyState !== DOCUMENT_READY_STATE_LOADING;
+      function isSuspenseInstanceFallback(instance2) {
+        return instance2.data === SUSPENSE_FALLBACK_START_DATA || instance2.data === SUSPENSE_PENDING_START_DATA && instance2.ownerDocument.readyState !== DOCUMENT_READY_STATE_LOADING;
       }
-      function registerSuspenseInstanceRetry(instance, callback) {
-        var ownerDocument = instance.ownerDocument;
-        if (instance.data === SUSPENSE_QUEUED_START_DATA)
-          instance._reactRetry = callback;
-        else if (instance.data !== SUSPENSE_PENDING_START_DATA || ownerDocument.readyState !== DOCUMENT_READY_STATE_LOADING)
+      function registerSuspenseInstanceRetry(instance2, callback) {
+        var ownerDocument = instance2.ownerDocument;
+        if (instance2.data === SUSPENSE_QUEUED_START_DATA)
+          instance2._reactRetry = callback;
+        else if (instance2.data !== SUSPENSE_PENDING_START_DATA || ownerDocument.readyState !== DOCUMENT_READY_STATE_LOADING)
           callback();
         else {
           var listener = function() {
@@ -19011,7 +19011,7 @@ var require_react_dom_client_development = __commonJS({
             ownerDocument.removeEventListener("DOMContentLoaded", listener);
           };
           ownerDocument.addEventListener("DOMContentLoaded", listener);
-          instance._reactRetry = listener;
+          instance2._reactRetry = listener;
         }
       }
       function getNextHydratable(node) {
@@ -19028,15 +19028,15 @@ var require_react_dom_client_development = __commonJS({
         }
         return node;
       }
-      function describeHydratableInstanceForDevWarnings(instance) {
-        if (1 === instance.nodeType) {
-          for (var JSCompiler_temp_const = instance.nodeName.toLowerCase(), serverDifferences = {}, attributes = instance.attributes, i = 0; i < attributes.length; i++) {
+      function describeHydratableInstanceForDevWarnings(instance2) {
+        if (1 === instance2.nodeType) {
+          for (var JSCompiler_temp_const = instance2.nodeName.toLowerCase(), serverDifferences = {}, attributes = instance2.attributes, i = 0; i < attributes.length; i++) {
             var attr = attributes[i];
-            serverDifferences[getPropNameFromAttributeName(attr.name)] = "style" === attr.name.toLowerCase() ? getStylesObjectFromElement(instance) : attr.value;
+            serverDifferences[getPropNameFromAttributeName(attr.name)] = "style" === attr.name.toLowerCase() ? getStylesObjectFromElement(instance2) : attr.value;
           }
           return { type: JSCompiler_temp_const, props: serverDifferences };
         }
-        return 8 === instance.nodeType ? instance.data === ACTIVITY_START_DATA ? { type: "Activity", props: {} } : { type: "Suspense", props: {} } : instance.nodeValue;
+        return 8 === instance2.nodeType ? instance2.data === ACTIVITY_START_DATA ? { type: "Activity", props: {} } : { type: "Suspense", props: {} } : instance2.nodeValue;
       }
       function diffHydratedTextForDevWarnings(textInstance, text, parentProps) {
         return null === parentProps || true !== parentProps[SUPPRESS_HYDRATION_WARNING] ? (textInstance.nodeValue === text ? textInstance = null : (text = normalizeMarkupForTextOrAttribute(text), textInstance = normalizeMarkupForTextOrAttribute(textInstance.nodeValue) === text ? null : textInstance.nodeValue), textInstance) : null;
@@ -19132,9 +19132,9 @@ var require_react_dom_client_development = __commonJS({
             );
         }
       }
-      function acquireSingletonInstance(type, props, instance, internalInstanceHandle) {
-        if (!instance[internalContainerInstanceKey] && getInstanceFromNode(instance)) {
-          var tagName = instance.tagName.toLowerCase();
+      function acquireSingletonInstance(type, props, instance2, internalInstanceHandle) {
+        if (!instance2[internalContainerInstanceKey] && getInstanceFromNode(instance2)) {
+          var tagName = instance2.tagName.toLowerCase();
           console.error(
             "You are mounting a new %s component when a previous one has not first unmounted. It is an error to render more than one %s component at a time and attributes and children of these components will likely fail in unpredictable ways. Please only render a single instance of <%s> and if you need to mount a new one, ensure any previous ones have unmounted first.",
             tagName,
@@ -19152,25 +19152,25 @@ var require_react_dom_client_development = __commonJS({
               "acquireSingletonInstance was called with an element type that is not supported. This is a bug in React."
             );
         }
-        for (tagName = instance.attributes; tagName.length; )
-          instance.removeAttributeNode(tagName[0]);
-        setInitialProperties(instance, type, props);
-        instance[internalInstanceKey] = internalInstanceHandle;
-        instance[internalPropsKey] = props;
+        for (tagName = instance2.attributes; tagName.length; )
+          instance2.removeAttributeNode(tagName[0]);
+        setInitialProperties(instance2, type, props);
+        instance2[internalInstanceKey] = internalInstanceHandle;
+        instance2[internalPropsKey] = props;
       }
-      function releaseSingletonInstance(instance, type, props) {
+      function releaseSingletonInstance(instance2, type, props) {
         for (var propKey in props) {
           var propValue = props[propKey];
-          props.hasOwnProperty(propKey) && null != propValue && setProp(instance, type, propKey, null, emptyProps, propValue);
+          props.hasOwnProperty(propKey) && null != propValue && setProp(instance2, type, propKey, null, emptyProps, propValue);
         }
-        null != props.dangerouslySetInnerHTML && (instance.textContent = "");
-        instance.onclick === noop$1 && (instance.onclick = null);
-        detachDeletedInstance(instance);
+        null != props.dangerouslySetInnerHTML && (instance2.textContent = "");
+        instance2.onclick === noop$1 && (instance2.onclick = null);
+        detachDeletedInstance(instance2);
       }
-      function clearSingletonPreambleContribution(instance) {
-        for (var attributes = instance.attributes; attributes.length; )
-          instance.removeAttributeNode(attributes[0]);
-        detachDeletedInstance(instance);
+      function clearSingletonPreambleContribution(instance2) {
+        for (var attributes = instance2.attributes; attributes.length; )
+          instance2.removeAttributeNode(attributes[0]);
+        detachDeletedInstance(instance2);
       }
       function getHoistableRoot(container) {
         if ("function" === typeof container.getRootNode) {
@@ -19305,22 +19305,22 @@ var require_react_dom_client_development = __commonJS({
         if (null === resource.instance)
           switch (resource.type) {
             case "style":
-              var instance = hoistableRoot.querySelector(
+              var instance2 = hoistableRoot.querySelector(
                 'style[data-href~="' + escapeSelectorAttributeValueInsideDoubleQuotes(props.href) + '"]'
               );
-              if (instance)
-                return resource.instance = instance, markNodeAsHoistable(instance), instance;
+              if (instance2)
+                return resource.instance = instance2, markNodeAsHoistable(instance2), instance2;
               var styleProps = assign({}, props, {
                 "data-href": props.href,
                 "data-precedence": props.precedence,
                 href: null,
                 precedence: null
               });
-              instance = (hoistableRoot.ownerDocument || hoistableRoot).createElement("style");
-              markNodeAsHoistable(instance);
-              setInitialProperties(instance, "style", styleProps);
-              insertStylesheet(instance, props.precedence, hoistableRoot);
-              return resource.instance = instance;
+              instance2 = (hoistableRoot.ownerDocument || hoistableRoot).createElement("style");
+              markNodeAsHoistable(instance2);
+              setInitialProperties(instance2, "style", styleProps);
+              insertStylesheet(instance2, props.precedence, hoistableRoot);
+              return resource.instance = instance2;
             case "stylesheet":
               styleProps = getStyleKey(props.href);
               var _instance = hoistableRoot.querySelector(
@@ -19328,8 +19328,8 @@ var require_react_dom_client_development = __commonJS({
               );
               if (_instance)
                 return resource.state.loading |= Inserted, resource.instance = _instance, markNodeAsHoistable(_instance), _instance;
-              instance = stylesheetPropsFromRawProps(props);
-              (styleProps = preloadPropsMap.get(styleProps)) && adoptPreloadPropsForStylesheet(instance, styleProps);
+              instance2 = stylesheetPropsFromRawProps(props);
+              (styleProps = preloadPropsMap.get(styleProps)) && adoptPreloadPropsForStylesheet(instance2, styleProps);
               _instance = (hoistableRoot.ownerDocument || hoistableRoot).createElement("link");
               markNodeAsHoistable(_instance);
               var linkInstance = _instance;
@@ -19337,7 +19337,7 @@ var require_react_dom_client_development = __commonJS({
                 linkInstance.onload = resolve;
                 linkInstance.onerror = reject;
               });
-              setInitialProperties(_instance, "link", instance);
+              setInitialProperties(_instance, "link", instance2);
               resource.state.loading |= Inserted;
               insertStylesheet(_instance, props.precedence, hoistableRoot);
               return resource.instance = _instance;
@@ -19347,13 +19347,13 @@ var require_react_dom_client_development = __commonJS({
                 getScriptSelectorFromKey(_instance)
               ))
                 return resource.instance = styleProps, markNodeAsHoistable(styleProps), styleProps;
-              instance = props;
+              instance2 = props;
               if (styleProps = preloadPropsMap.get(_instance))
-                instance = assign({}, props), adoptPreloadPropsForScript(instance, styleProps);
+                instance2 = assign({}, props), adoptPreloadPropsForScript(instance2, styleProps);
               hoistableRoot = hoistableRoot.ownerDocument || hoistableRoot;
               styleProps = hoistableRoot.createElement("script");
               markNodeAsHoistable(styleProps);
-              setInitialProperties(styleProps, "link", instance);
+              setInitialProperties(styleProps, "link", instance2);
               hoistableRoot.head.appendChild(styleProps);
               return resource.instance = styleProps;
             case "void":
@@ -19364,10 +19364,10 @@ var require_react_dom_client_development = __commonJS({
               );
           }
         else
-          "stylesheet" === resource.type && (resource.state.loading & Inserted) === NotLoaded && (instance = resource.instance, resource.state.loading |= Inserted, insertStylesheet(instance, props.precedence, hoistableRoot));
+          "stylesheet" === resource.type && (resource.state.loading & Inserted) === NotLoaded && (instance2 = resource.instance, resource.state.loading |= Inserted, insertStylesheet(instance2, props.precedence, hoistableRoot));
         return resource.instance;
       }
-      function insertStylesheet(instance, precedence, root2) {
+      function insertStylesheet(instance2, precedence, root2) {
         for (var nodes = root2.querySelectorAll(
           'link[rel="stylesheet"][data-precedence],style[data-precedence]'
         ), last = nodes.length ? nodes[nodes.length - 1] : null, prior = last, i = 0; i < nodes.length; i++) {
@@ -19375,7 +19375,7 @@ var require_react_dom_client_development = __commonJS({
           if (node.dataset.precedence === precedence) prior = node;
           else if (prior !== last) break;
         }
-        prior ? prior.parentNode.insertBefore(instance, prior.nextSibling) : (precedence = 9 === root2.nodeType ? root2.head : root2, precedence.insertBefore(instance, precedence.firstChild));
+        prior ? prior.parentNode.insertBefore(instance2, prior.nextSibling) : (precedence = 9 === root2.nodeType ? root2.head : root2, precedence.insertBefore(instance2, precedence.firstChild));
       }
       function adoptPreloadPropsForStylesheet(stylesheetProps, preloadProps) {
         null == stylesheetProps.crossOrigin && (stylesheetProps.crossOrigin = preloadProps.crossOrigin);
@@ -19408,10 +19408,10 @@ var require_react_dom_client_development = __commonJS({
         }
         return cache2;
       }
-      function mountHoistable(hoistableRoot, type, instance) {
+      function mountHoistable(hoistableRoot, type, instance2) {
         hoistableRoot = hoistableRoot.ownerDocument || hoistableRoot;
         hoistableRoot.head.insertBefore(
-          instance,
+          instance2,
           "title" === type ? hoistableRoot.querySelector("head > title") : null
         );
       }
@@ -19497,38 +19497,38 @@ var require_react_dom_client_development = __commonJS({
       function preloadResource(resource) {
         return "stylesheet" === resource.type && (resource.state.loading & Settled) === NotLoaded ? false : true;
       }
-      function estimateImageBytes(instance) {
-        return (instance.width || 100) * (instance.height || 100) * ("number" === typeof devicePixelRatio ? devicePixelRatio : 1) * 0.25;
+      function estimateImageBytes(instance2) {
+        return (instance2.width || 100) * (instance2.height || 100) * ("number" === typeof devicePixelRatio ? devicePixelRatio : 1) * 0.25;
       }
-      function suspendInstance(state, instance) {
-        "function" === typeof instance.decode && (state.imgCount++, instance.complete || (state.imgBytes += estimateImageBytes(instance), state.suspenseyImages.push(instance)), state = onUnsuspendImg.bind(state), instance.decode().then(state, state));
+      function suspendInstance(state, instance2) {
+        "function" === typeof instance2.decode && (state.imgCount++, instance2.complete || (state.imgBytes += estimateImageBytes(instance2), state.suspenseyImages.push(instance2)), state = onUnsuspendImg.bind(state), instance2.decode().then(state, state));
       }
       function suspendResource(state, hoistableRoot, resource, props) {
         if ("stylesheet" === resource.type && ("string" !== typeof props.media || false !== matchMedia(props.media).matches) && (resource.state.loading & Inserted) === NotLoaded) {
           if (null === resource.instance) {
-            var key = getStyleKey(props.href), instance = hoistableRoot.querySelector(
+            var key = getStyleKey(props.href), instance2 = hoistableRoot.querySelector(
               getStylesheetSelectorFromKey(key)
             );
-            if (instance) {
-              hoistableRoot = instance._p;
+            if (instance2) {
+              hoistableRoot = instance2._p;
               null !== hoistableRoot && "object" === typeof hoistableRoot && "function" === typeof hoistableRoot.then && (state.count++, state = onUnsuspend.bind(state), hoistableRoot.then(state, state));
               resource.state.loading |= Inserted;
-              resource.instance = instance;
-              markNodeAsHoistable(instance);
+              resource.instance = instance2;
+              markNodeAsHoistable(instance2);
               return;
             }
-            instance = hoistableRoot.ownerDocument || hoistableRoot;
+            instance2 = hoistableRoot.ownerDocument || hoistableRoot;
             props = stylesheetPropsFromRawProps(props);
             (key = preloadPropsMap.get(key)) && adoptPreloadPropsForStylesheet(props, key);
-            instance = instance.createElement("link");
-            markNodeAsHoistable(instance);
-            var linkInstance = instance;
+            instance2 = instance2.createElement("link");
+            markNodeAsHoistable(instance2);
+            var linkInstance = instance2;
             linkInstance._p = new Promise(function(resolve, reject) {
               linkInstance.onload = resolve;
               linkInstance.onerror = reject;
             });
-            setInitialProperties(instance, "link", props);
-            resource.instance = instance;
+            setInitialProperties(instance2, "link", props);
+            resource.instance = instance2;
           }
           null === state.stylesheets && (state.stylesheets = /* @__PURE__ */ new Map());
           state.stylesheets.set(resource, hoistableRoot);
@@ -20235,11 +20235,11 @@ var require_react_dom_client_development = __commonJS({
         ));
       }
       "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-      var Scheduler = require_scheduler(), React = require_react(), ReactDOM = require_react_dom(), searchTarget = null, searchBoundary = null, assign = Object.assign, REACT_LEGACY_ELEMENT_TYPE = Symbol.for("react.element"), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE2 = Symbol.for("react.memo"), REACT_LAZY_TYPE = Symbol.for("react.lazy");
+      var Scheduler = require_scheduler(), React3 = require_react(), ReactDOM = require_react_dom(), searchTarget = null, searchBoundary = null, assign = Object.assign, REACT_LEGACY_ELEMENT_TYPE = Symbol.for("react.element"), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE2 = Symbol.for("react.memo"), REACT_LAZY_TYPE = Symbol.for("react.lazy");
       Symbol.for("react.scope");
       var REACT_ACTIVITY_TYPE = Symbol.for("react.activity"), REACT_LEGACY_HIDDEN_TYPE = Symbol.for("react.legacy_hidden");
       Symbol.for("react.tracing_marker");
-      var REACT_MEMO_CACHE_SENTINEL = Symbol.for("react.memo_cache_sentinel"), REACT_VIEW_TRANSITION_TYPE = Symbol.for("react.view_transition"), REACT_RECOVERABLE_TYPE = Symbol.for("react.recoverable"), MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
+      var REACT_MEMO_CACHE_SENTINEL = Symbol.for("react.memo_cache_sentinel"), REACT_VIEW_TRANSITION_TYPE = Symbol.for("react.view_transition"), REACT_RECOVERABLE_TYPE = Symbol.for("react.recoverable"), MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React3.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
         pending: false,
         data: null,
         method: null,
@@ -21449,8 +21449,8 @@ var require_react_dom_client_development = __commonJS({
         discardPendingWarnings: function() {
         }
       }, pendingComponentWillMountWarnings = [], pendingUNSAFE_ComponentWillMountWarnings = [], pendingComponentWillReceivePropsWarnings = [], pendingUNSAFE_ComponentWillReceivePropsWarnings = [], pendingComponentWillUpdateWarnings = [], pendingUNSAFE_ComponentWillUpdateWarnings = [], didWarnAboutUnsafeLifecycles = /* @__PURE__ */ new Set();
-      ReactStrictModeWarnings.recordUnsafeLifecycleWarnings = function(fiber, instance) {
-        didWarnAboutUnsafeLifecycles.has(fiber.type) || ("function" === typeof instance.componentWillMount && true !== instance.componentWillMount.__suppressDeprecationWarning && pendingComponentWillMountWarnings.push(fiber), fiber.mode & StrictLegacyMode && "function" === typeof instance.UNSAFE_componentWillMount && pendingUNSAFE_ComponentWillMountWarnings.push(fiber), "function" === typeof instance.componentWillReceiveProps && true !== instance.componentWillReceiveProps.__suppressDeprecationWarning && pendingComponentWillReceivePropsWarnings.push(fiber), fiber.mode & StrictLegacyMode && "function" === typeof instance.UNSAFE_componentWillReceiveProps && pendingUNSAFE_ComponentWillReceivePropsWarnings.push(fiber), "function" === typeof instance.componentWillUpdate && true !== instance.componentWillUpdate.__suppressDeprecationWarning && pendingComponentWillUpdateWarnings.push(fiber), fiber.mode & StrictLegacyMode && "function" === typeof instance.UNSAFE_componentWillUpdate && pendingUNSAFE_ComponentWillUpdateWarnings.push(fiber));
+      ReactStrictModeWarnings.recordUnsafeLifecycleWarnings = function(fiber, instance2) {
+        didWarnAboutUnsafeLifecycles.has(fiber.type) || ("function" === typeof instance2.componentWillMount && true !== instance2.componentWillMount.__suppressDeprecationWarning && pendingComponentWillMountWarnings.push(fiber), fiber.mode & StrictLegacyMode && "function" === typeof instance2.UNSAFE_componentWillMount && pendingUNSAFE_ComponentWillMountWarnings.push(fiber), "function" === typeof instance2.componentWillReceiveProps && true !== instance2.componentWillReceiveProps.__suppressDeprecationWarning && pendingComponentWillReceivePropsWarnings.push(fiber), fiber.mode & StrictLegacyMode && "function" === typeof instance2.UNSAFE_componentWillReceiveProps && pendingUNSAFE_ComponentWillReceivePropsWarnings.push(fiber), "function" === typeof instance2.componentWillUpdate && true !== instance2.componentWillUpdate.__suppressDeprecationWarning && pendingComponentWillUpdateWarnings.push(fiber), fiber.mode & StrictLegacyMode && "function" === typeof instance2.UNSAFE_componentWillUpdate && pendingUNSAFE_ComponentWillUpdateWarnings.push(fiber));
       };
       ReactStrictModeWarnings.flushPendingUnsafeLifecycleWarnings = function() {
         var componentWillMountUniqueNames = /* @__PURE__ */ new Set();
@@ -21534,13 +21534,13 @@ var require_react_dom_client_development = __commonJS({
         ));
       };
       var pendingLegacyContextWarning = /* @__PURE__ */ new Map(), didWarnAboutLegacyContext = /* @__PURE__ */ new Set();
-      ReactStrictModeWarnings.recordLegacyContextWarning = function(fiber, instance) {
+      ReactStrictModeWarnings.recordLegacyContextWarning = function(fiber, instance2) {
         var strictRoot = null;
         for (var node = fiber; null !== node; )
           node.mode & StrictLegacyMode && (strictRoot = node), node = node.return;
         null === strictRoot ? console.error(
           "Expected to find a StrictMode component in a strict mode tree. This error is likely caused by a bug in React. Please file an issue."
-        ) : !didWarnAboutLegacyContext.has(fiber.type) && (node = pendingLegacyContextWarning.get(strictRoot), null != fiber.type.contextTypes || null != fiber.type.childContextTypes || null !== instance && "function" === typeof instance.getChildContext) && (void 0 === node && (node = [], pendingLegacyContextWarning.set(strictRoot, node)), node.push(fiber));
+        ) : !didWarnAboutLegacyContext.has(fiber.type) && (node = pendingLegacyContextWarning.get(strictRoot), null != fiber.type.contextTypes || null != fiber.type.childContextTypes || null !== instance2 && "function" === typeof instance2.getChildContext) && (void 0 === node && (node = [], pendingLegacyContextWarning.set(strictRoot, node)), node.push(fiber));
       };
       ReactStrictModeWarnings.flushLegacyContextWarning = function() {
         pendingLegacyContextWarning.forEach(function(fiberArray) {
@@ -21580,19 +21580,19 @@ var require_react_dom_client_development = __commonJS({
           }
         }
       }, callComponentInDEV = callComponent.react_stack_bottom_frame.bind(callComponent), callRender = {
-        react_stack_bottom_frame: function(instance) {
+        react_stack_bottom_frame: function(instance2) {
           var wasRendering = isRendering;
           isRendering = true;
           try {
-            return instance.render();
+            return instance2.render();
           } finally {
             isRendering = wasRendering;
           }
         }
       }, callRenderInDEV = callRender.react_stack_bottom_frame.bind(callRender), callComponentDidMount = {
-        react_stack_bottom_frame: function(finishedWork, instance) {
+        react_stack_bottom_frame: function(finishedWork, instance2) {
           try {
-            instance.componentDidMount();
+            instance2.componentDidMount();
           } catch (error) {
             captureCommitPhaseError(finishedWork, finishedWork.return, error);
           }
@@ -21600,9 +21600,9 @@ var require_react_dom_client_development = __commonJS({
       }, callComponentDidMountInDEV = callComponentDidMount.react_stack_bottom_frame.bind(
         callComponentDidMount
       ), callComponentDidUpdate = {
-        react_stack_bottom_frame: function(finishedWork, instance, prevProps, prevState, snapshot) {
+        react_stack_bottom_frame: function(finishedWork, instance2, prevProps, prevState, snapshot) {
           try {
-            instance.componentDidUpdate(prevProps, prevState, snapshot);
+            instance2.componentDidUpdate(prevProps, prevState, snapshot);
           } catch (error) {
             captureCommitPhaseError(finishedWork, finishedWork.return, error);
           }
@@ -21610,18 +21610,18 @@ var require_react_dom_client_development = __commonJS({
       }, callComponentDidUpdateInDEV = callComponentDidUpdate.react_stack_bottom_frame.bind(
         callComponentDidUpdate
       ), callComponentDidCatch = {
-        react_stack_bottom_frame: function(instance, errorInfo) {
+        react_stack_bottom_frame: function(instance2, errorInfo) {
           var stack = errorInfo.stack;
-          instance.componentDidCatch(errorInfo.value, {
+          instance2.componentDidCatch(errorInfo.value, {
             componentStack: null !== stack ? stack : ""
           });
         }
       }, callComponentDidCatchInDEV = callComponentDidCatch.react_stack_bottom_frame.bind(
         callComponentDidCatch
       ), callComponentWillUnmount = {
-        react_stack_bottom_frame: function(current2, nearestMountedAncestor, instance) {
+        react_stack_bottom_frame: function(current2, nearestMountedAncestor, instance2) {
           try {
-            instance.componentWillUnmount();
+            instance2.componentWillUnmount();
           } catch (error) {
             captureCommitPhaseError(current2, nearestMountedAncestor, error);
           }
@@ -21645,8 +21645,8 @@ var require_react_dom_client_development = __commonJS({
         }
       }, callDestroyInDEV = callDestroy.react_stack_bottom_frame.bind(callDestroy), callLazyInit = {
         react_stack_bottom_frame: function(lazy) {
-          var init = lazy._init;
-          return init(lazy._payload);
+          var init2 = lazy._init;
+          return init2(lazy._payload);
         }
       }, callLazyInitInDEV = callLazyInit.react_stack_bottom_frame.bind(callLazyInit), SuspenseException = Error(
         "Suspense Exception: This is not a real error! It's an implementation detail of `use` to interrupt the current render. You must either rethrow it immediately, or move the `use` call outside of the `try/catch` block. Capturing without rethrowing will lead to unexpected behavior.\n\nTo handle async errors, wrap your component in an error boundary, or call the promise's `.catch` method and pass the result to `use`."
@@ -21702,7 +21702,7 @@ var require_react_dom_client_development = __commonJS({
       var didWarnAboutUseFormState = /* @__PURE__ */ new Set();
       var renderLanes = 0, currentlyRenderingFiber = null, currentHook = null, workInProgressHook = null, didScheduleRenderPhaseUpdate = false, didScheduleRenderPhaseUpdateDuringThisPass = false, shouldDoubleInvokeUserFnsInHooksDEV = false, localIdCounter = 0, thenableIndexCounter = 0, thenableState = null, globalClientIdCounter = 0, RE_RENDER_LIMIT = 25, currentHookNameInDev = null, hookTypesDev = null, hookTypesUpdateIndexDev = -1, ignorePreviousDependencies = false, ContextOnlyDispatcher = {
         readContext,
-        use,
+        use: use2,
         useCallback: throwInvalidHookError,
         useContext: throwInvalidHookError,
         useEffect: throwInvalidHookError,
@@ -21730,7 +21730,7 @@ var require_react_dom_client_development = __commonJS({
         readContext: function(context) {
           return readContext(context);
         },
-        use,
+        use: use2,
         useCallback: function(callback, deps) {
           currentHookNameInDev = "useCallback";
           mountHookTypesDev();
@@ -21778,13 +21778,13 @@ var require_react_dom_client_development = __commonJS({
             ReactSharedInternals.H = prevDispatcher;
           }
         },
-        useReducer: function(reducer, initialArg, init) {
+        useReducer: function(reducer, initialArg, init2) {
           currentHookNameInDev = "useReducer";
           mountHookTypesDev();
           var prevDispatcher = ReactSharedInternals.H;
           ReactSharedInternals.H = InvalidNestedHooksDispatcherOnMountInDEV;
           try {
-            return mountReducer(reducer, initialArg, init);
+            return mountReducer(reducer, initialArg, init2);
           } finally {
             ReactSharedInternals.H = prevDispatcher;
           }
@@ -21866,7 +21866,7 @@ var require_react_dom_client_development = __commonJS({
         readContext: function(context) {
           return readContext(context);
         },
-        use,
+        use: use2,
         useCallback: function(callback, deps) {
           currentHookNameInDev = "useCallback";
           updateHookTypesDev();
@@ -21908,13 +21908,13 @@ var require_react_dom_client_development = __commonJS({
             ReactSharedInternals.H = prevDispatcher;
           }
         },
-        useReducer: function(reducer, initialArg, init) {
+        useReducer: function(reducer, initialArg, init2) {
           currentHookNameInDev = "useReducer";
           updateHookTypesDev();
           var prevDispatcher = ReactSharedInternals.H;
           ReactSharedInternals.H = InvalidNestedHooksDispatcherOnMountInDEV;
           try {
-            return mountReducer(reducer, initialArg, init);
+            return mountReducer(reducer, initialArg, init2);
           } finally {
             ReactSharedInternals.H = prevDispatcher;
           }
@@ -21996,7 +21996,7 @@ var require_react_dom_client_development = __commonJS({
         readContext: function(context) {
           return readContext(context);
         },
-        use,
+        use: use2,
         useCallback: function(callback, deps) {
           currentHookNameInDev = "useCallback";
           updateHookTypesDev();
@@ -22038,13 +22038,13 @@ var require_react_dom_client_development = __commonJS({
             ReactSharedInternals.H = prevDispatcher;
           }
         },
-        useReducer: function(reducer, initialArg, init) {
+        useReducer: function(reducer, initialArg, init2) {
           currentHookNameInDev = "useReducer";
           updateHookTypesDev();
           var prevDispatcher = ReactSharedInternals.H;
           ReactSharedInternals.H = InvalidNestedHooksDispatcherOnUpdateInDEV;
           try {
-            return updateReducer(reducer, initialArg, init);
+            return updateReducer(reducer, initialArg, init2);
           } finally {
             ReactSharedInternals.H = prevDispatcher;
           }
@@ -22126,7 +22126,7 @@ var require_react_dom_client_development = __commonJS({
         readContext: function(context) {
           return readContext(context);
         },
-        use,
+        use: use2,
         useCallback: function(callback, deps) {
           currentHookNameInDev = "useCallback";
           updateHookTypesDev();
@@ -22168,13 +22168,13 @@ var require_react_dom_client_development = __commonJS({
             ReactSharedInternals.H = prevDispatcher;
           }
         },
-        useReducer: function(reducer, initialArg, init) {
+        useReducer: function(reducer, initialArg, init2) {
           currentHookNameInDev = "useReducer";
           updateHookTypesDev();
           var prevDispatcher = ReactSharedInternals.H;
           ReactSharedInternals.H = InvalidNestedHooksDispatcherOnRerenderInDEV;
           try {
-            return rerenderReducer(reducer, initialArg, init);
+            return rerenderReducer(reducer, initialArg, init2);
           } finally {
             ReactSharedInternals.H = prevDispatcher;
           }
@@ -22259,7 +22259,7 @@ var require_react_dom_client_development = __commonJS({
         },
         use: function(usable) {
           warnInvalidHookAccess();
-          return use(usable);
+          return use2(usable);
         },
         useCallback: function(callback, deps) {
           currentHookNameInDev = "useCallback";
@@ -22309,14 +22309,14 @@ var require_react_dom_client_development = __commonJS({
             ReactSharedInternals.H = prevDispatcher;
           }
         },
-        useReducer: function(reducer, initialArg, init) {
+        useReducer: function(reducer, initialArg, init2) {
           currentHookNameInDev = "useReducer";
           warnInvalidHookAccess();
           mountHookTypesDev();
           var prevDispatcher = ReactSharedInternals.H;
           ReactSharedInternals.H = InvalidNestedHooksDispatcherOnMountInDEV;
           try {
-            return mountReducer(reducer, initialArg, init);
+            return mountReducer(reducer, initialArg, init2);
           } finally {
             ReactSharedInternals.H = prevDispatcher;
           }
@@ -22414,7 +22414,7 @@ var require_react_dom_client_development = __commonJS({
         },
         use: function(usable) {
           warnInvalidHookAccess();
-          return use(usable);
+          return use2(usable);
         },
         useCallback: function(callback, deps) {
           currentHookNameInDev = "useCallback";
@@ -22464,14 +22464,14 @@ var require_react_dom_client_development = __commonJS({
             ReactSharedInternals.H = prevDispatcher;
           }
         },
-        useReducer: function(reducer, initialArg, init) {
+        useReducer: function(reducer, initialArg, init2) {
           currentHookNameInDev = "useReducer";
           warnInvalidHookAccess();
           updateHookTypesDev();
           var prevDispatcher = ReactSharedInternals.H;
           ReactSharedInternals.H = InvalidNestedHooksDispatcherOnUpdateInDEV;
           try {
-            return updateReducer(reducer, initialArg, init);
+            return updateReducer(reducer, initialArg, init2);
           } finally {
             ReactSharedInternals.H = prevDispatcher;
           }
@@ -22569,7 +22569,7 @@ var require_react_dom_client_development = __commonJS({
         },
         use: function(usable) {
           warnInvalidHookAccess();
-          return use(usable);
+          return use2(usable);
         },
         useCallback: function(callback, deps) {
           currentHookNameInDev = "useCallback";
@@ -22619,14 +22619,14 @@ var require_react_dom_client_development = __commonJS({
             ReactSharedInternals.H = prevDispatcher;
           }
         },
-        useReducer: function(reducer, initialArg, init) {
+        useReducer: function(reducer, initialArg, init2) {
           currentHookNameInDev = "useReducer";
           warnInvalidHookAccess();
           updateHookTypesDev();
           var prevDispatcher = ReactSharedInternals.H;
           ReactSharedInternals.H = InvalidNestedHooksDispatcherOnUpdateInDEV;
           try {
-            return rerenderReducer(reducer, initialArg, init);
+            return rerenderReducer(reducer, initialArg, init2);
           } finally {
             ReactSharedInternals.H = prevDispatcher;
           }
@@ -23206,13 +23206,13 @@ var require_react_dom_client_development = __commonJS({
             ), preloadPropsMap.set(key, href), null !== ownerDocument.querySelector(preloadSelector) || "style" === as && ownerDocument.querySelector(
               getStylesheetSelectorFromKey(key)
             ) || "script" === as && ownerDocument.querySelector(getScriptSelectorFromKey(key))))) {
-              var instance = ownerDocument.createElement("link");
-              setInitialProperties(instance, "link", href);
-              "style" === as && (instance[internalLoadPendingKey] = true, instance.onload = instance.onerror = function() {
-                clearPendingLoadOnNode(instance);
+              var instance2 = ownerDocument.createElement("link");
+              setInitialProperties(instance2, "link", href);
+              "style" === as && (instance2[internalLoadPendingKey] = true, instance2.onload = instance2.onerror = function() {
+                clearPendingLoadOnNode(instance2);
               });
-              markNodeAsHoistable(instance);
-              ownerDocument.head.appendChild(instance);
+              markNodeAsHoistable(instance2);
+              ownerDocument.head.appendChild(instance2);
             }
           }
         },
@@ -23431,7 +23431,7 @@ var require_react_dom_client_development = __commonJS({
         }
       };
       (function() {
-        var isomorphicReactPackageVersion = React.version;
+        var isomorphicReactPackageVersion = React3.version;
         if ("19.3.0" !== isomorphicReactPackageVersion)
           throw Error(
             'Incompatible React versions: The "react" and "react-dom" packages must have the exact same version. Instead got:\n  - react:      ' + (isomorphicReactPackageVersion + "\n  - react-dom:  19.3.0\nLearn more: https://react.dev/warnings/version-mismatch")
@@ -23837,8 +23837,8 @@ var require_index_umd = __commonJS({
         onRefresh: function() {
           return location.reload();
         },
-        resistanceFunction: function(t) {
-          return Math.min(1, t / 2.5);
+        resistanceFunction: function(t2) {
+          return Math.min(1, t2 / 2.5);
         },
         shouldPullToRefresh: function() {
           return !window.scrollY;
@@ -23869,7 +23869,7 @@ var require_index_umd = __commonJS({
         };
         return _handler;
       });
-      var index = {
+      var index2 = {
         setPassiveMode: function setPassiveMode(isPassive) {
           _shared.passive = isPassive;
         },
@@ -23885,7 +23885,7 @@ var require_index_umd = __commonJS({
             h.destroy();
           });
         },
-        init: function init(options) {
+        init: function init2(options) {
           if (options === void 0) options = {};
           var handler = _setupHandler(options);
           _shared.handlers.push(handler);
@@ -23900,7 +23900,7 @@ var require_index_umd = __commonJS({
           update: _ptr.update
         }
       };
-      return index;
+      return index2;
     });
   }
 });
@@ -24116,23 +24116,23 @@ var require_react_jsx_runtime_development = __commonJS({
         );
       }
       function validateChildKeys(node) {
-        isValidElement2(node) ? node._store && (node._store.validated = 1) : "object" === typeof node && null !== node && node.$$typeof === REACT_LAZY_TYPE && ("fulfilled" === node._payload.status ? isValidElement2(node._payload.value) && node._payload.value._store && (node._payload.value._store.validated = 1) : node._store && (node._store.validated = 1));
+        isValidElement3(node) ? node._store && (node._store.validated = 1) : "object" === typeof node && null !== node && node.$$typeof === REACT_LAZY_TYPE && ("fulfilled" === node._payload.status ? isValidElement3(node._payload.value) && node._payload.value._store && (node._payload.value._store.validated = 1) : node._store && (node._store.validated = 1));
       }
-      function isValidElement2(object2) {
-        return "object" === typeof object2 && null !== object2 && object2.$$typeof === REACT_ELEMENT_TYPE;
+      function isValidElement3(object) {
+        return "object" === typeof object && null !== object && object.$$typeof === REACT_ELEMENT_TYPE;
       }
-      var React = require_react(), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE2 = Symbol.for("react.memo"), REACT_LAZY_TYPE = Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = Symbol.for("react.activity"), REACT_VIEW_TRANSITION_TYPE = Symbol.for("react.view_transition"), REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), ReactSharedInternals = React.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, hasOwnProperty = Object.prototype.hasOwnProperty, isArrayImpl = Array.isArray, createTask = console.createTask ? console.createTask : function() {
+      var React3 = require_react(), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE2 = Symbol.for("react.memo"), REACT_LAZY_TYPE = Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = Symbol.for("react.activity"), REACT_VIEW_TRANSITION_TYPE = Symbol.for("react.view_transition"), REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), ReactSharedInternals = React3.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, hasOwnProperty = Object.prototype.hasOwnProperty, isArrayImpl = Array.isArray, createTask = console.createTask ? console.createTask : function() {
         return null;
       };
-      React = {
+      React3 = {
         react_stack_bottom_frame: function(callStackForError) {
           return callStackForError();
         }
       };
       var specialPropKeyWarningShown;
       var didWarnAboutElementRef = {};
-      var unknownOwnerDebugStack = React.react_stack_bottom_frame.bind(
-        React,
+      var unknownOwnerDebugStack = React3.react_stack_bottom_frame.bind(
+        React3,
         UnknownOwner
       )();
       var unknownOwnerDebugTask = createTask(getTaskName(UnknownOwner));
@@ -24232,22 +24232,22 @@ var require_dist = __commonJS({
       useRenderCounter: () => useRenderCounter
     });
     module.exports = __toCommonJS(index_exports);
-    var React = __toESM2(require_react());
-    var { useRef: useRef21, useEffect: useEffect25, isValidElement: isValidElement2 } = React;
-    var _a22;
+    var React3 = __toESM2(require_react());
+    var { useRef: useRef22, useEffect: useEffect26, isValidElement: isValidElement3 } = React3;
+    var _a23;
     var ReactSecretInternals = (
       //@ts-ignore
-      (_a22 = React.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE) != null ? _a22 : React.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED
+      (_a23 = React3.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE) != null ? _a23 : React3.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED
     );
     var $empty = Symbol.for("react.memo_cache_sentinel");
-    var _a23;
+    var _a24;
     var c24 = (
       // @ts-expect-error
-      typeof ((_a23 = React.__COMPILER_RUNTIME) == null ? void 0 : _a23.c) === "function" ? (
+      typeof ((_a24 = React3.__COMPILER_RUNTIME) == null ? void 0 : _a24.c) === "function" ? (
         // @ts-expect-error
-        React.__COMPILER_RUNTIME.c
+        React3.__COMPILER_RUNTIME.c
       ) : function c25(size) {
-        return React.useMemo(() => {
+        return React3.useMemo(() => {
           const $ = new Array(size);
           for (let ii = 0; ii < size; ii++) {
             $[ii] = $empty;
@@ -24373,11 +24373,11 @@ var require_dist = __commonJS({
       counters.delete(val);
     }
     function useRenderCounter(name) {
-      const val = useRef21(null);
+      const val = useRef22(null);
       if (val.current != null) {
         val.current.count += 1;
       }
-      useEffect25(() => {
+      useEffect26(() => {
         if (val.current == null) {
           const counter = { count: 0 };
           registerRenderCounter(name, counter);
@@ -24485,11 +24485,11 @@ var require_dist = __commonJS({
                 recur(oldValue2[ii], newValue2[ii], `${path}[${ii}]`, depth + 1);
               }
             }
-          } else if (isValidElement2(oldValue2) || isValidElement2(newValue2)) {
-            if (isValidElement2(oldValue2) !== isValidElement2(newValue2)) {
+          } else if (isValidElement3(oldValue2) || isValidElement3(newValue2)) {
+            if (isValidElement3(oldValue2) !== isValidElement3(newValue2)) {
               error(
-                `type ${isValidElement2(oldValue2) ? "React element" : "object"}`,
-                `type ${isValidElement2(newValue2) ? "React element" : "object"}`,
+                `type ${isValidElement3(oldValue2) ? "React element" : "object"}`,
+                `type ${isValidElement3(newValue2) ? "React element" : "object"}`,
                 path,
                 depth
               );
@@ -30390,6 +30390,82 @@ var init_zh = __esm({
   }
 });
 
+// src/node_modules/use-sync-external-store/cjs/use-sync-external-store-shim.development.js
+var require_use_sync_external_store_shim_development = __commonJS({
+  "src/node_modules/use-sync-external-store/cjs/use-sync-external-store-shim.development.js"(exports) {
+    "use strict";
+    (function() {
+      function is(x, y) {
+        return x === y && (0 !== x || 1 / x === 1 / y) || x !== x && y !== y;
+      }
+      function useSyncExternalStore$2(subscribe, getSnapshot) {
+        didWarnOld18Alpha || void 0 === React3.startTransition || (didWarnOld18Alpha = true, console.error(
+          "You are using an outdated, pre-release alpha of React 18 that does not support useSyncExternalStore. The use-sync-external-store shim will not work correctly. Upgrade to a newer pre-release."
+        ));
+        var value = getSnapshot();
+        if (!didWarnUncachedGetSnapshot) {
+          var cachedValue = getSnapshot();
+          objectIs(value, cachedValue) || (console.error(
+            "The result of getSnapshot should be cached to avoid an infinite loop"
+          ), didWarnUncachedGetSnapshot = true);
+        }
+        cachedValue = useState28({
+          inst: { value, getSnapshot }
+        });
+        var inst = cachedValue[0].inst, forceUpdate = cachedValue[1];
+        useLayoutEffect10(
+          function() {
+            inst.value = value;
+            inst.getSnapshot = getSnapshot;
+            checkIfSnapshotChanged(inst) && forceUpdate({ inst });
+          },
+          [subscribe, value, getSnapshot]
+        );
+        useEffect26(
+          function() {
+            checkIfSnapshotChanged(inst) && forceUpdate({ inst });
+            return subscribe(function() {
+              checkIfSnapshotChanged(inst) && forceUpdate({ inst });
+            });
+          },
+          [subscribe]
+        );
+        useDebugValue(value);
+        return value;
+      }
+      function checkIfSnapshotChanged(inst) {
+        var latestGetSnapshot = inst.getSnapshot;
+        inst = inst.value;
+        try {
+          var nextValue = latestGetSnapshot();
+          return !objectIs(inst, nextValue);
+        } catch (error) {
+          return true;
+        }
+      }
+      function useSyncExternalStore$1(subscribe, getSnapshot) {
+        return getSnapshot();
+      }
+      "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
+      var React3 = require_react(), objectIs = "function" === typeof Object.is ? Object.is : is, useState28 = React3.useState, useEffect26 = React3.useEffect, useLayoutEffect10 = React3.useLayoutEffect, useDebugValue = React3.useDebugValue, didWarnOld18Alpha = false, didWarnUncachedGetSnapshot = false, shim = "undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement ? useSyncExternalStore$1 : useSyncExternalStore$2;
+      exports.useSyncExternalStore = void 0 !== React3.useSyncExternalStore ? React3.useSyncExternalStore : shim;
+      "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop(Error());
+    })();
+  }
+});
+
+// src/node_modules/use-sync-external-store/shim/index.js
+var require_shim = __commonJS({
+  "src/node_modules/use-sync-external-store/shim/index.js"(exports, module) {
+    "use strict";
+    if (false) {
+      module.exports = null;
+    } else {
+      module.exports = require_use_sync_external_store_shim_development();
+    }
+  }
+});
+
 // src/web/sandbox/photoframe/config/frame-config.ts
 var FRAME_DEFAULT_CONFIG = {
   intervalSeconds: 15,
@@ -30473,7 +30549,7 @@ function deriveMetadata(asset, options, locale) {
   const location2 = options.showLocation ? [exif == null ? void 0 : exif.city, exif == null ? void 0 : exif.state, exif == null ? void 0 : exif.country].filter(Boolean).join(", ") || null : null;
   const people = options.showPeople && asset.people && asset.people.length > 0 ? asset.people.map((p) => p.name).filter(Boolean).join(", ") || null : null;
   const album = options.showAlbum && asset.albumName ? asset.albumName : null;
-  const tags = options.showTags && asset.tags && asset.tags.length > 0 ? asset.tags.map((t) => t.value || t.name).filter(Boolean).join(", ") || null : null;
+  const tags = options.showTags && asset.tags && asset.tags.length > 0 ? asset.tags.map((t2) => t2.value || t2.name).filter(Boolean).join(", ") || null : null;
   return {
     date: options.showDate && rawDate ? new Date(rawDate).toLocaleDateString(locale) : null,
     location: location2,
@@ -30704,10 +30780,10 @@ function loadsFor(context) {
   return loads;
 }
 async function fetchImageBlob(context, backend, config, asset, size, cacheKey) {
-  var _a22;
+  var _a23;
   if (asset.retainedVolume !== void 0 && asset.retainedKey !== void 0) {
     const volume = await context.volume.database.retained(asset.retainedVolume);
-    const blob = (_a22 = await volume.get(asset.retainedKey)) == null ? void 0 : _a22.blob;
+    const blob = (_a23 = await volume.get(asset.retainedKey)) == null ? void 0 : _a23.blob;
     if (!blob) throw new Error("Offline media is no longer stored");
     return blob;
   }
@@ -30723,7 +30799,7 @@ async function fetchImageBlob(context, backend, config, asset, size, cacheKey) {
   if (!response.ok) throw new Error(`Asset fetch failed (${response.status})`);
   return response.data;
 }
-async function loadImageBlob(context, backend, config, asset, size = "preview") {
+async function loadImageBlob(context, backend, config, asset, size = backend.preferredImageSize ?? "preview") {
   const cacheKey = `${asset.imageCacheKey ?? asset.id}:${size}`;
   const policyKey = config.cacheEnabled ? `${config.cacheMaxMB}:${config.cacheExpirationDays}` : "uncached";
   const loadKey = asset.retainedVolume !== void 0 && asset.retainedKey !== void 0 ? JSON.stringify([asset.retainedVolume, asset.retainedKey]) : `${backend.poolCacheKey()}:${cacheKey}:${policyKey}`;
@@ -30806,7 +30882,7 @@ function useWidgetData(context, options) {
 
 // src/web/sandbox/photoframe/engine/use-photo-data.ts
 function usePhotoData(context, backend, staleTimeMs) {
-  var _a22, _b, _c;
+  var _a23, _b, _c;
   const mirror = backend.mirror;
   const poolKey = backend.poolCacheKey();
   const signal = (0, import_react2.useRef)(void 0);
@@ -30826,7 +30902,7 @@ function usePhotoData(context, backend, staleTimeMs) {
     staleMessage: "Offline \u2014 showing cached photos",
     errorMessage: "No photos found",
     fetcher: async () => {
-      var _a23;
+      var _a24;
       if (!mirror) return backend.fetchAssets(100);
       try {
         return { assets: await backend.fetchAssets(100), error: null, unreachable: false };
@@ -30834,7 +30910,7 @@ function usePhotoData(context, backend, staleTimeMs) {
         return {
           assets: [],
           error: "Immich photos are unavailable",
-          unreachable: ((_a23 = backend.isUnreachable) == null ? void 0 : _a23.call(backend, error)) ?? false
+          unreachable: ((_a24 = backend.isUnreachable) == null ? void 0 : _a24.call(backend, error)) ?? false
         };
       }
     }
@@ -30868,13 +30944,13 @@ function usePhotoData(context, backend, staleTimeMs) {
   const offline = Boolean(pool == null ? void 0 : pool.error) || live.isStale || live.error !== null;
   const data = mirror && (offline || live.data === void 0) ? local.data : (pool == null ? void 0 : pool.assets) ?? live.data;
   const hasPhotos = Boolean(data == null ? void 0 : data.length);
-  const syncError = ((_a22 = sync.data) == null ? void 0 : _a22.error) ?? sync.error;
+  const syncError = ((_a23 = sync.data) == null ? void 0 : _a23.error) ?? sync.error;
   (0, import_react2.useEffect)(() => {
-    var _a23;
+    var _a24;
     if (!mirror) return;
     if (local.error) context.reportStatus("error", "Offline mirror could not be read");
     else if ((pool == null ? void 0 : pool.error) && !pool.unreachable) context.reportStatus("error", pool.error);
-    else if (syncError && !((_a23 = sync.data) == null ? void 0 : _a23.unreachable)) context.reportStatus("error", syncError);
+    else if (syncError && !((_a24 = sync.data) == null ? void 0 : _a24.unreachable)) context.reportStatus("error", syncError);
     else if (offline && !hasPhotos) context.reportStatus("error", "No downloaded photos match these filters");
     else if (offline && mirror.warnOffline) context.reportStatus("stale", "Immich unavailable \u2014 showing offline mirror");
     else context.reportStatus("ok", "");
@@ -30960,7 +31036,7 @@ var SlideshowDeck = class {
     this.publish(this.state);
   }
   updatePool(assets, poolKey, settingsKey) {
-    var _a22;
+    var _a23;
     if (!this.alive) return;
     const reset = this.poolKey !== poolKey;
     const reconfigure = this.settingsKey !== settingsKey;
@@ -30979,11 +31055,11 @@ var SlideshowDeck = class {
     const pool = /* @__PURE__ */ new Map();
     for (const asset of assets) if (!pool.has(asset.id)) pool.set(asset.id, asset);
     const changed = pool.size !== this.deck.length || this.deck.some((asset) => !pool.has(asset.id));
-    const anchor = (_a22 = this.deck[this.cursor]) == null ? void 0 : _a22.id;
+    const anchor = (_a23 = this.deck[this.cursor]) == null ? void 0 : _a23.id;
     const requested = this.advanceRequested;
     this.deck = this.deck.length ? reconcile(this.deck, pool) : pool.size > 2 ? shuffle([...pool.values()]) : [...pool.values()];
-    const index = this.deck.findIndex((asset) => asset.id === anchor);
-    this.cursor = index < 0 ? Math.min(this.cursor, this.deck.length - 1) : index;
+    const index2 = this.deck.findIndex((asset) => asset.id === anchor);
+    this.cursor = index2 < 0 ? Math.min(this.cursor, this.deck.length - 1) : index2;
     if (!changed && !reconfigure && this.job) {
       this.job.plan.deck = reconcile(this.job.plan.deck, pool);
       return;
@@ -31000,9 +31076,9 @@ var SlideshowDeck = class {
     const visible = new Set(this.state.slides.map((slide) => slide.asset.id));
     const picks = [];
     for (let offset = 0; offset < deck.length; offset += 1) {
-      const index = start2 + offset;
-      const asset = deck[index % deck.length];
-      if (!visible.has(asset.id)) picks.push({ asset, index });
+      const index2 = start2 + offset;
+      const asset = deck[index2 % deck.length];
+      if (!visible.has(asset.id)) picks.push({ asset, index: index2 });
     }
     return { deck, start: start2, picks, wrapped };
   }
@@ -31012,7 +31088,7 @@ var SlideshowDeck = class {
     this.width = job.width;
   }
   begin(plan, requested) {
-    var _a22;
+    var _a23;
     if (requested) this.advanceRequested = true;
     if (!plan.picks.length) {
       this.setPending(false);
@@ -31034,7 +31110,7 @@ var SlideshowDeck = class {
     const options = this.read();
     const count = Math.max(0, Math.min(5, options.config.preloadCount));
     for (let p = 1; p <= count; p += 1) {
-      const asset = (_a22 = plan.picks[options.panes * p]) == null ? void 0 : _a22.asset;
+      const asset = (_a23 = plan.picks[options.panes * p]) == null ? void 0 : _a23.asset;
       if (asset && !asset.directUrl) void loadImageBlob(options.context, options.backend, options.config, asset).catch(() => null);
     }
   }
@@ -31047,10 +31123,10 @@ var SlideshowDeck = class {
       const picks = job.plan.picks.slice(offset, offset + options.panes - slides.length);
       const loaded = await Promise.all(picks.map((pick2) => loadSlide(options, pick2.asset)));
       if (!this.alive || this.job !== job) return;
-      loaded.forEach((slide, index) => {
+      loaded.forEach((slide, index2) => {
         if (!slide) return;
-        if (first < 0) first = picks[index].index;
-        last = picks[index].index;
+        if (first < 0) first = picks[index2].index;
+        last = picks[index2].index;
         slides.push(slide);
       });
       offset += picks.length;
@@ -31081,7 +31157,7 @@ var SlideshowDeck = class {
     if (this.deck.length) this.begin(this.planAt(this.cursor + this.width, true), false);
   }
   step(direction) {
-    var _a22, _b;
+    var _a23, _b;
     if (!this.alive || !this.deck.length) return;
     if (direction === 1 && this.job && !this.job.requested) {
       const job = this.job;
@@ -31097,7 +31173,7 @@ var SlideshowDeck = class {
     this.job = null;
     this.upcoming([]);
     const plan = this.planAt(retrying ? this.cursor : this.cursor + (direction === 1 ? this.width : -this.read().panes), direction === 1 && !retrying);
-    if (plan.picks.length && ((_a22 = plan.deck[plan.start]) == null ? void 0 : _a22.id) === ((_b = this.state.slides[0]) == null ? void 0 : _b.asset.id)) {
+    if (plan.picks.length && ((_a23 = plan.deck[plan.start]) == null ? void 0 : _a23.id) === ((_b = this.state.slides[0]) == null ? void 0 : _b.asset.id)) {
       this.cursor = plan.start;
       this.width = Math.max(1, this.state.slides.length);
       this.advanceRequested = false;
@@ -31147,7 +31223,7 @@ function useSlideshow(context, backend, config, tick) {
 }
 
 // src/web/sandbox/photoframe/view/AssetView.tsx
-var import_react71 = __toESM(require_react(), 1);
+var import_react82 = __toESM(require_react(), 1);
 
 // src/node_modules/@videojs/react/dist/default/utils/use-composed-refs.js
 var import_react5 = __toESM(require_react(), 1);
@@ -31204,20 +31280,20 @@ function useComposedRefs(...refs) {
 }
 
 // src/node_modules/@videojs/utils/dist/object/defaults.js
-function defaults(object2, defaultValues) {
+function defaults(object, defaultValues) {
   const result = { ...defaultValues };
   for (const key of Object.keys(defaultValues)) {
-    const value = object2[key];
+    const value = object[key];
     if (!isUndefined(value)) result[key] = value;
   }
   return result;
 }
 
 // src/node_modules/@videojs/utils/dist/object/flatten.js
-function flatten(object2, options = {}) {
+function flatten(object, options = {}) {
   const { prefix: prefix9 = "" } = options;
   const result = {};
-  for (const [key, value] of Object.entries(object2)) {
+  for (const [key, value] of Object.entries(object)) {
     const fullKey = prefix9 ? `${prefix9}.${key}` : key;
     if (value !== null && typeof value === "object" && !Array.isArray(value)) Object.assign(result, flatten(value, { prefix: fullKey }));
     else result[fullKey] = value;
@@ -31397,16 +31473,16 @@ function useContainer() {
   return container;
 }
 function useOptionalContainer() {
-  var _a22;
-  return ((_a22 = (0, import_react8.useContext)(PlayerContext)) == null ? void 0 : _a22.container) ?? null;
+  var _a23;
+  return ((_a23 = (0, import_react8.useContext)(PlayerContext)) == null ? void 0 : _a23.container) ?? null;
 }
 function useMediaAttach() {
-  var _a22;
-  return (_a22 = (0, import_react8.useContext)(PlayerContext)) == null ? void 0 : _a22.setMedia;
+  var _a23;
+  return (_a23 = (0, import_react8.useContext)(PlayerContext)) == null ? void 0 : _a23.setMedia;
 }
 function useContainerAttach() {
-  var _a22;
-  return (_a22 = (0, import_react8.useContext)(PlayerContext)) == null ? void 0 : _a22.setContainer;
+  var _a23;
+  return (_a23 = (0, import_react8.useContext)(PlayerContext)) == null ? void 0 : _a23.setContainer;
 }
 
 // src/node_modules/@videojs/react/dist/default/media/fallback.js
@@ -31698,8 +31774,8 @@ function maskNamedPlaceholders(source) {
   };
 }
 function restoreNamedPlaceholders(translated, slots) {
-  return translated.replace(INDEX_PLACEHOLDER, (match, index) => {
-    const name = slots[Number(index)];
+  return translated.replace(INDEX_PLACEHOLDER, (match, index2) => {
+    const name = slots[Number(index2)];
     return name !== void 0 ? `{${name}}` : match;
   });
 }
@@ -31726,15 +31802,15 @@ function hasMissingEnglishTranslations(translations) {
   return Object.keys(english).some((key) => translations[key] === void 0);
 }
 async function getBrowserTranslations(locale, options) {
-  var _a22, _b;
+  var _a23, _b;
   const target = resolveBrowserTranslationTarget(locale);
   if (!target) return {};
   const cached = cache.get(target);
   if (cached) return cached;
-  const Translator = getBrowserTranslator();
-  if (!Translator) return {};
+  const Translator2 = getBrowserTranslator();
+  if (!Translator2) return {};
   const downloadIfNeeded = (options == null ? void 0 : options.downloadIfNeeded) ?? false;
-  const availability = await Translator.availability({
+  const availability = await Translator2.availability({
     sourceLanguage: DEFAULT_LOCALE,
     targetLanguage: target
   });
@@ -31743,22 +31819,22 @@ async function getBrowserTranslations(locale, options) {
   const needsDownload = downloadIfNeeded && (availability === "downloadable" || availability === "downloading");
   let downloadStarted = false;
   const notifyDownloadStart = () => {
-    var _a23, _b2;
+    var _a24, _b2;
     if (!needsDownload || downloadStarted) return;
     downloadStarted = true;
-    (_b2 = (_a23 = options == null ? void 0 : options.onModelDownload) == null ? void 0 : _a23.start) == null ? void 0 : _b2.call(_a23, target);
+    (_b2 = (_a24 = options == null ? void 0 : options.onModelDownload) == null ? void 0 : _a24.start) == null ? void 0 : _b2.call(_a24, target);
   };
   notifyDownloadStart();
   const english = flattenTranslations(en_default);
   const keys = Object.keys(english);
-  const translator = await Translator.create({
+  const translator = await Translator2.create({
     sourceLanguage: DEFAULT_LOCALE,
     targetLanguage: target,
     ...downloadIfNeeded ? { monitor(monitor) {
       monitor.addEventListener("downloadprogress", notifyDownloadStart);
     } } : {}
   });
-  if (downloadStarted) (_b = (_a22 = options == null ? void 0 : options.onModelDownload) == null ? void 0 : _a22.finish) == null ? void 0 : _b.call(_a22, target);
+  if (downloadStarted) (_b = (_a23 = options == null ? void 0 : options.onModelDownload) == null ? void 0 : _a23.finish) == null ? void 0 : _b.call(_a23, target);
   const entries = await Promise.all(keys.map(async (key) => {
     const value = english[key];
     if (!value) return [key, ""];
@@ -31910,8 +31986,8 @@ function _temp(epoch) {
   return epoch + 1;
 }
 function useLocale() {
-  var _a22;
-  return ((_a22 = (0, import_react10.useContext)(I18nContext)) == null ? void 0 : _a22.locale) ?? DEFAULT_LOCALE;
+  var _a23;
+  return ((_a23 = (0, import_react10.useContext)(I18nContext)) == null ? void 0 : _a23.locale) ?? DEFAULT_LOCALE;
 }
 
 // src/node_modules/@videojs/react/dist/default/player/popup-group-context.js
@@ -31973,15 +32049,15 @@ var AbortControllerRegistry = (_a = class {
   }
   /** Resets base and clears all keyed signals. */
   reset() {
-    var _a22;
+    var _a23;
     this.clear();
-    (_a22 = __privateGet(this, _base)) == null ? void 0 : _a22.abort();
+    (_a23 = __privateGet(this, _base)) == null ? void 0 : _a23.abort();
     __privateSet(this, _base, void 0);
   }
   /** Creates a new signal for the key, superseding any previous signal. */
   supersede(key) {
-    var _a22;
-    (_a22 = __privateGet(this, _keys).get(key)) == null ? void 0 : _a22.abort();
+    var _a23;
+    (_a23 = __privateGet(this, _keys).get(key)) == null ? void 0 : _a23.abort();
     const controller = new AbortController();
     __privateGet(this, _keys).set(key, controller);
     return anyAbortSignal([this.base, controller.signal]);
@@ -31999,9 +32075,9 @@ function combine(...slices) {
     preserve: Array.from(new Set(slices.flatMap((slice) => slice.preserve ?? []))),
     derived: Object.assign({}, ...derivedDefinitions),
     attach: (ctx) => {
-      var _a22;
+      var _a23;
       for (const slice of slices) try {
-        (_a22 = slice.attach) == null ? void 0 : _a22.call(slice, ctx);
+        (_a23 = slice.attach) == null ? void 0 : _a23.call(slice, ctx);
       } catch (err) {
         ctx.reportError(err);
       }
@@ -32123,7 +32199,7 @@ var STORE_SYMBOL = Symbol.for("@videojs/store");
 var hasOwnProp2 = Object.prototype.hasOwnProperty;
 function createStore() {
   return ((slice, options = {}) => {
-    var _a22;
+    var _a23;
     let target = null;
     let destroyed = false;
     const setupAbort = new AbortController();
@@ -32175,7 +32251,7 @@ function createStore() {
       Object.defineProperty(store, key, { get: () => sourceState[key] });
     }
     try {
-      (_a22 = options.onSetup) == null ? void 0 : _a22.call(options, {
+      (_a23 = options.onSetup) == null ? void 0 : _a23.call(options, {
         store,
         signal: setupAbort.signal
       });
@@ -32225,7 +32301,7 @@ function createStore() {
       state.replace(publish(sourceState, nextDerived));
     }
     function attach(newTarget) {
-      var _a23, _b;
+      var _a24, _b;
       if (destroyed) throwDestroyedError();
       signals.reset();
       target = newTarget;
@@ -32249,7 +32325,7 @@ function createStore() {
         }
       };
       try {
-        (_a23 = slice.attach) == null ? void 0 : _a23.call(slice, attachContext);
+        (_a24 = slice.attach) == null ? void 0 : _a24.call(slice, attachContext);
       } catch (error) {
         reportError2(error);
       }
@@ -32329,19 +32405,19 @@ function resolveEventTarget(event) {
 }
 function onEvent(target, type, options) {
   return new Promise((resolve, reject) => {
-    var _a22, _b;
+    var _a23, _b;
     const handleAbort = () => {
-      var _a23;
-      reject(((_a23 = options == null ? void 0 : options.signal) == null ? void 0 : _a23.reason) ?? "Aborted");
+      var _a24;
+      reject(((_a24 = options == null ? void 0 : options.signal) == null ? void 0 : _a24.reason) ?? "Aborted");
     };
-    if ((_a22 = options == null ? void 0 : options.signal) == null ? void 0 : _a22.aborted) {
+    if ((_a23 = options == null ? void 0 : options.signal) == null ? void 0 : _a23.aborted) {
       handleAbort();
       return;
     }
     (_b = options == null ? void 0 : options.signal) == null ? void 0 : _b.addEventListener("abort", handleAbort, { once: true });
     target.addEventListener(type, (event) => {
-      var _a23;
-      (_a23 = options == null ? void 0 : options.signal) == null ? void 0 : _a23.removeEventListener("abort", handleAbort);
+      var _a24;
+      (_a24 = options == null ? void 0 : options.signal) == null ? void 0 : _a24.removeEventListener("abort", handleAbort);
       resolve(event);
     }, {
       ...options,
@@ -32389,9 +32465,9 @@ var TABBABLE_SELECTOR = [
   '[tabindex]:not([tabindex="-1"])'
 ].join(",");
 function getDeepActiveElement(root = document) {
-  var _a22;
+  var _a23;
   let active = root.activeElement;
-  while ((_a22 = active == null ? void 0 : active.shadowRoot) == null ? void 0 : _a22.activeElement) active = active.shadowRoot.activeElement;
+  while ((_a23 = active == null ? void 0 : active.shadowRoot) == null ? void 0 : _a23.activeElement) active = active.shadowRoot.activeElement;
   return active;
 }
 function getTabbableElements(root) {
@@ -32501,8 +32577,8 @@ function effectiveLocale(explicitLocale, ambientLang, fallback = "en") {
 
 // src/node_modules/@videojs/utils/dist/dom/locale/find-nearest-lang.js
 function getElementLang(node) {
-  var _a22;
-  const fromAttribute = (_a22 = node.getAttribute("lang")) == null ? void 0 : _a22.trim();
+  var _a23;
+  const fromAttribute = (_a23 = node.getAttribute("lang")) == null ? void 0 : _a23.trim();
   if (fromAttribute) return fromAttribute;
   if ("lang" in node && typeof node.lang === "string") {
     const fromProperty = node.lang.trim();
@@ -32596,9 +32672,9 @@ function isMacOS() {
 
 // src/node_modules/@videojs/utils/dist/dom/popover.js
 function tryHidePopover(el) {
-  var _a22;
+  var _a23;
   try {
-    (_a22 = el == null ? void 0 : el.hidePopover) == null ? void 0 : _a22.call(el);
+    (_a23 = el == null ? void 0 : el.hidePopover) == null ? void 0 : _a23.call(el);
   } catch {
   }
 }
@@ -32971,9 +33047,9 @@ function hasMetadata2(media) {
   return media.readyState >= MediaReadyState.HAVE_METADATA;
 }
 function getTimeRangeEnd(media) {
-  var _a22;
+  var _a23;
   if (Number.isFinite(media.duration) && media.duration > 0) return media.duration;
-  const end = (_a22 = media.seekable.at(-1)) == null ? void 0 : _a22[1];
+  const end = (_a23 = media.seekable.at(-1)) == null ? void 0 : _a23[1];
   if (end === void 0 || !Number.isFinite(end) || end <= 0) return 0;
   return end;
 }
@@ -33089,10 +33165,10 @@ function getErrorDialogDismissText() {
   return okText;
 }
 function resolveErrorDialogDescription(error, cachedMessage) {
-  var _a22;
+  var _a23;
   if (error) {
     const text = MEDIA_ERROR_TRANSLATIONS[error.code];
-    const message = (_a22 = error.message) == null ? void 0 : _a22.trim();
+    const message = (_a23 = error.message) == null ? void 0 : _a23.trim();
     if (message) {
       const defaultForCode = MediaError.defaultMessages[error.code];
       if (text && defaultForCode && message === defaultForCode) return text;
@@ -33812,14 +33888,14 @@ var SliderSegmentsCore = class {
       const offset = (segment.start - min) / domain;
       return Number.isFinite(size) && Number.isFinite(offset) && size > 0;
     });
-    return valid.map((segment, index) => {
+    return valid.map((segment, index2) => {
       const offset = (segment.start - min) / domain;
       const size = (segment.end - segment.start) / domain;
       const segmentSize = `${size * 100}%`;
       return {
         ...segment,
-        index,
-        last: index === valid.length - 1,
+        index: index2,
+        last: index2 === valid.length - 1,
         orientation,
         width: orientation === "horizontal" ? segmentSize : void 0,
         height: orientation === "vertical" ? segmentSize : void 0,
@@ -33987,8 +34063,8 @@ var StatusAnnouncerCore = (_a13 = class {
     __privateMethod(this, _StatusAnnouncerCore_instances, announce_fn).call(this, label);
   }, ANNOUNCEMENT_DEBOUNCE));
 }, shouldAnnounce_fn = function() {
-  var _a22, _b;
-  return ((_b = (_a22 = __privateGet(this, _props8)).shouldAnnounce) == null ? void 0 : _b.call(_a22)) !== false;
+  var _a23, _b;
+  return ((_b = (_a23 = __privateGet(this, _props8)).shouldAnnounce) == null ? void 0 : _b.call(_a23)) !== false;
 }, clearTimer_fn2 = function() {
   if (__privateGet(this, _timer3) === null) return;
   clearTimeout(__privateGet(this, _timer3));
@@ -33999,24 +34075,24 @@ var StatusAnnouncerCore = (_a13 = class {
 function findLastIndexAtOrBefore(items, value, getValue) {
   let low = 0;
   let high = items.length - 1;
-  let index = -1;
+  let index2 = -1;
   while (low <= high) {
     const mid = low + high >>> 1;
     if (getValue(items[mid]) <= value) {
-      index = mid;
+      index2 = mid;
       low = mid + 1;
     } else high = mid - 1;
   }
-  return index;
+  return index2;
 }
 
 // src/node_modules/@videojs/utils/dist/array/find-range-at.js
 function findRangeAt(ranges, value, getStart, getEnd) {
-  const index = findLastIndexAtOrBefore(ranges, value, getStart);
-  if (index < 0) return void 0;
-  const range = ranges[index];
+  const index2 = findLastIndexAtOrBefore(ranges, value, getStart);
+  if (index2 < 0) return void 0;
+  const range = ranges[index2];
   const end = getEnd(range);
-  const last = index === ranges.length - 1;
+  const last = index2 === ranges.length - 1;
   return value < end || last && value === end ? range : void 0;
 }
 
@@ -34340,9 +34416,9 @@ function getCueKey(cue, seen) {
 function normalizeChapterCues(cues, min, max) {
   if (!Number.isFinite(min) || !Number.isFinite(max) || max <= min) return [];
   const seen = /* @__PURE__ */ new Map();
-  const sorted = cues.map((cue, index) => ({
+  const sorted = cues.map((cue, index2) => ({
     cue,
-    index,
+    index: index2,
     key: getCueKey(cue, seen)
   })).filter(({ cue }) => Number.isFinite(cue.startTime) && Number.isFinite(cue.endTime)).sort((a, b) => a.cue.startTime - b.cue.startTime || a.index - b.index);
   const chapters = [];
@@ -34392,8 +34468,8 @@ var TimeSliderChaptersCore = (_a16 = class {
     __privateAdd(this, _result, null);
   }
   getRanges(cues, min, max) {
-    var _a22;
-    if (__privateGet(this, _result) && (__privateGet(this, _cues) === cues || ((_a22 = __privateGet(this, _cues)) == null ? void 0 : _a22.length) === 0 && cues.length === 0) && __privateGet(this, _min) === min && __privateGet(this, _max) === max) return __privateGet(this, _result);
+    var _a23;
+    if (__privateGet(this, _result) && (__privateGet(this, _cues) === cues || ((_a23 = __privateGet(this, _cues)) == null ? void 0 : _a23.length) === 0 && cues.length === 0) && __privateGet(this, _min) === min && __privateGet(this, _max) === max) return __privateGet(this, _result);
     const hasRange = max > min;
     const rangeMax = hasRange ? max : min + 1;
     const chapters = normalizeChapterCues(hasRange ? cues : [], min, rangeMax);
@@ -34417,10 +34493,10 @@ var TimeSliderChaptersCore = (_a16 = class {
     return findRangeAt(chapters, value, (chapter) => chapter.start, (chapter) => chapter.end);
   }
   getState(segment, chapters, bufferedEnd) {
-    var _a22;
+    var _a23;
     return {
       ...segment,
-      cue: ((_a22 = chapters[segment.index]) == null ? void 0 : _a22.cue) ?? null,
+      cue: ((_a23 = chapters[segment.index]) == null ? void 0 : _a23.cue) ?? null,
       bufferPercent: toPercent(bufferedEnd, segment.start, segment.end)
     };
   }
@@ -34603,13 +34679,13 @@ var PlayerExtensionCoordinator = (_a18 = class {
   * the current target. Returns a release callback that only removes this exact instance.
   */
   register(extension) {
-    var _a22, _b;
+    var _a23, _b;
     const Extension = extension.constructor;
     const previous = __privateGet(this, _extensions).get(Extension);
     if (previous !== extension) {
       if (previous) __privateMethod(this, _PlayerExtensionCoordinator_instances, leave_fn).call(this, previous);
       __privateGet(this, _extensions).set(Extension, extension);
-      (_a22 = extension.connect) == null ? void 0 : _a22.call(extension, __privateGet(this, _player));
+      (_a23 = extension.connect) == null ? void 0 : _a23.call(extension, __privateGet(this, _player));
       if (__privateGet(this, _target)) (_b = extension.attach) == null ? void 0 : _b.call(extension, __privateGet(this, _target));
       if (overridesMedia(previous) || overridesMedia(extension)) __privateGet(this, _onChange).call(this);
     }
@@ -34620,8 +34696,8 @@ var PlayerExtensionCoordinator = (_a18 = class {
   * re-attaching them, so a container change never restarts an extension's session.
   */
   attach(target) {
-    var _a22, _b;
-    if (((_a22 = __privateGet(this, _target)) == null ? void 0 : _a22.media) === target.media) {
+    var _a23, _b;
+    if (((_a23 = __privateGet(this, _target)) == null ? void 0 : _a23.media) === target.media) {
       __privateSet(this, _target, target);
       return;
     }
@@ -34630,16 +34706,16 @@ var PlayerExtensionCoordinator = (_a18 = class {
     for (const extension of __privateGet(this, _extensions).values()) (_b = extension.attach) == null ? void 0 : _b.call(extension, target);
   }
   detach() {
-    var _a22;
+    var _a23;
     if (!__privateGet(this, _target)) return;
-    for (const extension of __privateGet(this, _extensions).values()) (_a22 = extension.detach) == null ? void 0 : _a22.call(extension);
+    for (const extension of __privateGet(this, _extensions).values()) (_a23 = extension.detach) == null ? void 0 : _a23.call(extension);
     __privateSet(this, _target, null);
   }
   /** Detach, disconnect, and drop every registration. Extensions are destroyed by their owners, not here. */
   destroy() {
-    var _a22;
+    var _a23;
     this.detach();
-    for (const extension of __privateGet(this, _extensions).values()) (_a22 = extension.disconnect) == null ? void 0 : _a22.call(extension);
+    for (const extension of __privateGet(this, _extensions).values()) (_a23 = extension.disconnect) == null ? void 0 : _a23.call(extension);
     __privateGet(this, _extensions).clear();
   }
   /**
@@ -34666,8 +34742,8 @@ var PlayerExtensionCoordinator = (_a18 = class {
   if (overridesMedia(extension)) __privateGet(this, _onChange).call(this);
 }, /** Undo `register` for an extension that is no longer registered: detach it from the media, then disconnect it. */
 leave_fn = function(extension) {
-  var _a22, _b;
-  if (__privateGet(this, _target)) (_a22 = extension.detach) == null ? void 0 : _a22.call(extension);
+  var _a23, _b;
+  if (__privateGet(this, _target)) (_a23 = extension.detach) == null ? void 0 : _a23.call(extension);
   (_b = extension.disconnect) == null ? void 0 : _b.call(extension);
 }, _a18);
 
@@ -34704,12 +34780,12 @@ function getGestureActionValue(action, region, value) {
 }
 
 // src/node_modules/@videojs/core/dist/default/dom/store/features/audio-track.js
-function getTrackValue(track, index) {
-  return track.id || String(index);
+function getTrackValue(track, index2) {
+  return track.id || String(index2);
 }
-function toMediaTrack(track, index) {
+function toMediaTrack(track, index2) {
   return {
-    id: getTrackValue(track, index),
+    id: getTrackValue(track, index2),
     ...track.kind !== void 0 && { kind: track.kind },
     label: track.label,
     language: track.language,
@@ -34724,7 +34800,7 @@ var audioTrackFeature = definePlayerFeature({
       const { media } = target();
       if (!isMediaAudioTrackCapable(media)) return;
       const tracks = [...media.audioTracks];
-      const track = tracks.find((candidate, index) => getTrackValue(candidate, index) === value);
+      const track = tracks.find((candidate, index2) => getTrackValue(candidate, index2) === value);
       if (!track) return;
       for (const candidate of tracks) candidate.enabled = candidate === track;
     }
@@ -34892,14 +34968,14 @@ var GestureCoordinator = (_a19 = class {
   const { signal } = __privateGet(this, _disconnect);
   let pointerDownTime = 0;
   listen(__privateGet(this, _target2), "pointerdown", (event) => {
-    var _a22;
+    var _a23;
     if (isInteractionLocked(__privateGet(this, _target2))) {
       pointerDownTime = 0;
       return;
     }
     if (event.button !== 0) return;
     pointerDownTime = Date.now();
-    for (const binding of __privateGet(this, _bindings)) (_a22 = binding.onPointerDown) == null ? void 0 : _a22.call(binding);
+    for (const binding of __privateGet(this, _bindings)) (_a23 = binding.onPointerDown) == null ? void 0 : _a23.call(binding);
   }, { signal });
   listen(__privateGet(this, _target2), "pointerup", (event) => {
     if (isInteractionLocked(__privateGet(this, _target2))) {
@@ -34917,11 +34993,11 @@ var GestureCoordinator = (_a19 = class {
     for (const recognizer of __privateGet(this, _recognizers)) recognizer.handleUp(matches, event);
   }, { signal });
 }, maybeDisconnect_fn = function() {
-  var _a22;
+  var _a23;
   if (__privateGet(this, _bindings).length > 0) return;
   for (const recognizer of __privateGet(this, _recognizers)) recognizer.reset();
   __privateGet(this, _recognizers).clear();
-  (_a22 = __privateGet(this, _disconnect)) == null ? void 0 : _a22.abort();
+  (_a23 = __privateGet(this, _disconnect)) == null ? void 0 : _a23.abort();
   __privateSet(this, _disconnect, null);
 }, _a19);
 var coordinators = /* @__PURE__ */ new WeakMap();
@@ -34969,12 +35045,12 @@ function resolveRemote(media) {
   if (isObject(target.remote) && "state" in target.remote && "prompt" in target.remote) return target.remote;
 }
 function isRemotePlaybackConnected(media) {
-  var _a22;
-  return ((_a22 = resolveRemote(media)) == null ? void 0 : _a22.state) === "connected";
+  var _a23;
+  return ((_a23 = resolveRemote(media)) == null ? void 0 : _a23.state) === "connected";
 }
 function isRemotePlaybackConnecting(media) {
-  var _a22;
-  return ((_a22 = resolveRemote(media)) == null ? void 0 : _a22.state) === "connecting";
+  var _a23;
+  return ((_a23 = resolveRemote(media)) == null ? void 0 : _a23.state) === "connecting";
 }
 async function requestRemotePlayback(media) {
   const remote = resolveRemote(media);
@@ -34990,14 +35066,14 @@ var CAPTURE_RELEASE_DELAY = 100;
 var controlsActionsByRequest = /* @__PURE__ */ new WeakMap();
 var controlsFeature = definePlayerFeature({
   name: "controls",
-  state: ({ get, set }) => {
+  state: ({ get: get2, set }) => {
     const fallbackRequestControlsLock = () => {
       set({ controlsVisible: true });
       return () => {
       };
     };
     const fallbackToggleControls = (forceShow) => {
-      const next = forceShow ?? !get().userActive;
+      const next = forceShow ?? !get2().userActive;
       set({
         userActive: next,
         controlsVisible: next
@@ -35013,7 +35089,7 @@ var controlsFeature = definePlayerFeature({
       toggleControls: actions.toggleControls
     };
   },
-  attach({ target, signal, get, set }) {
+  attach({ target, signal, get: get2, set }) {
     const { media, container } = target;
     if (!isMediaPauseCapable(media) || isNull(container)) return;
     let idleTimer;
@@ -35031,7 +35107,7 @@ var controlsFeature = definePlayerFeature({
       idleTimer = setTimeout(setInactive, IDLE_DELAY);
     }
     function setActive() {
-      if (!get().userActive) set({
+      if (!get2().userActive) set({
         userActive: true,
         controlsVisible: true
       });
@@ -35047,7 +35123,7 @@ var controlsFeature = definePlayerFeature({
     function requestControlsLock() {
       controlsLockCount++;
       clearIdle();
-      if (!get().controlsVisible) set({ controlsVisible: true });
+      if (!get2().controlsVisible) set({ controlsVisible: true });
       let released = false;
       return () => {
         if (released || signal.aborted) return;
@@ -35057,11 +35133,11 @@ var controlsFeature = definePlayerFeature({
       };
     }
     function toggleControls(forceShow) {
-      if (forceShow ?? !get().controlsVisible) setActive();
+      if (forceShow ?? !get2().controlsVisible) setActive();
       else setInactive();
-      return get().controlsVisible;
+      return get2().controlsVisible;
     }
-    const actions = controlsActionsByRequest.get(get().requestControlsLock);
+    const actions = controlsActionsByRequest.get(get2().requestControlsLock);
     actions.setDelegates(requestControlsLock, toggleControls);
     let pointerDownTime = 0;
     let lastTouchAt = 0;
@@ -35073,23 +35149,23 @@ var controlsFeature = definePlayerFeature({
       if (event.pointerType === "touch") lastTouchAt = pointerDownTime;
     }
     function onPointerUp(event) {
-      var _a22;
+      var _a23;
       if (event.pointerType === "touch") lastTouchAt = Date.now();
       if (event.pointerType === "touch" && Date.now() - pointerDownTime < TAP_THRESHOLD2) {
-        if ((_a22 = findGestureCoordinator(container)) == null ? void 0 : _a22.claimsTap(event, "toggleControls")) return;
+        if ((_a23 = findGestureCoordinator(container)) == null ? void 0 : _a23.claimsTap(event, "toggleControls")) return;
         const isMediaOrContainer = [getRegisteredMedia(media), container].includes(event.target);
-        if (get().controlsVisible && isMediaOrContainer) setInactive();
+        if (get2().controlsVisible && isMediaOrContainer) setInactive();
         else setActive();
       } else setActive();
     }
     const onPlaybackChange = () => {
-      const { userActive } = get();
+      const { userActive } = get2();
       set({ controlsVisible: computeVisible(userActive) });
       if (!media.paused && userActive) scheduleIdle();
     };
     function onPointerMove(event) {
       if (event.pointerType === "touch") {
-        if (get().userActive) scheduleIdle();
+        if (get2().userActive) scheduleIdle();
         return;
       }
       setActive();
@@ -35116,7 +35192,7 @@ var controlsFeature = definePlayerFeature({
     listen(media, "ended", onPlaybackChange, { signal });
     if (isMediaRemotePlaybackCapable(media)) {
       const onCastChange = () => {
-        const { userActive } = get();
+        const { userActive } = get2();
         set({ controlsVisible: computeVisible(userActive) });
       };
       listen(media.remote, "connect", onCastChange, { signal });
@@ -35366,12 +35442,12 @@ var metadataFeature = definePlayerFeature({
   }),
   derived: {
     /** The resolved content title. Set it through the player, not through the store. */
-    title: ({ get }) => get()[USER_TITLE] ?? get()[MEDIA_TITLE] ?? DEFAULT_TITLE,
+    title: ({ get: get2 }) => get2()[USER_TITLE] ?? get2()[MEDIA_TITLE] ?? DEFAULT_TITLE,
     /**
     * The resolved poster URL, independent of the media component's own `poster`. Set it through the player, not
     * through the store.
     */
-    poster: ({ get }) => get()[USER_POSTER] ?? get()[MEDIA_POSTER] ?? DEFAULT_POSTER
+    poster: ({ get: get2 }) => get2()[USER_POSTER] ?? get2()[MEDIA_POSTER] ?? DEFAULT_POSTER
   },
   attach({ target, signal, set }) {
     const { media } = target;
@@ -35458,7 +35534,7 @@ var playbackFeature = definePlayerFeature({
       }
     }
   }),
-  attach({ target, signal, get, set }) {
+  attach({ target, signal, get: get2, set }) {
     const { media } = target;
     if (!isMediaPauseCapable(media) || !isMediaSeekCapable(media) || !isMediaSourceCapable(media)) return;
     const autoplayEnabled = () => isMediaAutoplayCapable(media) && media.autoplay;
@@ -35476,10 +35552,10 @@ var playbackFeature = definePlayerFeature({
       });
     };
     const refuseAutoplay = () => {
-      if (get().autoplaying) set({ autoplaying: false });
+      if (get2().autoplaying) set({ autoplaying: false });
     };
     const checkAutoplay = () => {
-      if (!get().autoplaying) return;
+      if (!get2().autoplaying) return;
       cancelAutoplayCheck();
       autoplayCheck = requestAnimationFrame(() => {
         autoplayCheck = requestAnimationFrame(() => {
@@ -35501,7 +35577,7 @@ var playbackFeature = definePlayerFeature({
         started,
         waiting: starved && starvedAt === media.currentTime,
         autoplay: autoplayEnabled(),
-        autoplaying: get().autoplaying && !started && !media.ended
+        autoplaying: get2().autoplaying && !started && !media.ended
       });
     };
     const starve = () => {
@@ -35562,7 +35638,7 @@ var playbackRateFeature = definePlayerFeature({
       state: DEFAULT_PLAYBACK_RATES
     }
   },
-  state: ({ target, get, set }) => ({
+  state: ({ target, get: get2, set }) => ({
     [DEFAULT_PLAYBACK_RATES]: DEFAULT_RATES,
     [SET_DEFAULT_PLAYBACK_RATES]: (value) => {
       const rates = parsePlaybackRates(value) ?? DEFAULT_RATES;
@@ -35583,13 +35659,13 @@ var playbackRateFeature = definePlayerFeature({
     * The default rates that fit the media's range. Set them through the player, not through the store. They are listed
     * even when the media cannot change its rate, so check `playbackRateAvailability` before offering them.
     */
-    playbackRates: ({ get }) => fitPlaybackRates(get()[DEFAULT_PLAYBACK_RATES], get()[PLAYBACK_RATE_RANGE])
+    playbackRates: ({ get: get2 }) => fitPlaybackRates(get2()[DEFAULT_PLAYBACK_RATES], get2()[PLAYBACK_RATE_RANGE])
   },
-  attach({ target, signal, get, set }) {
+  attach({ target, signal, get: get2, set }) {
     const { media } = target;
     const syncRange = () => {
       const range = getPlaybackRateRange(media);
-      const current = get()[PLAYBACK_RATE_RANGE];
+      const current = get2()[PLAYBACK_RATE_RANGE];
       if (range.min === current.min && range.max === current.max) return;
       set({ [PLAYBACK_RATE_RANGE]: range });
     };
@@ -35611,12 +35687,12 @@ var playbackRateFeature = definePlayerFeature({
 
 // src/node_modules/@videojs/core/dist/default/dom/store/features/quality.js
 var QUALITY_AUTO_VALUE = "auto";
-function getRenditionValue(rendition, index) {
-  return rendition.id || String(index);
+function getRenditionValue(rendition, index2) {
+  return rendition.id || String(index2);
 }
-function toMediaRendition(rendition, index) {
+function toMediaRendition(rendition, index2) {
   return {
-    id: getRenditionValue(rendition, index),
+    id: getRenditionValue(rendition, index2),
     ...rendition.width !== void 0 && { width: rendition.width },
     ...rendition.height !== void 0 && { height: rendition.height },
     ...rendition.bitrate !== void 0 && { bitrate: rendition.bitrate },
@@ -35641,8 +35717,8 @@ var qualityFeature = definePlayerFeature({
         media.videoRenditions.selectedIndex = -1;
         return;
       }
-      const index = [...media.videoRenditions].findIndex((rendition, renditionIndex) => getRenditionValue(rendition, renditionIndex) === value);
-      if (index !== -1) media.videoRenditions.selectedIndex = index;
+      const index2 = [...media.videoRenditions].findIndex((rendition, renditionIndex) => getRenditionValue(rendition, renditionIndex) === value);
+      if (index2 !== -1) media.videoRenditions.selectedIndex = index2;
     }
   }),
   attach({ target, signal, set }) {
@@ -35735,8 +35811,8 @@ var remotePlaybackFeature = definePlayerFeature({
       set({ remotePlaybackAvailability: "unsupported" });
     });
     signal.addEventListener("abort", () => {
-      var _a22, _b, _c;
-      (_c = (_b = (_a22 = media.remote) == null ? void 0 : _a22.cancelWatchAvailability) == null ? void 0 : _b.call(_a22)) == null ? void 0 : _c.catch(noop);
+      var _a23, _b, _c;
+      (_c = (_b = (_a23 = media.remote) == null ? void 0 : _a23.cancelWatchAvailability) == null ? void 0 : _b.call(_a23)) == null ? void 0 : _c.catch(noop);
     });
   }
 });
@@ -35803,12 +35879,12 @@ function clampCuesToDuration(cues, duration) {
 }
 
 // src/node_modules/@videojs/core/dist/default/dom/store/features/text-track.js
-function getTrackId(track, index) {
-  return track.id || `track:${index}:${track.kind}:${track.language}:${track.label}`;
+function getTrackId(track, index2) {
+  return track.id || `track:${index2}:${track.kind}:${track.language}:${track.label}`;
 }
 function getSubtitlesTracks(media) {
-  return getCaptionOrSubtitleTracks(Array.from(media.textTracks, (track, index) => ({
-    id: getTrackId(track, index),
+  return getCaptionOrSubtitleTracks(Array.from(media.textTracks, (track, index2) => ({
+    id: getTrackId(track, index2),
     kind: track.kind,
     track
   })));
@@ -35838,7 +35914,7 @@ var textTrackFeature = definePlayerFeature({
       textTrackList: [],
       subtitlesShowing: false,
       toggleSubtitles(forceShow) {
-        var _a22;
+        var _a23;
         const { media } = target();
         if (!isMediaTextTrackCapable(media)) return false;
         const subtitlesTracks = getSubtitlesTracks(media);
@@ -35850,7 +35926,7 @@ var textTrackFeature = definePlayerFeature({
           showOnly(subtitlesTracks, null);
           return false;
         }
-        const next = showing ?? subtitlesTracks.find(({ id }) => id === lastShownId) ?? findLocaleTrack(subtitlesTracks, ((_a22 = globalThis.navigator) == null ? void 0 : _a22.language) ?? "") ?? subtitlesTracks[0];
+        const next = showing ?? subtitlesTracks.find(({ id }) => id === lastShownId) ?? findLocaleTrack(subtitlesTracks, ((_a23 = globalThis.navigator) == null ? void 0 : _a23.language) ?? "") ?? subtitlesTracks[0];
         lastShownId = next.id;
         showOnly(subtitlesTracks, next.track);
         return true;
@@ -35880,7 +35956,7 @@ var textTrackFeature = definePlayerFeature({
     if (!isMediaTextTrackCapable(media)) return;
     let trackCleanup = null;
     const sync = () => {
-      var _a22, _b, _c, _d;
+      var _a23, _b, _c, _d;
       trackCleanup == null ? void 0 : trackCleanup.abort();
       trackCleanup = new AbortController();
       let chaptersTrack = null;
@@ -35904,7 +35980,7 @@ var textTrackFeature = definePlayerFeature({
       let thumbnailsTrack = null;
       if (thumbnailsTextTrack) thumbnailsTrack = {
         cues: thumbnailsTextTrack.cues ? Array.from(thumbnailsTextTrack.cues) : [],
-        src: ((_a22 = findTrackElement(media, thumbnailsTextTrack)) == null ? void 0 : _a22.src) ?? null,
+        src: ((_a23 = findTrackElement(media, thumbnailsTextTrack)) == null ? void 0 : _a23.src) ?? null,
         crossOrigin: isMediaSourceCapable(media) ? toMediaCrossOrigin(media.crossOrigin) : null
       };
       const tracks = isQuerySelectorAllCapable(media) && media.querySelectorAll("track") || [];
@@ -35960,7 +36036,7 @@ var timeFeature = definePlayerFeature({
       return media.currentTime;
     }
   }),
-  attach({ target, signal, set, get }) {
+  attach({ target, signal, set, get: get2 }) {
     const { media } = target;
     if (!isMediaSeekCapable(media)) return;
     const resolveDuration = () => {
@@ -35977,7 +36053,7 @@ var timeFeature = definePlayerFeature({
       seeking: media.seeking
     });
     const syncUnlessSeeking = () => {
-      if (get().seeking) return;
+      if (get2().seeking) return;
       sync();
     };
     let cancel;
@@ -35990,7 +36066,7 @@ var timeFeature = definePlayerFeature({
         stop2();
         return;
       }
-      const state = get();
+      const state = get2();
       const currentTime = media.currentTime;
       if (!state.seeking && currentTime !== state.currentTime) set({ currentTime });
       cancel = animationFrame(frame);
@@ -36028,8 +36104,8 @@ var timeFeature = definePlayerFeature({
 var UNMUTE_VOLUME = 0.25;
 var volumeFeature = definePlayerFeature({
   name: "volume",
-  state: ({ target, get, set }) => {
-    const isVolumeLocked = () => get().volumeAvailability === "unsupported";
+  state: ({ target, get: get2, set }) => {
+    const isVolumeLocked = () => get2().volumeAvailability === "unsupported";
     return {
       volume: 1,
       muted: false,
@@ -36200,22 +36276,22 @@ var TapRecognizer = (_a20 = class {
     __privateAdd(this, _tapTimer, null);
   }
   handleUp(matches, event) {
-    var _a22, _b;
+    var _a23, _b;
     if (matches.resolve("doubletap").length > 0) {
       const now = Date.now();
       if (now - __privateGet(this, _lastTapTime) < DOUBLETAP_WINDOW) {
         __privateMethod(this, _TapRecognizer_instances, clearTimer_fn3).call(this);
         __privateSet(this, _lastTapTime, 0);
-        (_a22 = matches.resolve("doubletap")[0]) == null ? void 0 : _a22.onActivate(event);
+        (_a23 = matches.resolve("doubletap")[0]) == null ? void 0 : _a23.onActivate(event);
         return;
       }
       __privateSet(this, _lastTapTime, now);
       __privateMethod(this, _TapRecognizer_instances, clearTimer_fn3).call(this);
       __privateSet(this, _tapTimer, setTimeout(() => {
-        var _a23;
+        var _a24;
         __privateSet(this, _tapTimer, null);
         __privateSet(this, _lastTapTime, 0);
-        (_a23 = matches.resolve("tap")[0]) == null ? void 0 : _a23.onActivate(event);
+        (_a24 = matches.resolve("tap")[0]) == null ? void 0 : _a24.onActivate(event);
       }, DOUBLETAP_WINDOW));
       return;
     }
@@ -36276,8 +36352,8 @@ var HOTKEY_ACTIONS = {
   toggleMuted: MEDIA_INPUT_ACTION_OVERRIDES.toggleMuted,
   toggleFullscreen: MEDIA_INPUT_ACTION_OVERRIDES.toggleFullscreen,
   toggleSubtitles({ store }) {
-    var _a22;
-    (_a22 = selectTextTrack(store.state)) == null ? void 0 : _a22.toggleSubtitles();
+    var _a23;
+    (_a23 = selectTextTrack(store.state)) == null ? void 0 : _a23.toggleSubtitles();
   },
   togglePictureInPicture: MEDIA_INPUT_ACTION_OVERRIDES.togglePictureInPicture,
   seekStep: MEDIA_INPUT_ACTION_OVERRIDES.seekStep,
@@ -36431,10 +36507,10 @@ var HotkeyCoordinator = (_a21 = class {
     };
   }
   destroy() {
-    var _a22, _b;
+    var _a23, _b;
     if (__privateGet(this, _destroyed)) return;
     __privateSet(this, _destroyed, true);
-    (_a22 = __privateGet(this, _disconnect2)) == null ? void 0 : _a22.abort();
+    (_a23 = __privateGet(this, _disconnect2)) == null ? void 0 : _a23.abort();
     __privateSet(this, _disconnect2, null);
     (_b = __privateGet(this, _docDisconnect)) == null ? void 0 : _b.abort();
     __privateSet(this, _docDisconnect, null);
@@ -36458,11 +36534,11 @@ var HotkeyCoordinator = (_a21 = class {
   __privateSet(this, _docDisconnect, new AbortController());
   listen(document, "keydown", __privateGet(this, _handleEvent), { signal: __privateGet(this, _docDisconnect).signal });
 }, maybeDisconnect_fn2 = function() {
-  var _a22, _b;
+  var _a23, _b;
   const hasPlayer = __privateGet(this, _bindings2).some((b) => b.options.target !== "document");
   const hasDoc = __privateGet(this, _bindings2).some((b) => b.options.target === "document");
   if (!hasPlayer) {
-    (_a22 = __privateGet(this, _disconnect2)) == null ? void 0 : _a22.abort();
+    (_a23 = __privateGet(this, _disconnect2)) == null ? void 0 : _a23.abort();
     __privateSet(this, _disconnect2, null);
   }
   if (!hasDoc) {
@@ -36535,9 +36611,9 @@ function getHotkeyCoordinator(target) {
   return coordinator;
 }
 function createHotkey(target, options) {
-  var _a22;
+  var _a23;
   const coordinator = getHotkeyCoordinator(target);
-  const key = (_a22 = parseHotkeyPattern(options.keys)[0]) == null ? void 0 : _a22.originalKey;
+  const key = (_a23 = parseHotkeyPattern(options.keys)[0]) == null ? void 0 : _a23.originalKey;
   return coordinator.add({
     ...options,
     value: getMediaInputActionValue(options.action ?? "", key, options.value)
@@ -36628,24 +36704,24 @@ function createDismissLayer(options) {
     return transition.close(element);
   }
   function setupDocumentListeners() {
-    var _a22;
+    var _a23;
     cleanupDocumentListeners();
     if (typeof document === "undefined") return;
     docAbort = new AbortController();
     const { signal } = docAbort;
     listen(document, "keydown", handleKeydown, { signal });
-    (_a22 = options.onDocumentActive) == null ? void 0 : _a22.call(options, signal);
+    (_a23 = options.onDocumentActive) == null ? void 0 : _a23.call(options, signal);
   }
   function cleanupDocumentListeners() {
     docAbort == null ? void 0 : docAbort.abort();
     docAbort = null;
   }
   function handleKeydown(event) {
-    var _a22;
+    var _a23;
     if (event.key !== "Escape") return;
     if (event.defaultPrevented) return;
     if (!state.current.active) return;
-    if (!(((_a22 = options.closeOnEscape) == null ? void 0 : _a22.call(options)) ?? true)) return;
+    if (!(((_a23 = options.closeOnEscape) == null ? void 0 : _a23.call(options)) ?? true)) return;
     options.onEscapeDismiss(event);
   }
   const unsubscribe = state.subscribe(() => {
@@ -36708,9 +36784,9 @@ function createDialog(options) {
     options.onOpenChange(true);
     scheduleInitialFocus();
     opening.then(() => {
-      var _a22;
+      var _a23;
       if (layer.signal.aborted || !state.current.active || state.current.status !== "idle") return;
-      (_a22 = options.onOpenChangeComplete) == null ? void 0 : _a22.call(options, true);
+      (_a23 = options.onOpenChangeComplete) == null ? void 0 : _a23.call(options, true);
     });
   }
   function applyClose() {
@@ -36720,7 +36796,7 @@ function createDialog(options) {
     focusFrame = 0;
     options.onOpenChange(false);
     closing.then(() => {
-      var _a22;
+      var _a23;
       if (layer.signal.aborted || state.current.active) return;
       const active = getDeepActiveElement();
       const focusLeftScope = activeInteractionRoot && active instanceof Element && !containsComposed(activeInteractionRoot, active);
@@ -36728,7 +36804,7 @@ function createDialog(options) {
       const restoreTarget = (triggerElement == null ? void 0 : triggerElement.isConnected) ? triggerElement : previousFocus;
       if (!focusLeftScope && (restoreTarget == null ? void 0 : restoreTarget.isConnected)) restoreTarget.focus();
       previousFocus = null;
-      (_a22 = options.onOpenChangeComplete) == null ? void 0 : _a22.call(options, false);
+      (_a23 = options.onOpenChangeComplete) == null ? void 0 : _a23.call(options, false);
     });
   }
   function scheduleInitialFocus() {
@@ -36848,7 +36924,7 @@ function createDialog(options) {
 
 // src/node_modules/@videojs/core/dist/default/dom/ui/input-action.js
 function getMediaSnapshot(store) {
-  var _a22, _b, _c, _d, _e;
+  var _a23, _b, _c, _d, _e;
   if (!store) return {};
   const state = store.state;
   const time = selectTime(state);
@@ -36856,7 +36932,7 @@ function getMediaSnapshot(store) {
   const textTrack = selectTextTrack(state);
   return {
     paused: playback && playback.paused && !playback.autoplaying,
-    volume: (_a22 = selectVolume(state)) == null ? void 0 : _a22.volume,
+    volume: (_a23 = selectVolume(state)) == null ? void 0 : _a23.volume,
     muted: (_b = selectVolume(state)) == null ? void 0 : _b.muted,
     playbackRate: (_c = selectPlaybackRate(state)) == null ? void 0 : _c.playbackRate,
     isFullscreen: (_d = selectFullscreen(state)) == null ? void 0 : _d.isFullscreen,
@@ -36922,13 +36998,13 @@ function createSlider(options) {
   const changeThrottleMs = options.changeThrottle ?? 0;
   let isPointerDown = false, cachedRect = null, capturedPointerId = null, pointerDownX = 0, pointerDownY = 0, lastDragPercent = 0, lastKeyPercent = null, committedOnRelease = false, pointingOnRelease = false;
   const throttledChange = changeThrottleMs > 0 ? throttle((percent) => {
-    var _a22;
-    return (_a22 = options.onValueChange) == null ? void 0 : _a22.call(options, percent);
+    var _a23;
+    return (_a23 = options.onValueChange) == null ? void 0 : _a23.call(options, percent);
   }, changeThrottleMs, { leading: true }) : null;
   function fireChange(percent, duringDrag) {
-    var _a22;
+    var _a23;
     if (duringDrag && throttledChange) throttledChange(percent);
-    else (_a22 = options.onValueChange) == null ? void 0 : _a22.call(options, percent);
+    else (_a23 = options.onValueChange) == null ? void 0 : _a23.call(options, percent);
   }
   function releaseCapture() {
     if (isNull(capturedPointerId)) return;
@@ -36940,11 +37016,11 @@ function createSlider(options) {
     }
   }
   function endDrag() {
-    var _a22, _b, _c;
+    var _a23, _b, _c;
     if (!isPointerDown) return;
     const pointing = committedOnRelease && pointingOnRelease;
     const wasDragging = input.current.dragging;
-    if (!committedOnRelease) (_a22 = options.onValueCommit) == null ? void 0 : _a22.call(options, lastDragPercent);
+    if (!committedOnRelease) (_a23 = options.onValueCommit) == null ? void 0 : _a23.call(options, lastDragPercent);
     isPointerDown = false;
     input.patch({
       dragging: false,
@@ -36963,7 +37039,7 @@ function createSlider(options) {
   }
   const rootProps = {
     onPointerDown(event) {
-      var _a22, _b, _c, _d;
+      var _a23, _b, _c, _d;
       if (options.isDisabled()) return;
       event.stopPropagation();
       event.preventDefault();
@@ -36985,7 +37061,7 @@ function createSlider(options) {
         pointerPercent: percent,
         dragPercent: percent
       });
-      (_a22 = options.onPressStart) == null ? void 0 : _a22.call(options);
+      (_a23 = options.onPressStart) == null ? void 0 : _a23.call(options);
       (_b = options.onValueChange) == null ? void 0 : _b.call(options, percent);
       (_d = (_c = options.getThumbElement) == null ? void 0 : _c.call(options)) == null ? void 0 : _d.focus({
         preventScroll: true,
@@ -36993,7 +37069,7 @@ function createSlider(options) {
       });
     },
     onPointerMove(event) {
-      var _a22;
+      var _a23;
       if (options.isDisabled()) return;
       if (!isNull(capturedPointerId)) {
         if (event.pointerType !== "touch" && event.buttons === 0) {
@@ -37012,7 +37088,7 @@ function createSlider(options) {
           dragPercent: percent2,
           pointerPercent: percent2
         });
-        if (startingDrag) (_a22 = options.onDragStart) == null ? void 0 : _a22.call(options);
+        if (startingDrag) (_a23 = options.onDragStart) == null ? void 0 : _a23.call(options);
         fireChange(percent2, true);
         return;
       }
@@ -37024,14 +37100,14 @@ function createSlider(options) {
       });
     },
     onPointerUp(event) {
-      var _a22, _b;
+      var _a23, _b;
       if (options.isDisabled()) return;
       event.stopPropagation();
       if (isNull(capturedPointerId)) return;
       const percent = getPercentFromPointerEvent(event, cachedRect, options.getOrientation());
       pointingOnRelease = event.pointerType !== "touch" && isPointInElement(options.getElement(), event);
       throttledChange == null ? void 0 : throttledChange.cancel();
-      (_a22 = options.onValueChange) == null ? void 0 : _a22.call(options, percent);
+      (_a23 = options.onValueChange) == null ? void 0 : _a23.call(options, percent);
       (_b = options.onValueCommit) == null ? void 0 : _b.call(options, percent);
       committedOnRelease = true;
     },
@@ -37045,7 +37121,7 @@ function createSlider(options) {
   };
   const thumbProps = {
     onKeyDownCapture(event) {
-      var _a22, _b;
+      var _a23, _b;
       if (options.isDisabled()) {
         if (event.key !== "Tab") event.preventDefault();
         return;
@@ -37090,7 +37166,7 @@ function createSlider(options) {
           dragPercent: newPercent,
           pointing: false
         });
-        (_a22 = options.onValueChange) == null ? void 0 : _a22.call(options, newPercent);
+        (_a23 = options.onValueChange) == null ? void 0 : _a23.call(options, newPercent);
         (_b = options.onValueCommit) == null ? void 0 : _b.call(options, newPercent);
       }
     },
@@ -37102,10 +37178,10 @@ function createSlider(options) {
     }
   };
   function adjustForAlignment(state) {
-    var _a22;
+    var _a23;
     if (!options.adjustPercent || state.thumbAlignment !== "edge") return state;
     const rootEl = options.getElement();
-    const thumbEl = (_a22 = options.getThumbElement) == null ? void 0 : _a22.call(options);
+    const thumbEl = (_a23 = options.getThumbElement) == null ? void 0 : _a23.call(options);
     if (!thumbEl) return state;
     const isHorizontal = state.orientation === "horizontal";
     const thumbSize = isHorizontal ? thumbEl.offsetWidth : thumbEl.offsetHeight;
@@ -37175,8 +37251,8 @@ function createTimeSliderSeek(property) {
   let seeking = false;
   let element = null;
   function frame() {
-    var _a22;
-    const transitioning = (_a22 = element == null ? void 0 : element.getAnimations) == null ? void 0 : _a22.call(element).some((animation) => "transitionProperty" in animation && animation.transitionProperty === property && animation.playState !== "finished");
+    var _a23;
+    const transitioning = (_a23 = element == null ? void 0 : element.getAnimations) == null ? void 0 : _a23.call(element).some((animation) => "transitionProperty" in animation && animation.transitionProperty === property && animation.playState !== "finished");
     if (seeking || transitioning) {
       cancel = animationFrame(frame);
       return;
@@ -37355,14 +37431,14 @@ function flushStyles(el) {
   el.offsetHeight;
 }
 function cancelAnimations(el) {
-  var _a22;
-  const animations = ((_a22 = el == null ? void 0 : el.getAnimations) == null ? void 0 : _a22.call(el, { subtree: true })) ?? [];
+  var _a23;
+  const animations = ((_a23 = el == null ? void 0 : el.getAnimations) == null ? void 0 : _a23.call(el, { subtree: true })) ?? [];
   for (const animation of animations) animation.cancel();
 }
 function waitForAnimations(el) {
-  var _a22;
+  var _a23;
   if (!el) return Promise.resolve();
-  const animations = ((_a22 = el.getAnimations) == null ? void 0 : _a22.call(el)) ?? [];
+  const animations = ((_a23 = el.getAnimations) == null ? void 0 : _a23.call(el)) ?? [];
   if (animations.length === 0) return Promise.resolve();
   return Promise.all(animations.map((a) => a.finished)).then(noop, noop);
 }
@@ -37370,7 +37446,7 @@ function waitForAnimations(el) {
 // src/node_modules/@videojs/core/dist/default/dom/ui/wheel-step.js
 function createWheelStep(options) {
   return { onWheel(event) {
-    var _a22;
+    var _a23;
     if (options.isDisabled()) return;
     const direction = Math.sign(event.deltaY);
     if (direction === 0) return;
@@ -37378,7 +37454,7 @@ function createWheelStep(options) {
     const stepPercent = options.getStepPercent();
     const currentPercent = options.getPercent();
     const newPercent = clamp(currentPercent - direction * stepPercent, 0, 100);
-    (_a22 = options.onValueChange) == null ? void 0 : _a22.call(options, newPercent);
+    (_a23 = options.onValueChange) == null ? void 0 : _a23.call(options, newPercent);
   } };
 }
 
@@ -37469,8 +37545,8 @@ var Container = (0, import_react12.forwardRef)(function Container2(t0, ref) {
   let t5;
   if ($[12] !== props) {
     t5 = (event) => {
-      var _a22;
-      (_a22 = props.onPointerUp) == null ? void 0 : _a22.call(props, event);
+      var _a23;
+      (_a23 = props.onPointerUp) == null ? void 0 : _a23.call(props, event);
       const el = internalRef.current;
       if (!el) return;
       focusContainer(el);
@@ -37619,9 +37695,9 @@ function resolveStyle(style, state) {
   return isFunction(style) ? style(state) : style;
 }
 function getElementRef(element) {
-  var _a22;
+  var _a23;
   const elementAny = element;
-  return elementAny.ref ?? ((_a22 = elementAny.props) == null ? void 0 : _a22.ref);
+  return elementAny.ref ?? ((_a23 = elementAny.props) == null ? void 0 : _a23.ref);
 }
 var REF_AS_PROP = Number.parseInt(import_react13.version, 10) >= 19;
 var REACT_MEMO_TYPE = Symbol.for("react.memo");
@@ -37753,13 +37829,13 @@ var DialogPopup = (0, import_react16.forwardRef)(function DialogPopup2({ render,
 // src/node_modules/@videojs/react/dist/default/ui/error-dialog/close.js
 var import_react17 = __toESM(require_react(), 1);
 var ErrorDialogClose = (0, import_react17.forwardRef)(function ErrorDialogClose2({ render, className, style, disabled, children, ...elementProps }, forwardedRef) {
-  const t = useTranslator();
+  const t2 = useTranslator();
   const { dialog, state, stateAttrMap } = useDialogContext();
   const handleClick = (0, import_react17.useCallback)(() => {
     if (disabled) return;
     dialog.close();
   }, [dialog, disabled]);
-  const content = children ?? translateText(getErrorDialogDismissText(), t);
+  const content = children ?? translateText(getErrorDialogDismissText(), t2);
   return renderElement("button", {
     render,
     className,
@@ -37790,11 +37866,11 @@ function useErrorDialogContext() {
 // src/node_modules/@videojs/react/dist/default/ui/error-dialog/description.js
 var import_react19 = __toESM(require_react(), 1);
 var ErrorDialogDescription = (0, import_react19.forwardRef)(function ErrorDialogDescription2({ render, className, style, children, ...elementProps }, forwardedRef) {
-  const t = useTranslator();
+  const t2 = useTranslator();
   const { state, stateAttrMap } = useDialogContext();
   const { lastError } = useErrorDialogContext();
   const description = resolveErrorDialogDescription(lastError);
-  const content = children ?? translateText(description, t);
+  const content = children ?? translateText(description, t2);
   return renderElement("p", {
     render,
     className,
@@ -37821,36 +37897,36 @@ function useLatestRef(value) {
 // src/node_modules/@videojs/react/dist/default/utils/use-destroy.js
 var import_react_compiler_runtime8 = __toESM(require_dist(), 1);
 var import_react21 = __toESM(require_react(), 1);
-function useDestroy(instance, setup, teardown) {
+function useDestroy(instance2, setup, teardown) {
   const $ = (0, import_react_compiler_runtime8.c)(6);
   const pendingRef = (0, import_react21.useRef)(null);
   const setupRef = useLatestRef(setup);
   const teardownRef = useLatestRef(teardown);
   let t0;
-  if ($[0] !== instance || $[1] !== setupRef || $[2] !== teardownRef) {
+  if ($[0] !== instance2 || $[1] !== setupRef || $[2] !== teardownRef) {
     t0 = () => {
-      var _a22;
+      var _a23;
       if (pendingRef.current !== null) {
         clearTimeout(pendingRef.current);
         pendingRef.current = null;
-      } else (_a22 = setupRef.current) == null ? void 0 : _a22.call(setupRef);
+      } else (_a23 = setupRef.current) == null ? void 0 : _a23.call(setupRef);
       return () => {
         pendingRef.current = setTimeout(() => {
-          var _a23;
-          (_a23 = teardownRef.current) == null ? void 0 : _a23.call(teardownRef);
-          instance.destroy();
+          var _a24;
+          (_a24 = teardownRef.current) == null ? void 0 : _a24.call(teardownRef);
+          instance2.destroy();
         }, 0);
       };
     };
-    $[0] = instance;
+    $[0] = instance2;
     $[1] = setupRef;
     $[2] = teardownRef;
     $[3] = t0;
   } else t0 = $[3];
   let t1;
-  if ($[4] !== instance) {
-    t1 = [instance];
-    $[4] = instance;
+  if ($[4] !== instance2) {
+    t1 = [instance2];
+    $[4] = instance2;
     $[5] = t1;
   } else t1 = $[5];
   (0, import_react21.useEffect)(t0, t1);
@@ -37888,20 +37964,20 @@ function useDialogRoot({ open: controlledOpen, defaultOpen = DialogCore.defaultP
   const onOpenChangeCompleteRef = useLatestRef(onOpenChangeCompleteProp);
   const closeOnEscapeRef = useLatestRef(closeOnEscape);
   const [dialog] = (0, import_react24.useState)(() => {
-    const instance = createDialog({
+    const instance2 = createDialog({
       transition: createTransition(),
       onOpenChange: (nextOpen) => {
-        var _a22;
-        return (_a22 = onOpenChangeRef.current) == null ? void 0 : _a22.call(onOpenChangeRef, nextOpen);
+        var _a23;
+        return (_a23 = onOpenChangeRef.current) == null ? void 0 : _a23.call(onOpenChangeRef, nextOpen);
       },
       onOpenChangeComplete: (nextOpen) => {
-        var _a22;
-        return (_a22 = onOpenChangeCompleteRef.current) == null ? void 0 : _a22.call(onOpenChangeCompleteRef, nextOpen);
+        var _a23;
+        return (_a23 = onOpenChangeCompleteRef.current) == null ? void 0 : _a23.call(onOpenChangeCompleteRef, nextOpen);
       },
       closeOnEscape: () => closeOnEscapeRef.current
     });
-    if (!isControlled && defaultOpen) instance.open();
-    return instance;
+    if (!isControlled && defaultOpen) instance2.open();
+    return instance2;
   });
   const popupId = useSafeId(`${idPrefix}-popup`);
   const titleId = useSafeId(`${idPrefix}-title`);
@@ -37952,8 +38028,8 @@ function ErrorDialogRoot(t0) {
     t2 = {
       open: t1,
       onOpenChange(nextOpen) {
-        var _a22;
-        if (!nextOpen) (_a22 = errorStateRef.current) == null ? void 0 : _a22.dismissError();
+        var _a23;
+        if (!nextOpen) (_a23 = errorStateRef.current) == null ? void 0 : _a23.dismissError();
       },
       coreFactory: createErrorDialogCore,
       stateAttrMap: ErrorDialogDataAttrs,
@@ -38000,9 +38076,9 @@ function createErrorDialogCore() {
 // src/node_modules/@videojs/react/dist/default/ui/error-dialog/title.js
 var import_react26 = __toESM(require_react(), 1);
 var ErrorDialogTitle = (0, import_react26.forwardRef)(function ErrorDialogTitle2({ render, className, style, children, ...elementProps }, forwardedRef) {
-  const t = useTranslator();
+  const t2 = useTranslator();
   const { state, stateAttrMap } = useDialogContext();
-  const content = children ?? translateText(getErrorDialogTitleText(), t);
+  const content = children ?? translateText(getErrorDialogTitleText(), t2);
   return renderElement("h2", {
     render,
     className,
@@ -38344,16 +38420,16 @@ function useOptionalTooltipContext() {
 // src/node_modules/@videojs/react/dist/default/ui/create-media-button.js
 var import_react36 = __toESM(require_react(), 1);
 function getLabelParams(core, state) {
-  var _a22;
-  return (_a22 = core.getLabelParams) == null ? void 0 : _a22.call(core, state);
+  var _a23;
+  return (_a23 = core.getLabelParams) == null ? void 0 : _a23.call(core, state);
 }
 function getTooltipLabel(core, state) {
-  var _a22;
-  return (_a22 = core.getTooltipLabel) == null ? void 0 : _a22.call(core, state);
+  var _a23;
+  return (_a23 = core.getTooltipLabel) == null ? void 0 : _a23.call(core, state);
 }
 function withCSSVars(core, state, style) {
-  var _a22;
-  const vars = (_a22 = core.getCSSVars) == null ? void 0 : _a22.call(core, state);
+  var _a23;
+  const vars = (_a23 = core.getCSSVars) == null ? void 0 : _a23.call(core, state);
   if (!vars) return style;
   if (isFunction(style)) return (nextState) => ({
     ...style(nextState),
@@ -38634,10 +38710,10 @@ var PlayButton = createMediaButton({
 // src/node_modules/@videojs/react/dist/default/ui/create-context-part.js
 var import_react43 = __toESM(require_react(), 1);
 function createContextPart(config) {
-  const { displayName, tag, useContext: useContext13, staticProps, getProps } = config;
+  const { displayName, tag, useContext: useContext17, staticProps, getProps } = config;
   const Component = (0, import_react43.forwardRef)(function ContextPart(componentProps, forwardedRef) {
     const { render, className, style, ...elementProps } = componentProps;
-    const context = useContext13();
+    const context = useContext17();
     const dynamicProps = getProps == null ? void 0 : getProps(context.state);
     return renderElement(tag, {
       render,
@@ -38684,29 +38760,29 @@ function useSliderContext() {
   return ctx;
 }
 function useSliderPointerValue(t0) {
-  var _a22, _b, _c;
+  var _a23, _b, _c;
   const $ = (0, import_react_compiler_runtime16.c)(9);
   const enabled = t0 === void 0 ? true : t0;
   const context = useSliderContext();
   let t1;
   if ($[0] !== context.input) {
     t1 = (onChange) => {
-      var _a23;
-      return ((_a23 = context.input) == null ? void 0 : _a23.subscribe(onChange)) ?? _temp3;
+      var _a24;
+      return ((_a24 = context.input) == null ? void 0 : _a24.subscribe(onChange)) ?? _temp3;
     };
     $[0] = context.input;
     $[1] = t1;
   } else t1 = $[1];
   let t2;
   let t3;
-  if ($[2] !== ((_a22 = context.input) == null ? void 0 : _a22.current) || $[3] !== enabled) {
+  if ($[2] !== ((_a23 = context.input) == null ? void 0 : _a23.current) || $[3] !== enabled) {
     t2 = () => {
-      var _a23;
-      return enabled ? ((_a23 = context.input) == null ? void 0 : _a23.current.pointerPercent) ?? null : null;
+      var _a24;
+      return enabled ? ((_a24 = context.input) == null ? void 0 : _a24.current.pointerPercent) ?? null : null;
     };
     t3 = () => {
-      var _a23;
-      return enabled ? ((_a23 = context.input) == null ? void 0 : _a23.current.pointerPercent) ?? null : null;
+      var _a24;
+      return enabled ? ((_a24 = context.input) == null ? void 0 : _a24.current.pointerPercent) ?? null : null;
     };
     $[2] = (_b = context.input) == null ? void 0 : _b.current;
     $[3] = enabled;
@@ -38828,7 +38904,7 @@ var SliderValue = (0, import_react47.forwardRef)(function SliderValue2(component
 // src/node_modules/@videojs/react/dist/default/ui/time-slider/chapter-title.js
 var import_react48 = __toESM(require_react(), 1);
 var TimeSliderChapterTitle = (0, import_react48.forwardRef)(function TimeSliderChapterTitle2(componentProps, ref) {
-  var _a22;
+  var _a23;
   const { render, className, style, ...elementProps } = componentProps;
   const slider = useSliderContext();
   const pointerValue = useSliderPointerValue();
@@ -38842,7 +38918,7 @@ var TimeSliderChapterTitle = (0, import_react48.forwardRef)(function TimeSliderC
   ]);
   const keyboard = slider.state.interactive && !slider.state.pointing && !slider.state.dragging;
   const value = slider.state.pointing || slider.state.dragging ? pointerValue : slider.state.value;
-  const cue = ((_a22 = core.findChapter(chapters, value)) == null ? void 0 : _a22.cue) ?? null;
+  const cue = ((_a23 = core.findChapter(chapters, value)) == null ? void 0 : _a23.cue) ?? null;
   const state = {
     cue,
     text: (cue == null ? void 0 : cue.text) ?? ""
@@ -38919,7 +38995,7 @@ var import_react_compiler_runtime17 = __toESM(require_dist(), 1);
 var import_react50 = __toESM(require_react(), 1);
 var import_jsx_runtime13 = __toESM(require_jsx_runtime(), 1);
 var TimeSliderChapters = (0, import_react50.forwardRef)(function TimeSliderChapters2(componentProps, ref) {
-  var _a22;
+  var _a23;
   const $ = (0, import_react_compiler_runtime17.c)(39);
   let className;
   let props;
@@ -38943,7 +39019,7 @@ var TimeSliderChapters = (0, import_react50.forwardRef)(function TimeSliderChapt
   }
   const textTrack = usePlayer(selectTextTrack);
   const buffer = usePlayer(selectBuffer);
-  const duration = ((_a22 = usePlayer(selectTime)) == null ? void 0 : _a22.duration) ?? 0;
+  const duration = ((_a23 = usePlayer(selectTime)) == null ? void 0 : _a23.duration) ?? 0;
   const [core] = (0, import_react50.useState)(_temp4);
   textTrack == null ? void 0 : textTrack.chaptersCues;
   let t0;
@@ -39060,13 +39136,13 @@ function _temp5(c24) {
 // src/node_modules/@videojs/react/dist/default/ui/hooks/use-slider.js
 var import_react53 = __toESM(require_react(), 1);
 function useSlider(options) {
-  var _a22, _b;
+  var _a23, _b;
   const optionsRef = useLatestRef(options);
-  const requestControlsLock = (_a22 = useOptionalPlayer(selectControls)) == null ? void 0 : _a22.requestControlsLock;
+  const requestControlsLock = (_a23 = useOptionalPlayer(selectControls)) == null ? void 0 : _a23.requestControlsLock;
   const releaseControlsLockRef = (0, import_react53.useRef)(null);
   const releaseControlsLock = (0, import_react53.useCallback)(() => {
-    var _a23;
-    (_a23 = releaseControlsLockRef.current) == null ? void 0 : _a23.call(releaseControlsLockRef);
+    var _a24;
+    (_a24 = releaseControlsLockRef.current) == null ? void 0 : _a24.call(releaseControlsLockRef);
     releaseControlsLockRef.current = null;
   }, []);
   (0, import_react53.useEffect)(() => releaseControlsLock, [releaseControlsLock]);
@@ -39085,30 +39161,30 @@ function useSlider(options) {
       changeThrottle: optionsRef.current.changeThrottle,
       adjustPercent: optionsRef.current.adjustPercent,
       onValueChange: (percent) => {
-        var _a23, _b2;
-        return (_b2 = (_a23 = optionsRef.current).onValueChange) == null ? void 0 : _b2.call(_a23, percent);
+        var _a24, _b2;
+        return (_b2 = (_a24 = optionsRef.current).onValueChange) == null ? void 0 : _b2.call(_a24, percent);
       },
       onValueCommit: (percent) => {
-        var _a23, _b2;
-        return (_b2 = (_a23 = optionsRef.current).onValueCommit) == null ? void 0 : _b2.call(_a23, percent);
+        var _a24, _b2;
+        return (_b2 = (_a24 = optionsRef.current).onValueCommit) == null ? void 0 : _b2.call(_a24, percent);
       },
       onPressStart: () => {
-        var _a23, _b2;
+        var _a24, _b2;
         releaseControlsLockRef.current ?? (releaseControlsLockRef.current = (requestControlsLock == null ? void 0 : requestControlsLock()) ?? null);
-        (_b2 = (_a23 = optionsRef.current).onPressStart) == null ? void 0 : _b2.call(_a23);
+        (_b2 = (_a24 = optionsRef.current).onPressStart) == null ? void 0 : _b2.call(_a24);
       },
       onPressEnd: () => {
-        var _a23, _b2;
+        var _a24, _b2;
         releaseControlsLock();
-        (_b2 = (_a23 = optionsRef.current).onPressEnd) == null ? void 0 : _b2.call(_a23);
+        (_b2 = (_a24 = optionsRef.current).onPressEnd) == null ? void 0 : _b2.call(_a24);
       },
       onDragStart: () => {
-        var _a23, _b2;
-        return (_b2 = (_a23 = optionsRef.current).onDragStart) == null ? void 0 : _b2.call(_a23);
+        var _a24, _b2;
+        return (_b2 = (_a24 = optionsRef.current).onDragStart) == null ? void 0 : _b2.call(_a24);
       },
       onDragEnd: () => {
-        var _a23, _b2;
-        return (_b2 = (_a23 = optionsRef.current).onDragEnd) == null ? void 0 : _b2.call(_a23);
+        var _a24, _b2;
+        return (_b2 = (_a24 = optionsRef.current).onDragEnd) == null ? void 0 : _b2.call(_a24);
       }
     };
     return createSlider(stableOptions);
@@ -39130,12 +39206,12 @@ function useSlider(options) {
   const styleState = ((_b = options.getStyleState) == null ? void 0 : _b.call(options, state)) ?? state;
   const cssVars = options.getCSSVars(slider.adjustForAlignment(styleState));
   const syncStyles = (0, import_react53.useCallback)((element = rootElementRef.current) => {
-    var _a23, _b2;
+    var _a24, _b2;
     if (!element) return;
     const { dragging, pointing } = slider.input.current;
     if (!dragging && !pointing) return;
     const next = optionsRef.current.computeState(slider.input.current);
-    const visual = ((_b2 = (_a23 = optionsRef.current).getStyleState) == null ? void 0 : _b2.call(_a23, next)) ?? next;
+    const visual = ((_b2 = (_a24 = optionsRef.current).getStyleState) == null ? void 0 : _b2.call(_a24, next)) ?? next;
     applyStyles(element, optionsRef.current.getCSSVars(slider.adjustForAlignment(visual)));
   }, [slider]);
   (0, import_react53.useLayoutEffect)(() => {
@@ -39524,13 +39600,13 @@ var VolumeSliderRoot = (0, import_react56.forwardRef)(function VolumeSliderRoot2
   const volumeRef = useLatestRef(volume);
   const disabledRef = useLatestRef(isDisabled);
   const getPercent = () => {
-    var _a22;
-    return (((_a22 = volumeRef.current) == null ? void 0 : _a22.volume) ?? 0) * 100;
+    var _a23;
+    return (((_a23 = volumeRef.current) == null ? void 0 : _a23.volume) ?? 0) * 100;
   };
   const getStepPercent = () => core.getStepPercent();
   const setVolume = (percent) => {
-    var _a22;
-    return (_a22 = volumeRef.current) == null ? void 0 : _a22.setVolume(core.valueFromPercent(percent) / 100);
+    var _a23;
+    return (_a23 = volumeRef.current) == null ? void 0 : _a23.setVolume(core.valueFromPercent(percent) / 100);
   };
   const { state, input, cssVars, rootRef, thumbRef, rootProps, rootStyle, thumbProps } = useSlider({
     computeState: (input2) => {
@@ -39553,19 +39629,19 @@ var VolumeSliderRoot = (0, import_react56.forwardRef)(function VolumeSliderRoot2
   const [wheelHandler] = (0, import_react56.useState)(() => createWheelStep({
     isDisabled: () => disabledRef.current,
     getPercent: () => {
-      var _a22;
-      return (((_a22 = volumeRef.current) == null ? void 0 : _a22.volume) ?? 0) * 100;
+      var _a23;
+      return (((_a23 = volumeRef.current) == null ? void 0 : _a23.volume) ?? 0) * 100;
     },
     getStepPercent: () => core.getWheelStepPercent(),
     onValueChange: (percent) => {
-      var _a22;
-      return (_a22 = volumeRef.current) == null ? void 0 : _a22.setVolume(core.rawValueFromPercent(percent) / 100);
+      var _a23;
+      return (_a23 = volumeRef.current) == null ? void 0 : _a23.setVolume(core.rawValueFromPercent(percent) / 100);
     }
   }));
   const wheelCleanupRef = (0, import_react56.useRef)(null);
   const wheelRef = (0, import_react56.useCallback)((element) => {
-    var _a22;
-    (_a22 = wheelCleanupRef.current) == null ? void 0 : _a22.call(wheelCleanupRef);
+    var _a23;
+    (_a23 = wheelCleanupRef.current) == null ? void 0 : _a23.call(wheelCleanupRef);
     wheelCleanupRef.current = null;
     if (element) wheelCleanupRef.current = listen(element, "wheel", wheelHandler.onWheel, { passive: false });
   }, [wheelHandler]);
@@ -39661,8 +39737,8 @@ function createPlayer(config) {
     const [container, setContainer] = (0, import_react58.useState)(null);
     const reattach = (0, import_react58.useRef)(null);
     const [extensions] = (0, import_react58.useState)(() => new PlayerExtensionCoordinator(() => {
-      var _a22;
-      return (_a22 = reattach.current) == null ? void 0 : _a22.call(reattach);
+      var _a23;
+      return (_a23 = reattach.current) == null ? void 0 : _a23.call(reattach);
     }));
     const registerExtension = (0, import_react58.useCallback)((extension) => extensions.register(extension), [extensions]);
     useDestroy(store);
@@ -39917,9 +39993,9 @@ function useLocaleRootNotifications(resolvedLocale, onActiveLocaleChange) {
   }, []);
   (0, import_react62.useEffect)(() => {
     const id = setTimeout(() => {
-      var _a22;
+      var _a23;
       if (childLocaleRootCountRef.current > 0) return;
-      (_a22 = onActiveLocaleChangeRef.current) == null ? void 0 : _a22.call(onActiveLocaleChangeRef, resolvedLocale);
+      (_a23 = onActiveLocaleChangeRef.current) == null ? void 0 : _a23.call(onActiveLocaleChangeRef, resolvedLocale);
     }, 0);
     return () => clearTimeout(id);
   }, [resolvedLocale, localeRootEpoch]);
@@ -40169,8 +40245,8 @@ var toPascalCase = (string) => {
 var import_react66 = __toESM(require_react(), 1);
 
 // src/node_modules/lucide-react/dist/esm/shared/src/utils/mergeClasses.mjs
-var mergeClasses = (...classes) => classes.filter((className, index, array) => {
-  return Boolean(className) && className.trim() !== "" && array.indexOf(className) === index;
+var mergeClasses = (...classes) => classes.filter((className, index2, array) => {
+  return Boolean(className) && className.trim() !== "" && array.indexOf(className) === index2;
 }).join(" ").trim();
 
 // src/node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs
@@ -40191,12 +40267,12 @@ function isDefined(value) {
   return value !== null && value !== void 0;
 }
 function buildLucideIconNode(icon, params = {}) {
-  var _a22, _b;
+  var _a23, _b;
   const attributeNames = params.attributeNames ?? {};
   const getAttributeName = (attributeName) => attributeNames[attributeName] ?? attributeName;
   const viewBoxWidth = icon.size ?? icon.width ?? defaultAttributes["width"];
   const viewBoxHeight = icon.size ?? icon.height ?? defaultAttributes["height"];
-  const aliasClassNames = ((_a22 = icon.aliases) == null ? void 0 : _a22.filter((alias) => typeof alias === "string" && alias.trim() !== "").map((alias) => `lucide-${alias}`)) ?? [];
+  const aliasClassNames = ((_a23 = icon.aliases) == null ? void 0 : _a23.filter((alias) => typeof alias === "string" && alias.trim() !== "").map((alias) => `lucide-${alias}`)) ?? [];
   const iconClassNames = [...icon.name ? [`lucide-${icon.name}`] : [], ...aliasClassNames];
   const classNamesFromClassName = ((_b = params.className) == null ? void 0 : _b.split(" ").filter(Boolean)) ?? [];
   const className = params.includeDefaultClasses === false ? mergeClasses(...classNamesFromClassName) : mergeClasses("lucide", ...iconClassNames, ...classNamesFromClassName);
@@ -40472,15 +40548,4180 @@ var __iconData9 = {
 __iconData9.node;
 var X = createLucideIcon(__iconData9);
 
+// src/node_modules/i18next/dist/esm/i18next.js
+var isString2 = (obj) => typeof obj === "string";
+var defer = () => {
+  let res;
+  let rej;
+  const promise = new Promise((resolve, reject) => {
+    res = resolve;
+    rej = reject;
+  });
+  promise.resolve = res;
+  promise.reject = rej;
+  return promise;
+};
+var makeString = (object) => {
+  if (object == null) return "";
+  return String(object);
+};
+var copy = (a, s, t2) => {
+  a.forEach((m) => {
+    if (s[m]) t2[m] = s[m];
+  });
+};
+var lastOfPathSeparatorRegExp = /###/g;
+var cleanKey = (key) => key && key.includes("###") ? key.replace(lastOfPathSeparatorRegExp, ".") : key;
+var canNotTraverseDeeper = (object) => !object || isString2(object);
+var getLastOfPath = (object, path, Empty) => {
+  const stack = !isString2(path) ? path : path.split(".");
+  let stackIndex = 0;
+  while (stackIndex < stack.length - 1) {
+    if (canNotTraverseDeeper(object)) return {};
+    const key = cleanKey(stack[stackIndex]);
+    if (!object[key] && Empty) object[key] = new Empty();
+    if (Object.prototype.hasOwnProperty.call(object, key)) {
+      object = object[key];
+    } else {
+      object = {};
+    }
+    ++stackIndex;
+  }
+  if (canNotTraverseDeeper(object)) return {};
+  return {
+    obj: object,
+    k: cleanKey(stack[stackIndex])
+  };
+};
+var setPath = (object, path, newValue) => {
+  const {
+    obj,
+    k
+  } = getLastOfPath(object, path, Object);
+  if (obj !== void 0 || path.length === 1) {
+    obj[k] = newValue;
+    return;
+  }
+  let e = path[path.length - 1];
+  let p = path.slice(0, path.length - 1);
+  let last = getLastOfPath(object, p, Object);
+  while (last.obj === void 0 && p.length) {
+    e = `${p[p.length - 1]}.${e}`;
+    p = p.slice(0, p.length - 1);
+    last = getLastOfPath(object, p, Object);
+    if ((last == null ? void 0 : last.obj) && typeof last.obj[`${last.k}.${e}`] !== "undefined") {
+      last.obj = void 0;
+    }
+  }
+  last.obj[`${last.k}.${e}`] = newValue;
+};
+var pushPath = (object, path, newValue, concat) => {
+  const {
+    obj,
+    k
+  } = getLastOfPath(object, path, Object);
+  obj[k] = obj[k] || [];
+  obj[k].push(newValue);
+};
+var getPath = (object, path) => {
+  const {
+    obj,
+    k
+  } = getLastOfPath(object, path);
+  if (!obj) return void 0;
+  if (!Object.prototype.hasOwnProperty.call(obj, k)) return void 0;
+  return obj[k];
+};
+var getPathWithDefaults = (data, defaultData, key) => {
+  const value = getPath(data, key);
+  if (value !== void 0) {
+    return value;
+  }
+  return getPath(defaultData, key);
+};
+var deepExtend = (target, source, overwrite) => {
+  for (const prop in source) {
+    if (prop !== "__proto__" && prop !== "constructor") {
+      if (Object.prototype.hasOwnProperty.call(target, prop)) {
+        if (isString2(target[prop]) || target[prop] instanceof String || isString2(source[prop]) || source[prop] instanceof String) {
+          if (overwrite) target[prop] = source[prop];
+        } else {
+          deepExtend(target[prop], source[prop], overwrite);
+        }
+      } else {
+        target[prop] = source[prop];
+      }
+    }
+  }
+  return target;
+};
+var regexEscape = (str2) => str2.replace(/[\-\[\]\/\{\}\(\)\*\+\?\.\\\^\$\|]/g, "\\$&");
+var _entityMap = {
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;",
+  "/": "&#x2F;"
+};
+var escape = (data) => {
+  if (isString2(data)) {
+    return data.replace(/[&<>"'\/]/g, (s) => _entityMap[s]);
+  }
+  return data;
+};
+var RegExpCache = class {
+  constructor(capacity) {
+    this.capacity = capacity;
+    this.regExpMap = /* @__PURE__ */ new Map();
+    this.regExpQueue = [];
+  }
+  getRegExp(pattern) {
+    const regExpFromCache = this.regExpMap.get(pattern);
+    if (regExpFromCache !== void 0) {
+      return regExpFromCache;
+    }
+    const regExpNew = new RegExp(pattern);
+    if (this.regExpQueue.length === this.capacity) {
+      this.regExpMap.delete(this.regExpQueue.shift());
+    }
+    this.regExpMap.set(pattern, regExpNew);
+    this.regExpQueue.push(pattern);
+    return regExpNew;
+  }
+};
+var chars = [" ", ",", "?", "!", ";"];
+var looksLikeObjectPathRegExpCache = new RegExpCache(20);
+var looksLikeObjectPath = (key, nsSeparator, keySeparator) => {
+  nsSeparator = nsSeparator || "";
+  keySeparator = keySeparator || "";
+  const possibleChars = chars.filter((c24) => !nsSeparator.includes(c24) && !keySeparator.includes(c24));
+  if (possibleChars.length === 0) return true;
+  const r = looksLikeObjectPathRegExpCache.getRegExp(`(${possibleChars.map((c24) => c24 === "?" ? "\\?" : c24).join("|")})`);
+  let matched = !r.test(key);
+  if (!matched) {
+    const ki = key.indexOf(keySeparator);
+    if (ki > 0 && !r.test(key.substring(0, ki))) {
+      matched = true;
+    }
+  }
+  return matched;
+};
+var deepFind = (obj, path, keySeparator = ".") => {
+  if (!obj) return void 0;
+  if (obj[path]) {
+    if (!Object.prototype.hasOwnProperty.call(obj, path)) return void 0;
+    return obj[path];
+  }
+  const tokens = path.split(keySeparator);
+  let current = obj;
+  for (let i = 0; i < tokens.length; ) {
+    if (!current || typeof current !== "object") {
+      return void 0;
+    }
+    let next;
+    let nextPath = "";
+    for (let j = i; j < tokens.length; ++j) {
+      if (j !== i) {
+        nextPath += keySeparator;
+      }
+      nextPath += tokens[j];
+      next = current[nextPath];
+      if (next !== void 0) {
+        if (["string", "number", "boolean"].includes(typeof next) && j < tokens.length - 1) {
+          continue;
+        }
+        i += j - i + 1;
+        break;
+      }
+    }
+    current = next;
+  }
+  return current;
+};
+var getCleanedCode = (code) => code == null ? void 0 : code.replace(/_/g, "-");
+var consoleLogger = {
+  type: "logger",
+  log(args) {
+    this.output("log", args);
+  },
+  warn(args) {
+    this.output("warn", args);
+  },
+  error(args) {
+    this.output("error", args);
+  },
+  output(type, args) {
+    var _a23, _b;
+    (_b = (_a23 = console == null ? void 0 : console[type]) == null ? void 0 : _a23.apply) == null ? void 0 : _b.call(_a23, console, args);
+  }
+};
+var Logger = class _Logger {
+  constructor(concreteLogger, options = {}) {
+    this.init(concreteLogger, options);
+  }
+  init(concreteLogger, options = {}) {
+    this.prefix = options.prefix || "i18next:";
+    this.logger = concreteLogger || consoleLogger;
+    this.options = options;
+    this.debug = options.debug;
+  }
+  log(...args) {
+    return this.forward(args, "log", "", true);
+  }
+  warn(...args) {
+    return this.forward(args, "warn", "", true);
+  }
+  error(...args) {
+    return this.forward(args, "error", "");
+  }
+  deprecate(...args) {
+    return this.forward(args, "warn", "WARNING DEPRECATED: ", true);
+  }
+  forward(args, lvl, prefix9, debugOnly) {
+    if (debugOnly && !this.debug) return null;
+    args = args.map((a) => isString2(a) ? a.replace(/[\r\n\x00-\x1F\x7F]/g, " ") : a);
+    if (isString2(args[0])) args[0] = `${prefix9}${this.prefix} ${args[0]}`;
+    return this.logger[lvl](args);
+  }
+  create(moduleName) {
+    return new _Logger(this.logger, {
+      ...{
+        prefix: `${this.prefix}:${moduleName}:`
+      },
+      ...this.options
+    });
+  }
+  clone(options) {
+    options = options || this.options;
+    options.prefix = options.prefix || this.prefix;
+    return new _Logger(this.logger, options);
+  }
+};
+var baseLogger = new Logger();
+var EventEmitter = class {
+  constructor() {
+    this.observers = {};
+  }
+  on(events, listener) {
+    events.split(" ").forEach((event) => {
+      if (!this.observers[event]) this.observers[event] = /* @__PURE__ */ new Map();
+      const numListeners = this.observers[event].get(listener) || 0;
+      this.observers[event].set(listener, numListeners + 1);
+    });
+    return this;
+  }
+  off(event, listener) {
+    if (!this.observers[event]) return;
+    if (!listener) {
+      delete this.observers[event];
+      return;
+    }
+    this.observers[event].delete(listener);
+  }
+  once(event, listener) {
+    const wrapper = (...args) => {
+      listener(...args);
+      this.off(event, wrapper);
+    };
+    this.on(event, wrapper);
+    return this;
+  }
+  emit(event, ...args) {
+    if (this.observers[event]) {
+      const cloned = Array.from(this.observers[event].entries());
+      cloned.forEach(([observer2, numTimesAdded]) => {
+        for (let i = 0; i < numTimesAdded; i++) {
+          observer2(...args);
+        }
+      });
+    }
+    if (this.observers["*"]) {
+      const cloned = Array.from(this.observers["*"].entries());
+      cloned.forEach(([observer2, numTimesAdded]) => {
+        for (let i = 0; i < numTimesAdded; i++) {
+          observer2(event, ...args);
+        }
+      });
+    }
+  }
+};
+var ResourceStore = class extends EventEmitter {
+  constructor(data, options = {
+    ns: ["translation"],
+    defaultNS: "translation"
+  }) {
+    super();
+    this.data = data || {};
+    this.options = options;
+    if (this.options.keySeparator === void 0) {
+      this.options.keySeparator = ".";
+    }
+    if (this.options.ignoreJSONStructure === void 0) {
+      this.options.ignoreJSONStructure = true;
+    }
+  }
+  addNamespaces(ns) {
+    if (!this.options.ns.includes(ns)) {
+      this.options.ns.push(ns);
+    }
+  }
+  removeNamespaces(ns) {
+    const index2 = this.options.ns.indexOf(ns);
+    if (index2 > -1) {
+      this.options.ns.splice(index2, 1);
+    }
+  }
+  getResource(lng, ns, key, options = {}) {
+    var _a23, _b;
+    const keySeparator = options.keySeparator !== void 0 ? options.keySeparator : this.options.keySeparator;
+    const ignoreJSONStructure = options.ignoreJSONStructure !== void 0 ? options.ignoreJSONStructure : this.options.ignoreJSONStructure;
+    let path;
+    if (lng.includes(".")) {
+      path = lng.split(".");
+    } else {
+      path = [lng, ns];
+      if (key) {
+        if (Array.isArray(key)) {
+          path.push(...key);
+        } else if (isString2(key) && keySeparator) {
+          path.push(...key.split(keySeparator));
+        } else {
+          path.push(key);
+        }
+      }
+    }
+    const result = getPath(this.data, path);
+    if (!result && !ns && !key && lng.includes(".")) {
+      lng = path[0];
+      ns = path[1];
+      key = path.slice(2).join(".");
+    }
+    if (result || !ignoreJSONStructure || !isString2(key)) return result;
+    return deepFind((_b = (_a23 = this.data) == null ? void 0 : _a23[lng]) == null ? void 0 : _b[ns], key, keySeparator);
+  }
+  addResource(lng, ns, key, value, options = {
+    silent: false
+  }) {
+    const keySeparator = options.keySeparator !== void 0 ? options.keySeparator : this.options.keySeparator;
+    let path = [lng, ns];
+    if (key) path = path.concat(keySeparator ? key.split(keySeparator) : key);
+    if (lng.includes(".")) {
+      path = lng.split(".");
+      value = ns;
+      ns = path[1];
+    }
+    this.addNamespaces(ns);
+    setPath(this.data, path, value);
+    if (!options.silent) this.emit("added", lng, ns, key, value);
+  }
+  addResources(lng, ns, resources, options = {
+    silent: false
+  }) {
+    for (const m in resources) {
+      if (isString2(resources[m]) || Array.isArray(resources[m])) this.addResource(lng, ns, m, resources[m], {
+        silent: true
+      });
+    }
+    if (!options.silent) this.emit("added", lng, ns, resources);
+  }
+  addResourceBundle(lng, ns, resources, deep, overwrite, options = {
+    silent: false,
+    skipCopy: false
+  }) {
+    let path = [lng, ns];
+    if (lng.includes(".")) {
+      path = lng.split(".");
+      deep = resources;
+      resources = ns;
+      ns = path[1];
+    }
+    this.addNamespaces(ns);
+    let pack = getPath(this.data, path) || {};
+    if (!options.skipCopy) resources = JSON.parse(JSON.stringify(resources));
+    if (deep) {
+      deepExtend(pack, resources, overwrite);
+    } else {
+      pack = {
+        ...pack,
+        ...resources
+      };
+    }
+    setPath(this.data, path, pack);
+    if (!options.silent) this.emit("added", lng, ns, resources);
+  }
+  removeResourceBundle(lng, ns) {
+    if (this.hasResourceBundle(lng, ns)) {
+      delete this.data[lng][ns];
+    }
+    this.removeNamespaces(ns);
+    this.emit("removed", lng, ns);
+  }
+  hasResourceBundle(lng, ns) {
+    return this.getResource(lng, ns) !== void 0;
+  }
+  getResourceBundle(lng, ns) {
+    if (!ns) ns = this.options.defaultNS;
+    return this.getResource(lng, ns);
+  }
+  getDataByLanguage(lng) {
+    return this.data[lng];
+  }
+  hasLanguageSomeTranslations(lng) {
+    const data = this.getDataByLanguage(lng);
+    const n = data && Object.keys(data) || [];
+    return !!n.find((v) => data[v] && Object.keys(data[v]).length > 0);
+  }
+  toJSON() {
+    return this.data;
+  }
+};
+var postProcessor = {
+  processors: {},
+  addPostProcessor(module) {
+    this.processors[module.name] = module;
+  },
+  handle(processors, value, key, options, translator) {
+    processors.forEach((processor) => {
+      var _a23;
+      value = ((_a23 = this.processors[processor]) == null ? void 0 : _a23.process(value, key, options, translator)) ?? value;
+    });
+    return value;
+  }
+};
+var PATH_KEY = Symbol("i18next/PATH_KEY");
+function createProxy() {
+  const state = [];
+  const handler = /* @__PURE__ */ Object.create(null);
+  let proxy;
+  handler.get = (target, key) => {
+    var _a23;
+    (_a23 = proxy == null ? void 0 : proxy.revoke) == null ? void 0 : _a23.call(proxy);
+    if (key === PATH_KEY) return state;
+    state.push(key);
+    proxy = Proxy.revocable(target, handler);
+    return proxy.proxy;
+  };
+  return Proxy.revocable(/* @__PURE__ */ Object.create(null), handler).proxy;
+}
+function keysFromSelector(selector, opts) {
+  const {
+    [PATH_KEY]: path
+  } = selector(createProxy());
+  const keySeparator = (opts == null ? void 0 : opts.keySeparator) ?? ".";
+  const nsSeparator = (opts == null ? void 0 : opts.nsSeparator) ?? ":";
+  const strict = (opts == null ? void 0 : opts.enableSelector) === "strict";
+  if (path.length > 1 && nsSeparator) {
+    const ns = opts == null ? void 0 : opts.ns;
+    const nsList = strict ? Array.isArray(ns) ? ns : ns ? [ns] : null : Array.isArray(ns) ? ns : null;
+    if (nsList) {
+      const candidates = strict ? nsList : nsList.length > 1 ? nsList.slice(1) : [];
+      if (candidates.includes(path[0])) {
+        return `${path[0]}${nsSeparator}${path.slice(1).join(keySeparator)}`;
+      }
+    }
+  }
+  return path.join(keySeparator);
+}
+var shouldHandleAsObject = (res) => !isString2(res) && typeof res !== "boolean" && typeof res !== "number";
+var Translator = class _Translator extends EventEmitter {
+  constructor(services, options = {}) {
+    super();
+    copy(["resourceStore", "languageUtils", "pluralResolver", "interpolator", "backendConnector", "i18nFormat", "utils"], services, this);
+    this.options = options;
+    if (this.options.keySeparator === void 0) {
+      this.options.keySeparator = ".";
+    }
+    this.logger = baseLogger.create("translator");
+    this.checkedLoadedFor = {};
+  }
+  changeLanguage(lng) {
+    if (lng) this.language = lng;
+  }
+  exists(key, o = {
+    interpolation: {}
+  }) {
+    const opt = {
+      ...o
+    };
+    if (key == null) return false;
+    const resolved = this.resolve(key, opt);
+    if ((resolved == null ? void 0 : resolved.res) === void 0) return false;
+    const isObject3 = shouldHandleAsObject(resolved.res);
+    if (opt.returnObjects === false && isObject3) {
+      return false;
+    }
+    return true;
+  }
+  extractFromKey(key, opt) {
+    let nsSeparator = opt.nsSeparator !== void 0 ? opt.nsSeparator : this.options.nsSeparator;
+    if (nsSeparator === void 0) nsSeparator = ":";
+    const keySeparator = opt.keySeparator !== void 0 ? opt.keySeparator : this.options.keySeparator;
+    let namespaces = opt.ns || this.options.defaultNS || [];
+    const wouldCheckForNsInKey = nsSeparator && key.includes(nsSeparator);
+    const seemsNaturalLanguage = !this.options.userDefinedKeySeparator && !opt.keySeparator && !this.options.userDefinedNsSeparator && !opt.nsSeparator && !looksLikeObjectPath(key, nsSeparator, keySeparator);
+    if (wouldCheckForNsInKey && !seemsNaturalLanguage) {
+      const m = key.match(this.interpolator.nestingRegexp);
+      if (m && m.length > 0) {
+        return {
+          key,
+          namespaces: isString2(namespaces) ? [namespaces] : namespaces
+        };
+      }
+      const parts = key.split(nsSeparator);
+      if (nsSeparator !== keySeparator || nsSeparator === keySeparator && this.options.ns.includes(parts[0])) namespaces = parts.shift();
+      key = parts.join(keySeparator);
+    }
+    return {
+      key,
+      namespaces: isString2(namespaces) ? [namespaces] : namespaces
+    };
+  }
+  translate(keys, o, lastKey) {
+    let opt = typeof o === "object" ? {
+      ...o
+    } : o;
+    if (typeof opt !== "object" && this.options.overloadTranslationOptionHandler) {
+      opt = this.options.overloadTranslationOptionHandler(arguments);
+    }
+    if (typeof opt === "object") opt = {
+      ...opt
+    };
+    if (!opt) opt = {};
+    if (keys == null) return "";
+    if (typeof keys === "function") keys = keysFromSelector(keys, {
+      ...this.options,
+      ...opt
+    });
+    if (!Array.isArray(keys)) keys = [String(keys)];
+    keys = keys.map((k) => typeof k === "function" ? keysFromSelector(k, {
+      ...this.options,
+      ...opt
+    }) : String(k));
+    const returnDetails = opt.returnDetails !== void 0 ? opt.returnDetails : this.options.returnDetails;
+    const keySeparator = opt.keySeparator !== void 0 ? opt.keySeparator : this.options.keySeparator;
+    const {
+      key,
+      namespaces
+    } = this.extractFromKey(keys[keys.length - 1], opt);
+    const namespace = namespaces[namespaces.length - 1];
+    let nsSeparator = opt.nsSeparator !== void 0 ? opt.nsSeparator : this.options.nsSeparator;
+    if (nsSeparator === void 0) nsSeparator = ":";
+    const lng = opt.lng || this.language;
+    const appendNamespaceToCIMode = opt.appendNamespaceToCIMode || this.options.appendNamespaceToCIMode;
+    if ((lng == null ? void 0 : lng.toLowerCase()) === "cimode") {
+      if (appendNamespaceToCIMode) {
+        if (returnDetails) {
+          return {
+            res: `${namespace}${nsSeparator}${key}`,
+            usedKey: key,
+            exactUsedKey: key,
+            usedLng: lng,
+            usedNS: namespace,
+            usedParams: this.getUsedParamsDetails(opt)
+          };
+        }
+        return `${namespace}${nsSeparator}${key}`;
+      }
+      if (returnDetails) {
+        return {
+          res: key,
+          usedKey: key,
+          exactUsedKey: key,
+          usedLng: lng,
+          usedNS: namespace,
+          usedParams: this.getUsedParamsDetails(opt)
+        };
+      }
+      return key;
+    }
+    const resolved = this.resolve(keys, opt);
+    let res = resolved == null ? void 0 : resolved.res;
+    const resUsedKey = (resolved == null ? void 0 : resolved.usedKey) || key;
+    const resExactUsedKey = (resolved == null ? void 0 : resolved.exactUsedKey) || key;
+    const noObject = ["[object Number]", "[object Function]", "[object RegExp]"];
+    const joinArrays = opt.joinArrays !== void 0 ? opt.joinArrays : this.options.joinArrays;
+    const handleAsObjectInI18nFormat = !this.i18nFormat || this.i18nFormat.handleAsObject;
+    const needsPluralHandling = opt.count !== void 0 && !isString2(opt.count);
+    const hasDefaultValue = _Translator.hasDefaultValue(opt);
+    const defaultValueSuffix = needsPluralHandling ? this.pluralResolver.getSuffix(lng, opt.count, opt) : "";
+    const defaultValueSuffixOrdinalFallback = opt.ordinal && needsPluralHandling ? this.pluralResolver.getSuffix(lng, opt.count, {
+      ordinal: false
+    }) : "";
+    const needsZeroSuffixLookup = needsPluralHandling && !opt.ordinal && opt.count === 0;
+    const defaultValue = needsZeroSuffixLookup && opt[`defaultValue${this.options.pluralSeparator}zero`] || opt[`defaultValue${defaultValueSuffix}`] || opt[`defaultValue${defaultValueSuffixOrdinalFallback}`] || opt.defaultValue;
+    let resForObjHndl = res;
+    if (handleAsObjectInI18nFormat && !res && hasDefaultValue) {
+      resForObjHndl = defaultValue;
+    }
+    const handleAsObject = shouldHandleAsObject(resForObjHndl);
+    const resType = Object.prototype.toString.apply(resForObjHndl);
+    if (handleAsObjectInI18nFormat && resForObjHndl && handleAsObject && !noObject.includes(resType) && !(isString2(joinArrays) && Array.isArray(resForObjHndl))) {
+      if (!opt.returnObjects && !this.options.returnObjects) {
+        if (!this.options.returnedObjectHandler) {
+          this.logger.warn("accessing an object - but returnObjects options is not enabled!");
+        }
+        const r = this.options.returnedObjectHandler ? this.options.returnedObjectHandler(resUsedKey, resForObjHndl, {
+          ...opt,
+          ns: namespaces
+        }) : `key '${key} (${this.language})' returned an object instead of string.`;
+        if (returnDetails) {
+          resolved.res = r;
+          resolved.usedParams = this.getUsedParamsDetails(opt);
+          return resolved;
+        }
+        return r;
+      }
+      if (keySeparator) {
+        const resTypeIsArray = Array.isArray(resForObjHndl);
+        const copy2 = resTypeIsArray ? [] : {};
+        const newKeyToUse = resTypeIsArray ? resExactUsedKey : resUsedKey;
+        for (const m in resForObjHndl) {
+          if (Object.prototype.hasOwnProperty.call(resForObjHndl, m)) {
+            const deepKey = `${newKeyToUse}${keySeparator}${m}`;
+            if (hasDefaultValue && !res) {
+              copy2[m] = this.translate(deepKey, {
+                ...opt,
+                defaultValue: shouldHandleAsObject(defaultValue) ? defaultValue[m] : void 0,
+                ...{
+                  joinArrays: false,
+                  ns: namespaces
+                }
+              });
+            } else {
+              copy2[m] = this.translate(deepKey, {
+                ...opt,
+                ...{
+                  joinArrays: false,
+                  ns: namespaces
+                }
+              });
+            }
+            if (copy2[m] === deepKey) copy2[m] = resForObjHndl[m];
+          }
+        }
+        res = copy2;
+      }
+    } else if (handleAsObjectInI18nFormat && isString2(joinArrays) && Array.isArray(res)) {
+      res = res.join(joinArrays);
+      if (res) res = this.extendTranslation(res, keys, opt, lastKey);
+    } else {
+      let usedDefault = false;
+      let usedKey = false;
+      if (!this.isValidLookup(res) && hasDefaultValue) {
+        usedDefault = true;
+        res = defaultValue;
+      }
+      if (!this.isValidLookup(res)) {
+        usedKey = true;
+        res = key;
+      }
+      const missingKeyNoValueFallbackToKey = opt.missingKeyNoValueFallbackToKey || this.options.missingKeyNoValueFallbackToKey;
+      const resForMissing = missingKeyNoValueFallbackToKey && usedKey ? void 0 : res;
+      const updateMissing = hasDefaultValue && defaultValue !== res && this.options.updateMissing;
+      if (usedKey || usedDefault || updateMissing) {
+        this.logger.log(updateMissing ? "updateKey" : "missingKey", lng, namespace, needsPluralHandling && !updateMissing ? `${key}${this.pluralResolver.getSuffix(lng, opt.count, opt)}` : key, updateMissing ? defaultValue : res);
+        if (keySeparator) {
+          const fk = this.resolve(key, {
+            ...opt,
+            keySeparator: false
+          });
+          if (fk && fk.res) this.logger.warn("Seems the loaded translations were in flat JSON format instead of nested. Either set keySeparator: false on init or make sure your translations are published in nested format.");
+        }
+        let lngs = [];
+        const fallbackLngs = this.languageUtils.getFallbackCodes(this.options.fallbackLng, opt.lng || this.language);
+        if (this.options.saveMissingTo === "fallback" && fallbackLngs && fallbackLngs[0]) {
+          for (let i = 0; i < fallbackLngs.length; i++) {
+            lngs.push(fallbackLngs[i]);
+          }
+        } else if (this.options.saveMissingTo === "all") {
+          lngs = this.languageUtils.toResolveHierarchy(opt.lng || this.language);
+        } else {
+          lngs.push(opt.lng || this.language);
+        }
+        const send = (l, k, specificDefaultValue) => {
+          var _a23;
+          const defaultForMissing = hasDefaultValue && specificDefaultValue !== res ? specificDefaultValue : resForMissing;
+          if (this.options.missingKeyHandler) {
+            this.options.missingKeyHandler(l, namespace, k, defaultForMissing, updateMissing, opt);
+          } else if ((_a23 = this.backendConnector) == null ? void 0 : _a23.saveMissing) {
+            this.backendConnector.saveMissing(l, namespace, k, defaultForMissing, updateMissing, opt);
+          }
+          this.emit("missingKey", l, namespace, k, res);
+        };
+        if (this.options.saveMissing) {
+          if (this.options.saveMissingPlurals && needsPluralHandling) {
+            lngs.forEach((language) => {
+              const suffixes = this.pluralResolver.getSuffixes(language, opt);
+              if (needsZeroSuffixLookup && opt[`defaultValue${this.options.pluralSeparator}zero`] && !suffixes.includes(`${this.options.pluralSeparator}zero`)) {
+                suffixes.push(`${this.options.pluralSeparator}zero`);
+              }
+              suffixes.forEach((suffix) => {
+                send([language], key + suffix, opt[`defaultValue${suffix}`] || defaultValue);
+              });
+            });
+          } else {
+            send(lngs, key, defaultValue);
+          }
+        }
+      }
+      res = this.extendTranslation(res, keys, opt, resolved, lastKey);
+      if (usedKey && res === key && this.options.appendNamespaceToMissingKey) {
+        res = `${namespace}${nsSeparator}${key}`;
+      }
+      if ((usedKey || usedDefault) && this.options.parseMissingKeyHandler) {
+        res = this.options.parseMissingKeyHandler(this.options.appendNamespaceToMissingKey ? `${namespace}${nsSeparator}${key}` : key, usedDefault ? res : void 0, opt);
+      }
+    }
+    if (returnDetails) {
+      resolved.res = res;
+      resolved.usedParams = this.getUsedParamsDetails(opt);
+      return resolved;
+    }
+    return res;
+  }
+  extendTranslation(res, key, opt, resolved, lastKey) {
+    var _a23, _b;
+    if ((_a23 = this.i18nFormat) == null ? void 0 : _a23.parse) {
+      res = this.i18nFormat.parse(res, {
+        ...this.options.interpolation.defaultVariables,
+        ...opt
+      }, opt.lng || this.language || resolved.usedLng, resolved.usedNS, resolved.usedKey, {
+        resolved
+      });
+    } else if (!opt.skipInterpolation) {
+      if (opt.interpolation) this.interpolator.init({
+        ...opt,
+        ...{
+          interpolation: {
+            ...this.options.interpolation,
+            ...opt.interpolation
+          }
+        }
+      });
+      const skipOnVariables = isString2(res) && (((_b = opt == null ? void 0 : opt.interpolation) == null ? void 0 : _b.skipOnVariables) !== void 0 ? opt.interpolation.skipOnVariables : this.options.interpolation.skipOnVariables);
+      let nestBef;
+      if (skipOnVariables) {
+        const nb = res.match(this.interpolator.nestingRegexp);
+        nestBef = nb && nb.length;
+      }
+      let data = opt.replace && !isString2(opt.replace) ? opt.replace : opt;
+      if (this.options.interpolation.defaultVariables) data = {
+        ...this.options.interpolation.defaultVariables,
+        ...data
+      };
+      res = this.interpolator.interpolate(res, data, opt.lng || this.language || resolved.usedLng, opt);
+      if (skipOnVariables) {
+        const na = res.match(this.interpolator.nestingRegexp);
+        const nestAft = na && na.length;
+        if (nestBef < nestAft) opt.nest = false;
+      }
+      if (!opt.lng && resolved && resolved.res) opt.lng = this.language || resolved.usedLng;
+      if (opt.nest !== false) res = this.interpolator.nest(res, (...args) => {
+        if ((lastKey == null ? void 0 : lastKey[0]) === args[0] && !opt.context) {
+          this.logger.warn(`It seems you are nesting recursively key: ${args[0]} in key: ${key[0]}`);
+          return null;
+        }
+        return this.translate(...args, key);
+      }, opt);
+      if (opt.interpolation) this.interpolator.reset();
+    }
+    const postProcess = opt.postProcess || this.options.postProcess;
+    const postProcessorNames = isString2(postProcess) ? [postProcess] : postProcess;
+    if (res != null && (postProcessorNames == null ? void 0 : postProcessorNames.length) && opt.applyPostProcessor !== false) {
+      res = postProcessor.handle(postProcessorNames, res, key, this.options && this.options.postProcessPassResolved ? {
+        i18nResolved: {
+          ...resolved,
+          usedParams: this.getUsedParamsDetails(opt)
+        },
+        ...opt
+      } : opt, this);
+    }
+    return res;
+  }
+  resolve(keys, opt = {}) {
+    let found;
+    let usedKey;
+    let exactUsedKey;
+    let usedLng;
+    let usedNS;
+    if (isString2(keys)) keys = [keys];
+    if (Array.isArray(keys)) keys = keys.map((k) => typeof k === "function" ? keysFromSelector(k, {
+      ...this.options,
+      ...opt
+    }) : k);
+    keys.forEach((k) => {
+      if (this.isValidLookup(found)) return;
+      const extracted = this.extractFromKey(k, opt);
+      const key = extracted.key;
+      usedKey = key;
+      let namespaces = extracted.namespaces;
+      if (this.options.fallbackNS) namespaces = namespaces.concat(this.options.fallbackNS);
+      const needsPluralHandling = opt.count !== void 0 && !isString2(opt.count);
+      const needsZeroSuffixLookup = needsPluralHandling && !opt.ordinal && opt.count === 0;
+      const needsContextHandling = opt.context !== void 0 && (isString2(opt.context) || typeof opt.context === "number") && opt.context !== "";
+      const codes = opt.lngs ? opt.lngs : this.languageUtils.toResolveHierarchy(opt.lng || this.language, opt.fallbackLng);
+      namespaces.forEach((ns) => {
+        var _a23, _b;
+        if (this.isValidLookup(found)) return;
+        usedNS = ns;
+        if (!this.checkedLoadedFor[`${codes[0]}-${ns}`] && ((_a23 = this.utils) == null ? void 0 : _a23.hasLoadedNamespace) && !((_b = this.utils) == null ? void 0 : _b.hasLoadedNamespace(usedNS))) {
+          this.checkedLoadedFor[`${codes[0]}-${ns}`] = true;
+          this.logger.warn(`key "${usedKey}" for languages "${codes.join(", ")}" won't get resolved as namespace "${usedNS}" was not yet loaded`, "This means something IS WRONG in your setup. You access the t function before i18next.init / i18next.loadNamespace / i18next.changeLanguage was done. Wait for the callback or Promise to resolve before accessing it!!!");
+        }
+        codes.forEach((code) => {
+          var _a24;
+          if (this.isValidLookup(found)) return;
+          usedLng = code;
+          const finalKeys = [key];
+          if ((_a24 = this.i18nFormat) == null ? void 0 : _a24.addLookupKeys) {
+            this.i18nFormat.addLookupKeys(finalKeys, key, code, ns, opt);
+          } else {
+            let pluralSuffix;
+            if (needsPluralHandling) pluralSuffix = this.pluralResolver.getSuffix(code, opt.count, opt);
+            const zeroSuffix = `${this.options.pluralSeparator}zero`;
+            const ordinalPrefix = `${this.options.pluralSeparator}ordinal${this.options.pluralSeparator}`;
+            if (needsPluralHandling) {
+              if (opt.ordinal && pluralSuffix.startsWith(ordinalPrefix)) {
+                finalKeys.push(key + pluralSuffix.replace(ordinalPrefix, this.options.pluralSeparator));
+              }
+              finalKeys.push(key + pluralSuffix);
+              if (needsZeroSuffixLookup) {
+                finalKeys.push(key + zeroSuffix);
+              }
+            }
+            if (needsContextHandling) {
+              const contextKey = `${key}${this.options.contextSeparator || "_"}${opt.context}`;
+              finalKeys.push(contextKey);
+              if (needsPluralHandling) {
+                if (opt.ordinal && pluralSuffix.startsWith(ordinalPrefix)) {
+                  finalKeys.push(contextKey + pluralSuffix.replace(ordinalPrefix, this.options.pluralSeparator));
+                }
+                finalKeys.push(contextKey + pluralSuffix);
+                if (needsZeroSuffixLookup) {
+                  finalKeys.push(contextKey + zeroSuffix);
+                }
+              }
+            }
+          }
+          let possibleKey;
+          while (possibleKey = finalKeys.pop()) {
+            if (!this.isValidLookup(found)) {
+              exactUsedKey = possibleKey;
+              found = this.getResource(code, ns, possibleKey, opt);
+            }
+          }
+        });
+      });
+    });
+    return {
+      res: found,
+      usedKey,
+      exactUsedKey,
+      usedLng,
+      usedNS
+    };
+  }
+  isValidLookup(res) {
+    return res !== void 0 && !(!this.options.returnNull && res === null) && !(!this.options.returnEmptyString && res === "");
+  }
+  getResource(code, ns, key, options = {}) {
+    var _a23;
+    if ((_a23 = this.i18nFormat) == null ? void 0 : _a23.getResource) return this.i18nFormat.getResource(code, ns, key, options);
+    return this.resourceStore.getResource(code, ns, key, options);
+  }
+  getUsedParamsDetails(options = {}) {
+    const optionsKeys = ["defaultValue", "ordinal", "context", "replace", "lng", "lngs", "fallbackLng", "ns", "keySeparator", "nsSeparator", "returnObjects", "returnDetails", "joinArrays", "postProcess", "interpolation"];
+    const useOptionsReplaceForData = options.replace && !isString2(options.replace);
+    let data = useOptionsReplaceForData ? options.replace : options;
+    if (useOptionsReplaceForData && typeof options.count !== "undefined") {
+      data = {
+        ...data,
+        count: options.count
+      };
+    }
+    if (this.options.interpolation.defaultVariables) {
+      data = {
+        ...this.options.interpolation.defaultVariables,
+        ...data
+      };
+    }
+    if (!useOptionsReplaceForData) {
+      data = {
+        ...data
+      };
+      for (const key of optionsKeys) {
+        delete data[key];
+      }
+    }
+    return data;
+  }
+  static hasDefaultValue(options) {
+    const prefix9 = "defaultValue";
+    for (const option in options) {
+      if (Object.prototype.hasOwnProperty.call(options, option) && option.startsWith(prefix9) && void 0 !== options[option]) {
+        return true;
+      }
+    }
+    return false;
+  }
+};
+var LanguageUtil = class {
+  constructor(options) {
+    this.options = options;
+    this.supportedLngs = this.options.supportedLngs || false;
+    this.logger = baseLogger.create("languageUtils");
+    this.resolveHierarchyCache = {};
+  }
+  clearCache() {
+    this.resolveHierarchyCache = {};
+  }
+  getScriptPartFromCode(code) {
+    code = getCleanedCode(code);
+    if (!code || !code.includes("-")) return null;
+    const p = code.split("-");
+    if (p.length === 2) return null;
+    p.pop();
+    if (p[p.length - 1].toLowerCase() === "x") return null;
+    return this.formatLanguageCode(p.join("-"));
+  }
+  getLanguagePartFromCode(code) {
+    code = getCleanedCode(code);
+    if (!code || !code.includes("-")) return code;
+    const p = code.split("-");
+    return this.formatLanguageCode(p[0]);
+  }
+  formatLanguageCode(code) {
+    if (isString2(code) && code.includes("-")) {
+      let formattedCode;
+      try {
+        formattedCode = Intl.getCanonicalLocales(code)[0];
+      } catch (e) {
+      }
+      if (formattedCode && this.options.lowerCaseLng) {
+        formattedCode = formattedCode.toLowerCase();
+      }
+      if (formattedCode) return formattedCode;
+      if (this.options.lowerCaseLng) {
+        return code.toLowerCase();
+      }
+      return code;
+    }
+    return this.options.cleanCode || this.options.lowerCaseLng ? code.toLowerCase() : code;
+  }
+  isSupportedCode(code) {
+    if (this.options.load === "languageOnly" || this.options.nonExplicitSupportedLngs) {
+      code = this.getLanguagePartFromCode(code);
+    }
+    return !this.supportedLngs || !this.supportedLngs.length || this.supportedLngs.includes(code);
+  }
+  getBestMatchFromCodes(codes) {
+    if (!codes) return null;
+    let found;
+    codes.forEach((code) => {
+      if (found) return;
+      const cleanedLng = this.formatLanguageCode(code);
+      if (!this.options.supportedLngs || this.isSupportedCode(cleanedLng)) found = cleanedLng;
+    });
+    if (!found && this.options.supportedLngs) {
+      codes.forEach((code) => {
+        if (found) return;
+        const lngScOnly = this.getScriptPartFromCode(code);
+        if (this.isSupportedCode(lngScOnly)) return found = lngScOnly;
+        const lngOnly = this.getLanguagePartFromCode(code);
+        if (this.isSupportedCode(lngOnly)) return found = lngOnly;
+        found = this.options.supportedLngs.find((supportedLng) => {
+          if (supportedLng === lngOnly) return true;
+          if (!supportedLng.includes("-") && !lngOnly.includes("-")) return false;
+          if (supportedLng.includes("-") && !lngOnly.includes("-") && supportedLng.slice(0, supportedLng.indexOf("-")) === lngOnly) return true;
+          if (supportedLng.startsWith(lngOnly) && lngOnly.length > 1) return true;
+          return false;
+        });
+      });
+    }
+    if (!found) found = this.getFallbackCodes(this.options.fallbackLng)[0];
+    return found;
+  }
+  getFallbackCodes(fallbacks, code) {
+    if (!fallbacks) return [];
+    if (typeof fallbacks === "function") fallbacks = fallbacks(code);
+    if (isString2(fallbacks)) fallbacks = [fallbacks];
+    if (Array.isArray(fallbacks)) return fallbacks;
+    if (!code) return fallbacks.default || [];
+    let found = fallbacks[code];
+    if (!found) found = fallbacks[this.getScriptPartFromCode(code)];
+    if (!found) found = fallbacks[this.formatLanguageCode(code)];
+    if (!found) found = fallbacks[this.getLanguagePartFromCode(code)];
+    if (!found) found = fallbacks.default;
+    return found || [];
+  }
+  toResolveHierarchy(code, fallbackCode) {
+    const fallbackLng = this.options.fallbackLng;
+    const fallbackLngKey = Array.isArray(fallbackLng) ? fallbackLng.join("|") : fallbackLng;
+    if (fallbackLngKey !== this._cachedFallbackLng) {
+      this.resolveHierarchyCache = {};
+      this._cachedFallbackLng = fallbackLngKey;
+    }
+    const hasCacheableFallback = fallbackCode === void 0 || fallbackCode === false || isString2(fallbackCode);
+    const usesUncacheableOptionsFallback = fallbackCode === void 0 && typeof this.options.fallbackLng === "function";
+    const cacheable = isString2(code) && hasCacheableFallback && !usesUncacheableOptionsFallback;
+    let cacheKey = null;
+    if (cacheable) {
+      let fallbackCacheKey;
+      if (fallbackCode === void 0) fallbackCacheKey = "undefined";
+      else if (fallbackCode === false) fallbackCacheKey = "boolean:false";
+      else fallbackCacheKey = `string:${fallbackCode}`;
+      cacheKey = `${code.length}:${code}|${fallbackCacheKey}`;
+    }
+    if (cacheKey !== null) {
+      const cached = this.resolveHierarchyCache[cacheKey];
+      if (cached !== void 0) return cached.slice();
+    }
+    const fallbackCodes = this.getFallbackCodes((fallbackCode === false ? [] : fallbackCode) || this.options.fallbackLng || [], code);
+    const codes = [];
+    const addCode = (c24) => {
+      if (!c24) return;
+      if (this.isSupportedCode(c24)) {
+        codes.push(c24);
+      } else {
+        this.logger.warn(`rejecting language code not found in supportedLngs: ${c24}`);
+      }
+    };
+    if (isString2(code) && (code.includes("-") || code.includes("_"))) {
+      if (this.options.load !== "languageOnly") addCode(this.formatLanguageCode(code));
+      if (this.options.load !== "languageOnly" && this.options.load !== "currentOnly") addCode(this.getScriptPartFromCode(code));
+      if (this.options.load !== "currentOnly") addCode(this.getLanguagePartFromCode(code));
+    } else if (isString2(code)) {
+      addCode(this.formatLanguageCode(code));
+    }
+    fallbackCodes.forEach((fc) => {
+      if (!codes.includes(fc)) addCode(this.formatLanguageCode(fc));
+    });
+    if (cacheKey !== null) {
+      this.resolveHierarchyCache[cacheKey] = codes;
+      return codes.slice();
+    }
+    return codes;
+  }
+};
+var suffixesOrder = {
+  zero: 0,
+  one: 1,
+  two: 2,
+  few: 3,
+  many: 4,
+  other: 5
+};
+var dummyRule = {
+  select: (count) => count === 1 ? "one" : "other",
+  resolvedOptions: () => ({
+    pluralCategories: ["one", "other"]
+  })
+};
+var PluralResolver = class {
+  constructor(languageUtils, options = {}) {
+    this.languageUtils = languageUtils;
+    this.options = options;
+    this.logger = baseLogger.create("pluralResolver");
+    this.pluralRulesCache = {};
+  }
+  clearCache() {
+    this.pluralRulesCache = {};
+  }
+  getRule(code, options = {}) {
+    const cleanedCode = getCleanedCode(code === "dev" ? "en" : code);
+    const type = options.ordinal ? "ordinal" : "cardinal";
+    const cacheKey = JSON.stringify({
+      cleanedCode,
+      type
+    });
+    if (cacheKey in this.pluralRulesCache) {
+      return this.pluralRulesCache[cacheKey];
+    }
+    let rule;
+    try {
+      rule = new Intl.PluralRules(cleanedCode, {
+        type
+      });
+    } catch (err) {
+      if (typeof Intl === "undefined") {
+        this.logger.error("No Intl support, please use an Intl polyfill!");
+        return dummyRule;
+      }
+      if (!code.match(/-|_/)) return dummyRule;
+      const lngPart = this.languageUtils.getLanguagePartFromCode(code);
+      rule = this.getRule(lngPart, options);
+    }
+    this.pluralRulesCache[cacheKey] = rule;
+    return rule;
+  }
+  needsPlural(code, options = {}) {
+    let rule = this.getRule(code, options);
+    if (!rule) rule = this.getRule("dev", options);
+    return (rule == null ? void 0 : rule.resolvedOptions().pluralCategories.length) > 1;
+  }
+  getPluralFormsOfKey(code, key, options = {}) {
+    return this.getSuffixes(code, options).map((suffix) => `${key}${suffix}`);
+  }
+  getSuffixes(code, options = {}) {
+    let rule = this.getRule(code, options);
+    if (!rule) rule = this.getRule("dev", options);
+    if (!rule) return [];
+    return rule.resolvedOptions().pluralCategories.sort((pluralCategory1, pluralCategory2) => suffixesOrder[pluralCategory1] - suffixesOrder[pluralCategory2]).map((pluralCategory) => `${this.options.prepend}${options.ordinal ? `ordinal${this.options.prepend}` : ""}${pluralCategory}`);
+  }
+  getSuffix(code, count, options = {}) {
+    const rule = this.getRule(code, options);
+    if (rule) {
+      return `${this.options.prepend}${options.ordinal ? `ordinal${this.options.prepend}` : ""}${rule.select(count)}`;
+    }
+    this.logger.warn(`no plural rule found for: ${code}`);
+    return this.getSuffix("dev", count, options);
+  }
+};
+var deepFindWithDefaults = (data, defaultData, key, keySeparator = ".", ignoreJSONStructure = true) => {
+  let path = getPathWithDefaults(data, defaultData, key);
+  if (!path && ignoreJSONStructure && isString2(key)) {
+    path = deepFind(data, key, keySeparator);
+    if (path === void 0) path = deepFind(defaultData, key, keySeparator);
+  }
+  return path;
+};
+var regexSafe = (val) => val.replace(/\$/g, "$$$$");
+var Interpolator = class {
+  constructor(options = {}) {
+    var _a23;
+    this.logger = baseLogger.create("interpolator");
+    this.options = options;
+    this.format = ((_a23 = options == null ? void 0 : options.interpolation) == null ? void 0 : _a23.format) || ((value) => value);
+    this.init(options);
+  }
+  init(options = {}) {
+    if (!options.interpolation) options.interpolation = {
+      escapeValue: true
+    };
+    const {
+      escape: escape$1,
+      escapeValue,
+      useRawValueToEscape,
+      prefix: prefix9,
+      prefixEscaped,
+      suffix,
+      suffixEscaped,
+      formatSeparator,
+      unescapeSuffix,
+      unescapePrefix,
+      nestingPrefix,
+      nestingPrefixEscaped,
+      nestingSuffix,
+      nestingSuffixEscaped,
+      nestingOptionsSeparator,
+      maxReplaces,
+      alwaysFormat
+    } = options.interpolation;
+    this.escape = escape$1 !== void 0 ? escape$1 : escape;
+    this.escapeValue = escapeValue !== void 0 ? escapeValue : true;
+    this.useRawValueToEscape = useRawValueToEscape !== void 0 ? useRawValueToEscape : false;
+    this.prefix = prefix9 ? regexEscape(prefix9) : prefixEscaped || "{{";
+    this.suffix = suffix ? regexEscape(suffix) : suffixEscaped || "}}";
+    this.formatSeparator = formatSeparator || ",";
+    this.unescapePrefix = unescapeSuffix ? "" : unescapePrefix ? regexEscape(unescapePrefix) : "-";
+    this.unescapeSuffix = this.unescapePrefix ? "" : unescapeSuffix ? regexEscape(unescapeSuffix) : "";
+    this.nestingPrefix = nestingPrefix ? regexEscape(nestingPrefix) : nestingPrefixEscaped || regexEscape("$t(");
+    this.nestingSuffix = nestingSuffix ? regexEscape(nestingSuffix) : nestingSuffixEscaped || regexEscape(")");
+    this.nestingOptionsSeparator = nestingOptionsSeparator || ",";
+    this.maxReplaces = maxReplaces || 1e3;
+    this.alwaysFormat = alwaysFormat !== void 0 ? alwaysFormat : false;
+    this.resetRegExp();
+  }
+  reset() {
+    if (this.options) this.init(this.options);
+  }
+  resetRegExp() {
+    const getOrResetRegExp = (existingRegExp, pattern) => {
+      if ((existingRegExp == null ? void 0 : existingRegExp.source) === pattern) {
+        existingRegExp.lastIndex = 0;
+        return existingRegExp;
+      }
+      return new RegExp(pattern, "g");
+    };
+    this.regexp = getOrResetRegExp(this.regexp, `${this.prefix}(.+?)${this.suffix}`);
+    this.regexpUnescape = getOrResetRegExp(this.regexpUnescape, `${this.prefix}${this.unescapePrefix}(.+?)${this.unescapeSuffix}${this.suffix}`);
+    this.nestingRegexp = getOrResetRegExp(this.nestingRegexp, `${this.nestingPrefix}((?:[^()"']+|"[^"]*"|'[^']*'|\\((?:[^()]|"[^"]*"|'[^']*')*\\))*?)${this.nestingSuffix}`);
+  }
+  interpolate(str2, data, lng, options) {
+    var _a23;
+    let match;
+    let value;
+    let replaces;
+    const defaultData = this.options && this.options.interpolation && this.options.interpolation.defaultVariables || {};
+    const handleFormat = (key) => {
+      if (!key.includes(this.formatSeparator)) {
+        const path = deepFindWithDefaults(data, defaultData, key, this.options.keySeparator, this.options.ignoreJSONStructure);
+        return this.alwaysFormat ? this.format(path, void 0, lng, {
+          ...options,
+          ...data,
+          interpolationkey: key
+        }) : path;
+      }
+      const p = key.split(this.formatSeparator);
+      const k = p.shift().trim();
+      const f = p.join(this.formatSeparator).trim();
+      return this.format(deepFindWithDefaults(data, defaultData, k, this.options.keySeparator, this.options.ignoreJSONStructure), f, lng, {
+        ...options,
+        ...data,
+        interpolationkey: k
+      });
+    };
+    this.resetRegExp();
+    if (!this.escapeValue && typeof str2 === "string" && /\$t\([^)]*\{[^}]*\{\{/.test(str2)) {
+      this.logger.warn("nesting options string contains interpolated variables with escapeValue: false \u2014 if any of those values are attacker-controlled they can inject additional nesting options (e.g. redirect lng/ns). Sanitise untrusted input before passing it to t(), or keep escapeValue: true.");
+    }
+    const missingInterpolationHandler = (options == null ? void 0 : options.missingInterpolationHandler) || this.options.missingInterpolationHandler;
+    const skipOnVariables = ((_a23 = options == null ? void 0 : options.interpolation) == null ? void 0 : _a23.skipOnVariables) !== void 0 ? options.interpolation.skipOnVariables : this.options.interpolation.skipOnVariables;
+    const todos = [{
+      regex: this.regexpUnescape,
+      safeValue: (val) => val
+    }, {
+      regex: this.regexp,
+      safeValue: (val) => this.escapeValue ? this.escape(val) : val
+    }];
+    todos.forEach((todo) => {
+      replaces = 0;
+      while (match = todo.regex.exec(str2)) {
+        const matchedVar = match[1].trim();
+        value = handleFormat(matchedVar);
+        if (value === void 0) {
+          if (typeof missingInterpolationHandler === "function") {
+            const temp = missingInterpolationHandler(str2, match, options);
+            value = isString2(temp) ? temp : "";
+          } else if (options && Object.prototype.hasOwnProperty.call(options, matchedVar)) {
+            value = "";
+          } else if (skipOnVariables) {
+            value = match[0];
+            continue;
+          } else {
+            this.logger.warn(`missed to pass in variable ${matchedVar} for interpolating ${str2}`);
+            value = "";
+          }
+        } else if (!isString2(value) && !this.useRawValueToEscape) {
+          value = makeString(value);
+        }
+        const safeValue = todo.safeValue(value);
+        str2 = str2.replace(match[0], regexSafe(safeValue));
+        if (skipOnVariables) {
+          todo.regex.lastIndex += safeValue.length;
+          todo.regex.lastIndex -= match[0].length;
+        } else {
+          todo.regex.lastIndex = 0;
+        }
+        replaces++;
+        if (replaces >= this.maxReplaces) {
+          break;
+        }
+      }
+    });
+    return str2;
+  }
+  nest(str2, fc, options = {}) {
+    let match;
+    let value;
+    let clonedOptions;
+    const handleHasOptions = (key, inheritedOptions) => {
+      const sep = this.nestingOptionsSeparator;
+      if (!key.includes(sep)) return key;
+      const c24 = key.split(new RegExp(`${regexEscape(sep)}[ ]*{`));
+      let optionsString = `{${c24[1]}`;
+      key = c24[0];
+      optionsString = this.interpolate(optionsString, clonedOptions);
+      const matchedSingleQuotes = optionsString.match(/'/g);
+      const matchedDoubleQuotes = optionsString.match(/"/g);
+      if (((matchedSingleQuotes == null ? void 0 : matchedSingleQuotes.length) ?? 0) % 2 === 0 && !matchedDoubleQuotes || ((matchedDoubleQuotes == null ? void 0 : matchedDoubleQuotes.length) ?? 0) % 2 !== 0) {
+        optionsString = optionsString.replace(/'/g, '"');
+      }
+      try {
+        clonedOptions = JSON.parse(optionsString);
+        if (inheritedOptions) clonedOptions = {
+          ...inheritedOptions,
+          ...clonedOptions
+        };
+      } catch (e) {
+        this.logger.warn(`failed parsing options string in nesting for key ${key}`, e);
+        return `${key}${sep}${optionsString}`;
+      }
+      if (clonedOptions.defaultValue && clonedOptions.defaultValue.includes(this.prefix)) delete clonedOptions.defaultValue;
+      return key;
+    };
+    while (match = this.nestingRegexp.exec(str2)) {
+      let formatters2 = [];
+      clonedOptions = {
+        ...options
+      };
+      clonedOptions = clonedOptions.replace && !isString2(clonedOptions.replace) ? clonedOptions.replace : clonedOptions;
+      clonedOptions.applyPostProcessor = false;
+      delete clonedOptions.defaultValue;
+      const keyEndIndex = /{.*}/s.test(match[1]) ? match[1].lastIndexOf("}") + 1 : match[1].indexOf(this.formatSeparator);
+      if (keyEndIndex !== -1) {
+        formatters2 = match[1].slice(keyEndIndex).split(this.formatSeparator).map((elem) => elem.trim()).filter(Boolean);
+        match[1] = match[1].slice(0, keyEndIndex);
+      }
+      value = fc(handleHasOptions.call(this, match[1].trim(), clonedOptions), clonedOptions);
+      if (value && match[0] === str2 && !isString2(value)) return value;
+      if (!isString2(value)) value = makeString(value);
+      if (!value) {
+        this.logger.warn(`missed to resolve ${match[1]} for nesting ${str2}`);
+        value = "";
+      }
+      if (formatters2.length) {
+        value = formatters2.reduce((v, f) => this.format(v, f, options.lng, {
+          ...options,
+          interpolationkey: match[1].trim()
+        }), value.trim());
+      }
+      str2 = str2.replace(match[0], regexSafe(makeString(value)));
+      this.regexp.lastIndex = 0;
+    }
+    return str2;
+  }
+};
+var parseFormatStr = (formatStr) => {
+  let formatName = formatStr.toLowerCase().trim();
+  const formatOptions = {};
+  if (formatStr.includes("(")) {
+    const p = formatStr.split("(");
+    formatName = p[0].toLowerCase().trim();
+    const optStr = p[1].slice(0, -1);
+    if (formatName === "currency" && !optStr.includes(":")) {
+      if (!formatOptions.currency) formatOptions.currency = optStr.trim();
+    } else if (formatName === "relativetime" && !optStr.includes(":")) {
+      if (!formatOptions.range) formatOptions.range = optStr.trim();
+    } else {
+      const opts = optStr.split(";");
+      opts.forEach((opt) => {
+        if (opt) {
+          const [key, ...rest] = opt.split(":");
+          const val = rest.join(":").trim().replace(/^'+|'+$/g, "");
+          const trimmedKey = key.trim();
+          if (!formatOptions[trimmedKey]) formatOptions[trimmedKey] = val;
+          if (val === "false") formatOptions[trimmedKey] = false;
+          if (val === "true") formatOptions[trimmedKey] = true;
+          if (!isNaN(val)) formatOptions[trimmedKey] = parseInt(val, 10);
+        }
+      });
+    }
+  }
+  return {
+    formatName,
+    formatOptions
+  };
+};
+var createCachedFormatter = (fn) => {
+  const cache2 = {};
+  return (v, l, o) => {
+    let optForCache = o;
+    if (o && o.interpolationkey && o.formatParams && o.formatParams[o.interpolationkey] && o[o.interpolationkey]) {
+      optForCache = {
+        ...optForCache,
+        [o.interpolationkey]: void 0
+      };
+    }
+    const key = l + JSON.stringify(optForCache);
+    let frm = cache2[key];
+    if (!frm) {
+      frm = fn(getCleanedCode(l), o);
+      cache2[key] = frm;
+    }
+    return frm(v);
+  };
+};
+var createNonCachedFormatter = (fn) => (v, l, o) => fn(getCleanedCode(l), o)(v);
+var Formatter = class {
+  constructor(options = {}) {
+    this.logger = baseLogger.create("formatter");
+    this.options = options;
+    this.init(options);
+  }
+  init(services, options = {
+    interpolation: {}
+  }) {
+    this.formatSeparator = options.interpolation.formatSeparator || ",";
+    const cf = options.cacheInBuiltFormats ? createCachedFormatter : createNonCachedFormatter;
+    this.formats = {
+      number: cf((lng, opt) => {
+        const formatter = new Intl.NumberFormat(lng, {
+          ...opt
+        });
+        return (val) => formatter.format(val);
+      }),
+      currency: cf((lng, opt) => {
+        const formatter = new Intl.NumberFormat(lng, {
+          ...opt,
+          style: "currency"
+        });
+        return (val) => formatter.format(val);
+      }),
+      datetime: cf((lng, opt) => {
+        const formatter = new Intl.DateTimeFormat(lng, {
+          ...opt
+        });
+        return (val) => formatter.format(val);
+      }),
+      relativetime: cf((lng, opt) => {
+        const formatter = new Intl.RelativeTimeFormat(lng, {
+          ...opt
+        });
+        return (val) => formatter.format(val, opt.range || "day");
+      }),
+      list: cf((lng, opt) => {
+        const formatter = new Intl.ListFormat(lng, {
+          ...opt
+        });
+        return (val) => formatter.format(val);
+      })
+    };
+  }
+  add(name, fc) {
+    this.formats[name.toLowerCase().trim()] = fc;
+  }
+  addCached(name, fc) {
+    this.formats[name.toLowerCase().trim()] = createCachedFormatter(fc);
+  }
+  format(value, format, lng, options = {}) {
+    if (!format) return value;
+    if (value == null) return value;
+    const rawFormats = format.split(this.formatSeparator);
+    const formats = [];
+    for (let i = 0; i < rawFormats.length; i++) {
+      let f = rawFormats[i];
+      while (f.indexOf("(") > -1 && !f.includes(")") && i + 1 < rawFormats.length) {
+        f = `${f}${this.formatSeparator}${rawFormats[++i]}`;
+      }
+      formats.push(f);
+    }
+    const result = formats.reduce((mem, f) => {
+      var _a23;
+      const {
+        formatName,
+        formatOptions
+      } = parseFormatStr(f);
+      if (this.formats[formatName]) {
+        let formatted = mem;
+        try {
+          const valOptions = ((_a23 = options == null ? void 0 : options.formatParams) == null ? void 0 : _a23[options.interpolationkey]) || {};
+          const l = valOptions.locale || valOptions.lng || options.locale || options.lng || lng;
+          formatted = this.formats[formatName](mem, l, {
+            ...formatOptions,
+            ...options,
+            ...valOptions
+          });
+        } catch (error) {
+          this.logger.warn(error);
+        }
+        return formatted;
+      } else {
+        this.logger.warn(`there was no format function for ${formatName}`);
+      }
+      return mem;
+    }, value);
+    return result;
+  }
+};
+var removePending = (q, name) => {
+  if (q.pending[name] !== void 0) {
+    delete q.pending[name];
+    q.pendingCount--;
+  }
+};
+var Connector = class extends EventEmitter {
+  constructor(backend, store, services, options = {}) {
+    var _a23, _b;
+    super();
+    this.backend = backend;
+    this.store = store;
+    this.services = services;
+    this.languageUtils = services.languageUtils;
+    this.options = options;
+    this.logger = baseLogger.create("backendConnector");
+    this.waitingReads = [];
+    this.maxParallelReads = options.maxParallelReads || 10;
+    this.readingCalls = 0;
+    this.maxRetries = options.maxRetries >= 0 ? options.maxRetries : 5;
+    this.retryTimeout = options.retryTimeout >= 1 ? options.retryTimeout : 350;
+    this.state = {};
+    this.queue = [];
+    (_b = (_a23 = this.backend) == null ? void 0 : _a23.init) == null ? void 0 : _b.call(_a23, services, options.backend, options);
+  }
+  queueLoad(languages, namespaces, options, callback) {
+    const toLoad = {};
+    const pending = {};
+    const toLoadLanguages = {};
+    const toLoadNamespaces = {};
+    languages.forEach((lng) => {
+      let hasAllNamespaces = true;
+      namespaces.forEach((ns) => {
+        const name = `${lng}|${ns}`;
+        if (!options.reload && this.store.hasResourceBundle(lng, ns)) {
+          this.state[name] = 2;
+        } else if (this.state[name] < 0) ;
+        else if (this.state[name] === 1) {
+          if (pending[name] === void 0) pending[name] = true;
+        } else {
+          this.state[name] = 1;
+          hasAllNamespaces = false;
+          if (pending[name] === void 0) pending[name] = true;
+          if (toLoad[name] === void 0) toLoad[name] = true;
+          if (toLoadNamespaces[ns] === void 0) toLoadNamespaces[ns] = true;
+        }
+      });
+      if (!hasAllNamespaces) toLoadLanguages[lng] = true;
+    });
+    if (Object.keys(toLoad).length || Object.keys(pending).length) {
+      this.queue.push({
+        pending,
+        pendingCount: Object.keys(pending).length,
+        loaded: {},
+        errors: [],
+        callback
+      });
+    }
+    return {
+      toLoad: Object.keys(toLoad),
+      pending: Object.keys(pending),
+      toLoadLanguages: Object.keys(toLoadLanguages),
+      toLoadNamespaces: Object.keys(toLoadNamespaces)
+    };
+  }
+  loaded(name, err, data) {
+    const s = name.split("|");
+    const lng = s[0];
+    const ns = s[1];
+    if (err) this.emit("failedLoading", lng, ns, err);
+    if (!err && data) {
+      this.store.addResourceBundle(lng, ns, data, void 0, void 0, {
+        skipCopy: true
+      });
+    }
+    this.state[name] = err ? -1 : 2;
+    if (err && data) this.state[name] = 0;
+    const loaded = {};
+    this.queue.forEach((q) => {
+      pushPath(q.loaded, [lng], ns);
+      removePending(q, name);
+      if (err) q.errors.push(err);
+      if (q.pendingCount === 0 && !q.done) {
+        Object.keys(q.loaded).forEach((l) => {
+          if (!loaded[l]) loaded[l] = {};
+          const loadedKeys = q.loaded[l];
+          if (loadedKeys.length) {
+            loadedKeys.forEach((n) => {
+              if (loaded[l][n] === void 0) loaded[l][n] = true;
+            });
+          }
+        });
+        q.done = true;
+        if (q.errors.length) {
+          q.callback(q.errors);
+        } else {
+          q.callback();
+        }
+      }
+    });
+    this.emit("loaded", loaded);
+    this.queue = this.queue.filter((q) => !q.done);
+  }
+  read(lng, ns, fcName, tried = 0, wait = this.retryTimeout, callback) {
+    if (!lng.length) return callback(null, {});
+    if (this.readingCalls >= this.maxParallelReads) {
+      this.waitingReads.push({
+        lng,
+        ns,
+        fcName,
+        tried,
+        wait,
+        callback
+      });
+      return;
+    }
+    this.readingCalls++;
+    const resolver = (err, data) => {
+      this.readingCalls--;
+      if (this.waitingReads.length > 0) {
+        const next = this.waitingReads.shift();
+        this.read(next.lng, next.ns, next.fcName, next.tried, next.wait, next.callback);
+      }
+      if (err && data && tried < this.maxRetries) {
+        setTimeout(() => {
+          this.read(lng, ns, fcName, tried + 1, wait * 2, callback);
+        }, wait);
+        return;
+      }
+      callback(err, data);
+    };
+    const fc = this.backend[fcName].bind(this.backend);
+    if (fc.length === 2) {
+      try {
+        const r = fc(lng, ns);
+        if (r && typeof r.then === "function") {
+          r.then((data) => resolver(null, data)).catch(resolver);
+        } else {
+          resolver(null, r);
+        }
+      } catch (err) {
+        resolver(err);
+      }
+      return;
+    }
+    return fc(lng, ns, resolver);
+  }
+  prepareLoading(languages, namespaces, options = {}, callback) {
+    if (!this.backend) {
+      this.logger.warn("No backend was added via i18next.use. Will not load resources.");
+      return callback && callback();
+    }
+    if (isString2(languages)) languages = this.languageUtils.toResolveHierarchy(languages);
+    if (isString2(namespaces)) namespaces = [namespaces];
+    const toLoad = this.queueLoad(languages, namespaces, options, callback);
+    if (!toLoad.toLoad.length) {
+      if (!toLoad.pending.length) callback();
+      return null;
+    }
+    toLoad.toLoad.forEach((name) => {
+      this.loadOne(name);
+    });
+  }
+  load(languages, namespaces, callback) {
+    this.prepareLoading(languages, namespaces, {}, callback);
+  }
+  reload(languages, namespaces, callback) {
+    this.prepareLoading(languages, namespaces, {
+      reload: true
+    }, callback);
+  }
+  loadOne(name, prefix9 = "") {
+    const s = name.split("|");
+    const lng = s[0];
+    const ns = s[1];
+    this.read(lng, ns, "read", void 0, void 0, (err, data) => {
+      if (err) this.logger.warn(`${prefix9}loading namespace ${ns} for language ${lng} failed`, err);
+      if (!err && data) this.logger.log(`${prefix9}loaded namespace ${ns} for language ${lng}`, data);
+      this.loaded(name, err, data);
+    });
+  }
+  saveMissing(languages, namespace, key, fallbackValue, isUpdate, options = {}, clb = () => {
+  }) {
+    var _a23, _b, _c, _d, _e;
+    if (((_b = (_a23 = this.services) == null ? void 0 : _a23.utils) == null ? void 0 : _b.hasLoadedNamespace) && !((_d = (_c = this.services) == null ? void 0 : _c.utils) == null ? void 0 : _d.hasLoadedNamespace(namespace))) {
+      this.logger.warn(`did not save key "${key}" as the namespace "${namespace}" was not yet loaded`, "This means something IS WRONG in your setup. You access the t function before i18next.init / i18next.loadNamespace / i18next.changeLanguage was done. Wait for the callback or Promise to resolve before accessing it!!!");
+      return;
+    }
+    if (key === void 0 || key === null || key === "") return;
+    if ((_e = this.backend) == null ? void 0 : _e.create) {
+      const opts = {
+        ...options,
+        isUpdate
+      };
+      const fc = this.backend.create.bind(this.backend);
+      if (fc.length < 6) {
+        try {
+          let r;
+          if (fc.length === 5) {
+            r = fc(languages, namespace, key, fallbackValue, opts);
+          } else {
+            r = fc(languages, namespace, key, fallbackValue);
+          }
+          if (r && typeof r.then === "function") {
+            r.then((data) => clb(null, data)).catch(clb);
+          } else {
+            clb(null, r);
+          }
+        } catch (err) {
+          clb(err);
+        }
+      } else {
+        fc(languages, namespace, key, fallbackValue, clb, opts);
+      }
+    }
+    if (!languages || !languages[0]) return;
+    this.store.addResource(languages[0], namespace, key, fallbackValue);
+  }
+};
+var get = () => ({
+  debug: false,
+  initAsync: true,
+  ns: ["translation"],
+  defaultNS: ["translation"],
+  fallbackLng: ["dev"],
+  fallbackNS: false,
+  supportedLngs: false,
+  nonExplicitSupportedLngs: false,
+  load: "all",
+  preload: false,
+  keySeparator: ".",
+  nsSeparator: ":",
+  pluralSeparator: "_",
+  contextSeparator: "_",
+  enableSelector: false,
+  partialBundledLanguages: false,
+  saveMissing: false,
+  updateMissing: false,
+  saveMissingTo: "fallback",
+  saveMissingPlurals: true,
+  missingKeyHandler: false,
+  missingInterpolationHandler: false,
+  postProcess: false,
+  postProcessPassResolved: false,
+  returnNull: false,
+  returnEmptyString: true,
+  returnObjects: false,
+  joinArrays: false,
+  returnedObjectHandler: false,
+  parseMissingKeyHandler: false,
+  appendNamespaceToMissingKey: false,
+  appendNamespaceToCIMode: false,
+  overloadTranslationOptionHandler: (args) => {
+    let ret = {};
+    if (typeof args[1] === "object") ret = args[1];
+    if (isString2(args[1])) ret.defaultValue = args[1];
+    if (isString2(args[2])) ret.tDescription = args[2];
+    if (typeof args[2] === "object" || typeof args[3] === "object") {
+      const options = args[3] || args[2];
+      Object.keys(options).forEach((key) => {
+        ret[key] = options[key];
+      });
+    }
+    return ret;
+  },
+  interpolation: {
+    escapeValue: true,
+    prefix: "{{",
+    suffix: "}}",
+    formatSeparator: ",",
+    unescapePrefix: "-",
+    nestingPrefix: "$t(",
+    nestingSuffix: ")",
+    nestingOptionsSeparator: ",",
+    maxReplaces: 1e3,
+    skipOnVariables: true
+  },
+  cacheInBuiltFormats: true
+});
+var transformOptions = (options) => {
+  if (isString2(options.ns)) options.ns = [options.ns];
+  if (isString2(options.fallbackLng)) options.fallbackLng = [options.fallbackLng];
+  if (isString2(options.fallbackNS)) options.fallbackNS = [options.fallbackNS];
+  if (options.supportedLngs && !options.supportedLngs.includes("cimode")) {
+    options.supportedLngs = options.supportedLngs.concat(["cimode"]);
+  }
+  return options;
+};
+var noop2 = () => {
+};
+var bindMemberFunctions = (inst) => {
+  const mems = Object.getOwnPropertyNames(Object.getPrototypeOf(inst));
+  mems.forEach((mem) => {
+    if (typeof inst[mem] === "function") {
+      inst[mem] = inst[mem].bind(inst);
+    }
+  });
+};
+var I18n = class _I18n extends EventEmitter {
+  constructor(options = {}, callback) {
+    super();
+    this.options = transformOptions(options);
+    this.services = {};
+    this.logger = baseLogger;
+    this.modules = {
+      external: []
+    };
+    bindMemberFunctions(this);
+    if (callback && !this.isInitialized && !options.isClone) {
+      if (!this.options.initAsync) {
+        this.init(options, callback);
+        return this;
+      }
+      setTimeout(() => {
+        this.init(options, callback);
+      }, 0);
+    }
+  }
+  init(options = {}, callback) {
+    this.isInitializing = true;
+    if (typeof options === "function") {
+      callback = options;
+      options = {};
+    }
+    if (options.defaultNS == null && options.ns) {
+      if (isString2(options.ns)) {
+        options.defaultNS = options.ns;
+      } else if (!options.ns.includes("translation")) {
+        options.defaultNS = options.ns[0];
+      }
+    }
+    const defOpts = get();
+    this.options = {
+      ...defOpts,
+      ...this.options,
+      ...transformOptions(options)
+    };
+    this.options.interpolation = {
+      ...defOpts.interpolation,
+      ...this.options.interpolation
+    };
+    if (options.keySeparator !== void 0) {
+      this.options.userDefinedKeySeparator = options.keySeparator;
+    }
+    if (options.nsSeparator !== void 0) {
+      this.options.userDefinedNsSeparator = options.nsSeparator;
+    }
+    if (typeof this.options.overloadTranslationOptionHandler !== "function") {
+      this.options.overloadTranslationOptionHandler = defOpts.overloadTranslationOptionHandler;
+    }
+    const createClassOnDemand = (ClassOrObject) => {
+      if (!ClassOrObject) return null;
+      if (typeof ClassOrObject === "function") return new ClassOrObject();
+      return ClassOrObject;
+    };
+    if (!this.options.isClone) {
+      if (this.modules.logger) {
+        baseLogger.init(createClassOnDemand(this.modules.logger), this.options);
+      } else {
+        baseLogger.init(null, this.options);
+      }
+      let formatter;
+      if (this.modules.formatter) {
+        formatter = this.modules.formatter;
+      } else {
+        formatter = Formatter;
+      }
+      const lu = new LanguageUtil(this.options);
+      this.store = new ResourceStore(this.options.resources, this.options);
+      const s = this.services;
+      s.logger = baseLogger;
+      s.resourceStore = this.store;
+      s.languageUtils = lu;
+      s.pluralResolver = new PluralResolver(lu, {
+        prepend: this.options.pluralSeparator
+      });
+      if (formatter) {
+        s.formatter = createClassOnDemand(formatter);
+        if (s.formatter.init) s.formatter.init(s, this.options);
+        this.options.interpolation.format = s.formatter.format.bind(s.formatter);
+      }
+      s.interpolator = new Interpolator(this.options);
+      s.utils = {
+        hasLoadedNamespace: this.hasLoadedNamespace.bind(this)
+      };
+      s.backendConnector = new Connector(createClassOnDemand(this.modules.backend), s.resourceStore, s, this.options);
+      s.backendConnector.on("*", (event, ...args) => {
+        this.emit(event, ...args);
+      });
+      if (this.modules.languageDetector) {
+        s.languageDetector = createClassOnDemand(this.modules.languageDetector);
+        if (s.languageDetector.init) s.languageDetector.init(s, this.options.detection, this.options);
+      }
+      if (this.modules.i18nFormat) {
+        s.i18nFormat = createClassOnDemand(this.modules.i18nFormat);
+        if (s.i18nFormat.init) s.i18nFormat.init(this);
+      }
+      this.translator = new Translator(this.services, this.options);
+      this.translator.on("*", (event, ...args) => {
+        this.emit(event, ...args);
+      });
+      this.modules.external.forEach((m) => {
+        if (m.init) m.init(this);
+      });
+    }
+    this.format = this.options.interpolation.format;
+    if (!callback) callback = noop2;
+    if (this.options.fallbackLng && !this.services.languageDetector && !this.options.lng) {
+      const codes = this.services.languageUtils.getFallbackCodes(this.options.fallbackLng);
+      if (codes.length > 0 && codes[0] !== "dev") this.options.lng = codes[0];
+    }
+    if (!this.services.languageDetector && !this.options.lng) {
+      this.logger.warn("init: no languageDetector is used and no lng is defined");
+    }
+    const storeApi = ["getResource", "hasResourceBundle", "getResourceBundle", "getDataByLanguage"];
+    storeApi.forEach((fcName) => {
+      this[fcName] = (...args) => this.store[fcName](...args);
+    });
+    const storeApiChained = ["addResource", "addResources", "addResourceBundle", "removeResourceBundle"];
+    storeApiChained.forEach((fcName) => {
+      this[fcName] = (...args) => {
+        this.store[fcName](...args);
+        return this;
+      };
+    });
+    const deferred = defer();
+    const load = () => {
+      const finish = (err, t2) => {
+        this.isInitializing = false;
+        if (this.isInitialized && !this.initializedStoreOnce) this.logger.warn("init: i18next is already initialized. You should call init just once!");
+        this.isInitialized = true;
+        if (!this.options.isClone) this.logger.log("initialized", this.options);
+        this.emit("initialized", this.options);
+        deferred.resolve(t2);
+        callback(err, t2);
+      };
+      if ((this.languages || this.isLanguageChangingTo) && !this.isInitialized) return finish(null, this.t.bind(this));
+      this.changeLanguage(this.options.lng, finish);
+    };
+    if (this.options.resources || !this.options.initAsync) {
+      load();
+    } else {
+      setTimeout(load, 0);
+    }
+    return deferred;
+  }
+  loadResources(language, callback = noop2) {
+    var _a23, _b;
+    let usedCallback = callback;
+    const usedLng = isString2(language) ? language : this.language;
+    if (typeof language === "function") usedCallback = language;
+    if (!this.options.resources || this.options.partialBundledLanguages) {
+      if ((usedLng == null ? void 0 : usedLng.toLowerCase()) === "cimode" && (!this.options.preload || this.options.preload.length === 0)) return usedCallback();
+      const toLoad = [];
+      const append = (lng) => {
+        if (!lng) return;
+        if (lng === "cimode") return;
+        const lngs = this.services.languageUtils.toResolveHierarchy(lng);
+        lngs.forEach((l) => {
+          if (l === "cimode") return;
+          if (!toLoad.includes(l)) toLoad.push(l);
+        });
+      };
+      if (!usedLng) {
+        const fallbacks = this.services.languageUtils.getFallbackCodes(this.options.fallbackLng);
+        fallbacks.forEach((l) => append(l));
+      } else {
+        append(usedLng);
+      }
+      (_b = (_a23 = this.options.preload) == null ? void 0 : _a23.forEach) == null ? void 0 : _b.call(_a23, (l) => append(l));
+      this.services.backendConnector.load(toLoad, this.options.ns, (e) => {
+        if (!e && !this.resolvedLanguage && this.language) this.setResolvedLanguage(this.language);
+        usedCallback(e);
+      });
+    } else {
+      usedCallback(null);
+    }
+  }
+  reloadResources(lngs, ns, callback) {
+    const deferred = defer();
+    if (typeof lngs === "function") {
+      callback = lngs;
+      lngs = void 0;
+    }
+    if (typeof ns === "function") {
+      callback = ns;
+      ns = void 0;
+    }
+    if (!lngs) lngs = this.languages;
+    if (!ns) ns = this.options.ns;
+    if (!callback) callback = noop2;
+    this.services.backendConnector.reload(lngs, ns, (err) => {
+      deferred.resolve();
+      callback(err);
+    });
+    return deferred;
+  }
+  use(module) {
+    if (!module) throw new Error("You are passing an undefined module! Please check the object you are passing to i18next.use()");
+    if (!module.type) throw new Error("You are passing a wrong module! Please check the object you are passing to i18next.use()");
+    if (module.type === "backend") {
+      this.modules.backend = module;
+    }
+    if (module.type === "logger" || module.log && module.warn && module.error) {
+      this.modules.logger = module;
+    }
+    if (module.type === "languageDetector") {
+      this.modules.languageDetector = module;
+    }
+    if (module.type === "i18nFormat") {
+      this.modules.i18nFormat = module;
+    }
+    if (module.type === "postProcessor") {
+      postProcessor.addPostProcessor(module);
+    }
+    if (module.type === "formatter") {
+      this.modules.formatter = module;
+    }
+    if (module.type === "3rdParty") {
+      this.modules.external.push(module);
+    }
+    return this;
+  }
+  setResolvedLanguage(l) {
+    if (!l || !this.languages) return;
+    if (["cimode", "dev"].includes(l)) return;
+    for (let li = 0; li < this.languages.length; li++) {
+      const lngInLngs = this.languages[li];
+      if (["cimode", "dev"].includes(lngInLngs)) continue;
+      if (this.store.hasLanguageSomeTranslations(lngInLngs)) {
+        this.resolvedLanguage = lngInLngs;
+        break;
+      }
+    }
+    if (!this.resolvedLanguage && !this.languages.includes(l) && this.store.hasLanguageSomeTranslations(l)) {
+      this.resolvedLanguage = l;
+      this.languages.unshift(l);
+    }
+  }
+  changeLanguage(lng, callback) {
+    this.isLanguageChangingTo = lng;
+    const deferred = defer();
+    this.emit("languageChanging", lng);
+    const setLngProps = (l) => {
+      this.language = l;
+      this.languages = this.services.languageUtils.toResolveHierarchy(l);
+      this.resolvedLanguage = void 0;
+      this.setResolvedLanguage(l);
+    };
+    const done = (err, l) => {
+      if (l) {
+        if (this.isLanguageChangingTo === lng) {
+          setLngProps(l);
+          this.translator.changeLanguage(l);
+          this.isLanguageChangingTo = void 0;
+          this.emit("languageChanged", l);
+          this.logger.log("languageChanged", l);
+        }
+      } else {
+        this.isLanguageChangingTo = void 0;
+      }
+      deferred.resolve((...args) => this.t(...args));
+      if (callback) callback(err, (...args) => this.t(...args));
+    };
+    const setLng = (lngs) => {
+      var _a23, _b;
+      if (!lng && !lngs && this.services.languageDetector) lngs = [];
+      const fl = isString2(lngs) ? lngs : lngs && lngs[0];
+      const l = this.store.hasLanguageSomeTranslations(fl) ? fl : this.services.languageUtils.getBestMatchFromCodes(isString2(lngs) ? [lngs] : lngs);
+      if (l) {
+        if (!this.language) {
+          setLngProps(l);
+        }
+        if (!this.translator.language) this.translator.changeLanguage(l);
+        (_b = (_a23 = this.services.languageDetector) == null ? void 0 : _a23.cacheUserLanguage) == null ? void 0 : _b.call(_a23, l);
+      }
+      this.loadResources(l, (err) => {
+        done(err, l);
+      });
+    };
+    if (!lng && this.services.languageDetector && !this.services.languageDetector.async) {
+      setLng(this.services.languageDetector.detect());
+    } else if (!lng && this.services.languageDetector && this.services.languageDetector.async) {
+      if (this.services.languageDetector.detect.length === 0) {
+        this.services.languageDetector.detect().then(setLng);
+      } else {
+        this.services.languageDetector.detect(setLng);
+      }
+    } else {
+      setLng(lng);
+    }
+    return deferred;
+  }
+  getFixedT(lng, ns, keyPrefix, fixedOpts) {
+    const scopeNs = fixedOpts == null ? void 0 : fixedOpts.scopeNs;
+    const fixedT = (key, opts, ...rest) => {
+      let o;
+      if (typeof opts !== "object") {
+        o = this.options.overloadTranslationOptionHandler([key, opts].concat(rest));
+      } else {
+        o = {
+          ...opts
+        };
+      }
+      o.lng = o.lng || fixedT.lng;
+      o.lngs = o.lngs || fixedT.lngs;
+      const explicitCallNs = o.ns !== void 0 && o.ns !== null;
+      o.ns = o.ns || fixedT.ns;
+      if (o.keyPrefix !== "") o.keyPrefix = o.keyPrefix || keyPrefix || fixedT.keyPrefix;
+      const selectorOpts = {
+        ...this.options,
+        ...o
+      };
+      if (Array.isArray(scopeNs) && !explicitCallNs) selectorOpts.ns = scopeNs;
+      if (typeof o.keyPrefix === "function") o.keyPrefix = keysFromSelector(o.keyPrefix, selectorOpts);
+      const keySeparator = this.options.keySeparator || ".";
+      let resultKey;
+      if (o.keyPrefix && Array.isArray(key)) {
+        resultKey = key.map((k) => {
+          if (typeof k === "function") k = keysFromSelector(k, selectorOpts);
+          return `${o.keyPrefix}${keySeparator}${k}`;
+        });
+      } else {
+        if (typeof key === "function") key = keysFromSelector(key, selectorOpts);
+        resultKey = o.keyPrefix ? `${o.keyPrefix}${keySeparator}${key}` : key;
+      }
+      return this.t(resultKey, o);
+    };
+    if (isString2(lng)) {
+      fixedT.lng = lng;
+    } else {
+      fixedT.lngs = lng;
+    }
+    fixedT.ns = ns;
+    fixedT.keyPrefix = keyPrefix;
+    return fixedT;
+  }
+  t(...args) {
+    var _a23;
+    return (_a23 = this.translator) == null ? void 0 : _a23.translate(...args);
+  }
+  exists(...args) {
+    var _a23;
+    return (_a23 = this.translator) == null ? void 0 : _a23.exists(...args);
+  }
+  setDefaultNamespace(ns) {
+    this.options.defaultNS = ns;
+  }
+  hasLoadedNamespace(ns, options = {}) {
+    if (!this.isInitialized) {
+      this.logger.warn("hasLoadedNamespace: i18next was not initialized", this.languages);
+      return false;
+    }
+    if (!this.languages || !this.languages.length) {
+      this.logger.warn("hasLoadedNamespace: i18n.languages were undefined or empty", this.languages);
+      return false;
+    }
+    const lng = options.lng || this.resolvedLanguage || this.languages[0];
+    const fallbackLng = this.options ? this.options.fallbackLng : false;
+    const lastLng = this.languages[this.languages.length - 1];
+    if (lng.toLowerCase() === "cimode") return true;
+    const loadNotPending = (l, n) => {
+      const loadState = this.services.backendConnector.state[`${l}|${n}`];
+      return loadState === -1 || loadState === 0 || loadState === 2;
+    };
+    if (options.precheck) {
+      const preResult = options.precheck(this, loadNotPending);
+      if (preResult !== void 0) return preResult;
+    }
+    if (this.hasResourceBundle(lng, ns)) return true;
+    if (!this.services.backendConnector.backend || this.options.resources && !this.options.partialBundledLanguages) return true;
+    if (loadNotPending(lng, ns) && (!fallbackLng || loadNotPending(lastLng, ns))) return true;
+    return false;
+  }
+  loadNamespaces(ns, callback) {
+    const deferred = defer();
+    if (!this.options.ns) {
+      if (callback) callback();
+      return Promise.resolve();
+    }
+    if (isString2(ns)) ns = [ns];
+    ns.forEach((n) => {
+      if (!this.options.ns.includes(n)) this.options.ns.push(n);
+    });
+    this.loadResources((err) => {
+      deferred.resolve();
+      if (callback) callback(err);
+    });
+    return deferred;
+  }
+  loadLanguages(lngs, callback) {
+    const deferred = defer();
+    if (isString2(lngs)) lngs = [lngs];
+    const preloaded = this.options.preload || [];
+    const newLngs = lngs.filter((lng) => !preloaded.includes(lng) && this.services.languageUtils.isSupportedCode(lng));
+    if (!newLngs.length) {
+      if (callback) callback();
+      return Promise.resolve();
+    }
+    this.options.preload = preloaded.concat(newLngs);
+    this.loadResources((err) => {
+      deferred.resolve();
+      if (callback) callback(err);
+    });
+    return deferred;
+  }
+  dir(lng) {
+    var _a23, _b;
+    if (!lng) lng = this.resolvedLanguage || (((_a23 = this.languages) == null ? void 0 : _a23.length) > 0 ? this.languages[0] : this.language);
+    if (!lng) return "rtl";
+    try {
+      const l = new Intl.Locale(lng);
+      if (l && l.getTextInfo) {
+        const ti = l.getTextInfo();
+        if (ti && ti.direction) return ti.direction;
+      }
+    } catch (e) {
+    }
+    const rtlLngs = ["ar", "shu", "sqr", "ssh", "xaa", "yhd", "yud", "aao", "abh", "abv", "acm", "acq", "acw", "acx", "acy", "adf", "ads", "aeb", "aec", "afb", "ajp", "apc", "apd", "arb", "arq", "ars", "ary", "arz", "auz", "avl", "ayh", "ayl", "ayn", "ayp", "bbz", "pga", "he", "iw", "ps", "pbt", "pbu", "pst", "prp", "prd", "ug", "ur", "ydd", "yds", "yih", "ji", "yi", "hbo", "men", "xmn", "fa", "jpr", "peo", "pes", "prs", "dv", "sam", "ckb"];
+    const languageUtils = ((_b = this.services) == null ? void 0 : _b.languageUtils) || new LanguageUtil(get());
+    if (lng.toLowerCase().indexOf("-latn") > 1) return "ltr";
+    return rtlLngs.includes(languageUtils.getLanguagePartFromCode(lng)) || lng.toLowerCase().indexOf("-arab") > 1 ? "rtl" : "ltr";
+  }
+  static createInstance(options = {}, callback) {
+    const instance2 = new _I18n(options, callback);
+    instance2.createInstance = _I18n.createInstance;
+    return instance2;
+  }
+  cloneInstance(options = {}, callback = noop2) {
+    const forkResourceStore = options.forkResourceStore;
+    if (forkResourceStore) delete options.forkResourceStore;
+    const mergedOptions = {
+      ...this.options,
+      ...options,
+      ...{
+        isClone: true
+      }
+    };
+    const clone = new _I18n(mergedOptions);
+    if (options.debug !== void 0 || options.prefix !== void 0) {
+      clone.logger = clone.logger.clone(options);
+    }
+    const membersToCopy = ["store", "services", "language"];
+    membersToCopy.forEach((m) => {
+      clone[m] = this[m];
+    });
+    clone.services = {
+      ...this.services
+    };
+    clone.services.utils = {
+      hasLoadedNamespace: clone.hasLoadedNamespace.bind(clone)
+    };
+    if (forkResourceStore) {
+      const clonedData = Object.keys(this.store.data).reduce((prev, l) => {
+        prev[l] = {
+          ...this.store.data[l]
+        };
+        prev[l] = Object.keys(prev[l]).reduce((acc, n) => {
+          acc[n] = {
+            ...prev[l][n]
+          };
+          return acc;
+        }, prev[l]);
+        return prev;
+      }, {});
+      clone.store = new ResourceStore(clonedData, mergedOptions);
+      clone.services.resourceStore = clone.store;
+    }
+    if (options.interpolation) {
+      const defOpts = get();
+      const mergedInterpolation = {
+        ...defOpts.interpolation,
+        ...this.options.interpolation,
+        ...options.interpolation
+      };
+      const mergedForInterpolator = {
+        ...mergedOptions,
+        interpolation: mergedInterpolation
+      };
+      clone.services.interpolator = new Interpolator(mergedForInterpolator);
+    }
+    clone.translator = new Translator(clone.services, mergedOptions);
+    clone.translator.on("*", (event, ...args) => {
+      clone.emit(event, ...args);
+    });
+    clone.init(mergedOptions, callback);
+    clone.translator.options = mergedOptions;
+    clone.translator.backendConnector.services.utils = {
+      hasLoadedNamespace: clone.hasLoadedNamespace.bind(clone)
+    };
+    return clone;
+  }
+  toJSON() {
+    return {
+      options: this.options,
+      store: this.store,
+      language: this.language,
+      languages: this.languages,
+      resolvedLanguage: this.resolvedLanguage
+    };
+  }
+};
+var instance = I18n.createInstance();
+var createInstance = instance.createInstance;
+var dir = instance.dir;
+var init = instance.init;
+var loadResources = instance.loadResources;
+var reloadResources = instance.reloadResources;
+var use = instance.use;
+var changeLanguage = instance.changeLanguage;
+var getFixedT = instance.getFixedT;
+var t = instance.t;
+var exists = instance.exists;
+var setDefaultNamespace = instance.setDefaultNamespace;
+var hasLoadedNamespace = instance.hasLoadedNamespace;
+var loadNamespaces = instance.loadNamespaces;
+var loadLanguages = instance.loadLanguages;
+
+// src/node_modules/react-i18next/dist/es/Trans.js
+var import_react70 = __toESM(require_react(), 1);
+
+// src/node_modules/react-i18next/dist/es/TransWithoutContext.js
+var import_react68 = __toESM(require_react(), 1);
+
+// src/node_modules/react-i18next/dist/es/utils.js
+var warn = (i18n, code, msg, rest) => {
+  var _a23, _b, _c, _d;
+  const args = [msg, {
+    code,
+    ...rest || {}
+  }];
+  if ((_b = (_a23 = i18n == null ? void 0 : i18n.services) == null ? void 0 : _a23.logger) == null ? void 0 : _b.forward) {
+    return i18n.services.logger.forward(args, "warn", "react-i18next::", true);
+  }
+  if (isString3(args[0])) args[0] = `react-i18next:: ${args[0]}`;
+  if ((_d = (_c = i18n == null ? void 0 : i18n.services) == null ? void 0 : _c.logger) == null ? void 0 : _d.warn) {
+    i18n.services.logger.warn(...args);
+  } else if (console == null ? void 0 : console.warn) {
+    console.warn(...args);
+  }
+};
+var alreadyWarned = {};
+var warnOnce = (i18n, code, msg, rest) => {
+  if (isString3(msg) && alreadyWarned[msg]) return;
+  if (isString3(msg)) alreadyWarned[msg] = /* @__PURE__ */ new Date();
+  warn(i18n, code, msg, rest);
+};
+var isString3 = (obj) => typeof obj === "string";
+
+// src/node_modules/react-i18next/dist/es/unescape.js
+var matchHtmlEntity = /&(?:amp|#38|lt|#60|gt|#62|apos|#39|quot|#34|nbsp|#160|copy|#169|reg|#174|hellip|#8230|#x2F|#47);/g;
+var htmlEntities = {
+  "&amp;": "&",
+  "&#38;": "&",
+  "&lt;": "<",
+  "&#60;": "<",
+  "&gt;": ">",
+  "&#62;": ">",
+  "&apos;": "'",
+  "&#39;": "'",
+  "&quot;": '"',
+  "&#34;": '"',
+  "&nbsp;": " ",
+  "&#160;": " ",
+  "&copy;": "\xA9",
+  "&#169;": "\xA9",
+  "&reg;": "\xAE",
+  "&#174;": "\xAE",
+  "&hellip;": "\u2026",
+  "&#8230;": "\u2026",
+  "&#x2F;": "/",
+  "&#47;": "/"
+};
+var unescapeHtmlEntity = (m) => htmlEntities[m];
+var unescape = (text) => text.replace(matchHtmlEntity, unescapeHtmlEntity);
+
+// src/node_modules/react-i18next/dist/es/defaults.js
+var defaultOptions = {
+  bindI18n: "languageChanged",
+  bindI18nStore: "",
+  transEmptyNodeValue: "",
+  transSupportBasicHtmlNodes: true,
+  transWrapTextNodes: "",
+  transKeepBasicHtmlNodesFor: ["br", "strong", "i", "p"],
+  useSuspense: true,
+  unescape,
+  transDefaultProps: void 0
+};
+var setDefaults = (options = {}) => {
+  defaultOptions = {
+    ...defaultOptions,
+    ...options
+  };
+};
+
+// src/node_modules/react-i18next/dist/es/i18nInstance.js
+var i18nInstance;
+var setI18n = (instance2) => {
+  i18nInstance = instance2;
+};
+var getI18n = () => i18nInstance;
+
+// src/node_modules/react-i18next/dist/es/context.js
+var import_react69 = __toESM(require_react(), 1);
+
+// src/node_modules/react-i18next/dist/es/initReactI18next.js
+var initReactI18next = {
+  type: "3rdParty",
+  init(instance2) {
+    setDefaults(instance2.options.react);
+    setI18n(instance2);
+  }
+};
+
+// src/node_modules/react-i18next/dist/es/context.js
+var I18nContext2 = (0, import_react69.createContext)();
+
+// src/node_modules/react-i18next/dist/es/IcuTrans.js
+var import_react73 = __toESM(require_react(), 1);
+
+// src/node_modules/react-i18next/dist/es/IcuTransWithoutContext.js
+var import_react72 = __toESM(require_react(), 1);
+
+// src/node_modules/react-i18next/dist/es/IcuTransUtils/TranslationParserError.js
+var TranslationParserError = class _TranslationParserError extends Error {
+  constructor(message, position, translationString) {
+    super(message);
+    this.name = "TranslationParserError";
+    this.position = position;
+    this.translationString = translationString;
+    if (Error.captureStackTrace) {
+      Error.captureStackTrace(this, _TranslationParserError);
+    }
+  }
+};
+
+// src/node_modules/react-i18next/dist/es/IcuTransUtils/htmlEntityDecoder.js
+var commonEntities = {
+  "&nbsp;": "\xA0",
+  "&amp;": "&",
+  "&lt;": "<",
+  "&gt;": ">",
+  "&quot;": '"',
+  "&apos;": "'",
+  "&copy;": "\xA9",
+  "&reg;": "\xAE",
+  "&trade;": "\u2122",
+  "&hellip;": "\u2026",
+  "&ndash;": "\u2013",
+  "&mdash;": "\u2014",
+  "&lsquo;": "\u2018",
+  "&rsquo;": "\u2019",
+  "&sbquo;": "\u201A",
+  "&ldquo;": "\u201C",
+  "&rdquo;": "\u201D",
+  "&bdquo;": "\u201E",
+  "&dagger;": "\u2020",
+  "&Dagger;": "\u2021",
+  "&bull;": "\u2022",
+  "&prime;": "\u2032",
+  "&Prime;": "\u2033",
+  "&lsaquo;": "\u2039",
+  "&rsaquo;": "\u203A",
+  "&sect;": "\xA7",
+  "&para;": "\xB6",
+  "&middot;": "\xB7",
+  "&ensp;": "\u2002",
+  "&emsp;": "\u2003",
+  "&thinsp;": "\u2009",
+  "&euro;": "\u20AC",
+  "&pound;": "\xA3",
+  "&yen;": "\xA5",
+  "&cent;": "\xA2",
+  "&curren;": "\xA4",
+  "&times;": "\xD7",
+  "&divide;": "\xF7",
+  "&minus;": "\u2212",
+  "&plusmn;": "\xB1",
+  "&ne;": "\u2260",
+  "&le;": "\u2264",
+  "&ge;": "\u2265",
+  "&asymp;": "\u2248",
+  "&equiv;": "\u2261",
+  "&infin;": "\u221E",
+  "&int;": "\u222B",
+  "&sum;": "\u2211",
+  "&prod;": "\u220F",
+  "&radic;": "\u221A",
+  "&part;": "\u2202",
+  "&permil;": "\u2030",
+  "&deg;": "\xB0",
+  "&micro;": "\xB5",
+  "&larr;": "\u2190",
+  "&uarr;": "\u2191",
+  "&rarr;": "\u2192",
+  "&darr;": "\u2193",
+  "&harr;": "\u2194",
+  "&crarr;": "\u21B5",
+  "&lArr;": "\u21D0",
+  "&uArr;": "\u21D1",
+  "&rArr;": "\u21D2",
+  "&dArr;": "\u21D3",
+  "&hArr;": "\u21D4",
+  "&alpha;": "\u03B1",
+  "&beta;": "\u03B2",
+  "&gamma;": "\u03B3",
+  "&delta;": "\u03B4",
+  "&epsilon;": "\u03B5",
+  "&zeta;": "\u03B6",
+  "&eta;": "\u03B7",
+  "&theta;": "\u03B8",
+  "&iota;": "\u03B9",
+  "&kappa;": "\u03BA",
+  "&lambda;": "\u03BB",
+  "&mu;": "\u03BC",
+  "&nu;": "\u03BD",
+  "&xi;": "\u03BE",
+  "&omicron;": "\u03BF",
+  "&pi;": "\u03C0",
+  "&rho;": "\u03C1",
+  "&sigma;": "\u03C3",
+  "&tau;": "\u03C4",
+  "&upsilon;": "\u03C5",
+  "&phi;": "\u03C6",
+  "&chi;": "\u03C7",
+  "&psi;": "\u03C8",
+  "&omega;": "\u03C9",
+  "&Alpha;": "\u0391",
+  "&Beta;": "\u0392",
+  "&Gamma;": "\u0393",
+  "&Delta;": "\u0394",
+  "&Epsilon;": "\u0395",
+  "&Zeta;": "\u0396",
+  "&Eta;": "\u0397",
+  "&Theta;": "\u0398",
+  "&Iota;": "\u0399",
+  "&Kappa;": "\u039A",
+  "&Lambda;": "\u039B",
+  "&Mu;": "\u039C",
+  "&Nu;": "\u039D",
+  "&Xi;": "\u039E",
+  "&Omicron;": "\u039F",
+  "&Pi;": "\u03A0",
+  "&Rho;": "\u03A1",
+  "&Sigma;": "\u03A3",
+  "&Tau;": "\u03A4",
+  "&Upsilon;": "\u03A5",
+  "&Phi;": "\u03A6",
+  "&Chi;": "\u03A7",
+  "&Psi;": "\u03A8",
+  "&Omega;": "\u03A9",
+  "&Agrave;": "\xC0",
+  "&Aacute;": "\xC1",
+  "&Acirc;": "\xC2",
+  "&Atilde;": "\xC3",
+  "&Auml;": "\xC4",
+  "&Aring;": "\xC5",
+  "&AElig;": "\xC6",
+  "&Ccedil;": "\xC7",
+  "&Egrave;": "\xC8",
+  "&Eacute;": "\xC9",
+  "&Ecirc;": "\xCA",
+  "&Euml;": "\xCB",
+  "&Igrave;": "\xCC",
+  "&Iacute;": "\xCD",
+  "&Icirc;": "\xCE",
+  "&Iuml;": "\xCF",
+  "&ETH;": "\xD0",
+  "&Ntilde;": "\xD1",
+  "&Ograve;": "\xD2",
+  "&Oacute;": "\xD3",
+  "&Ocirc;": "\xD4",
+  "&Otilde;": "\xD5",
+  "&Ouml;": "\xD6",
+  "&Oslash;": "\xD8",
+  "&Ugrave;": "\xD9",
+  "&Uacute;": "\xDA",
+  "&Ucirc;": "\xDB",
+  "&Uuml;": "\xDC",
+  "&Yacute;": "\xDD",
+  "&THORN;": "\xDE",
+  "&szlig;": "\xDF",
+  "&agrave;": "\xE0",
+  "&aacute;": "\xE1",
+  "&acirc;": "\xE2",
+  "&atilde;": "\xE3",
+  "&auml;": "\xE4",
+  "&aring;": "\xE5",
+  "&aelig;": "\xE6",
+  "&ccedil;": "\xE7",
+  "&egrave;": "\xE8",
+  "&eacute;": "\xE9",
+  "&ecirc;": "\xEA",
+  "&euml;": "\xEB",
+  "&igrave;": "\xEC",
+  "&iacute;": "\xED",
+  "&icirc;": "\xEE",
+  "&iuml;": "\xEF",
+  "&eth;": "\xF0",
+  "&ntilde;": "\xF1",
+  "&ograve;": "\xF2",
+  "&oacute;": "\xF3",
+  "&ocirc;": "\xF4",
+  "&otilde;": "\xF5",
+  "&ouml;": "\xF6",
+  "&oslash;": "\xF8",
+  "&ugrave;": "\xF9",
+  "&uacute;": "\xFA",
+  "&ucirc;": "\xFB",
+  "&uuml;": "\xFC",
+  "&yacute;": "\xFD",
+  "&thorn;": "\xFE",
+  "&yuml;": "\xFF",
+  "&iexcl;": "\xA1",
+  "&iquest;": "\xBF",
+  "&fnof;": "\u0192",
+  "&circ;": "\u02C6",
+  "&tilde;": "\u02DC",
+  "&OElig;": "\u0152",
+  "&oelig;": "\u0153",
+  "&Scaron;": "\u0160",
+  "&scaron;": "\u0161",
+  "&Yuml;": "\u0178",
+  "&ordf;": "\xAA",
+  "&ordm;": "\xBA",
+  "&macr;": "\xAF",
+  "&acute;": "\xB4",
+  "&cedil;": "\xB8",
+  "&sup1;": "\xB9",
+  "&sup2;": "\xB2",
+  "&sup3;": "\xB3",
+  "&frac14;": "\xBC",
+  "&frac12;": "\xBD",
+  "&frac34;": "\xBE",
+  "&spades;": "\u2660",
+  "&clubs;": "\u2663",
+  "&hearts;": "\u2665",
+  "&diams;": "\u2666",
+  "&loz;": "\u25CA",
+  "&oline;": "\u203E",
+  "&frasl;": "\u2044",
+  "&weierp;": "\u2118",
+  "&image;": "\u2111",
+  "&real;": "\u211C",
+  "&alefsym;": "\u2135"
+};
+var entityPattern = new RegExp(Object.keys(commonEntities).map((entity) => entity.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "g");
+var decodeHtmlEntities = (text) => text.replace(entityPattern, (match) => commonEntities[match]).replace(/&#(\d+);/g, (_, num2) => String.fromCharCode(parseInt(num2, 10))).replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)));
+
+// src/node_modules/react-i18next/dist/es/IcuTransUtils/tokenizer.js
+var tokenize = (translation) => {
+  const tokens = [];
+  let position = 0;
+  let currentText2 = "";
+  const flushText = () => {
+    if (currentText2) {
+      tokens.push({
+        type: "Text",
+        value: currentText2,
+        position: position - currentText2.length
+      });
+      currentText2 = "";
+    }
+  };
+  while (position < translation.length) {
+    const char = translation[position];
+    if (char === "<") {
+      const tagMatch = translation.slice(position).match(/^<(\d+)>/);
+      if (tagMatch) {
+        flushText();
+        tokens.push({
+          type: "TagOpen",
+          value: tagMatch[0],
+          position,
+          tagNumber: parseInt(tagMatch[1], 10)
+        });
+        position += tagMatch[0].length;
+      } else {
+        const closeTagMatch = translation.slice(position).match(/^<\/(\d+)>/);
+        if (closeTagMatch) {
+          flushText();
+          tokens.push({
+            type: "TagClose",
+            value: closeTagMatch[0],
+            position,
+            tagNumber: parseInt(closeTagMatch[1], 10)
+          });
+          position += closeTagMatch[0].length;
+        } else {
+          currentText2 += char;
+          position += 1;
+        }
+      }
+    } else {
+      currentText2 += char;
+      position += 1;
+    }
+  }
+  flushText();
+  return tokens;
+};
+
+// src/node_modules/react-i18next/dist/es/IcuTransUtils/renderTranslation.js
+var import_react71 = __toESM(require_react(), 1);
+var renderDeclarationNode = (declaration, children, childDeclarations) => {
+  const {
+    type,
+    props = {}
+  } = declaration;
+  if (props.children && Array.isArray(props.children) && childDeclarations) {
+    const {
+      children: _childrenToRemove,
+      ...propsWithoutChildren
+    } = props;
+    return import_react71.default.createElement(type, propsWithoutChildren, ...children);
+  }
+  if (children.length === 0) {
+    return import_react71.default.createElement(type, props);
+  }
+  if (children.length === 1) {
+    return import_react71.default.createElement(type, props, children[0]);
+  }
+  return import_react71.default.createElement(type, props, ...children);
+};
+var renderTranslation = (translation, declarations = []) => {
+  if (!translation) {
+    return [];
+  }
+  const tokens = tokenize(translation);
+  const result = [];
+  const stack = [];
+  const literalTagNumbers = /* @__PURE__ */ new Set();
+  const getCurrentDeclarations = () => {
+    var _a23;
+    if (stack.length === 0) {
+      return declarations;
+    }
+    const parentFrame = stack[stack.length - 1];
+    if (((_a23 = parentFrame.declaration.props) == null ? void 0 : _a23.children) && Array.isArray(parentFrame.declaration.props.children)) {
+      return parentFrame.declaration.props.children;
+    }
+    return parentFrame.declarations;
+  };
+  tokens.forEach((token) => {
+    switch (token.type) {
+      case "Text":
+        {
+          const decoded = decodeHtmlEntities(token.value);
+          const targetArray = stack.length > 0 ? stack[stack.length - 1].children : result;
+          targetArray.push(decoded);
+        }
+        break;
+      case "TagOpen":
+        {
+          const {
+            tagNumber
+          } = token;
+          const currentDeclarations = getCurrentDeclarations();
+          const declaration = currentDeclarations[tagNumber];
+          if (!declaration) {
+            literalTagNumbers.add(tagNumber);
+            const literalText = `<${tagNumber}>`;
+            const targetArray = stack.length > 0 ? stack[stack.length - 1].children : result;
+            targetArray.push(literalText);
+            break;
+          }
+          stack.push({
+            tagNumber,
+            children: [],
+            position: token.position,
+            declaration,
+            declarations: currentDeclarations
+          });
+        }
+        break;
+      case "TagClose":
+        {
+          const {
+            tagNumber
+          } = token;
+          if (literalTagNumbers.has(tagNumber)) {
+            const literalText = `</${tagNumber}>`;
+            const literalTargetArray = stack.length > 0 ? stack[stack.length - 1].children : result;
+            literalTargetArray.push(literalText);
+            literalTagNumbers.delete(tagNumber);
+            break;
+          }
+          if (stack.length === 0) {
+            throw new TranslationParserError(`Unexpected closing tag </${tagNumber}> at position ${token.position}`, token.position, translation);
+          }
+          const frame = stack.pop();
+          if (frame.tagNumber !== tagNumber) {
+            throw new TranslationParserError(`Mismatched tags: expected </${frame.tagNumber}> but got </${tagNumber}> at position ${token.position}`, token.position, translation);
+          }
+          const element = renderDeclarationNode(frame.declaration, frame.children, frame.declarations);
+          const elementTargetArray = stack.length > 0 ? stack[stack.length - 1].children : result;
+          elementTargetArray.push(element);
+        }
+        break;
+    }
+  });
+  if (stack.length > 0) {
+    const unclosed = stack[stack.length - 1];
+    throw new TranslationParserError(`Unclosed tag <${unclosed.tagNumber}> at position ${unclosed.position}`, unclosed.position, translation);
+  }
+  return result;
+};
+
+// src/node_modules/react-i18next/dist/es/IcuTransWithoutContext.js
+function IcuTransWithoutContext({
+  i18nKey,
+  defaultTranslation,
+  content,
+  ns,
+  values = {},
+  i18n: i18nFromProps,
+  t: tFromProps
+}) {
+  var _a23, _b, _c, _d;
+  const i18n = i18nFromProps || getI18n();
+  if (!i18n) {
+    warnOnce(i18n, "NO_I18NEXT_INSTANCE", `IcuTrans: You need to pass in an i18next instance using i18nextReactModule`, {
+      i18nKey
+    });
+    return import_react72.default.createElement(import_react72.default.Fragment, {}, defaultTranslation);
+  }
+  const t2 = tFromProps || ((_a23 = i18n.t) == null ? void 0 : _a23.bind(i18n)) || ((k) => k);
+  let namespaces = ns || t2.ns || ((_b = i18n.options) == null ? void 0 : _b.defaultNS);
+  namespaces = isString3(namespaces) ? [namespaces] : namespaces || ["translation"];
+  let mergedValues = values;
+  if ((_d = (_c = i18n.options) == null ? void 0 : _c.interpolation) == null ? void 0 : _d.defaultVariables) {
+    mergedValues = values && Object.keys(values).length > 0 ? {
+      ...values,
+      ...i18n.options.interpolation.defaultVariables
+    } : {
+      ...i18n.options.interpolation.defaultVariables
+    };
+  }
+  const translation = t2(i18nKey || defaultTranslation, {
+    defaultValue: defaultTranslation,
+    ...mergedValues,
+    ns: namespaces
+  });
+  try {
+    const rendered = renderTranslation(translation, content);
+    return import_react72.default.createElement(import_react72.default.Fragment, {}, ...rendered);
+  } catch (error) {
+    warn(i18n, "ICU_TRANS_RENDER_ERROR", `IcuTrans component error for key "${i18nKey}": ${error.message}`, {
+      i18nKey,
+      error
+    });
+    return import_react72.default.createElement(import_react72.default.Fragment, {}, translation);
+  }
+}
+IcuTransWithoutContext.displayName = "IcuTransWithoutContext";
+
+// src/node_modules/react-i18next/dist/es/IcuTrans.js
+function IcuTrans({
+  i18nKey,
+  defaultTranslation,
+  content,
+  ns,
+  values = {},
+  i18n: i18nFromProps,
+  t: tFromProps
+}) {
+  var _a23;
+  const {
+    i18n: i18nFromContext,
+    defaultNS: defaultNSFromContext
+  } = (0, import_react73.useContext)(I18nContext2) || {};
+  const i18n = i18nFromProps || i18nFromContext || getI18n();
+  const t2 = tFromProps || (i18n == null ? void 0 : i18n.t.bind(i18n));
+  return IcuTransWithoutContext({
+    i18nKey,
+    defaultTranslation,
+    content,
+    ns: ns || (t2 == null ? void 0 : t2.ns) || defaultNSFromContext || ((_a23 = i18n == null ? void 0 : i18n.options) == null ? void 0 : _a23.defaultNS),
+    values,
+    i18n,
+    t: tFromProps
+  });
+}
+IcuTrans.displayName = "IcuTrans";
+
+// src/node_modules/react-i18next/dist/es/useTranslation.js
+var import_react74 = __toESM(require_react(), 1);
+var import_shim = __toESM(require_shim(), 1);
+
+// src/node_modules/react-i18next/dist/es/withTranslation.js
+var import_react75 = __toESM(require_react(), 1);
+
+// src/node_modules/react-i18next/dist/es/I18nextProvider.js
+var import_react76 = __toESM(require_react(), 1);
+
+// src/node_modules/react-i18next/dist/es/withSSR.js
+var import_react78 = __toESM(require_react(), 1);
+
+// src/node_modules/react-i18next/dist/es/useSSR.js
+var import_react77 = __toESM(require_react(), 1);
+
+// src/web/locales/en.json
+var en_default2 = {
+  spotify: {
+    title: "Spotify",
+    signIn: "Sign in to Spotify",
+    reloadPlayer: "Reload player",
+    loginFailed: "Could not open Spotify sign-in. Try again.",
+    signInPrompt: "Only hearing a preview? Sign in on this receiver.",
+    loginHelp: "Sign in on this receiver. In a browser, finish in the Spotify tab, then reload this player. Android sign-in stays in the app's WebView profile. Full playback depends on your account, encrypted-media support, and cookie settings."
+  },
+  appearance: {
+    background: "Background",
+    activeLayer: "Active layer \xB7 {{level}}",
+    backgroundLayer: "Background",
+    backgroundOpacity: "Background opacity \xB7 {{percent}}%",
+    backward: "Send backward",
+    blur: "Background blur \xB7 {{pixels}}px",
+    forward: "Bring forward",
+    general: "General",
+    glass: "Glass (blur)",
+    layer: "Layer (height) \xB7 {{level}}",
+    normalInteraction: "Normal mode interaction",
+    interactive: "Interactive",
+    passThrough: "Pass through to widgets below",
+    none: "None",
+    opacity: "Widget opacity \xB7 {{percent}}%",
+    overlayLayer: "Overlay",
+    section: "Appearance",
+    solid: "Solid",
+    widgetLayer: "Widget"
+  },
+  capabilities: {
+    ambientLight: "Ambient light",
+    brightness: "Brightness",
+    brightnessControl: "Change brightness",
+    deviceAdmin: "Device admin status",
+    location: "Location",
+    nearbyDevices: "Nearby devices",
+    nearbyDevicesControl: "Control nearby devices",
+    restartDevice: "Restart device",
+    startKiosk: "Start kiosk mode",
+    stopKiosk: "Stop kiosk mode",
+    volume: "Read device media volume",
+    volumeControl: "Change device media volume (all apps)",
+    wifi: "Wi-Fi",
+    wifiControl: "Control Wi-Fi"
+  },
+  common: {
+    add: "Add",
+    back: "Back",
+    apply: "Apply",
+    cancel: "Cancel",
+    codesMatch: "Codes match",
+    clear: "Clear",
+    close: "Close",
+    loading: "Loading\u2026",
+    remove: "Remove",
+    retry: "Retry",
+    save: "Save",
+    settings: "Settings",
+    moreInfo: "More information",
+    castPairingDetails: "Cast pairing details",
+    roomJoinCode: "Room join code",
+    authCode: "Auth code",
+    compareSecurityCode: "Compare this security code on both devices before trusting the connection",
+    sasHint: "This code is derived from the encrypted connection itself. If it matches on both devices, no attacker is in the middle. If the codes differ, reject the connection.",
+    sasHintLabel: "About the security code",
+    pairCastDevice: "Pair a device",
+    scanPairingCode: "Scan this QR code with the sender device, or open the secure pairing link.",
+    pairingQrCode: "QR code for pairing a sender device",
+    verifyCastConnection: "Verify the Cast connection",
+    audioCastingActive: "Audio casting active",
+    castReady: "Ready to pair",
+    castPairingRetrying: "Pairing unavailable. Retrying\u2026",
+    castPairingFailed: "Pairing failed",
+    castPairingRecoveryHint: "Close and reopen to try again now. Check the relay connection and permissions if pairing remains unavailable.",
+    unlinkCastSenders: "Unlink paired senders"
+  },
+  device: {
+    autostart: "Start on boot",
+    autostartHelp: "Launch the frame automatically after the device boots. No device owner required. To also make it the home screen, set it as the default launcher in Android settings.",
+    checkEvery: "Check every {{hours}} hours",
+    deviceOwner: "Device owner",
+    hideStatus: "Hide status bar",
+    hideStatusHelp: "Immersive full screen; swipe from the edge to reveal briefly.",
+    operationFailed: "Device operation failed",
+    pinning: "Full-screen pinning",
+    pinningHelp: "Lock Task Mode. With device owner this is a true, non-exitable kiosk.",
+    pinOnBoot: "Start pinned on boot",
+    pinOnBootHelp: "Re-enter pinning automatically when the app launches.",
+    privilege: "Privilege \xB7 {{authority}}",
+    privilegeHelp: "Full kiosk (non-exitable pinning, Wi-Fi control) needs device-owner privilege via OwnDroid/Dhizuku. Without it, pinning falls back to normal screen pinning.",
+    repository: "GitHub repository",
+    requestDhizuku: "Request Dhizuku access",
+    silent: "Request silent installation",
+    silentHelp: "Android only permits this for eligible device-owner installers.",
+    unavailable: "Device controls (kiosk pinning, status bar, volume) are only available in the native Android app.",
+    updates: "Automatic updates",
+    updatesHelp: "Check GitHub Releases periodically and install newer signed APKs.",
+    volume: "Media volume \xB7 {{percent}}%",
+    volumeLabel: "Media volume"
+  },
+  errors: {
+    retry: "Retry",
+    youtubeInvalidSource: "This YouTube link is invalid. Choose another video or playlist.",
+    youtubePlaybackFailed: "YouTube playback failed. Try again or open the link in a music app.",
+    youtubeUnavailable: "This YouTube video is private, removed, or unavailable. Choose another video.",
+    youtubeEmbedDenied: "This video cannot play in an embedded player. Open it in YouTube or a music app.",
+    youtubePlaylistFailed: "Could not load this YouTube playlist. Check that it is public or unlisted, then retry. Browser dashboards need a configured HTTP proxy.",
+    youtubeIdentityMissing: "YouTube could not identify this player. Open the link in YouTube or a music app.",
+    youtubeErrorCode: "YouTube error {{code}}.",
+    youtubeAutoplayBlocked: "Automatic playback was blocked. Start playback on the dashboard device.",
+    mediaPlaybackFailed: "Media playback failed. Try again or choose another source or adapter.",
+    mediaNetworkFailed: "The player could not reach the media provider. Check the receiver's Internet connection and try again.",
+    mediaAutoplayBlocked: "Automatic playback was blocked. Start playback on the dashboard device.",
+    mediaUnavailable: "This media source is unavailable or cannot be embedded. Choose another source or open it in its provider app.",
+    unknownWidget: "Unknown widget: {{id}}",
+    widgetFailed: "{{name}} failed"
+  },
+  fields: {
+    failedOptions: "Failed to load options",
+    loadOptions: "Load options",
+    noOptions: "No options loaded.",
+    reloadOptions: "Reload options",
+    removeItem: "Remove item",
+    search: "Search\u2026",
+    secretFailed: "Credential storage failed. Your input is kept; try again.",
+    secretSet: "set",
+    secretStored: "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022 (stored)",
+    selectNone: "None selected",
+    selectedCount_one: "{{count}} selected",
+    selectedCount_other: "{{count}} selected"
+  },
+  account: {
+    anonymous: "Not signed in",
+    authenticated: "Signed in",
+    login: "Log in",
+    logout: "Log out",
+    session: "Account session",
+    failed: "The account action could not be completed. Try again.",
+    unconfigured: "To sign in, save an OAuth origin, public client ID, callback URL and token broker origin."
+  },
+  services: {
+    title: "Services",
+    aboutServices: "About service connections",
+    help: "Each service is optional. Leave all fields blank to use the dashboard without services. Enter exact HTTPS origins without paths or trailing slashes. The relay and Cast can be configured independently; changing an origin does not approve new widget network permissions.",
+    authOrigin: "OAuth origin",
+    tokenBrokerOrigin: "Token broker origin",
+    proxyOrigin: "Proxy origin",
+    relayOrigin: "Relay origin",
+    castOrigin: "Cast origin",
+    oauthMetadata: "OAuth application",
+    aboutOAuth: "About OAuth application settings",
+    oauthHelp: "These are public application settings, not credentials or additional services. Use the client ID and HTTPS callback URL registered with your OAuth provider. Sign-in also needs the OAuth and token broker origins.",
+    authClientId: "Public OAuth client ID",
+    authCallbackUrl: "OAuth callback URL",
+    save: "Save and reconnect",
+    saveWarning: "Saving signs you out and reloads the dashboard to reconnect widgets.",
+    invalid: "Check the highlighted service settings. Nothing was saved and your login is unchanged.",
+    invalidOrigin: "Use an exact HTTPS origin without a path or trailing slash, or leave blank.",
+    invalidCallback: "Use an HTTPS callback URL without credentials, a query or a fragment, or leave blank.",
+    invalidClientId: "Use a public client ID of at most 256 characters, or leave blank.",
+    logoutFailed: "Sign-out could not be completed. Service settings were not saved. Try again.",
+    saveFailed: "Service settings could not be applied. You are signed out. Try saving again.",
+    standaloneTokens: "Standalone access tokens",
+    aboutStandaloneTokens: "About standalone access tokens",
+    standaloneTokensHelp: "Optional static tokens for self-hosted relay or proxy servers running without OAuth. Each token is bound to its configured service origin, stored only in host storage, and never exposed to plugins.",
+    relayToken: "Relay access token",
+    proxyToken: "Proxy access token",
+    tokenConfigured: "Token saved for this origin.",
+    tokenConfiguredPlaceholder: "Saved \u2014 enter a new token to replace",
+    clearToken: "Clear token",
+    tokenWillClear: "Saved token will be removed on save.",
+    invalidStaticToken: "Enter a token of 32 to 512 characters without whitespace and configure the matching service origin, or leave blank."
+  },
+  global: {
+    account: "Account",
+    ambient: "Room brightness (light sensor)",
+    ambientHelp: "Below the lux threshold, uses dimmed brightness; at or above it, uses display brightness. Native Android only; unavailable in the browser.",
+    ambientThreshold: "Dim below (lux)",
+    brightness: "Brightness \xB7 {{percent}}%",
+    brightnessLabel: "Display brightness",
+    density: "Grid density \xB7 {{columns}} columns",
+    densityHelp: "More columns = denser grid with smaller cells; widgets keep their cell span.",
+    densityLabel: "Grid density (columns)",
+    detect: "Auto-detect location (GPS / IP)",
+    detected: "Detected: {{location}}",
+    detecting: "Detecting\u2026",
+    detectionFailed: "Detection failed",
+    device: "Device",
+    dimBrightness: "Dimmed brightness \xB7 {{percent}}%",
+    dimBrightnessLabel: "Dimmed brightness",
+    dimFrom: "Dim from",
+    dimHelp: "0% turns the screen off during the dim window.",
+    dimMode: "Dim or turn off screen",
+    dimModeHint: "Off: never dims. Schedule: dims during a fixed time window. Sunset to sunrise: dims overnight using your coordinates. Room brightness: dims below your lux threshold (native Android only).",
+    dimUntil: "Dim until",
+    display: "Display",
+    english: "English",
+    german: "German",
+    general: "General",
+    language: "Language",
+    latitude: "Latitude",
+    longitude: "Longitude",
+    off: "Off",
+    plugins: "Plugins",
+    storage: "Storage",
+    schedule: "Schedule (time of day)",
+    sunset: "Sunset to sunrise",
+    sunsetHelp: "Dims between local sunset and sunrise for the coordinates below.",
+    title: "Settings"
+  },
+  storage: {
+    browser: "Browser storage",
+    app: "App storage",
+    appHelp: "Database volumes are stored in the app's private native database, outside WebView storage eviction. Usage covers that database. Web caches remain disposable. Clearing app data, removing the app, or storage failure can still erase volumes; this is not a backup.",
+    aboutStorage: "About storage estimates",
+    aboutProtection: "About storage protection",
+    protectionHelp: "Persistent storage reduces automatic eviction under storage pressure. Clearing site or app data, deleting a browser profile, removing the app, or storage failures can still erase data. This is not a backup.",
+    protectionUnavailable: "Protection unavailable",
+    protectionUnavailableHelp: "This environment cannot request persistent-storage protection. Data remains best effort and may be deleted under storage pressure. Accepting the risk does not enable protection; keep a separate backup.",
+    operationFailed: "Storage could not be loaded or changed. Try again.",
+    browserHelp: "Estimates include all this site's storage, not just plugins. They can differ from the logical sizes of database volumes.",
+    usage: "Usage",
+    quota: "Quota estimate",
+    available: "Available device space",
+    full: "Storage is full. Free space or reduce downloads, then retry.",
+    unknown: "Unavailable",
+    persistence: "Persistence",
+    persistent: "Persistent",
+    bestEffort: "Best effort",
+    requestPersistence: "Request persistent storage",
+    consentTitle: "Protect retained storage",
+    consentRequest: "{{pluginName}} wants to save data in \u201C{{volumeName}}\u201D. Persistent-storage protection reduces the risk of retained or shared data being deleted under storage pressure.",
+    consentCaveat: "Protection applies to the site's or app's storage, not just this volume. Clearing site or app data, deleting the browser profile, or removing the app can still delete data. This is not a backup.",
+    consentEnable: "Enable persistent storage",
+    consentRisk: "Persistent storage is not enabled. Offline data may be deleted under storage pressure. Continue only if you accept this risk for this volume. Where supported, you can request protection explicitly in Settings \u2192 Storage.",
+    consentAcknowledgement: "I understand offline data may be deleted",
+    consentContinue: "Continue without protection",
+    consentFailed: "Your storage choice could not be saved. Try again or cancel. No pending write has been allowed.",
+    setupFailed: "Storage setup failed. Synchronization is off. Turn it on to try again.",
+    caches: "Plugin caches",
+    cacheHelp: "Disposable query and binary caches are isolated per plugin. Clearing them never deletes database volumes.",
+    aboutCaches: "About plugin caches",
+    clearAllShort: "Clear all",
+    clearShort: "Clear",
+    noCaches: "No plugin caches",
+    cacheLimits: "Disposable cache limits",
+    queryLimits: "Query cache: {{total}} total \xB7 {{entry}} per result",
+    binaryLimits: "Binary cache: {{total}} total \xB7 {{entry}} per entry",
+    queryPersistence: "Keep query cache after reload",
+    queryPersistenceEnabled: "Query cache may be kept after reload.",
+    queryPersistenceDisabled: "Query cache is memory-only.",
+    clearAll: "Clear all plugin caches",
+    clear: "Clear cache",
+    clearPlugin: "Clear cache for {{pluginId}}",
+    volumes: "Database volumes",
+    volumeHelp: "State is removed with its installation (instance state with its widget). Retained and global data survives uninstall, including data whose owner is no longer installed. Sizes describe logical data, not total storage usage.",
+    empty: "No database volumes",
+    aboutVolumes: "About database volumes",
+    openVolume: "Open volume {{name}}",
+    back: "Back to storage",
+    aboutIdentity: "Volume identifiers",
+    installation: "Installation ID",
+    instance: "Widget instance ID",
+    aboutSource: "Owner source details",
+    aboutConsumer: "Source and installation for {{pluginId}}",
+    consumerCount_one: "{{count}} consumer",
+    consumerCount_other: "{{count}} consumers",
+    volumeRowSummary: "{{scope}} \xB7 {{size}} \xB7 {{consumers}}",
+    working: "Updating storage\u2026",
+    database: "Database",
+    scope: "Scope",
+    state: "State",
+    retained: "Retained (private)",
+    global: "Global",
+    logicalSize: "Logical size",
+    records_one: "{{count}} record",
+    records_other: "{{count}} records",
+    binding: "Volume ID",
+    owner: "Owner and source",
+    consumers: "Consumers",
+    noConsumers: "No active consumers; data is still retained.",
+    read: "Read",
+    readwrite: "Read and write",
+    denied: "Denied",
+    revoke: "Revoke access",
+    revokeTarget: "Revoke {{pluginId}} access to {{name}}",
+    delete: "Delete volume",
+    deleteTarget: "Delete volume {{name}}",
+    confirmTitle: "Confirm storage change",
+    confirmRevoke: "Revoke access for {{pluginId}} (installation {{installationId}})? Its current handles will stop working. Data and other consumers remain. Reopening, updates and unrelated permission changes cannot restore access; explicit reapproval of this volume is required.",
+    confirmDelete: "Delete this volume and all its records permanently? Every consumer loses access. This cannot be undone and does not delete the remote server's data.",
+    confirm: "Confirm",
+    permissionHelp: "These declared volumes are approved with installation; browser retention is a separate storage choice before the first retained/global write. State is automatic. Retained data is private to this plugin and source; global access requires an explicit grant for each installation. Host-revoked access stays revoked through updates and unrelated edits; restoring it requires explicit reapproval of that volume. No volume byte quota is imposed.",
+    existingBinding: "Existing volume: {{id}}",
+    bindingUnavailable: "Existing volume information is unavailable.",
+    volumeSummary: "{{scope}} \xB7 {{access}} \xB7 {{purpose}}",
+    volumeAccess: "{{name}} \xB7 {{scope}} access"
+  },
+  castSender: {
+    title: "Cast to dashboard",
+    playerOptions: "Player settings",
+    nowPlayingTitle: "Now playing",
+    closePlayer: "Back to workspace",
+    openPlayer: "Open now playing",
+    nothingQueued: "Nothing queued",
+    noSource: "No source",
+    sharingActive: "Screen sharing active",
+    screenControlsUnavailable: "Screen sharing is live. Stop sharing from the session header before controlling the queue.",
+    playerEmptyUnavailable: "Play a queued item before using playback controls.",
+    websiteControlsUnavailable: "Website playback and volume cannot be controlled from this sender.",
+    seek: "Playback progress and seeking",
+    unavailable: "Unavailable",
+    receiverOutput: "Receiver output",
+    aboutOutput: "About Audio and Video",
+    audio: "Audio",
+    video: "Video",
+    on: "On",
+    off: "Off",
+    loop: "Loop",
+    spotify: "Spotify",
+    youtube: "YouTube",
+    website: "Website",
+    media: "Media URL",
+    timeUnavailable: "\u2014:\u2014",
+    queueTab: "Queue",
+    addUrl: "Add URL",
+    startAudio: "Start with audio",
+    spotifyDraftAudioUnavailable: "Spotify audio stays on. Audio changes are not supported by this sender.",
+    queueFull: "Queue capacity reached. Remove some items before adding more.",
+    importPlaylist: "Import playlist",
+    importingPlaylist: "Importing playlist\u2026",
+    playlistImportFailed: "Could not import this playlist. Check its visibility and your connection, then retry.",
+    spotifyPlaylistHint: "Spotify playlists stay as one embed. Individual track import is currently supported for YouTube playlists only. No Spotify API key is required for embed playback.",
+    playNext: "Play next",
+    playNextFor: "Play {{title}} next",
+    selectQueueItem: "Select {{title}}",
+    expandImport: "Expand {{title}}",
+    collapseImport: "Collapse {{title}}",
+    removeImportFor: "Remove all of {{title}}",
+    importTrackCount_one: "{{count}} track",
+    importTrackCount_other: "{{count}} tracks",
+    selectedQueueCount_one: "{{count}} selected",
+    selectedQueueCount_other: "{{count}} selected",
+    cancelSelection: "Cancel selection",
+    removeSelected: "Remove selected",
+    selectAllQueueItems: "Select all",
+    selectedImportCount_one: "{{count}} of {{total}} selected",
+    selectedImportCount_other: "{{count}} of {{total}} selected",
+    playNextHint: "Play next \u2014 moves after the current track without interrupting playback.",
+    moveToPosition: "Move to position",
+    moveQueueItem: "Move item",
+    removeImportTitle: "Remove entire import?",
+    removeImportConfirm_one: "Remove the track from {{title}}, wherever it is in the queue.",
+    removeImportConfirm_other: "Remove all {{count}} tracks from {{title}}, wherever they are in the queue.",
+    removeImport: "Remove entire import",
+    queueCount_one: "{{count}} / {{max}} item",
+    queueCount_other: "{{count}} / {{max}} items",
+    currentItem: "Current",
+    dragQueueItem: "Hold and drag {{title}}",
+    itemActionsFor: "Item actions for {{title}}",
+    playQueueItem: "Play {{title}}",
+    queueReorderHelp: "Hold the grip to drag. Use Up and Down arrow keys to move, or open Item actions. Escape cancels a drag.",
+    queueMoving: "Moving item. Escape cancels.",
+    queueMoveCanceled: "Move canceled. Receiver queue order restored.",
+    itemActions: "Item actions",
+    moveUp: "Move up",
+    moveDown: "Move down",
+    itemPosition: "Position",
+    removeItem: "Remove item",
+    itemUnavailable: "Item unavailable",
+    back: "Back",
+    cancel: "Cancel",
+    sourceWebsite: "Website",
+    sourceNone: "No source",
+    sourceMedia: "Media",
+    sessionTab: "Session",
+    workspaces: "Cast workspaces",
+    connectionSettings: "Connection settings",
+    aboutPlayback: "About playback",
+    disconnectController: "Disconnect this controller",
+    disconnectConsent: "Revoke this controller\u2019s remembered reconnect access. Receiver playback, the queue, and other controllers may continue.",
+    pairingConsent: "Show pairing on the receiver only for someone you trust. An approved controller can change playback and the queue.",
+    relayInvalid: "Use an HTTPS or WSS relay URL without credentials.",
+    relayNextConnection: "This address applies to your next connection. The current session stays on its existing relay.",
+    pairingDisplayFailed: "Pairing could not be shown or hidden. Try again.",
+    receiverPending: "Wait for the receiver to connect and acknowledge the change.",
+    progressUnavailable: "The receiver does not report playback progress or support seeking from this sender yet.",
+    loopUnavailable: "Loop is not available for this session.",
+    outputHelp: "Audio turns sound on or off. Video shows or hides the picture.",
+    spotifyControlsUnavailable: "Spotify audio and volume cannot be changed from this sender. Sign in on the receiver for account-dependent playback.",
+    receiverVolume: "Receiver volume",
+    receiverDevice: "Receiver device",
+    receiverVolumeAbout: "About receiver volume",
+    receiverVolumeHelp: "Changes device volume, including other apps.",
+    receiverVolumeLoading: "Checking receiver platform capabilities\u2026",
+    receiverVolumeDenied: "Receiver volume requires approved device-volume read and write capabilities. Review the Cast Receiver plugin permissions on the receiver.",
+    receiverVolumeFixed: "The receiver uses a fixed-volume policy. Adjust its external audio output instead.",
+    receiverVolumeUnsupported: "This receiver platform does not expose device media-volume control. Browser receivers cannot change system volume.",
+    receiverVolumeFailed: "Receiver volume could not be changed or read. Check the receiver and try again.",
+    receiverVolumeCheck: "Check availability",
+    connected: "Connected",
+    connecting: "Connecting\u2026",
+    pairDevice: "Pair device",
+    mediaTitle: "Add media",
+    transport: "Playback controls",
+    backgroundPlayback: "Background playback",
+    itemOptions: "Item options",
+    sourceUrl: "Source URL",
+    alreadyPlaying: "This item is already playing.",
+    playbackOptions: "Playback options",
+    verifyInstruction: "Continue only if every digit matches the dashboard.",
+    hint: "Enter both codes shown on the dashboard.",
+    relayUrl: "Relay URL",
+    connect: "Connect",
+    spotifyLimitations: "Spotify playback depends on the receiver\u2019s account. Volume and mute are unavailable from this sender.",
+    spotifyVideoOnlyUnavailable: "Spotify audio cannot be silenced from this sender.",
+    url: "URL",
+    muted: "Start muted",
+    cast: "Cast",
+    shareScreen: "Share screen",
+    screenShareTitle: "Share your screen",
+    screenShareHelp: "Screen sharing is separate from the media queue and starts from this device.",
+    shareScreenAudio: "Share audio only",
+    shareScreenVideo: "Share video only",
+    outputMode: "Output",
+    audioVideo: "Video and audio",
+    audioOnly: "Audio only",
+    videoOnly: "Video only",
+    stopSharing: "Stop sharing",
+    play: "Play",
+    stopCast: "Stop casting",
+    disconnect: "Disconnect",
+    phaseIdle: "Ready to connect",
+    phaseRoom: "Connecting to secure room\u2026",
+    phaseChallenge: "Solving receiver challenge\u2026",
+    phaseKey: "Verifying mutual session key\u2026",
+    phasePeer: "Establishing encrypted peer connection\u2026",
+    phaseConnected: "Encrypted connection healthy",
+    connectionInfo: "Connection information",
+    controlTransport: "Commands and queue",
+    controlRelay: "Encrypted relay",
+    transportUnavailable: "Not connected",
+    peerConnection: "Direct P2P connection",
+    peerPending: "Not established yet",
+    peerConnecting: "Connecting\u2026",
+    peerConnected: "Connected",
+    peerUnavailable: "Unavailable",
+    mediaTransport: "Screen and audio payload",
+    mediaIdle: "Not sharing",
+    mediaP2p: "Direct P2P",
+    mediaRelay: "Encrypted relay fallback",
+    connectionInfoHelp: "Commands always use the encrypted relay. Screen and audio use direct P2P when available, otherwise the relay. Linked websites and media URLs load on the receiver.",
+    sas: "Security comparison code: {{code}}",
+    sasAccept: "Codes match",
+    sasReject: "Codes don't match",
+    verifyTitle: "Verify this connection",
+    verifyHelp: "Compare this code with the code on the dashboard. Continue only when every digit matches.",
+    authenticationFailed: "The pairing code was rejected or the secure connection timed out.",
+    bindingFailed: "The secure connection could not be confirmed. Try connecting again.",
+    queueMutationFailed: "The shared queue could not be updated. Try again.",
+    screenShareFailed: "Screen sharing could not be started. Check browser permissions and try again.",
+    screenStopFailed: "Screen sharing could not be stopped. Try again.",
+    reconnecting: "Reconnecting securely\u2026",
+    resumeFailed: "The previous Cast session could not be resumed. Check your connection and retry, or start a new session.",
+    resumeInterrupted: "The previous Cast session disconnected. Retry it or start a new session.",
+    retryPrevious: "Retry previous session",
+    startNew: "Start new session",
+    pairAnother: "Pair another controller",
+    hidePairing: "Hide pairing QR",
+    queueTitle: "Shared queue",
+    queueHelp: "Everyone connected shares this queue. Imported YouTube tracks can be reordered individually. Removing an import affects this queue, not the original playlist.",
+    queueLoading: "Loading the shared queue\u2026",
+    queueUpdated: "The shared queue was updated remotely.",
+    queueConflict: "The queue changed on another device. The latest queue is shown; your URL was preserved.",
+    queueItemTitle: "Display title (optional)",
+    secureUrl: "Enter a supported HTTPS URL without embedded credentials.",
+    addToQueue: "Add to queue",
+    nowPlaying: "Now playing:",
+    nothingPlaying: "Nothing",
+    autoplay: "Autoplay",
+    pause: "Pause",
+    volume: "Playback volume",
+    mutePlayback: "Mute playback",
+    previous: "Previous",
+    next: "Next",
+    remove: "Remove",
+    moveUpItem: "Move {{title}} up",
+    moveDownItem: "Move {{title}} down",
+    queueEmpty: "The shared queue is empty.",
+    captureUnavailable: "This browser cannot share your screen. Most phone and tablet browsers do not support it. Use a supported desktop browser to share, or add a URL to the queue from this device.",
+    captureInsecure: "Screen sharing requires a secure connection. Open this sender page over trusted HTTPS, then try again."
+  },
+  pluginsCastSetup: {
+    title: "Set up Cast Receiver",
+    help: "Enter the relay URL. Setup checks reachability, approves the relay's HTTP and WebSocket origins, enables WebRTC and embed/media permissions, and updates Cast widgets in the current layout.",
+    senderUrl: "Cast sender URL",
+    customSender: "Use a custom sender page",
+    apply: "Apply Cast setup",
+    relayUrlPolicy: "Use an HTTP or HTTPS relay origin without credentials, paths, queries, or fragments.",
+    senderUrlPolicy: "Use an absolute HTTP or HTTPS sender URL without credentials, queries, or fragments.",
+    senderUrlWarning: "Screen capture may be unavailable because browsers often require a secure context. Use HTTPS if capture does not start.",
+    unavailable: "The relay could not be reached. Check its address and certificate."
+  },
+  loading: "Loading Dash Widgeter\u2026",
+  startup: { failed: "Dashboard setup failed. Your saved data remains stored. Retry to open it." },
+  palette: {
+    empty: "No widgets registered.",
+    title: "Add widget"
+  },
+  permissions: {
+    advanced: "Advanced",
+    secrets: "Credential access",
+    secretAccess: "Credential access for {{key}}",
+    secretInjected: "The host may attach this credential only to approved requests.",
+    secretReadable: "The plugin may read this credential and send it to its permitted destinations.",
+    secretInjectedOption: "Attach to approved requests",
+    secretReadableOption: "Allow plaintext reading",
+    secretHeader: "Headers",
+    secretBody: "Request body",
+    secretUrl: "URL",
+    secretProxyOrigins: "Destinations allowed by approved proxy permissions",
+    andLogic: "Outgoing requests must match an allowed domain and resolve to an allowed IP address.",
+    blockedDomainExample: "tracking.example.com",
+    domainExample: "example.com, *.api.dev",
+    domains: "Domains",
+    internet: "Internet access",
+    localNetwork: "Local network",
+    network: "Network",
+    customRulesHelp: "Manage domain and IP routing overrides",
+    privateIpExample: "192.168.1.0/24",
+    privateIps: "Private IPs",
+    publicIpExample: "10.0.0.0/24",
+    publicIps: "Public IPs",
+    saveRules: "Save rules",
+    sandboxSoftening: "Sandbox softening",
+    nativeNetwork: "Native network",
+    applyOrigin: "Apply origin",
+    sandboxSofteningHelp: "These let the widget show remote content inside its sandbox (never network access for the plugin's own code). Off by default \u2014 enable only widgets you trust."
+  },
+  plugins: {
+    acceptInstall: "Accept & install",
+    acceptUpdate: "Accept & update",
+    adding: "Adding\u2026",
+    addRepository: "Add repository",
+    allowDomains: "Also allow domains",
+    allowIps: "Also allow IPs (CIDR)",
+    allowedHosts: "Servers this plugin may contact:",
+    anyNetwork: "Contact servers on the internet",
+    capabilities: "Capabilities",
+    browse: "Browse",
+    browseName: "Browse {{name}}",
+    contact: "Contact: {{hosts}}",
+    confirmRemoveRepository: "Remove {{name}}? Installed plugins will remain installed.",
+    customRules: "Custom Rules",
+    decline: "Decline",
+    denyDomains: "Block domains",
+    denyIps: "Block IPs (CIDR)",
+    disabled: "Disabled",
+    editPermissions: "Edit permissions for {{name}}",
+    enabled: "Enabled",
+    enabledLabel: "{{name}} enabled",
+    failedAdd: "Failed to add repository",
+    failedLoad: "Failed to load repository",
+    install: "Install",
+    installed: "Installed",
+    installedState: "Installed",
+    installFailed: "Install failed",
+    installing: "Installing\u2026",
+    localNetwork: "Reach devices on your local network",
+    locationDenied: "Location access is disabled for this plugin.",
+    localNetworkRanges: "Local network ranges:",
+    narrow: "Narrow\u2026",
+    narrowPermissions: "Allow only what this plugin needs:",
+    new: "NEW",
+    none: "No plugins registered.",
+    noNetwork: "No network access",
+    permissions: "Plugin permissions",
+    permissionDetails: "Show permission details",
+    provideServices: "Provide services: {{src/services}}",
+    refresh: "Refresh",
+    refreshName: "Refresh {{name}}",
+    removeName: "Remove {{name}}",
+    removeRepository: "Remove repository",
+    repoEmpty: "This repository lists no plugins.",
+    repositories: "Plugin Stores",
+    repositoryUrl: "Repository URL",
+    reviewInstall: "This plugin will be able to:",
+    reviewUpdate: "Review permissions for update:",
+    uninstall: "Uninstall {{name}}",
+    updateTo: "Update to v{{version}}",
+    updating: "Updating\u2026",
+    useServices: "Use services: {{src/services}}",
+    widgets_one: "{{count}} widget",
+    widgets_other: "{{count}} widgets"
+  },
+  status: {
+    cached: "Showing cached data",
+    system: "System notice",
+    unavailable: "Widget unavailable"
+  },
+  toolbar: {
+    add: "Add widget",
+    done: "Done editing",
+    edit: "Edit layout",
+    editAgain: "Click again to edit layout",
+    showControls: "Show dashboard controls"
+  },
+  wake: "Display awake (8s) \xB7 Open Settings to adjust brightness",
+  webviewOld: "This device's system WebView (Chrome {{major}}) is too old and may render incorrectly. Update Android System WebView to version {{minimum}} or newer.",
+  widget: {
+    remove: "Remove {{name}}",
+    removeTitle: "Remove {{name}}?",
+    removeDescription: "This removes the widget and its settings from the dashboard. Retained downloads are preserved.",
+    removeFailed: "The widget could not be removed. Try again.",
+    settings: "{{name}} settings"
+  }
+};
+
+// src/web/locales/de.json
+var de_default2 = {
+  spotify: {
+    title: "Spotify",
+    signIn: "Bei Spotify anmelden",
+    reloadPlayer: "Player neu laden",
+    loginFailed: "Spotify-Anmeldung konnte nicht ge\xF6ffnet werden. Versuche es erneut.",
+    signInPrompt: "Du h\xF6rst nur eine Vorschau? Melde dich auf diesem Empf\xE4nger an.",
+    loginHelp: "Melde dich auf diesem Empf\xE4nger an. Im Browser die Anmeldung im Spotify-Tab abschlie\xDFen, dann diesen Player neu laden. Unter Android bleibt die Anmeldung im WebView-Profil der App. Vollst\xE4ndige Wiedergabe h\xE4ngt vom Konto, der Unterst\xFCtzung verschl\xFCsselter Medien und den Cookie-Einstellungen ab."
+  },
+  appearance: {
+    background: "Hintergrund",
+    activeLayer: "Aktive Ebene \xB7 {{level}}",
+    backgroundLayer: "Hintergrund",
+    backgroundOpacity: "Hintergrund-Deckkraft \xB7 {{percent}}%",
+    backward: "Nach hinten",
+    blur: "Hintergrund-Unsch\xE4rfe \xB7 {{pixels}}px",
+    forward: "Nach vorne",
+    general: "Allgemein",
+    glass: "Glas (Unsch\xE4rfe)",
+    layer: "Ebene (H\xF6he) \xB7 {{level}}",
+    normalInteraction: "Interaktion im Normalmodus",
+    interactive: "Interaktiv",
+    passThrough: "Eingaben an darunterliegende Widgets durchreichen",
+    none: "Keiner",
+    opacity: "Widget-Deckkraft \xB7 {{percent}}%",
+    overlayLayer: "\xDCberlagerung",
+    section: "Darstellung",
+    solid: "Einfarbig",
+    widgetLayer: "Widget"
+  },
+  capabilities: {
+    ambientLight: "Umgebungslicht",
+    brightness: "Helligkeit",
+    brightnessControl: "Helligkeit \xE4ndern",
+    deviceAdmin: "Ger\xE4teadministratorstatus",
+    location: "Standort",
+    nearbyDevices: "Ger\xE4te in der N\xE4he",
+    nearbyDevicesControl: "Ger\xE4te in der N\xE4he steuern",
+    restartDevice: "Ger\xE4t neu starten",
+    startKiosk: "Kioskmodus starten",
+    stopKiosk: "Kioskmodus beenden",
+    volume: "Ger\xE4temedienlautst\xE4rke lesen",
+    volumeControl: "Ger\xE4temedienlautst\xE4rke \xE4ndern (alle Apps)",
+    wifi: "WLAN",
+    wifiControl: "WLAN steuern"
+  },
+  common: {
+    add: "Hinzuf\xFCgen",
+    back: "Zur\xFCck",
+    apply: "\xDCbernehmen",
+    cancel: "Abbrechen",
+    codesMatch: "Codes stimmen \xFCberein",
+    clear: "L\xF6schen",
+    close: "Schlie\xDFen",
+    loading: "Wird geladen\u2026",
+    remove: "Entfernen",
+    retry: "Erneut versuchen",
+    save: "Speichern",
+    settings: "Einstellungen",
+    moreInfo: "Weitere Informationen",
+    castPairingDetails: "Cast-Kopplungsdetails",
+    roomJoinCode: "Raum-Beitrittscode",
+    authCode: "Authentifizierungscode",
+    compareSecurityCode: "Vergleiche diesen Sicherheitscode auf beiden Ger\xE4ten, bevor du der Verbindung vertraust",
+    sasHint: "Dieser Code wird aus der verschl\xFCsselten Verbindung selbst abgeleitet. Stimmt er auf beiden Ger\xE4ten \xFCberein, befindet sich kein Angreifer dazwischen. Weichen die Codes ab, lehne die Verbindung ab.",
+    sasHintLabel: "\xDCber den Sicherheitscode",
+    pairCastDevice: "Ger\xE4t koppeln",
+    scanPairingCode: "Scanne diesen QR-Code mit dem Senderger\xE4t oder \xF6ffne den sicheren Kopplungslink.",
+    pairingQrCode: "QR-Code zum Koppeln eines Senderger\xE4ts",
+    verifyCastConnection: "Cast-Verbindung \xFCberpr\xFCfen",
+    audioCastingActive: "Audio\xFCbertragung aktiv",
+    castReady: "Bereit zum Koppeln",
+    castPairingRetrying: "Kopplung nicht verf\xFCgbar. Wird erneut versucht\u2026",
+    castPairingFailed: "Kopplung fehlgeschlagen",
+    castPairingRecoveryHint: "Schlie\xDFe und \xF6ffne das Fenster, um es jetzt erneut zu versuchen. Pr\xFCfe die Relay-Verbindung und Berechtigungen, wenn die Kopplung nicht verf\xFCgbar bleibt.",
+    unlinkCastSenders: "Gekoppelte Sender trennen"
+  },
+  device: {
+    autostart: "Beim Systemstart starten",
+    autostartHelp: "Startet den Rahmen automatisch nach dem Ger\xE4testart. Ger\xE4teeigent\xFCmerrechte sind nicht erforderlich. Um ihn zus\xE4tzlich als Startbildschirm zu verwenden, in Android als Standard-Launcher festlegen.",
+    checkEvery: "Alle {{hours}} Stunden pr\xFCfen",
+    deviceOwner: "Ger\xE4teeigent\xFCmer",
+    hideStatus: "Statusleiste ausblenden",
+    hideStatusHelp: "Immersiver Vollbildmodus; zum kurzzeitigen Einblenden vom Rand wischen.",
+    operationFailed: "Ger\xE4teaktion fehlgeschlagen",
+    pinning: "Vollbildfixierung",
+    pinningHelp: "Lock-Task-Modus. Mit Ger\xE4teeigent\xFCmerrechten ist dies ein nicht beendbarer Kioskmodus.",
+    pinOnBoot: "Nach dem Start fixieren",
+    pinOnBootHelp: "Beim App-Start automatisch wieder fixieren.",
+    privilege: "Berechtigung \xB7 {{authority}}",
+    privilegeHelp: "Der vollst\xE4ndige Kioskmodus (nicht beendbares Anheften, WLAN-Steuerung) ben\xF6tigt Ger\xE4teeigent\xFCmerrechte \xFCber OwnDroid/Dhizuku. Ohne diese Rechte wird die normale Bildschirmfixierung verwendet.",
+    repository: "GitHub-Repository",
+    requestDhizuku: "Dhizuku-Zugriff anfordern",
+    silent: "Stille Installation anfordern",
+    silentHelp: "Android erlaubt dies nur f\xFCr berechtigte Ger\xE4teeigent\xFCmer-Installationsprogramme.",
+    unavailable: "Ger\xE4testeuerung (Kioskmodus, Statusleiste, Lautst\xE4rke) ist nur in der nativen Android-App verf\xFCgbar.",
+    updates: "Automatische Aktualisierungen",
+    updatesHelp: "GitHub Releases regelm\xE4\xDFig pr\xFCfen und neuere signierte APKs installieren.",
+    volume: "Medienlautst\xE4rke \xB7 {{percent}}%",
+    volumeLabel: "Medienlautst\xE4rke"
+  },
+  errors: {
+    retry: "Erneut versuchen",
+    youtubeInvalidSource: "Dieser YouTube-Link ist ung\xFCltig. W\xE4hle ein anderes Video oder eine Playlist.",
+    youtubePlaybackFailed: "Die YouTube-Wiedergabe ist fehlgeschlagen. Versuche es erneut oder \xF6ffne den Link in einer Musik-App.",
+    youtubeUnavailable: "Dieses YouTube-Video ist privat, gel\xF6scht oder nicht verf\xFCgbar. W\xE4hle ein anderes Video.",
+    youtubeEmbedDenied: "Dieses Video kann nicht in einem eingebetteten Player abgespielt werden. \xD6ffne es in YouTube oder einer Musik-App.",
+    youtubePlaylistFailed: "Diese YouTube-Playlist konnte nicht geladen werden. Pr\xFCfe, ob sie \xF6ffentlich oder nicht gelistet ist, und versuche es erneut. Browser-Dashboards ben\xF6tigen einen konfigurierten HTTP-Proxy.",
+    youtubeIdentityMissing: "YouTube konnte diesen Player nicht identifizieren. \xD6ffne den Link in YouTube oder einer Musik-App.",
+    youtubeErrorCode: "YouTube-Fehler {{code}}.",
+    youtubeAutoplayBlocked: "Die automatische Wiedergabe wurde blockiert. Starte die Wiedergabe auf dem Dashboard-Ger\xE4t.",
+    mediaPlaybackFailed: "Die Medienwiedergabe ist fehlgeschlagen. Versuche es erneut oder w\xE4hle eine andere Quelle oder einen anderen Adapter.",
+    mediaNetworkFailed: "Der Player konnte den Medienanbieter nicht erreichen. Pr\xFCfe die Internetverbindung des Empf\xE4ngers und versuche es erneut.",
+    mediaAutoplayBlocked: "Die automatische Wiedergabe wurde blockiert. Starte die Wiedergabe auf dem Dashboard-Ger\xE4t.",
+    mediaUnavailable: "Diese Medienquelle ist nicht verf\xFCgbar oder l\xE4sst sich nicht einbetten. W\xE4hle eine andere Quelle oder \xF6ffne sie in der Anbieter-App.",
+    unknownWidget: "Unbekanntes Widget: {{id}}",
+    widgetFailed: "{{name}} ist fehlgeschlagen"
+  },
+  fields: {
+    failedOptions: "Optionen konnten nicht geladen werden",
+    loadOptions: "Optionen laden",
+    noOptions: "Keine Optionen geladen.",
+    reloadOptions: "Optionen neu laden",
+    removeItem: "Eintrag entfernen",
+    search: "Suchen\u2026",
+    secretFailed: "Die Zugangsdaten konnten nicht gespeichert werden. Deine Eingabe bleibt erhalten; versuche es erneut.",
+    secretSet: "gesetzt",
+    secretStored: "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022 (gespeichert)",
+    selectNone: "Nichts ausgew\xE4hlt",
+    selectedCount_one: "{{count}} ausgew\xE4hlt",
+    selectedCount_other: "{{count}} ausgew\xE4hlt"
+  },
+  account: {
+    anonymous: "Nicht angemeldet",
+    authenticated: "Angemeldet",
+    login: "Anmelden",
+    logout: "Abmelden",
+    session: "Kontositzung",
+    failed: "Die Kontoaktion konnte nicht abgeschlossen werden. Versuche es erneut.",
+    unconfigured: "Zum Anmelden zuerst OAuth-Origin, \xF6ffentliche Client-ID, Callback-URL und Token-Broker-Origin speichern."
+  },
+  services: {
+    title: "Dienste",
+    aboutServices: "\xDCber Dienstverbindungen",
+    help: "Jeder Dienst ist optional. Lass alle Felder leer, um das Dashboard ohne Dienste zu nutzen. Gib genaue HTTPS-Origins ohne Pfad oder abschlie\xDFenden Schr\xE4gstrich ein. Relay und Cast lassen sich unabh\xE4ngig einrichten; eine ge\xE4nderte Origin erteilt Widgets keine neuen Netzwerkberechtigungen.",
+    authOrigin: "OAuth-Origin",
+    tokenBrokerOrigin: "Token-Broker-Origin",
+    proxyOrigin: "Proxy-Origin",
+    relayOrigin: "Relay-Origin",
+    castOrigin: "Cast-Origin",
+    oauthMetadata: "OAuth-Anwendung",
+    aboutOAuth: "\xDCber OAuth-Anwendungseinstellungen",
+    oauthHelp: "Dies sind \xF6ffentliche Anwendungseinstellungen, keine Zugangsdaten oder zus\xE4tzlichen Dienste. Verwende die bei deinem OAuth-Anbieter registrierte Client-ID und HTTPS-Callback-URL. Die Anmeldung ben\xF6tigt au\xDFerdem die OAuth- und Token-Broker-Origins.",
+    authClientId: "\xD6ffentliche OAuth-Client-ID",
+    authCallbackUrl: "OAuth-Callback-URL",
+    save: "Speichern und neu verbinden",
+    saveWarning: "Speichern meldet dich ab und l\xE4dt das Dashboard neu, um Widgets wieder zu verbinden.",
+    invalid: "Pr\xFCfe die markierten Diensteinstellungen. Nichts wurde gespeichert und deine Anmeldung bleibt bestehen.",
+    invalidOrigin: "Genaue HTTPS-Origin ohne Pfad oder abschlie\xDFenden Schr\xE4gstrich eingeben oder leer lassen.",
+    invalidCallback: "HTTPS-Callback-URL ohne Zugangsdaten, Abfrage oder Fragment eingeben oder leer lassen.",
+    invalidClientId: "\xD6ffentliche Client-ID mit h\xF6chstens 256 Zeichen eingeben oder leer lassen.",
+    logoutFailed: "Die Abmeldung konnte nicht abgeschlossen werden. Diensteinstellungen wurden nicht gespeichert. Versuche es erneut.",
+    saveFailed: "Diensteinstellungen konnten nicht \xFCbernommen werden. Du bist abgemeldet. Versuche erneut zu speichern.",
+    standaloneTokens: "Eigenst\xE4ndige Zugriffstoken",
+    aboutStandaloneTokens: "\xDCber eigenst\xE4ndige Zugriffstoken",
+    standaloneTokensHelp: "Optionale statische Token f\xFCr selbst gehostete Relay- oder Proxy-Server ohne OAuth. Jeder Token ist an die konfigurierte Dienst-Origin gebunden, wird nur im Host gespeichert und niemals an Plugins weitergegeben.",
+    relayToken: "Relay-Zugriffstoken",
+    proxyToken: "Proxy-Zugriffstoken",
+    tokenConfigured: "Token f\xFCr diese Origin gespeichert.",
+    tokenConfiguredPlaceholder: "Gespeichert \u2013 neuen Token zum Ersetzen eingeben",
+    clearToken: "Token l\xF6schen",
+    tokenWillClear: "Gespeicherter Token wird beim Speichern entfernt.",
+    invalidStaticToken: "Token mit 32 bis 512 Zeichen ohne Leerzeichen eingeben und die passende Dienst-Origin festlegen oder leer lassen."
+  },
+  global: {
+    account: "Konto",
+    ambient: "Raumhelligkeit (Lichtsensor)",
+    ambientHelp: "Unter dem Lux-Schwellenwert gilt die gedimmte Helligkeit, ab dem Schwellenwert die Anzeigehelligkeit. Nur in der nativen Android-App; im Browser nicht verf\xFCgbar.",
+    ambientThreshold: "Dimmen unter (Lux)",
+    brightness: "Helligkeit \xB7 {{percent}}%",
+    brightnessLabel: "Anzeigehelligkeit",
+    density: "Rasterdichte \xB7 {{columns}} Spalten",
+    densityHelp: "Mehr Spalten ergeben ein dichteres Raster mit kleineren Zellen; Widgets behalten ihre Zellengr\xF6\xDFe.",
+    densityLabel: "Rasterdichte (Spalten)",
+    detect: "Standort automatisch ermitteln (GPS / IP)",
+    detected: "Ermittelt: {{location}}",
+    detecting: "Wird ermittelt\u2026",
+    detectionFailed: "Ermittlung fehlgeschlagen",
+    device: "Ger\xE4t",
+    dimBrightness: "Gedimmte Helligkeit \xB7 {{percent}}%",
+    dimBrightnessLabel: "Gedimmte Helligkeit",
+    dimFrom: "Dimmen ab",
+    dimHelp: "0% schaltet den Bildschirm w\xE4hrend des Dimmzeitraums aus.",
+    dimMode: "Bildschirm dimmen oder ausschalten",
+    dimModeHint: "Aus: dimmt nie. Zeitplan: dimmt w\xE4hrend eines festen Zeitfensters. Sonnenuntergang bis Sonnenaufgang: dimmt nachts anhand deiner Koordinaten. Raumhelligkeit: dimmt unter deinem Lux-Schwellenwert (nur native Android-App).",
+    dimUntil: "Dimmen bis",
+    display: "Anzeige",
+    english: "Englisch",
+    german: "Deutsch",
+    general: "Allgemein",
+    language: "Sprache",
+    latitude: "Breitengrad",
+    longitude: "L\xE4ngengrad",
+    off: "Aus",
+    plugins: "Plugins",
+    storage: "Speicher",
+    schedule: "Zeitplan",
+    sunset: "Sonnenuntergang bis Sonnenaufgang",
+    sunsetHelp: "Dimmt zwischen lokalem Sonnenuntergang und Sonnenaufgang f\xFCr die unten angegebenen Koordinaten.",
+    title: "Einstellungen"
+  },
+  storage: {
+    browser: "Browserspeicher",
+    app: "App-Speicher",
+    appHelp: "Datenbank-Volumes liegen in der privaten nativen Datenbank der App und werden nicht vom WebView verdr\xE4ngt. Die Nutzung umfasst diese Datenbank. Web-Caches bleiben l\xF6schbar. Das L\xF6schen von App-Daten, das Entfernen der App oder Speicherfehler k\xF6nnen Volumes weiterhin l\xF6schen; dies ist kein Backup.",
+    aboutStorage: "\xDCber die Speichersch\xE4tzungen",
+    aboutProtection: "\xDCber den Speicherschutz",
+    protectionHelp: "Persistenter Speicher verringert die automatische Verdr\xE4ngung bei Speicherknappheit. Das L\xF6schen von Website- oder App-Daten und Browserprofilen, das Entfernen der App sowie Speicherfehler k\xF6nnen Daten weiterhin l\xF6schen. Dies ist kein Backup.",
+    protectionUnavailable: "Schutz nicht verf\xFCgbar",
+    protectionUnavailableHelp: "Diese Umgebung kann keinen persistenten Speicherschutz anfordern. Daten werden nach M\xF6glichkeit aufbewahrt und k\xF6nnen bei Speicherknappheit gel\xF6scht werden. Das Akzeptieren des Risikos aktiviert keinen Schutz; bewahre ein separates Backup auf.",
+    operationFailed: "Der Speicher konnte nicht geladen oder ge\xE4ndert werden. Versuche es erneut.",
+    browserHelp: "Sch\xE4tzungen umfassen den gesamten Speicher dieser Website, nicht nur Plugins. Sie k\xF6nnen von den logischen Gr\xF6\xDFen der Datenbank-Volumes abweichen.",
+    usage: "Nutzung",
+    quota: "Gesch\xE4tzte Kapazit\xE4t",
+    available: "Verf\xFCgbarer Ger\xE4tespeicher",
+    full: "Der Speicher ist voll. Gib Speicherplatz frei oder reduziere die Downloads und versuche es erneut.",
+    unknown: "Nicht verf\xFCgbar",
+    persistence: "Aufbewahrung",
+    persistent: "Vor Verdr\xE4ngung gesch\xFCtzt",
+    bestEffort: "Nach M\xF6glichkeit",
+    requestPersistence: "Speicherschutz anfordern",
+    consentTitle: "Aufbewahrten Speicher sch\xFCtzen",
+    consentRequest: "{{pluginName}} m\xF6chte Daten in \u201E{{volumeName}}\u201C speichern. Persistenter Speicherschutz verringert das Risiko, dass aufbewahrte oder geteilte Daten bei Speicherknappheit gel\xF6scht werden.",
+    consentCaveat: "Der Schutz gilt f\xFCr den Speicher der Website oder App, nicht nur f\xFCr dieses Volume. Das L\xF6schen von Website- oder App-Daten und des Browserprofils sowie das Entfernen der App kann Daten weiterhin l\xF6schen. Dies ist kein Backup.",
+    consentEnable: "Speicherschutz aktivieren",
+    consentRisk: "Persistenter Speicher ist nicht aktiviert. Bei Speicherknappheit k\xF6nnen Offline-Daten gel\xF6scht werden. Fahre nur fort, wenn du dieses Risiko f\xFCr dieses Volume akzeptierst. Wo unterst\xFCtzt, kannst du den Schutz unter Einstellungen \u2192 Speicher ausdr\xFCcklich anfordern.",
+    consentAcknowledgement: "Ich verstehe, dass Offline-Daten gel\xF6scht werden k\xF6nnen",
+    consentContinue: "Ohne Schutz fortfahren",
+    consentFailed: "Deine Speicherentscheidung konnte nicht gespeichert werden. Versuche es erneut oder brich ab. Der ausstehende Schreibvorgang wurde nicht freigegeben.",
+    setupFailed: "Die Speichereinrichtung ist fehlgeschlagen. Die Synchronisierung ist aus. Schalte sie f\xFCr einen neuen Versuch ein.",
+    caches: "Plugin-Caches",
+    cacheHelp: "Entbehrliche Abfrage- und Bin\xE4r-Caches sind pro Plugin isoliert. Ihr Leeren l\xF6scht niemals Datenbank-Volumes.",
+    aboutCaches: "\xDCber Plugin-Caches",
+    clearAllShort: "Alle leeren",
+    clearShort: "Leeren",
+    noCaches: "Keine Plugin-Caches",
+    cacheLimits: "Grenzen f\xFCr entbehrliche Caches",
+    queryLimits: "Abfrage-Cache: {{total}} insgesamt \xB7 {{entry}} pro Ergebnis",
+    binaryLimits: "Bin\xE4r-Cache: {{total}} insgesamt \xB7 {{entry}} pro Eintrag",
+    queryPersistence: "Abfrage-Cache nach dem Neuladen behalten",
+    queryPersistenceEnabled: "Der Abfrage-Cache darf nach dem Neuladen erhalten bleiben.",
+    queryPersistenceDisabled: "Der Abfrage-Cache bleibt nur im Arbeitsspeicher.",
+    clearAll: "Alle Plugin-Caches leeren",
+    clear: "Cache leeren",
+    clearPlugin: "Cache f\xFCr {{pluginId}} leeren",
+    volumes: "Datenbank-Volumes",
+    volumeHelp: "State wird mit der Installation gel\xF6scht (Instanz-State mit dem Widget). Retained- und Global-Daten \xFCberleben die Deinstallation, auch ohne installierten Besitzer. Gr\xF6\xDFen beschreiben logische Daten, nicht die gesamte Speicherbelegung.",
+    empty: "Keine Datenbank-Volumes",
+    aboutVolumes: "\xDCber Datenbank-Volumes",
+    openVolume: "Volume {{name}} \xF6ffnen",
+    back: "Zur\xFCck zum Speicher",
+    aboutIdentity: "Volume-Kennungen",
+    installation: "Installations-ID",
+    instance: "Widget-Instanz-ID",
+    aboutSource: "Details zur Besitzerquelle",
+    aboutConsumer: "Quelle und Installation von {{pluginId}}",
+    consumerCount_one: "{{count}} Nutzer",
+    consumerCount_other: "{{count}} Nutzer",
+    volumeRowSummary: "{{scope}} \xB7 {{size}} \xB7 {{consumers}}",
+    working: "Speicher wird aktualisiert\u2026",
+    database: "Datenbank",
+    scope: "Bereich",
+    state: "State",
+    retained: "Retained (privat)",
+    global: "Global",
+    logicalSize: "Logische Gr\xF6\xDFe",
+    records_one: "{{count}} Datensatz",
+    records_other: "{{count}} Datens\xE4tze",
+    binding: "Volume-ID",
+    owner: "Besitzer und Quelle",
+    consumers: "Nutzer",
+    noConsumers: "Keine aktiven Nutzer; die Daten bleiben erhalten.",
+    read: "Lesen",
+    readwrite: "Lesen und schreiben",
+    denied: "Verweigert",
+    revoke: "Zugriff entziehen",
+    revokeTarget: "{{pluginId}} den Zugriff auf {{name}} entziehen",
+    delete: "Volume l\xF6schen",
+    deleteTarget: "Volume {{name}} l\xF6schen",
+    confirmTitle: "Speicher\xE4nderung best\xE4tigen",
+    confirmRevoke: "{{pluginId}} (Installation {{installationId}}) den Zugriff entziehen? Vorhandene Handles funktionieren nicht mehr. Daten und andere Nutzer bleiben erhalten. Erneutes \xD6ffnen, Updates und andere Berechtigungs\xE4nderungen stellen den Zugriff nicht wieder her; dieses Volume muss ausdr\xFCcklich erneut genehmigt werden.",
+    confirmDelete: "Dieses Volume und alle Datens\xE4tze endg\xFCltig l\xF6schen? Alle Nutzer verlieren den Zugriff. Dies ist nicht r\xFCckg\xE4ngig zu machen und l\xF6scht keine Daten auf dem entfernten Server.",
+    confirm: "Best\xE4tigen",
+    permissionHelp: "Deklarierte Volumes werden bei der Installation genehmigt; die Aufbewahrung durch den Browser ist eine separate Speicherentscheidung vor dem ersten Retained-/Global-Schreibvorgang. State ist automatisch verf\xFCgbar. Retained-Daten sind f\xFCr Plugin und Quelle privat; Global-Zugriff ben\xF6tigt eine explizite Berechtigung f\xFCr jede Installation. Vom Host entzogener Zugriff bleibt bei Updates und anderen \xC4nderungen entzogen; das betreffende Volume muss ausdr\xFCcklich erneut genehmigt werden. Es gibt keine Byte-Quote f\xFCr Volumes.",
+    existingBinding: "Vorhandenes Volume: {{id}}",
+    bindingUnavailable: "Informationen zu vorhandenen Volumes sind nicht verf\xFCgbar.",
+    volumeSummary: "{{scope}} \xB7 {{access}} \xB7 {{purpose}}",
+    volumeAccess: "{{name}} \xB7 {{scope}} Zugriff"
+  },
+  castSender: {
+    title: "Auf Dashboard \xFCbertragen",
+    playerOptions: "Wiedergabeeinstellungen",
+    nowPlayingTitle: "Aktuelle Wiedergabe",
+    closePlayer: "Zur\xFCck zum Arbeitsbereich",
+    openPlayer: "Aktuelle Wiedergabe \xF6ffnen",
+    nothingQueued: "Keine Eintr\xE4ge",
+    noSource: "Keine Quelle",
+    sharingActive: "Bildschirmfreigabe aktiv",
+    screenControlsUnavailable: "Die Bildschirmfreigabe ist live. Beende sie im Sitzungskopf, bevor du die Warteschlange steuerst.",
+    playerEmptyUnavailable: "Starte einen Eintrag aus der Warteschlange, um die Wiedergabe zu steuern.",
+    websiteControlsUnavailable: "Website-Wiedergabe und Lautst\xE4rke lassen sich mit diesem Sender nicht steuern.",
+    seek: "Wiedergabefortschritt und Spulen",
+    unavailable: "Nicht verf\xFCgbar",
+    receiverOutput: "Empf\xE4ngerausgabe",
+    aboutOutput: "\xDCber Audio und Video",
+    audio: "Audio",
+    video: "Video",
+    on: "Ein",
+    off: "Aus",
+    loop: "Wiederholen",
+    spotify: "Spotify",
+    youtube: "YouTube",
+    website: "Website",
+    media: "Medien-URL",
+    timeUnavailable: "\u2014:\u2014",
+    queueTab: "Warteschlange",
+    addUrl: "URL hinzuf\xFCgen",
+    startAudio: "Mit Audio starten",
+    spotifyDraftAudioUnavailable: "Spotify-Audio bleibt eingeschaltet. Audio\xE4nderungen werden von diesem Sender nicht unterst\xFCtzt.",
+    queueFull: "Kapazit\xE4t der Warteschlange erreicht. Entferne zuerst einige Eintr\xE4ge.",
+    importPlaylist: "Playlist importieren",
+    importingPlaylist: "Playlist wird importiert\u2026",
+    playlistImportFailed: "Die Playlist konnte nicht importiert werden. Pr\xFCfe ihre Sichtbarkeit und deine Verbindung und versuche es erneut.",
+    spotifyPlaylistHint: "Spotify-Playlists bleiben ein einzelner Embed. Einzelne Titel k\xF6nnen derzeit nur aus YouTube-Playlists importiert werden. F\xFCr die Embed-Wiedergabe ist kein Spotify-API-Schl\xFCssel n\xF6tig.",
+    playNext: "Als N\xE4chstes abspielen",
+    playNextFor: "{{title}} als N\xE4chstes abspielen",
+    selectQueueItem: "{{title}} ausw\xE4hlen",
+    expandImport: "{{title}} aufklappen",
+    collapseImport: "{{title}} zuklappen",
+    removeImportFor: "Alle Titel aus {{title}} entfernen",
+    importTrackCount_one: "{{count}} Titel",
+    importTrackCount_other: "{{count}} Titel",
+    selectedQueueCount_one: "{{count}} ausgew\xE4hlt",
+    selectedQueueCount_other: "{{count}} ausgew\xE4hlt",
+    cancelSelection: "Auswahl abbrechen",
+    removeSelected: "Auswahl entfernen",
+    selectAllQueueItems: "Alle ausw\xE4hlen",
+    selectedImportCount_one: "{{count}} von {{total}} ausgew\xE4hlt",
+    selectedImportCount_other: "{{count}} von {{total}} ausgew\xE4hlt",
+    playNextHint: "Als N\xE4chstes abspielen \u2014 nach dem aktuellen Titel einreihen, ohne die Wiedergabe zu unterbrechen.",
+    moveToPosition: "An Position verschieben",
+    moveQueueItem: "Titel verschieben",
+    removeImportTitle: "Gesamten Import entfernen?",
+    removeImportConfirm_one: "Den Titel aus {{title}} entfernen, unabh\xE4ngig von seiner Position in der Warteschlange.",
+    removeImportConfirm_other: "Alle {{count}} Titel aus {{title}} entfernen, unabh\xE4ngig von ihrer Position in der Warteschlange.",
+    removeImport: "Gesamten Import entfernen",
+    queueCount_one: "{{count}} / {{max}} Eintrag",
+    queueCount_other: "{{count}} / {{max}} Eintr\xE4ge",
+    currentItem: "Aktuell",
+    dragQueueItem: "{{title}} halten und ziehen",
+    itemActionsFor: "Aktionen f\xFCr {{title}}",
+    playQueueItem: "{{title}} wiedergeben",
+    queueReorderHelp: "Halte den Griff zum Ziehen. Verschiebe mit den Pfeiltasten nach oben und unten oder \xF6ffne die Eintragsaktionen. Escape bricht das Ziehen ab.",
+    queueMoving: "Eintrag wird verschoben. Escape bricht ab.",
+    queueMoveCanceled: "Verschieben abgebrochen. Reihenfolge der Empf\xE4ngerwarteschlange wiederhergestellt.",
+    itemActions: "Eintragsaktionen",
+    moveUp: "Nach oben",
+    moveDown: "Nach unten",
+    itemPosition: "Position",
+    removeItem: "Eintrag entfernen",
+    itemUnavailable: "Eintrag nicht verf\xFCgbar",
+    back: "Zur\xFCck",
+    cancel: "Abbrechen",
+    sourceWebsite: "Webseite",
+    sourceNone: "Keine Quelle",
+    sourceMedia: "Medien",
+    sessionTab: "Sitzung",
+    workspaces: "Cast-Bereiche",
+    connectionSettings: "Verbindungseinstellungen",
+    aboutPlayback: "\xDCber die Wiedergabe",
+    disconnectController: "Dieses Steuerger\xE4t trennen",
+    disconnectConsent: "Gespeicherten Wiederverbindungszugriff dieses Steuerger\xE4ts widerrufen. Empf\xE4ngerwiedergabe, Warteschlange und andere Steuerger\xE4te k\xF6nnen weiterlaufen.",
+    pairingConsent: "Zeige die Kopplung am Empf\xE4nger nur einer vertrauensw\xFCrdigen Person. Ein best\xE4tigtes Steuerger\xE4t kann Wiedergabe und Warteschlange \xE4ndern.",
+    relayInvalid: "Verwende eine HTTPS- oder WSS-Relay-URL ohne Zugangsdaten.",
+    relayNextConnection: "Diese Adresse gilt f\xFCr die n\xE4chste Verbindung. Die aktuelle Sitzung bleibt auf ihrem bisherigen Relay.",
+    pairingDisplayFailed: "Die Kopplung konnte nicht ein- oder ausgeblendet werden. Versuche es erneut.",
+    receiverPending: "Warte, bis der Empf\xE4nger verbunden ist und die \xC4nderung best\xE4tigt.",
+    progressUnavailable: "Der Empf\xE4nger meldet noch keinen Wiedergabefortschritt und unterst\xFCtzt kein Spulen \xFCber dieses Steuerger\xE4t.",
+    loopUnavailable: "Wiederholung ist f\xFCr diese Sitzung nicht verf\xFCgbar.",
+    outputHelp: "Audio schaltet den Ton ein oder aus. Video zeigt oder verbirgt das Bild.",
+    spotifyControlsUnavailable: "Spotify-Audio und -Lautst\xE4rke lassen sich hier nicht \xE4ndern. Melde dich f\xFCr kontoabh\xE4ngige Wiedergabe am Empf\xE4nger an.",
+    receiverVolume: "Empf\xE4ngerlautst\xE4rke",
+    receiverDevice: "Empf\xE4ngerger\xE4t",
+    receiverVolumeAbout: "\xDCber die Empf\xE4ngerlautst\xE4rke",
+    receiverVolumeHelp: "\xC4ndert die Ger\xE4telautst\xE4rke, auch f\xFCr andere Apps.",
+    receiverVolumeLoading: "Plattformf\xE4higkeiten des Empf\xE4ngers werden gepr\xFCft\u2026",
+    receiverVolumeDenied: "Die Empf\xE4ngerlautst\xE4rke erfordert best\xE4tigte Lese- und Schreibrechte f\xFCr die Ger\xE4telautst\xE4rke. Pr\xFCfe die Berechtigungen des Cast-Receiver-Plugins am Empf\xE4nger.",
+    receiverVolumeFixed: "Der Empf\xE4nger verwendet eine feste Lautst\xE4rke. Passe stattdessen die externe Audioausgabe an.",
+    receiverVolumeUnsupported: "Diese Empf\xE4ngerplattform bietet keine Steuerung der Medienlautst\xE4rke. Browserempf\xE4nger k\xF6nnen die Systemlautst\xE4rke nicht \xE4ndern.",
+    receiverVolumeFailed: "Die Empf\xE4ngerlautst\xE4rke konnte nicht ge\xE4ndert oder gelesen werden. Pr\xFCfe den Empf\xE4nger und versuche es erneut.",
+    receiverVolumeCheck: "Verf\xFCgbarkeit pr\xFCfen",
+    connected: "Verbunden",
+    connecting: "Verbinden\u2026",
+    pairDevice: "Ger\xE4t koppeln",
+    mediaTitle: "Medien hinzuf\xFCgen",
+    transport: "Wiedergabesteuerung",
+    backgroundPlayback: "Hintergrundwiedergabe",
+    itemOptions: "Eintragsoptionen",
+    sourceUrl: "Quell-URL",
+    alreadyPlaying: "Dieser Eintrag wird bereits wiedergegeben.",
+    playbackOptions: "Wiedergabeoptionen",
+    verifyInstruction: "Nur fortfahren, wenn jede Ziffer mit dem Dashboard \xFCbereinstimmt.",
+    hint: "Beide Codes vom Dashboard eingeben.",
+    relayUrl: "Relay-URL",
+    connect: "Verbinden",
+    spotifyLimitations: "Die Spotify-Wiedergabe h\xE4ngt vom Empf\xE4ngerkonto ab. Lautst\xE4rke und Stummschaltung sind hier nicht verf\xFCgbar.",
+    spotifyVideoOnlyUnavailable: "Spotify-Audio l\xE4sst sich hier nicht stummschalten.",
+    url: "URL",
+    muted: "Stumm starten",
+    cast: "\xDCbertragen",
+    shareScreen: "Bildschirm teilen",
+    screenShareTitle: "Bildschirm teilen",
+    screenShareHelp: "Die Bildschirmfreigabe ist von der Medienwarteschlange getrennt und startet auf diesem Ger\xE4t.",
+    shareScreenAudio: "Nur Audio teilen",
+    shareScreenVideo: "Nur Video teilen",
+    outputMode: "Ausgabe",
+    audioVideo: "Video und Audio",
+    audioOnly: "Nur Audio",
+    videoOnly: "Nur Video",
+    stopSharing: "Freigabe beenden",
+    play: "Wiedergeben",
+    stopCast: "\xDCbertragung beenden",
+    disconnect: "Trennen",
+    phaseIdle: "Bereit zum Verbinden",
+    phaseRoom: "Sicherer Raum wird verbunden\u2026",
+    phaseChallenge: "Empf\xE4nger-Challenge wird gel\xF6st\u2026",
+    phaseKey: "Gegenseitiger Sitzungsschl\xFCssel wird gepr\xFCft\u2026",
+    phasePeer: "Verschl\xFCsselte Peer-Verbindung wird aufgebaut\u2026",
+    phaseConnected: "Verschl\xFCsselte Verbindung aktiv",
+    connectionInfo: "Verbindungsinformationen",
+    controlTransport: "Befehle und Warteschlange",
+    controlRelay: "Verschl\xFCsseltes Relay",
+    transportUnavailable: "Nicht verbunden",
+    peerConnection: "Direkte P2P-Verbindung",
+    peerPending: "Noch nicht aufgebaut",
+    peerConnecting: "Verbindung wird aufgebaut\u2026",
+    peerConnected: "Verbunden",
+    peerUnavailable: "Nicht verf\xFCgbar",
+    mediaTransport: "Bildschirm- und Audiodaten",
+    mediaIdle: "Keine Freigabe aktiv",
+    mediaP2p: "Direkt \xFCber P2P",
+    mediaRelay: "Verschl\xFCsselte Relay-Ausweichverbindung",
+    connectionInfoHelp: "Befehle verwenden immer das verschl\xFCsselte Relay. Bildschirm und Audio nutzen P2P, sofern verf\xFCgbar, andernfalls das Relay. Verkn\xFCpfte Webseiten und Medien-URLs werden vom Empf\xE4nger geladen.",
+    sas: "Sicherheitsvergleichscode: {{code}}",
+    sasAccept: "Codes stimmen \xFCberein",
+    sasReject: "Codes stimmen nicht \xFCberein",
+    verifyTitle: "Verbindung \xFCberpr\xFCfen",
+    verifyHelp: "Vergleiche diesen Code mit dem Code auf dem Dashboard. Fahre nur fort, wenn alle Ziffern \xFCbereinstimmen.",
+    authenticationFailed: "Der Kopplungscode wurde abgelehnt oder der Aufbau der sicheren Verbindung hat zu lange gedauert.",
+    bindingFailed: "Die sichere Verbindung konnte nicht best\xE4tigt werden. Versuche erneut, eine Verbindung herzustellen.",
+    queueMutationFailed: "Die gemeinsame Warteschlange konnte nicht aktualisiert werden. Versuche es erneut.",
+    screenShareFailed: "Die Bildschirmfreigabe konnte nicht gestartet werden. Pr\xFCfe die Browserberechtigungen und versuche es erneut.",
+    screenStopFailed: "Die Bildschirmfreigabe konnte nicht beendet werden. Versuche es erneut.",
+    reconnecting: "Sichere Verbindung wird wiederhergestellt\u2026",
+    resumeFailed: "Die vorherige Cast-Sitzung konnte nicht fortgesetzt werden. Pr\xFCfe die Verbindung und versuche es erneut oder starte eine neue Sitzung.",
+    resumeInterrupted: "Die vorherige Cast-Sitzung wurde getrennt. Versuche es erneut oder starte eine neue Sitzung.",
+    retryPrevious: "Vorherige Sitzung erneut versuchen",
+    startNew: "Neue Sitzung starten",
+    pairAnother: "Weiteres Steuerger\xE4t koppeln",
+    hidePairing: "Kopplungs-QR ausblenden",
+    queueTitle: "Gemeinsame Warteschlange",
+    queueHelp: "Alle verbundenen Ger\xE4te teilen diese Warteschlange. Importierte YouTube-Titel lassen sich einzeln verschieben. Das Entfernen eines Imports \xE4ndert nur diese Warteschlange, nicht die urspr\xFCngliche Playlist.",
+    queueLoading: "Gemeinsame Warteschlange wird geladen\u2026",
+    queueUpdated: "Die gemeinsame Warteschlange wurde von einem anderen Ger\xE4t aktualisiert.",
+    queueConflict: "Die Warteschlange wurde auf einem anderen Ger\xE4t ge\xE4ndert. Die neueste Version wird angezeigt; deine URL blieb erhalten.",
+    queueItemTitle: "Anzeigetitel (optional)",
+    secureUrl: "Gib eine unterst\xFCtzte HTTPS-URL ohne eingebettete Zugangsdaten ein.",
+    addToQueue: "Zur Warteschlange hinzuf\xFCgen",
+    nowPlaying: "Aktuelle Wiedergabe:",
+    nothingPlaying: "Nichts",
+    autoplay: "Automatisch wiedergeben",
+    pause: "Pause",
+    volume: "Wiedergabelautst\xE4rke",
+    mutePlayback: "Wiedergabe stummschalten",
+    previous: "Zur\xFCck",
+    next: "Weiter",
+    remove: "Entfernen",
+    moveUpItem: "{{title}} nach oben verschieben",
+    moveDownItem: "{{title}} nach unten verschieben",
+    queueEmpty: "Die gemeinsame Warteschlange ist leer.",
+    captureUnavailable: "Dieser Browser kann deinen Bildschirm nicht teilen. Die meisten Handy- und Tablet-Browser unterst\xFCtzen das nicht. Teile \xFCber einen unterst\xFCtzten Desktop-Browser oder f\xFCge auf diesem Ger\xE4t eine URL zur Warteschlange hinzu.",
+    captureInsecure: "Die Bildschirmfreigabe ben\xF6tigt eine sichere Verbindung. \xD6ffne diese Sender-Seite \xFCber vertrauensw\xFCrdiges HTTPS und versuche es erneut."
+  },
+  pluginsCastSetup: {
+    title: "Cast-Empf\xE4nger einrichten",
+    help: "Gib die Relay-URL ein. Die Einrichtung pr\xFCft die Erreichbarkeit, genehmigt die HTTP- und WebSocket-Urspr\xFCnge des Relays, aktiviert WebRTC sowie Einbettungs-/Medienrechte und aktualisiert Cast-Widgets im aktuellen Layout.",
+    senderUrl: "Cast-Sender-URL",
+    customSender: "Benutzerdefinierte Sender-Seite verwenden",
+    apply: "Cast-Einrichtung anwenden",
+    relayUrlPolicy: "Verwende einen HTTP- oder HTTPS-Relay-Origin ohne Zugangsdaten, Pfade, Abfragen oder Fragmente.",
+    senderUrlPolicy: "Verwende eine absolute HTTP- oder HTTPS-Sender-URL ohne Zugangsdaten, Abfragen oder Fragmente.",
+    senderUrlWarning: "Die Bildschirmaufnahme ist m\xF6glicherweise nicht verf\xFCgbar, da Browser oft einen sicheren Kontext erfordern. Verwende HTTPS, falls die Aufnahme nicht startet.",
+    unavailable: "Das Relay ist nicht erreichbar. Pr\xFCfe die Adresse und das Zertifikat."
+  },
+  loading: "Dash Widgeter wird geladen\u2026",
+  startup: { failed: "Die Einrichtung ist fehlgeschlagen. Deine gespeicherten Daten bleiben erhalten. Versuche es erneut." },
+  palette: {
+    empty: "Keine Widgets registriert.",
+    title: "Widget hinzuf\xFCgen"
+  },
+  permissions: {
+    advanced: "Erweitert",
+    secrets: "Zugriff auf Zugangsdaten",
+    secretAccess: "Zugriff auf Zugangsdaten f\xFCr {{key}}",
+    secretInjected: "Der Host darf diese Zugangsdaten nur an genehmigte Anfragen anh\xE4ngen.",
+    secretReadable: "Das Plugin darf diese Zugangsdaten lesen und an erlaubte Ziele senden.",
+    secretInjectedOption: "An genehmigte Anfragen anh\xE4ngen",
+    secretReadableOption: "Lesen im Klartext erlauben",
+    secretHeader: "Header",
+    secretBody: "Anfrageinhalt",
+    secretUrl: "URL",
+    secretProxyOrigins: "Ziele aus genehmigten Proxy-Berechtigungen",
+    andLogic: "Ausgehende Anfragen m\xFCssen einer erlaubten Domain entsprechen und in eine erlaubte IP-Adresse aufgel\xF6st werden.",
+    blockedDomainExample: "tracking.example.com",
+    domainExample: "example.com, *.api.dev",
+    domains: "Domains",
+    internet: "Internetzugriff",
+    localNetwork: "Lokales Netzwerk",
+    network: "Netzwerk",
+    customRulesHelp: "Domain- und IP-Routing-Ausnahmen verwalten",
+    privateIpExample: "192.168.1.0/24",
+    privateIps: "Private IPs",
+    publicIpExample: "10.0.0.0/24",
+    publicIps: "\xD6ffentliche IPs",
+    saveRules: "Regeln speichern",
+    sandboxSoftening: "Sandbox-Lockerung",
+    nativeNetwork: "Direktes Netzwerk",
+    applyOrigin: "Ursprung \xFCbernehmen",
+    sandboxSofteningHelp: "Damit kann das Widget entfernte Inhalte in seiner Sandbox anzeigen (kein Netzwerkzugriff f\xFCr den Plugin-Code selbst). Standardm\xE4\xDFig aus \u2014 nur f\xFCr vertrauensw\xFCrdige Widgets aktivieren."
+  },
+  plugins: {
+    acceptInstall: "Akzeptieren und installieren",
+    acceptUpdate: "Akzeptieren und aktualisieren",
+    adding: "Wird hinzugef\xFCgt\u2026",
+    addRepository: "Paketquelle hinzuf\xFCgen",
+    allowDomains: "Zus\xE4tzlich Domains erlauben",
+    allowIps: "Zus\xE4tzlich IPs erlauben (CIDR)",
+    allowedHosts: "Server, die dieses Plugin kontaktieren darf:",
+    anyNetwork: "Server im Internet kontaktieren",
+    capabilities: "Funktionen",
+    browse: "Durchsuchen",
+    browseName: "{{name}} durchsuchen",
+    contact: "Kontaktieren: {{hosts}}",
+    confirmRemoveRepository: "{{name}} entfernen? Installierte Plugins bleiben installiert.",
+    customRules: "Benutzerdefinierte Regeln",
+    decline: "Ablehnen",
+    denyDomains: "Domains blockieren",
+    denyIps: "IPs blockieren (CIDR)",
+    disabled: "Deaktiviert",
+    editPermissions: "Berechtigungen f\xFCr {{name}} bearbeiten",
+    enabled: "Aktiviert",
+    enabledLabel: "{{name}} aktiviert",
+    failedAdd: "Paketquelle konnte nicht hinzugef\xFCgt werden",
+    failedLoad: "Paketquelle konnte nicht geladen werden",
+    install: "Installieren",
+    installed: "Installiert",
+    installedState: "Installiert",
+    installFailed: "Installation fehlgeschlagen",
+    installing: "Wird installiert\u2026",
+    localNetwork: "Ger\xE4te im lokalen Netzwerk erreichen",
+    locationDenied: "Der Standortzugriff ist f\xFCr dieses Plugin deaktiviert.",
+    localNetworkRanges: "Lokale Netzwerkbereiche:",
+    narrow: "Einschr\xE4nken\u2026",
+    narrowPermissions: "Nur erlauben, was dieses Plugin ben\xF6tigt:",
+    new: "NEU",
+    none: "Keine Plugins registriert.",
+    noNetwork: "Kein Netzwerkzugriff",
+    permissions: "Plugin-Berechtigungen",
+    permissionDetails: "Berechtigungsdetails anzeigen",
+    provideServices: "Dienste bereitstellen: {{src/services}}",
+    refresh: "Aktualisieren",
+    refreshName: "{{name}} aktualisieren",
+    removeName: "{{name}} entfernen",
+    removeRepository: "Paketquelle entfernen",
+    repoEmpty: "Diese Paketquelle enth\xE4lt keine Plugins.",
+    repositories: "Plugin-Stores",
+    repositoryUrl: "URL der Paketquelle",
+    reviewInstall: "Dieses Plugin darf:",
+    reviewUpdate: "Berechtigungen f\xFCr die Aktualisierung pr\xFCfen:",
+    uninstall: "{{name}} deinstallieren",
+    updateTo: "Auf v{{version}} aktualisieren",
+    updating: "Wird aktualisiert\u2026",
+    useServices: "Dienste verwenden: {{src/services}}",
+    widgets_one: "{{count}} Widget",
+    widgets_other: "{{count}} Widgets"
+  },
+  status: {
+    cached: "Zwischengespeicherte Daten werden angezeigt",
+    system: "Systemhinweis",
+    unavailable: "Widget nicht verf\xFCgbar"
+  },
+  toolbar: {
+    add: "Widget hinzuf\xFCgen",
+    done: "Bearbeitung beenden",
+    edit: "Layout bearbeiten",
+    editAgain: "Erneut klicken, um das Layout zu bearbeiten",
+    showControls: "Dashboard-Steuerung anzeigen"
+  },
+  wake: "Anzeige f\xFCr 8 Sekunden aufgehellt \xB7 Einstellungen \xF6ffnen, um die Helligkeit anzupassen",
+  webviewOld: "Die System-WebView dieses Ger\xE4ts (Chrome {{major}}) ist zu alt und kann Darstellungsfehler verursachen. Aktualisieren Sie Android System WebView auf Version {{minimum}} oder neuer.",
+  widget: {
+    remove: "{{name}} entfernen",
+    removeTitle: "{{name}} entfernen?",
+    removeDescription: "Das Widget und seine Einstellungen werden vom Dashboard entfernt. Gespeicherte Downloads bleiben erhalten.",
+    removeFailed: "Das Widget konnte nicht entfernt werden. Versuche es erneut.",
+    settings: "Einstellungen f\xFCr {{name}}"
+  }
+};
+
+// src/web/i18n.ts
+var _a22;
+void instance.use(initReactI18next).init({
+  resources: { en: { translation: en_default2 }, de: { translation: de_default2 } },
+  lng: typeof navigator !== "undefined" && ((_a22 = navigator.language) == null ? void 0 : _a22.startsWith("de")) ? "de" : "en",
+  fallbackLng: "en",
+  interpolation: { escapeValue: false }
+});
+var i18n_default = instance;
+
+// src/web/utils/youtube-embed.ts
+function youtubeFailureMessageKey(code) {
+  switch (code) {
+    case 2:
+      return "errors.youtubeInvalidSource";
+    case 5:
+      return "errors.youtubePlaybackFailed";
+    case 100:
+      return "errors.youtubeUnavailable";
+    case 101:
+    case 150:
+      return "errors.youtubeEmbedDenied";
+    case 153:
+      return "errors.youtubeIdentityMissing";
+    default:
+      return "errors.youtubePlaybackFailed";
+  }
+}
+
+// src/web/media/playback-failure.ts
+function youtubeProviderErrorCode(data) {
+  if (!data || typeof data !== "object" || !("youtubeErrorCode" in data)) return null;
+  const code = data.youtubeErrorCode;
+  return typeof code === "number" && Number.isSafeInteger(code) && code >= 0 ? code : null;
+}
+function playbackFailureMessage(adapter, code, data, t2) {
+  if (adapter !== "youtube") return t2("errors.mediaPlaybackFailed");
+  const providerCode = youtubeProviderErrorCode(data);
+  const message = t2(providerCode === null && code === 2 ? "errors.mediaNetworkFailed" : youtubeFailureMessageKey(providerCode));
+  return providerCode === null ? message : `${message} ${t2("errors.youtubeErrorCode", { code: providerCode })}`;
+}
+
 // src/web/media/PlaybackControls.tsx
 var import_jsx_runtime18 = __toESM(require_jsx_runtime(), 1);
-function PlaybackErrorDescription() {
-  const translateVideoJs = useTranslator();
-  return /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(index_parts_exports2.Description, { children: translateVideoJs("errors.unexpected", { default: "An unexpected error occurred." }) });
+function PlaybackErrorDescription({ adapter }) {
+  const error = usePlaybackPlayer((state) => state.error);
+  const media = usePlaybackMedia();
+  const locale = useLocale();
+  const mediaError = isMediaErrorCapable(media) ? media.error : null;
+  const data = mediaError && "data" in mediaError ? mediaError.data : void 0;
+  const message = playbackFailureMessage(adapter, (error == null ? void 0 : error.code) ?? null, data, i18n_default.getFixedT(locale));
+  return /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(index_parts_exports2.Description, { children: message });
 }
-function PlaybackControls({ audioOnly, live }) {
+function PlaybackControls({ audioOnly, live, adapter, enabled = true }) {
   return /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(import_jsx_runtime18.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(index_parts_exports.Root, { visibility: audioOnly ? "always" : "auto", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(index_parts_exports.Content, { className: "wg-playback-controls", children: [
+    enabled && /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(index_parts_exports.Root, { visibility: audioOnly ? "always" : "auto", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(index_parts_exports.Content, { className: "wg-playback-controls", children: [
       !live && /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(index_parts_exports4.Root, { className: "wg-playback-slider wg-playback-seek", children: [
         /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(index_parts_exports4.Track, { className: "wg-playback-track", children: [
           /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(index_parts_exports4.Buffer, { className: "wg-playback-buffer" }),
@@ -40514,19 +44755,21 @@ function PlaybackControls({ audioOnly, live }) {
       /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(index_parts_exports2.Backdrop, { className: "wg-playback-error-backdrop" }),
       /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(index_parts_exports2.Popup, { className: "wg-playback-error", children: [
         /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(index_parts_exports2.Title, {}),
-        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(PlaybackErrorDescription, {}),
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(PlaybackErrorDescription, { adapter }),
         /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(index_parts_exports2.Close, { className: "wg-playback-button", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(X, { "aria-hidden": true }) })
       ] })
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(StatusAnnouncer, { className: "wg-playback-sr" }),
-    !audioOnly && /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(import_jsx_runtime18.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Gesture, { type: "tap", action: "togglePaused", pointer: "mouse" }),
-      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Gesture, { type: "tap", action: "toggleControls", pointer: "touch" })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Hotkey, { keys: "Space", action: "togglePaused" }),
-    /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Hotkey, { keys: "k", action: "togglePaused" }),
-    /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Hotkey, { keys: "m", action: "toggleMuted" }),
-    /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Hotkey, { keys: "f", action: "toggleFullscreen" })
+    enabled && /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(import_jsx_runtime18.Fragment, { children: [
+      !audioOnly && /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(import_jsx_runtime18.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Gesture, { type: "tap", action: "togglePaused", pointer: "mouse" }),
+        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Gesture, { type: "tap", action: "toggleControls", pointer: "touch" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Hotkey, { keys: "Space", action: "togglePaused" }),
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Hotkey, { keys: "k", action: "togglePaused" }),
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Hotkey, { keys: "m", action: "toggleMuted" }),
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Hotkey, { keys: "f", action: "toggleFullscreen" })
+    ] })
   ] });
 }
 
@@ -40588,16 +44831,18 @@ function injectStyle(id, css) {
 }
 
 // src/web/media/PlaybackPlayer.tsx
-var import_react70 = __toESM(require_react(), 1);
+var import_react81 = __toESM(require_react(), 1);
 var import_jsx_runtime19 = __toESM(require_jsx_runtime(), 1);
 var { Player, usePlayer: usePlayer2, useMedia: useMedia2 } = createPlayer({ features: [...videoFeatures, liveFeature, streamTypeFeature] });
-function PlaybackPlayer({ children, audioOnly = false, live = false, providerControls = false, showControls = true, locale, className, style }) {
-  (0, import_react70.useLayoutEffect)(() => {
+var usePlaybackPlayer = usePlayer2;
+var usePlaybackMedia = useMedia2;
+function PlaybackPlayer({ children, adapter, audioOnly = false, live = false, providerControls = false, showControls = true, locale, className, style }) {
+  (0, import_react81.useLayoutEffect)(() => {
     injectStyle("wg-playback-style", PLAYBACK_CSS);
   }, []);
   return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(I18nProvider, { ...locale ? { locale } : {}, children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Player, { children: /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(Container, { "data-provider-controls": providerControls, "data-audio-only": audioOnly, className: `wg-playback-player media-container${className ? ` ${className}` : ""}`, ...style ? { style } : {}, children: [
     children,
-    showControls && !providerControls && /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(PlaybackControls, { audioOnly, live })
+    !providerControls && /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(PlaybackControls, { audioOnly, live, adapter, enabled: showControls })
   ] }) }) });
 }
 
@@ -40627,7 +44872,7 @@ function AssetView({
   locale = "en",
   presented = true
 }) {
-  var _a22;
+  var _a23;
   const origin = slide.face ? `${(slide.face.cx * 100).toFixed(1)}% ${(slide.face.cy * 100).toFixed(1)}%` : "center";
   const motionClass = transitionClass(transition);
   const style = {
@@ -40635,8 +44880,8 @@ function AssetView({
     "--pf-motion-duration": `${intervalSeconds + durationSeconds}s`,
     "--pf-fade-duration": `${durationSeconds}s`
   };
-  const [blobUrl, setBlobUrl] = (0, import_react71.useState)(null);
-  (0, import_react71.useEffect)(() => {
+  const [blobUrl, setBlobUrl] = (0, import_react82.useState)(null);
+  (0, import_react82.useEffect)(() => {
     if (slide.source.kind === "direct") {
       setBlobUrl(null);
       return;
@@ -40646,24 +44891,24 @@ function AssetView({
     return () => URL.revokeObjectURL(url);
   }, [slide.source]);
   const assetUrl = slide.source.kind === "direct" ? slide.source.url : blobUrl;
-  const isVideo = ((_a22 = slide.asset.type) == null ? void 0 : _a22.toUpperCase()) === "VIDEO";
-  const imgRef = (0, import_react71.useRef)(null);
-  const [loaded, setLoaded] = (0, import_react71.useState)(false);
-  const reportedRef = (0, import_react71.useRef)(false);
+  const isVideo = ((_a23 = slide.asset.type) == null ? void 0 : _a23.toUpperCase()) === "VIDEO";
+  const imgRef = (0, import_react82.useRef)(null);
+  const [loaded, setLoaded] = (0, import_react82.useState)(false);
+  const reportedRef = (0, import_react82.useRef)(false);
   const settle = (decoded) => {
     if (decoded) setLoaded(true);
     if (reportedRef.current) return;
     reportedRef.current = true;
     onReady == null ? void 0 : onReady();
   };
-  (0, import_react71.useEffect)(() => {
-    var _a23;
+  (0, import_react82.useEffect)(() => {
+    var _a24;
     setLoaded(false);
     reportedRef.current = false;
-    if (!isVideo && ((_a23 = imgRef.current) == null ? void 0 : _a23.complete) && imgRef.current.naturalWidth > 0) settle(true);
+    if (!isVideo && ((_a24 = imgRef.current) == null ? void 0 : _a24.complete) && imgRef.current.naturalWidth > 0) settle(true);
   }, [assetUrl, isVideo]);
-  const videoRef = (0, import_react71.useRef)(null);
-  (0, import_react71.useEffect)(() => {
+  const videoRef = (0, import_react82.useRef)(null);
+  (0, import_react82.useEffect)(() => {
     const video = videoRef.current;
     if (!video) return;
     if (!presented) video.pause();
@@ -40720,11 +44965,11 @@ function MetadataOverlay({ asset, position, options, locale }) {
 }
 
 // src/web/sandbox/photoframe/view/ProgressBar.tsx
-var import_react72 = __toESM(require_react(), 1);
+var import_react83 = __toESM(require_react(), 1);
 var import_jsx_runtime22 = __toESM(require_jsx_runtime(), 1);
 function ProgressBar({ position, durationSeconds, timing, cycleKey }) {
-  const fill = (0, import_react72.useRef)(null);
-  (0, import_react72.useEffect)(() => {
+  const fill = (0, import_react83.useRef)(null);
+  (0, import_react83.useEffect)(() => {
     if (position === "none") return;
     let frame = 0;
     const paint = () => {
@@ -40741,7 +44986,7 @@ function ProgressBar({ position, durationSeconds, timing, cycleKey }) {
 }
 
 // src/web/sandbox/photoframe/view/OverlayControls.tsx
-var import_react73 = __toESM(require_react(), 1);
+var import_react84 = __toESM(require_react(), 1);
 var import_jsx_runtime23 = __toESM(require_jsx_runtime(), 1);
 var HIDE_DELAY_MS = 2500;
 function OverlayControls({
@@ -40752,19 +44997,19 @@ function OverlayControls({
   active,
   labels
 }) {
-  const [visible, setVisible] = (0, import_react73.useState)(false);
-  const hideTimer = (0, import_react73.useRef)(null);
-  const reveal = (0, import_react73.useCallback)(() => {
+  const [visible, setVisible] = (0, import_react84.useState)(false);
+  const hideTimer = (0, import_react84.useRef)(null);
+  const reveal = (0, import_react84.useCallback)(() => {
     setVisible(true);
     if (hideTimer.current) clearTimeout(hideTimer.current);
     hideTimer.current = setTimeout(() => setVisible(false), HIDE_DELAY_MS);
   }, []);
-  (0, import_react73.useEffect)(() => {
+  (0, import_react84.useEffect)(() => {
     return () => {
       if (hideTimer.current) clearTimeout(hideTimer.current);
     };
   }, []);
-  (0, import_react73.useEffect)(() => {
+  (0, import_react84.useEffect)(() => {
     if (!active) return;
     const handler = (e) => {
       if (e.key === "ArrowRight") {
@@ -40825,18 +45070,18 @@ function PauseIcon() {
 }
 
 // src/web/sandbox/photoframe/view/PhotoFrameWidget.tsx
-var import_react76 = __toESM(require_react(), 1);
+var import_react87 = __toESM(require_react(), 1);
 
 // src/web/sandbox/photoframe/view/PhotoStage.tsx
-var import_react74 = __toESM(require_react(), 1);
+var import_react85 = __toESM(require_react(), 1);
 var import_jsx_runtime24 = __toESM(require_jsx_runtime(), 1);
 function PhotoStage({ config, locale, slides, upcomingSlides, progressKey, onPresent }) {
-  const [windows, setWindows] = (0, import_react74.useState)([]);
-  const [activeKey, setActiveKey] = (0, import_react74.useState)(null);
-  const [outgoingKey, setOutgoingKey] = (0, import_react74.useState)(null);
-  const serial = (0, import_react74.useRef)(0);
+  const [windows, setWindows] = (0, import_react85.useState)([]);
+  const [activeKey, setActiveKey] = (0, import_react85.useState)(null);
+  const [outgoingKey, setOutgoingKey] = (0, import_react85.useState)(null);
+  const serial = (0, import_react85.useRef)(0);
   const xfadeSeconds = config.transition === "none" ? 0 : Math.max(0, config.transitionSeconds);
-  (0, import_react74.useEffect)(() => {
+  (0, import_react85.useEffect)(() => {
     if (slides.length === 0) {
       setWindows([]);
       setActiveKey(null);
@@ -40853,12 +45098,12 @@ function PhotoStage({ config, locale, slides, upcomingSlides, progressKey, onPre
       return retained;
     });
   }, [slides, upcomingSlides, activeKey, outgoingKey]);
-  const present = (0, import_react74.useCallback)((key) => {
+  const present = (0, import_react85.useCallback)((key) => {
     setOutgoingKey(activeKey);
     setActiveKey(key);
     onPresent == null ? void 0 : onPresent(progressKey);
   }, [activeKey, onPresent, progressKey]);
-  (0, import_react74.useEffect)(() => {
+  (0, import_react85.useEffect)(() => {
     if (outgoingKey === null) return;
     if (xfadeSeconds === 0) {
       setOutgoingKey(null);
@@ -40884,15 +45129,15 @@ function PhotoStage({ config, locale, slides, upcomingSlides, progressKey, onPre
   )) });
 }
 function PhotoWindow({ frameWindow, selected, active, outgoing, transitioning, xfadeSeconds, config, locale, onReady }) {
-  const [settled, setSettled] = (0, import_react74.useState)(0);
+  const [settled, setSettled] = (0, import_react85.useState)(0);
   const ready = settled >= frameWindow.slides.length;
-  const markSettled = (0, import_react74.useCallback)(() => setSettled((count) => count + 1), []);
-  const root = (0, import_react74.useRef)(null);
+  const markSettled = (0, import_react85.useCallback)(() => setSettled((count) => count + 1), []);
+  const root = (0, import_react85.useRef)(null);
   const { key, slides } = frameWindow;
-  (0, import_react74.useEffect)(() => {
-    var _a22;
+  (0, import_react85.useEffect)(() => {
+    var _a23;
     if (!ready || !selected || active || transitioning) return;
-    (_a22 = root.current) == null ? void 0 : _a22.getBoundingClientRect();
+    (_a23 = root.current) == null ? void 0 : _a23.getBoundingClientRect();
     onReady(key);
   }, [ready, selected, active, transitioning, key, onReady]);
   return /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
@@ -40941,19 +45186,19 @@ function PhotoWindow({ frameWindow, selected, active, outgoing, transitioning, x
 }
 
 // src/web/sandbox/photoframe/view/use-slide-clock.ts
-var import_react75 = __toESM(require_react(), 1);
+var import_react86 = __toESM(require_react(), 1);
 function useSlideClock(cycleKey, durationMs, playing, advance) {
-  const [visible, setVisible] = (0, import_react75.useState)(!document.hidden);
-  const [timing, setTiming] = (0, import_react75.useState)({ elapsedMs: 0, startedAt: null, complete: false });
-  const clock = (0, import_react75.useRef)({ cycleKey, elapsedMs: 0, startedAt: null, expired: false });
-  const onAdvance = (0, import_react75.useRef)(advance);
+  const [visible, setVisible] = (0, import_react86.useState)(!document.hidden);
+  const [timing, setTiming] = (0, import_react86.useState)({ elapsedMs: 0, startedAt: null, complete: false });
+  const clock = (0, import_react86.useRef)({ cycleKey, elapsedMs: 0, startedAt: null, expired: false });
+  const onAdvance = (0, import_react86.useRef)(advance);
   onAdvance.current = advance;
-  (0, import_react75.useEffect)(() => {
+  (0, import_react86.useEffect)(() => {
     const update = () => setVisible(!document.hidden);
     document.addEventListener("visibilitychange", update);
     return () => document.removeEventListener("visibilitychange", update);
   }, []);
-  (0, import_react75.useEffect)(() => {
+  (0, import_react86.useEffect)(() => {
     const current = clock.current;
     if (current.cycleKey !== cycleKey) {
       current.cycleKey = cycleKey;
@@ -40981,23 +45226,23 @@ function useSlideClock(cycleKey, durationMs, playing, advance) {
 
 // src/web/sandbox/photoframe/view/PhotoFrameWidget.tsx
 var import_jsx_runtime25 = __toESM(require_jsx_runtime(), 1);
-function PhotoFrameWidget({ context, backend, strings: strings3 }) {
-  const config = (0, import_react76.useMemo)(() => readFrameConfig(context.config), [context.config]);
+function PhotoFrameWidget({ context, backend, strings: strings2 }) {
+  const config = (0, import_react87.useMemo)(() => readFrameConfig(context.config), [context.config]);
   const configured = backend.isConfigured();
-  const [tick, setTick] = (0, import_react76.useState)(0);
+  const [tick, setTick] = (0, import_react87.useState)(0);
   const show = useSlideshow(context, backend, config, tick);
-  const [presentedKey, setPresentedKey] = (0, import_react76.useState)(-1);
+  const [presentedKey, setPresentedKey] = (0, import_react87.useState)(-1);
   const timing = useSlideClock(
     presentedKey,
     Math.max(3, config.intervalSeconds) * 1e3,
     show.playing && configured && !show.navigating && presentedKey === show.progressKey && show.slides.length > 0,
     () => setTick((value) => value + 1)
   );
-  const onPresent = (0, import_react76.useCallback)((key) => setPresentedKey(key), []);
+  const onPresent = (0, import_react87.useCallback)((key) => setPresentedKey(key), []);
   if (!configured) {
     return /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "pf-frame pf-empty", children: /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("strong", { children: strings3.title }),
-      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { children: strings3.configure })
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("strong", { children: strings2.title }),
+      /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { children: strings2.configure })
     ] }) });
   }
   return /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: `pf-frame pf-layout-${config.layout}`, children: [
@@ -41029,16 +45274,16 @@ function PhotoFrameWidget({ context, backend, strings: strings3 }) {
         onBack: show.back,
         onTogglePlay: show.togglePlay,
         active: context.isEditing === false,
-        labels: strings3
+        labels: strings2
       }
     ),
-    show.isLoading && show.slides.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "pf-status", children: strings3.loading }),
+    show.isLoading && show.slides.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "pf-status", children: strings2.loading }),
     show.error && show.slides.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "pf-status pf-error", role: "alert", children: show.error })
   ] });
 }
 
 // src/web/sandbox/photoframe/entry/define.tsx
-var import_react77 = __toESM(require_react(), 1);
+var import_react88 = __toESM(require_react(), 1);
 
 // src/web/sandbox/photoframe/entry/styles.ts
 var PHOTOFRAME_SANDBOX_CSS = `
@@ -41106,7 +45351,7 @@ function definePhotoFrameWidget(options) {
   injectStyle(options.styleId ?? "photoframe-style", PHOTOFRAME_SANDBOX_CSS);
   const renderer = defineReactWidget(({ context }) => {
     const config = context.config;
-    const backend = (0, import_react77.useMemo)(() => options.createBackend(context, config), [context, config]);
+    const backend = (0, import_react88.useMemo)(() => options.createBackend(context, config), [context, config]);
     return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(PhotoFrameWidget, { context, backend, strings: options.strings(context.locale) });
   });
   const module = {
@@ -41119,1230 +45364,243 @@ function definePhotoFrameWidget(options) {
   return definePlugin(module);
 }
 
-// src/plugins/immich/mirror/errors.ts
-var MirrorSyncError = class extends Error {
-  constructor(kind) {
-    super(kind === "capacity" ? "Storage is full. Free space or reduce downloads, then retry." : `Immich mirror sync failed (${kind})`);
-    this.kind = kind;
-    this.name = "MirrorSyncError";
-  }
-};
-
-// src/plugins/immich/api/service-helpers.ts
-async function fetchFaceBoxHelper(req, url, headers) {
-  const res = await req({
-    url,
-    method: "GET",
-    headers,
-    proxy: "always"
-  });
-  if (!res.ok) throw new MirrorSyncError("response");
-  return parseFaceBox(res.data);
-}
-function parseFaceBox(value) {
-  if (!Array.isArray(value) || value.length === 0) return null;
-  if (!value[0] || typeof value[0] !== "object" || Array.isArray(value[0])) return null;
-  const f = value[0];
-  if (!Number.isFinite(f.imageWidth) || !Number.isFinite(f.imageHeight) || f.imageWidth <= 0 || f.imageHeight <= 0 || !Number.isFinite(f.boundingBoxX1) || !Number.isFinite(f.boundingBoxX2) || !Number.isFinite(f.boundingBoxY1) || !Number.isFinite(f.boundingBoxY2) || f.boundingBoxX2 < f.boundingBoxX1 || f.boundingBoxY2 < f.boundingBoxY1) return null;
-  const x1 = Math.max(0, f.boundingBoxX1);
-  const y1 = Math.max(0, f.boundingBoxY1);
-  const x2 = Math.min(f.imageWidth, f.boundingBoxX2);
-  const y2 = Math.min(f.imageHeight, f.boundingBoxY2);
-  if (x2 <= x1 || y2 <= y1) return null;
-  return { cx: (x1 + (x2 - x1) / 2) / f.imageWidth, cy: (y1 + (y2 - y1) / 2) / f.imageHeight };
-}
-async function fetchMemoriesHelper(req, url, headers) {
-  const today = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
-  const res = await req({
-    url: `${url}?for=${today}`,
-    method: "GET",
-    headers,
-    proxy: "always"
-  });
-  if (!res.ok) throw new Error(`Immich memories failed (${res.status})`);
-  const now = (/* @__PURE__ */ new Date()).getFullYear();
-  return (res.data ?? []).flatMap((memory) => {
-    var _a22;
-    const years = ((_a22 = memory.data) == null ? void 0 : _a22.year) ? now - memory.data.year : 0;
-    const title = years > 0 ? `${years} year${years > 1 ? "s" : ""} ago` : "Memory";
-    return (memory.assets ?? []).map((a) => ({ ...a, memoryTitle: title }));
-  });
-}
-async function fetchAssetAlbumsHelper(req, url, headers) {
-  try {
-    const res = await req({
-      url,
-      method: "GET",
-      headers,
-      proxy: "always"
-    });
-    if (!res.ok || !Array.isArray(res.data)) return [];
-    return res.data.map((a) => a.albumName).filter(Boolean);
-  } catch {
-    return [];
-  }
-}
-async function listAlbumsHelper(req, url, headers) {
-  const res = await req({
-    url,
-    method: "GET",
-    headers,
-    proxy: "always"
-  });
-  if (!res.ok) throw new Error(`Immich albums failed (${res.status})`);
-  return (res.data ?? []).map((a) => ({ label: a.albumName, value: a.id }));
-}
-async function listPeopleHelper(req, url, headers) {
-  const res = await req({
-    url,
-    method: "GET",
-    headers,
-    proxy: "always"
-  });
-  if (!res.ok) throw new Error(`Immich people failed (${res.status})`);
-  return (res.data.people ?? []).filter((p) => p.name).map((p) => ({ label: p.name, value: p.id }));
-}
-async function listTagsHelper(req, url, headers) {
-  const res = await req({
-    url,
-    method: "GET",
-    headers,
-    proxy: "always"
-  });
-  if (!res.ok) throw new Error(`Immich tags failed (${res.status})`);
-  return (res.data ?? []).map((t) => ({ label: t.value, value: t.id }));
+// src/web/core/net/secret-placeholder.ts
+function basicAuthSentinel(usernameKey, secretKey) {
+  return `{{basic:${usernameKey}:${secretKey}}}`;
 }
 
-// src/plugins/immich/mirror/validation.ts
-function object(value) {
-  return value !== null && typeof value === "object" && !Array.isArray(value);
-}
-function strings(value) {
-  return Array.isArray(value) && value.every((entry) => typeof entry === "string");
-}
-function nullableString(value) {
-  return value == null || typeof value === "string";
-}
-function nullableNumber(value) {
-  return value == null || typeof value === "number" && Number.isFinite(value);
-}
-function isImmichAsset(value) {
-  if (!object(value) || typeof value.id !== "string" || !value.id || typeof value.type !== "string" || typeof value.originalFileName !== "string") return false;
-  for (const key of ["checksum", "updatedAt", "fileModifiedAt", "localDateTime", "thumbhash", "visibility"]) {
-    if (!nullableString(value[key])) return false;
+// src/plugins/webdav-photos/propfind.ts
+function parsePropfind(xml, collectionUrl) {
+  var _a23;
+  const doc = new DOMParser().parseFromString(xml, "application/xml");
+  if (doc.getElementsByTagName("parsererror").length > 0) return [];
+  const origin = originOf(collectionUrl);
+  const selfPath = pathOf(collectionUrl);
+  const entries = [];
+  for (const response of byLocalName(doc, "response")) {
+    const hrefEl = firstByLocalName(response, "href");
+    const rawHref = (_a23 = hrefEl == null ? void 0 : hrefEl.textContent) == null ? void 0 : _a23.trim();
+    if (!rawHref) continue;
+    const href = resolveHref(rawHref, origin);
+    if (pathOf(href) === selfPath) continue;
+    const propstat = findOkPropstat(response);
+    const prop = propstat ? firstByLocalName(propstat, "prop") : null;
+    const contentType = prop ? textByLocalName(prop, "getcontenttype") : null;
+    const lastModifiedRaw = prop ? textByLocalName(prop, "getlastmodified") : null;
+    const lastModified = lastModifiedRaw ? Date.parse(lastModifiedRaw) || null : null;
+    const resourceType = prop ? firstByLocalName(prop, "resourcetype") : null;
+    const isCollection = resourceType ? byLocalName(resourceType, "collection").length > 0 : false;
+    entries.push({ href, contentType, isCollection, lastModified });
   }
-  for (const key of ["isEdited", "isFavorite", "isTrashed"]) {
-    if (value[key] !== void 0 && typeof value[key] !== "boolean") return false;
+  return entries;
+}
+function findOkPropstat(response) {
+  var _a23;
+  for (const propstat of byLocalName(response, "propstat")) {
+    const status = ((_a23 = firstByLocalName(propstat, "status")) == null ? void 0 : _a23.textContent) ?? "";
+    if (/\s2\d\d\s/.test(status)) return propstat;
   }
-  if (value.people !== void 0 && (!Array.isArray(value.people) || !value.people.every((person) => object(person) && typeof person.id === "string" && typeof person.name === "string"))) return false;
-  if (value.tags !== void 0 && (!Array.isArray(value.tags) || !value.tags.every((tag) => object(tag) && typeof tag.id === "string" && typeof tag.name === "string" && typeof tag.value === "string"))) return false;
-  if (value.exifInfo != null) {
-    if (!object(value.exifInfo)) return false;
-    const exif = value.exifInfo;
-    for (const key of ["dateTimeOriginal", "description", "city", "state", "country"]) {
-      if (!nullableString(exif[key])) return false;
-    }
-    for (const key of ["rating", "exifImageWidth", "exifImageHeight"]) {
-      if (!nullableNumber(exif[key])) return false;
-    }
+  return firstByLocalName(response, "propstat");
+}
+function localNameOf(el) {
+  const name = el.localName.toLowerCase();
+  const colon = name.indexOf(":");
+  return colon >= 0 ? name.slice(colon + 1) : name;
+}
+function byLocalName(root, local) {
+  const all = root.getElementsByTagName("*");
+  const out = [];
+  for (let i = 0; i < all.length; i += 1) {
+    const el = all[i];
+    if (el && localNameOf(el) === local) out.push(el);
   }
-  return true;
+  return out;
 }
-function parseImmichAsset(value) {
-  if (!isImmichAsset(value)) throw new MirrorSyncError("integrity");
-  return value;
+function firstByLocalName(root, local) {
+  return byLocalName(root, local)[0] ?? null;
 }
-function isOptions(value) {
-  return Array.isArray(value) && value.every((option) => object(option) && typeof option.label === "string" && typeof option.value === "string");
+function textByLocalName(root, local) {
+  var _a23;
+  const el = firstByLocalName(root, local);
+  const text = (_a23 = el == null ? void 0 : el.textContent) == null ? void 0 : _a23.trim();
+  return text && text.length > 0 ? text : null;
 }
-function isMirrorCatalog(value) {
-  return object(value) && isOptions(value.albums) && isOptions(value.people) && isOptions(value.tags) && object(value.memberships) && Object.values(value.memberships).every(strings);
+function originOf(url) {
+  const match = /^(https?:\/\/[^/]+)/i.exec(url);
+  return (match == null ? void 0 : match[1]) ?? "";
 }
-function isMirroredAsset(value) {
-  if (!isImmichAsset(value) || !object(value) || !strings(value.albumIds)) return false;
-  const face = value.face;
-  if (face === void 0 || face === null) return true;
-  return object(face) && ["cx", "cy"].every((key) => {
-    const coordinate = face[key];
-    return typeof coordinate === "number" && Number.isFinite(coordinate) && coordinate >= 0 && coordinate <= 1;
-  });
+function pathOf(url) {
+  const withoutOrigin = url.replace(/^https?:\/\/[^/]+/i, "");
+  const path = withoutOrigin.split("?")[0] ?? withoutOrigin;
+  return decodeURIComponent(path.replace(/\/+$/, "")) || "/";
+}
+function resolveHref(href, origin) {
+  if (/^https?:\/\//i.test(href)) return href;
+  if (href.startsWith("/")) return `${origin}${href}`;
+  return `${origin}/${href}`;
 }
 
-// src/plugins/immich/api/mirror-service.ts
-var ImmichMirrorService = class {
-  constructor(request, base, headers, assertCurrent = () => {
-  }) {
-    this.request = request;
-    this.base = base;
-    this.headers = headers;
-    this.assertCurrent = assertCurrent;
-  }
-  async response(path, extra = {}) {
-    var _a22;
-    let result;
-    try {
-      const response = await this.request({
-        url: `${this.base}${path}`,
-        method: "GET",
-        headers: this.headers,
-        proxy: "always",
-        ...extra
-      });
-      result = response;
-      this.assertCurrent();
-    } catch (error) {
-      this.assertCurrent();
-      if (error instanceof MirrorSyncError) throw error;
-      throw new MirrorSyncError("permission");
-    }
-    if (result.ok) return result;
-    const envelope = result.data && typeof result.data === "object" ? result.data : null;
-    const code = result.headers["x-dash-proxy-error"] ?? ((_a22 = envelope == null ? void 0 : envelope.error) == null ? void 0 : _a22.code);
-    const category = result.headers["x-plugin-request-error"];
-    if (category) throw new MirrorSyncError(category === "dependency_transport" ? "unreachable" : category === "authentication_required" || category === "authorization_denied" ? "permission" : "response");
-    if (code === "upstream_unreachable" || code === "dns_resolution_failed" || code === "dependency_transport") {
-      throw new MirrorSyncError("unreachable");
-    }
-    throw new MirrorSyncError(result.status === 401 || result.status === 403 ? "permission" : "response");
-  }
-  async owner() {
-    const { data } = await this.response("/users/me");
-    if (!data || typeof data.id !== "string" || !data.id) throw new MirrorSyncError("integrity");
-    return data.id;
-  }
-  async scanAssets(filter = {}) {
-    const assets = /* @__PURE__ */ new Map();
-    const visited = /* @__PURE__ */ new Set();
-    let cursor = null;
-    do {
-      const { data } = await this.response("/search/metadata", { method: "POST", body: {
-        size: 1e3,
-        withExif: true,
-        withPeople: true,
-        withStacked: true,
-        filter: { visibility: { in: ["timeline", "archive"] }, trashedAt: { eq: null }, ...filter },
-        orderBy: { field: "fileCreatedAt", direction: "asc" },
-        ...cursor ? { cursor } : {}
-      } });
-      if (!(data == null ? void 0 : data.assets) || !Array.isArray(data.assets.items) || !(data.assets.nextCursor === null || typeof data.assets.nextCursor === "string")) {
-        throw new MirrorSyncError("integrity");
-      }
-      for (const raw of data.assets.items) {
-        const asset = parseImmichAsset(raw);
-        const previous = assets.get(asset.id);
-        if (previous && (previous.checksum !== asset.checksum || previous.updatedAt !== asset.updatedAt || previous.fileModifiedAt !== asset.fileModifiedAt || previous.isEdited !== asset.isEdited || previous.thumbhash !== asset.thumbhash)) {
-          throw new MirrorSyncError("integrity");
-        }
-        assets.set(asset.id, asset);
-      }
-      cursor = data.assets.nextCursor;
-      if (cursor !== null && (!cursor || visited.has(cursor))) throw new MirrorSyncError("integrity");
-      if (cursor) visited.add(cursor);
-    } while (cursor !== null);
-    return [...assets.values()];
-  }
-  async people() {
-    const people = [];
-    let page = 1;
-    for (; ; ) {
-      const { data } = await this.response(`/people?withHidden=true&size=1000&page=${page}`);
-      if (!data || !Array.isArray(data.people)) throw new MirrorSyncError("integrity");
-      if (!data.people.every((person) => person && typeof person.id === "string" && typeof person.name === "string")) {
-        throw new MirrorSyncError("integrity");
-      }
-      people.push(...data.people.map((person) => ({ value: person.id, label: person.name || person.id })));
-      if (data.hasNextPage === false || data.hasNextPage === void 0 && data.people.length < 1e3) return people;
-      if (!data.people.length) throw new MirrorSyncError("integrity");
-      page += 1;
-    }
-  }
-  async catalog() {
-    const [{ data: albums }, { data: tags }, people] = await Promise.all([
-      this.response("/albums"),
-      this.response("/tags"),
-      this.people()
-    ]);
-    if (!Array.isArray(albums) || !Array.isArray(tags)) throw new MirrorSyncError("integrity");
-    if (!albums.every((album) => album && typeof album.id === "string" && typeof album.albumName === "string") || !tags.every((tag) => tag && typeof tag.id === "string" && typeof tag.value === "string")) {
-      throw new MirrorSyncError("integrity");
-    }
-    return {
-      albums: albums.map((album) => ({ value: album.id, label: album.albumName })),
-      people,
-      tags: tags.map((tag) => ({ value: tag.id, label: tag.value })),
-      memberships: {}
-    };
-  }
-  /** Supported reverse membership query; album-info responses intentionally omit their assets. */
-  async assetAlbums(id) {
-    const { data } = await this.response(`/albums?assetId=${encodeURIComponent(id)}`);
-    if (!Array.isArray(data) || !data.every((album) => album && typeof album.id === "string")) {
-      throw new MirrorSyncError("integrity");
-    }
-    return data.map((album) => album.id);
-  }
-  async assetOrNull(id, albumIds) {
-    for (const albumId of [null, ...albumIds]) {
-      const assets = await this.scanAssets({ id: { eq: id }, ...albumId ? { albumIds: { any: [albumId] } } : {} });
-      if (assets.some((asset) => asset.id === id)) return this.asset(id);
-    }
-    return null;
-  }
-  /** Offset cursors are not snapshots: authoritative details also recover omitted surviving mirror IDs. */
-  async hydrate(assets, storedIds, catalog) {
-    const scanned = new Map(assets.map((asset) => [asset.id, asset]));
-    const hydrated = [];
-    const ids = [.../* @__PURE__ */ new Set([...scanned.keys(), ...storedIds])];
-    for (let offset = 0; offset < ids.length; offset += 8) {
-      const batch = await Promise.allSettled(ids.slice(offset, offset + 8).map(async (id) => {
-        const asset = scanned.has(id) ? await this.asset(id) : await this.assetOrNull(id, catalog.albums.map((album) => album.value));
-        if (!asset) return null;
-        const before = scanned.get(id);
-        if (before && (before.checksum !== asset.checksum || before.updatedAt !== asset.updatedAt || before.fileModifiedAt !== asset.fileModifiedAt || before.isEdited !== asset.isEdited || before.thumbhash !== asset.thumbhash)) throw new MirrorSyncError("integrity");
-        catalog.memberships[id] = await this.assetAlbums(id);
-        return asset;
-      }));
-      for (const result of batch) {
-        if (result.status === "rejected") throw result.reason;
-        if (result.value) hydrated.push(result.value);
-      }
-    }
-    return hydrated;
-  }
-  async scanLibrary(catalog, includedAlbums) {
-    const assets = /* @__PURE__ */ new Map();
-    if (!includedAlbums.length) {
-      for (const asset of await this.scanAssets()) assets.set(asset.id, asset);
-    }
-    const albumIds = catalog.albums.filter((album) => !includedAlbums.length || includedAlbums.includes(album.value)).map((album) => album.value);
-    for (const albumId of new Set(albumIds)) {
-      for (const asset of await this.scanAssets({ albumIds: { any: [albumId] } })) assets.set(asset.id, asset);
-    }
-    return [...assets.values()];
-  }
-  async asset(id) {
-    const { data } = await this.response(`/assets/${encodeURIComponent(id)}`);
-    const asset = parseImmichAsset(data);
-    if (asset.id !== id) throw new MirrorSyncError("integrity");
-    return asset;
-  }
-  async face(id) {
-    const { data } = await this.response(`/faces?id=${encodeURIComponent(id)}`);
-    return parseFaceBox(data);
-  }
-  async media(asset, quality) {
-    const endpoint = asset.type === "VIDEO" ? "video/playback" : quality === "original" ? "original?edited=true" : "thumbnail?size=preview&edited=true";
-    const { data } = await this.response(
-      `/assets/${encodeURIComponent(asset.id)}/${endpoint}`,
-      { responseType: "binary" }
-    );
-    if (!(data instanceof Blob) || !data.size) throw new MirrorSyncError("integrity");
-    if (asset.type === "VIDEO" && (!data.type || data.type === "application/octet-stream")) {
-      const header = new Uint8Array(await data.slice(0, 12).arrayBuffer());
-      this.assertCurrent();
-      const mp4 = header[4] === 102 && header[5] === 116 && header[6] === 121 && header[7] === 112;
-      const webm = header[0] === 26 && header[1] === 69 && header[2] === 223 && header[3] === 163;
-      if (!mp4 && !webm) throw new MirrorSyncError("integrity");
-      return data.slice(0, data.size, mp4 ? "video/mp4" : "video/webm");
-    }
-    return data;
-  }
-};
-
-// src/plugins/immich/api/service.ts
-function responseFailure(response) {
-  var _a22;
-  const envelope = response.data && typeof response.data === "object" ? response.data : void 0;
-  const code = response.headers["x-dash-proxy-error"] ?? ((_a22 = envelope == null ? void 0 : envelope.error) == null ? void 0 : _a22.code);
-  const category = response.headers["x-plugin-request-error"];
-  if (category) return new MirrorSyncError(category === "dependency_transport" ? "unreachable" : category === "authentication_required" || category === "authorization_denied" ? "permission" : "response");
-  if (code === "upstream_unreachable" || code === "dns_resolution_failed") {
-    return new MirrorSyncError("unreachable");
-  }
-  return new MirrorSyncError(response.status === 401 || response.status === 403 ? "permission" : "response");
-}
+// src/plugins/webdav-photos/service.ts
 var PROXY = "always";
-var ImmichService = class {
+var IMAGE_EXTENSIONS = /* @__PURE__ */ new Set(["jpg", "jpeg", "png", "gif", "webp", "avif", "bmp", "heic", "heif"]);
+function isImageResource(href, contentType) {
+  var _a23;
+  if (contentType && contentType.toLowerCase().startsWith("image/")) return true;
+  const path = href.split("?")[0] ?? href;
+  const ext = ((_a23 = path.split(".").pop()) == null ? void 0 : _a23.toLowerCase()) ?? "";
+  return IMAGE_EXTENSIONS.has(ext);
+}
+var WebDavService = class {
   constructor(transport, config) {
     this.transport = transport;
     this.config = config;
   }
-  get base() {
-    return `${this.config.serverUrl.replace(/\/$/, "")}/api`;
+  /** Collection URL with exactly one trailing slash (WebDAV collections end in /). */
+  get collectionUrl() {
+    return `${this.config.folderUrl.replace(/\/+$/, "")}/`;
   }
-  get jsonHeaders() {
-    return {
-      // `apiKey` is the `{{secret:apiKey}}` sentinel (a secret field); the host
-      // HTTP layer substitutes the real key at egress, so it never enters this
-      // frame. Sending the sentinel verbatim here is correct.
-      "x-api-key": this.config.apiKey,
-      accept: "application/json",
-      "content-type": "application/json"
-    };
+  /** Basic-auth header value: a host-substituted placeholder, never the password. */
+  authHeaders() {
+    if (!this.config.username) return {};
+    return { authorization: basicAuthSentinel("username", "password") };
   }
-  /** Typed request helper: the transport returns `unknown` data (RPC-crossed). */
-  async req(request) {
-    let response;
-    try {
-      response = await this.transport.request(request);
-    } catch (error) {
-      if (error instanceof MirrorSyncError) throw error;
-      throw new MirrorSyncError("permission");
-    }
-    if (!response.ok) throw responseFailure(response);
-    return response;
-  }
-  /** Network-only full scans and verified binary reads for the durable mirror. */
-  mirrorApi() {
-    return new ImmichMirrorService(this.req.bind(this), this.base, this.jsonHeaders);
-  }
-  /**
-   * Pool-aware asset-list fetch. Pure network fetch: caching, staleness, and
-   * offline fallback are handled by the shared data layer (useWidgetData /
-   * TanStack Query), not here.
-   */
-  async fetchAssets(count) {
-    return this.fetchPool(count);
-  }
-  /** Stable identity for the asset pool; used as the shared query key. */
+  /** Stable identity for the pool (folder + recursion); the shared query key. */
   poolCacheKey() {
-    const c24 = this.config;
-    const f = (e) => `${e.include.join(",")}!${e.exclude.join(",")}`;
-    return `${c24.serverUrl}|${c24.poolMode}|${f(c24.albums)}|${f(c24.people)}|${f(c24.tags)}|r${c24.rating}|v${c24.showVideos ? 1 : 0}|p${c24.onlyWithPersons ? 1 : 0}`;
-  }
-  async fetchPool(count) {
-    switch (this.config.poolMode) {
-      case "memories":
-        return this.fetchMemories();
-      case "favorites":
-        return this.fetchRandom(count, { isFavorite: { eq: true } });
-      case "random":
-      default:
-        return this.fetchRandom(count);
-    }
+    return `${this.collectionUrl}|r${this.config.recursive ? 1 : 0}`;
   }
   /**
-   * Builds the modern Immich v3+ structured SearchFilter.
-   * Crucially, combining `filter` with deprecated flat fields (e.g. top-level type,
-   * rating, or id arrays) triggers an HTTP 400 validation error on Immich server.
-   * All criteria are packaged inside `filter`.
+   * List image files in the collection via PROPFIND. `Depth: 1` lists the direct
+   * children; `infinity` recurses (servers may refuse infinity, in which case we
+   * fall back to a one-level listing so a locked-down server still shows photos).
    */
-  buildSearchFilter(extraFilter = {}) {
-    const c24 = this.config;
-    const filter = { ...extraFilter };
-    if (!c24.showVideos) {
-      filter.type = { in: ["IMAGE"] };
+  async listImages() {
+    const depth = this.config.recursive ? "infinity" : "1";
+    let entries = await this.propfind(depth);
+    if (entries === null && depth === "infinity") {
+      entries = await this.propfind("1");
     }
-    if (c24.rating > 0) {
-      filter.rating = { ge: c24.rating };
-    }
-    if (c24.onlyWithPersons) {
-      filter.hasPeople = { eq: true };
-    }
-    const buildIds = (e) => {
-      const res = {};
-      if (e.include.length) res.any = e.include;
-      if (e.exclude.length) res.none = e.exclude;
-      return Object.keys(res).length > 0 ? res : null;
-    };
-    const albumIds = buildIds(c24.albums);
-    if (albumIds) filter.albumIds = albumIds;
-    const personIds = buildIds(c24.people);
-    if (personIds) filter.personIds = personIds;
-    const tagIds = buildIds(c24.tags);
-    if (tagIds) filter.tagIds = tagIds;
-    return filter;
+    if (entries === null) throw new Error("WebDAV listing failed");
+    return entries.filter((e) => !e.isCollection && isImageResource(e.href, e.contentType));
   }
-  postProcessAssets(items) {
-    let result = items;
-    if (this.config.onlyWithPersons) {
-      result = result.filter((a) => a.people && a.people.length > 0);
-    }
-    if (this.config.people.exclude.length > 0) {
-      const excluded = new Set(this.config.people.exclude);
-      result = result.filter((a) => !a.people || !a.people.some((p) => excluded.has(p.id)));
-    }
-    if (this.config.tags.exclude.length > 0) {
-      const excluded = new Set(this.config.tags.exclude);
-      result = result.filter((a) => !a.tags || !a.tags.some((t) => excluded.has(t.id)));
-    }
-    return result;
-  }
-  async fetchRandom(count, extraFilter = {}) {
-    const filter = this.buildSearchFilter(extraFilter);
-    const hasFilter = Object.keys(filter).length > 0;
-    const body = {
-      size: count,
-      withExif: true,
-      withPeople: true,
-      ...hasFilter ? { filter } : {}
-    };
-    const res = await this.req({
-      url: `${this.base}/search/random`,
-      method: "POST",
-      headers: this.jsonHeaders,
+  /** Issue one PROPFIND; returns parsed entries, or null on a non-207 response. */
+  async propfind(depth) {
+    const body = '<?xml version="1.0" encoding="utf-8"?><d:propfind xmlns:d="DAV:"><d:prop><d:getcontenttype/><d:getlastmodified/><d:resourcetype/></d:prop></d:propfind>';
+    const res = await this.transport.request({
+      url: this.collectionUrl,
+      method: "PROPFIND",
+      headers: { ...this.authHeaders(), depth, "content-type": "application/xml" },
       body,
+      responseType: "text",
       proxy: PROXY
     });
-    return this.postProcessAssets(res.data);
-  }
-  async fetchMemories() {
-    const items = await fetchMemoriesHelper(this.req.bind(this), `${this.base}/memories`, this.jsonHeaders);
-    return this.postProcessAssets(items);
-  }
-  fetchAssetAlbums(assetId) {
-    return fetchAssetAlbumsHelper(this.req.bind(this), `${this.base}/albums?assetId=${assetId}`, this.jsonHeaders);
+    if (res.status !== 207 || typeof res.data !== "string") return null;
+    return parsePropfind(res.data, this.collectionUrl);
   }
   /**
-   * Build the request that returns an asset's image bytes. Pure — the shared
-   * SDK engine executes it with `responseType: 'binary'`, caches, and decodes.
+   * Build the request that returns an image's bytes. Pure — the SDK engine runs
+   * it with `responseType: 'binary'`, caches and decodes. WebDAV has no server-
+   * side thumbnailing, so the size tier is ignored (always the original file).
    */
-  imageRequest(assetId, _size = "preview") {
+  imageRequest(href, _size) {
     return {
-      url: `${this.base}/assets/${encodeURIComponent(assetId)}/original?edited=true`,
+      url: href,
       method: "GET",
-      headers: { "x-api-key": this.config.apiKey },
+      headers: this.authHeaders(),
       proxy: PROXY
     };
   }
-  /** Browser-native playback URL; direct media cannot carry the brokered API key. */
-  videoUrl(assetId) {
-    return `${this.base}/assets/${assetId}/video/playback`;
-  }
-  /** Face center (0..1) of the first detected face, to bias Ken Burns origin. */
-  fetchFaceBox(assetId) {
-    return fetchFaceBoxHelper(this.req.bind(this), `${this.base}/faces?id=${assetId}`, this.jsonHeaders);
-  }
-  listAlbums() {
-    return listAlbumsHelper(this.req.bind(this), `${this.base}/albums`, this.jsonHeaders);
-  }
-  listPeople() {
-    return listPeopleHelper(this.req.bind(this), `${this.base}/people?withHidden=false`, this.jsonHeaders);
-  }
-  listTags() {
-    return listTagsHelper(this.req.bind(this), `${this.base}/tags`, this.jsonHeaders);
-  }
 };
 
-// src/plugins/immich/model/types.ts
-var IMMICH_DEFAULT_CONFIG = {
-  serverUrl: "",
-  apiKey: "",
-  poolMode: "random",
-  albums: { include: [], exclude: [] },
-  people: { include: [], exclude: [] },
-  tags: { include: [], exclude: [] },
-  rating: 0,
-  showVideos: false,
-  onlyWithPersons: false
+// src/plugins/webdav-photos/types.ts
+var WEBDAV_DEFAULT_CONFIG = {
+  folderUrl: "",
+  username: "",
+  recursive: false
 };
 
-// src/plugins/immich/model/config.ts
+// src/plugins/webdav-photos/config.ts
 function str(raw, fallback) {
   return typeof raw === "string" ? raw : fallback;
-}
-function num2(raw, fallback) {
-  return typeof raw === "number" && !Number.isNaN(raw) ? raw : fallback;
 }
 function bool2(raw, fallback) {
   return typeof raw === "boolean" ? raw : fallback;
 }
-function strArray(raw) {
-  if (Array.isArray(raw)) return raw.filter((v) => typeof v === "string");
-  if (typeof raw === "string" && raw.length > 0) return raw.split(",").map((s) => s.trim());
-  return [];
-}
-var POOL_MODES = ["random", "favorites", "memories"];
-function entityFilter(raw, legacyIds) {
-  if (raw && typeof raw === "object" && !Array.isArray(raw)) {
-    const v = raw;
-    return { include: strArray(v.include), exclude: strArray(v.exclude) };
-  }
-  return { include: strArray(legacyIds), exclude: [] };
-}
-function readImmichConfig(raw) {
-  const d = IMMICH_DEFAULT_CONFIG;
-  const poolMode = POOL_MODES.includes(raw.poolMode) ? raw.poolMode : d.poolMode;
+function readWebDavConfig(raw) {
+  const d = WEBDAV_DEFAULT_CONFIG;
   return {
-    serverUrl: str(raw.serverUrl, d.serverUrl),
-    apiKey: str(raw.apiKey, d.apiKey),
-    poolMode,
-    albums: entityFilter(raw.albums, raw.albumIds),
-    people: entityFilter(raw.people, raw.personIds),
-    tags: entityFilter(raw.tags, raw.tagIds),
-    rating: num2(raw.rating, d.rating),
-    showVideos: bool2(raw.showVideos, d.showVideos),
-    onlyWithPersons: bool2(raw.onlyWithPersons, d.onlyWithPersons)
+    folderUrl: str(raw.folderUrl, d.folderUrl),
+    username: str(raw.username, d.username),
+    recursive: bool2(raw.recursive, d.recursive)
   };
 }
 
-// src/plugins/immich/mirror/config.ts
-function mirrorSource(raw) {
-  const server = typeof raw.serverUrl === "string" ? raw.serverUrl.trim() : "";
-  if (!server) return "";
-  let url;
+// src/plugins/webdav-photos/backend.ts
+function fileNameOf(href) {
+  const path = href.split("?")[0] ?? href;
+  const segment = path.replace(/\/+$/, "").split("/").pop() ?? "";
   try {
-    url = new URL(server);
+    return decodeURIComponent(segment);
   } catch {
-    return "";
+    return segment;
   }
-  if (url.protocol !== "https:" && url.protocol !== "http:" || url.username || url.password || url.search || url.hash) return "";
-  return url.toString().replace(/\/+$/, "");
 }
-function readMirrorConfig(raw) {
-  const mode = raw.mirrorLimitMode === "all" || raw.mirrorLimitMode === "percent" || raw.mirrorLimitMode === "bytes" ? raw.mirrorLimitMode : "count";
-  const value = typeof raw.mirrorLimitValue === "number" && Number.isFinite(raw.mirrorLimitValue) ? Math.max(0, raw.mirrorLimitValue) : 1e3;
-  return {
-    enabled: raw.mirrorEnabled === true,
-    quality: raw.mirrorQuality === "preview" ? "preview" : "original",
-    mode,
-    limit: mode === "bytes" ? Math.floor(value * 1024 ** 2) : mode === "percent" ? Math.min(100, value) : Math.floor(value),
-    download: readImmichConfig({
-      serverUrl: raw.serverUrl,
-      apiKey: raw.apiKey,
-      poolMode: raw.mirrorPoolMode,
-      albums: raw.mirrorAlbums,
-      people: raw.mirrorPeople,
-      tags: raw.mirrorTags,
-      rating: raw.mirrorRating,
-      showVideos: raw.mirrorShowVideos,
-      onlyWithPersons: raw.mirrorOnlyWithPersons
-    })
+function toPhotoAsset(entry) {
+  const asset = {
+    // The absolute href is the stable id (keys the blob cache + React lists) and
+    // the address the image request is built from.
+    id: entry.href,
+    type: "IMAGE",
+    originalFileName: fileNameOf(entry.href)
   };
+  if (entry.lastModified) asset.localDateTime = new Date(entry.lastModified).toISOString();
+  return asset;
 }
-
-// src/plugins/immich/mirror/filters.ts
-function matchesEntityFilter(ids, filter) {
-  return (!filter.include.length || filter.include.some((id) => ids.includes(id))) && !filter.exclude.some((id) => ids.includes(id));
-}
-function memoryYears(asset, now = /* @__PURE__ */ new Date()) {
-  var _a22;
-  const date = asset.localDateTime || ((_a22 = asset.exifInfo) == null ? void 0 : _a22.dateTimeOriginal) || "";
-  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(date);
-  if (!match || Number(match[2]) !== now.getMonth() + 1 || Number(match[3]) !== now.getDate()) return 0;
-  return Math.max(0, now.getFullYear() - Number(match[1]));
-}
-function matchesAssetFilters(asset, config, now = /* @__PURE__ */ new Date()) {
-  var _a22, _b, _c;
-  if (asset.isTrashed || asset.type !== "IMAGE" && asset.type !== "VIDEO") return false;
-  if (asset.visibility === "hidden" || asset.visibility === "locked") return false;
-  if (asset.type === "VIDEO" && !config.showVideos) return false;
-  if (config.poolMode === "favorites" && !asset.isFavorite) return false;
-  if (config.poolMode === "memories" && !memoryYears(asset, now)) return false;
-  if ((((_a22 = asset.exifInfo) == null ? void 0 : _a22.rating) ?? 0) < config.rating) return false;
-  const people = ((_b = asset.people) == null ? void 0 : _b.map((person) => person.id)) ?? [];
-  if (config.onlyWithPersons && !people.length) return false;
-  return matchesEntityFilter(asset.albumIds, config.albums) && matchesEntityFilter(people, config.people) && matchesEntityFilter(((_c = asset.tags) == null ? void 0 : _c.map((tag) => tag.id)) ?? [], config.tags);
-}
-function stableHash(id) {
-  let hash = 2166136261;
-  for (let index = 0; index < id.length; index += 1) hash = Math.imul(hash ^ id.charCodeAt(index), 16777619);
-  return hash >>> 0;
-}
-function stableAssetOrder(assets) {
-  return [...assets].sort((left, right) => stableHash(left.id) - stableHash(right.id) || (left.id < right.id ? -1 : left.id > right.id ? 1 : 0));
-}
-function limitAssets(assets, mode, limit) {
-  const ordered = stableAssetOrder(assets);
-  if (mode === "all" || mode === "bytes") return ordered;
-  return ordered.slice(0, mode === "percent" ? Math.ceil(ordered.length * Math.min(100, Math.max(0, limit)) / 100) : Math.max(0, Math.floor(limit)));
-}
-function assetRevision(asset, quality) {
-  if (!asset.checksum || !asset.updatedAt || !asset.fileModifiedAt || typeof asset.isEdited !== "boolean") {
-    throw new MirrorSyncError("integrity");
-  }
-  return JSON.stringify([
-    quality,
-    asset.type,
-    asset.checksum,
-    asset.updatedAt,
-    asset.fileModifiedAt,
-    asset.thumbhash ?? null,
-    asset.isEdited
-  ]);
-}
-function assetWithMemberships(asset, catalog) {
-  return { ...asset, albumIds: catalog.memberships[asset.id] ?? [] };
-}
-function mirroredValue(asset, catalog, face) {
-  const exif = asset.exifInfo;
-  return {
-    id: asset.id,
-    type: asset.type,
-    originalFileName: asset.originalFileName,
-    visibility: asset.visibility ?? "timeline",
-    localDateTime: asset.localDateTime ?? "",
-    thumbhash: asset.thumbhash ?? null,
-    checksum: asset.checksum ?? "",
-    updatedAt: asset.updatedAt ?? "",
-    fileModifiedAt: asset.fileModifiedAt ?? "",
-    isEdited: asset.isEdited ?? false,
-    isFavorite: asset.isFavorite ?? false,
-    isTrashed: asset.isTrashed ?? false,
-    ...face !== void 0 ? { face: face === null ? null : { cx: face.cx, cy: face.cy } } : {},
-    albumIds: asset.albumIds,
-    albumName: catalog.albums.filter((album) => asset.albumIds.includes(album.value)).map((album) => album.label).join(", "),
-    people: (asset.people ?? []).map((person) => {
-      var _a22;
-      return {
-        id: person.id,
-        name: ((_a22 = catalog.people.find((option) => option.value === person.id)) == null ? void 0 : _a22.label) ?? person.name
-      };
-    }),
-    tags: (asset.tags ?? []).map((tag) => {
-      var _a22;
-      return {
-        id: tag.id,
-        name: ((_a22 = catalog.tags.find((option) => option.value === tag.id)) == null ? void 0 : _a22.label) ?? tag.name ?? tag.value,
-        value: tag.value
-      };
-    }),
-    exifInfo: {
-      dateTimeOriginal: (exif == null ? void 0 : exif.dateTimeOriginal) ?? null,
-      description: (exif == null ? void 0 : exif.description) ?? null,
-      city: (exif == null ? void 0 : exif.city) ?? null,
-      state: (exif == null ? void 0 : exif.state) ?? null,
-      country: (exif == null ? void 0 : exif.country) ?? null,
-      exifImageWidth: (exif == null ? void 0 : exif.exifImageWidth) ?? null,
-      exifImageHeight: (exif == null ? void 0 : exif.exifImageHeight) ?? null,
-      rating: (exif == null ? void 0 : exif.rating) ?? null
-    }
-  };
-}
-function readMirroredValue(value) {
-  return isMirroredAsset(value) ? value : null;
-}
-
-// src/plugins/immich/mirror/metadata.ts
-async function readMirrorCatalog(mirror, source) {
-  const value = await mirror.metadata.get(source, "catalog");
-  return isMirrorCatalog(value) ? value : null;
-}
-async function readMirrorOptions(mirror, source, fieldKey) {
-  const catalog = await readMirrorCatalog(mirror, source);
-  if (!catalog) return [];
-  switch (fieldKey) {
-    case "albums":
-    case "mirrorAlbums":
-      return catalog.albums;
-    case "people":
-    case "mirrorPeople":
-      return catalog.people;
-    case "tags":
-    case "mirrorTags":
-      return catalog.tags;
-    default:
-      return [];
-  }
-}
-async function readMirrorStatus(mirror, source) {
-  const [value, stats] = await Promise.all([mirror.metadata.get(source, "status"), mirror.stats(source)]);
-  const status = value && typeof value === "object" && !Array.isArray(value) ? value : {};
-  return {
-    matching: typeof status.matching === "number" ? status.matching : 0,
-    targeted: typeof status.targeted === "number" ? status.targeted : 0,
-    syncedAt: typeof status.syncedAt === "number" ? status.syncedAt : null,
-    downloaded: stats.count,
-    bytes: stats.bytes
-  };
-}
-function catalogValue(catalog) {
-  const options = (values) => values.map(({ label, value }) => ({ label, value }));
-  return {
-    albums: options(catalog.albums),
-    people: options(catalog.people),
-    tags: options(catalog.tags),
-    memberships: catalog.memberships
-  };
-}
-
-// src/plugins/immich/mirror/lifecycle.ts
-function guardedVolume(volume, assertCurrent, signal) {
-  async function current(operation) {
-    assertCurrent();
-    try {
-      const result = await operation();
-      assertCurrent();
-      return result;
-    } catch (error) {
-      assertCurrent();
-      throw error;
-    }
-  }
-  return {
-    id: volume.id,
-    get: (key) => current(() => volume.get(key)),
-    read: (keys) => current(() => volume.read(keys)),
-    list: (options) => current(() => volume.list(options)),
-    batch: (operations, options) => current(() => volume.batch(
-      operations,
-      signal || (options == null ? void 0 : options.signal) ? { signal: signal && (options == null ? void 0 : options.signal) ? AbortSignal.any([signal, options.signal]) : signal ?? options.signal } : void 0
-    )),
-    stats: () => current(() => volume.stats()),
-    withLock: (name, callback, options) => current(() => volume.withLock(
-      name,
-      () => current(callback),
-      signal || (options == null ? void 0 : options.signal) ? { signal: signal && (options == null ? void 0 : options.signal) ? AbortSignal.any([signal, options.signal]) : signal ?? options.signal } : void 0
-    ))
-  };
-}
-
-// src/plugins/immich/mirror/store.ts
-var OFFLINE_PHOTOS_VOLUME = "Immich.OfflinePhotos";
-function mediaKey(server, id) {
-  return `server/${encodeURIComponent(server)}/media/${encodeURIComponent(id)}`;
-}
-function metadataKey(server, key) {
-  return `server/${encodeURIComponent(server)}/metadata/${encodeURIComponent(key)}`;
-}
-var MirrorStore = class {
-  constructor(volume) {
-    this.volume = volume;
-  }
-  async list(server) {
-    const prefix9 = mediaKey(server, "");
-    const entries = [];
-    let cursor;
-    do {
-      const page = await this.volume.list({ prefix: prefix9, ...cursor ? { cursor } : {} });
-      for (const record of page.records) {
-        const value = record.value;
-        if (!value || typeof value !== "object" || Array.isArray(value) || typeof value.revision !== "string" || value.asset === void 0) continue;
-        entries.push({
-          key: decodeURIComponent(record.key.slice(prefix9.length)),
-          revision: value.revision,
-          value: value.asset,
-          bytes: record.bytes
-        });
-      }
-      cursor = page.cursor ?? void 0;
-    } while (cursor);
-    return entries;
-  }
-  async read(server, key) {
-    var _a22;
-    return ((_a22 = await this.volume.get(mediaKey(server, key))) == null ? void 0 : _a22.blob) ?? null;
-  }
-  async write(input) {
-    await this.volume.batch([{
-      type: "put",
-      key: mediaKey(input.source, input.key),
-      value: { revision: input.revision, asset: input.value },
-      blob: input.blob
-    }]);
-  }
-  async update(input) {
-    await this.volume.batch([{
-      type: "update",
-      key: mediaKey(input.source, input.key),
-      value: { revision: input.revision, asset: input.value }
-    }]);
-  }
-  async reconcile(server, metadata, removed) {
-    await this.volume.batch([
-      ...Object.entries(metadata).map(([key, value]) => ({ type: "put", key: metadataKey(server, key), value })),
-      ...removed.map((key) => ({ type: "delete", key: mediaKey(server, key) }))
-    ]);
-  }
-  async delete(server, keys) {
-    await this.volume.batch(keys.map((key) => ({ type: "delete", key: mediaKey(server, key) })));
-  }
-  async stats(server) {
-    const entries = await this.list(server);
-    return { count: entries.length, bytes: entries.reduce((total, entry) => total + entry.bytes, 0) };
-  }
-  metadata = {
-    get: async (server, key) => {
-      var _a22;
-      return ((_a22 = await this.volume.get(metadataKey(server, key))) == null ? void 0 : _a22.value) ?? null;
-    },
-    put: async (server, key, value) => {
-      await this.volume.batch([{ type: "put", key: metadataKey(server, key), value }]);
-    }
-  };
-};
-
-// src/plugins/immich/mirror/sync.ts
-var ImmichMirror = class {
-  constructor(context, rawConfig) {
-    this.context = context;
-    this.rawConfig = rawConfig;
-    this.server = mirrorSource(rawConfig);
-    this.currentSource = this.server;
-  }
-  server;
-  currentSource;
-  cancellation = new AbortController();
-  cancel() {
-    this.cancellation.abort();
-  }
-  assertCurrent(signal) {
-    if (this.cancellation.signal.aborted || (signal == null ? void 0 : signal.aborted)) throw new MirrorSyncError("canceled");
-  }
-  source() {
-    return this.currentSource;
-  }
-  async store(signal) {
-    this.assertCurrent(signal);
-    const volume = await this.context.volume.database.retained(OFFLINE_PHOTOS_VOLUME);
-    this.assertCurrent(signal);
-    return new MirrorStore(guardedVolume(volume, () => this.assertCurrent(signal), signal));
-  }
-  async readAssets(signal) {
-    this.assertCurrent(signal);
-    if (!this.server) return [];
-    const store = await this.store(signal);
-    const [entries, catalog] = await Promise.all([
-      store.list(this.currentSource),
-      readMirrorCatalog(store, this.currentSource)
-    ]);
-    const display = readImmichConfig(this.rawConfig);
-    const download = readMirrorConfig(this.rawConfig).download;
-    const now = /* @__PURE__ */ new Date();
-    return entries.flatMap((entry) => {
-      const asset = readMirroredValue(entry.value);
-      if (!asset) return [];
-      if (catalog) {
-        asset.albumIds = catalog.memberships[asset.id] ?? [];
-        asset.albumName = catalog.albums.filter((album) => asset.albumIds.includes(album.value)).map((album) => album.label).join(", ");
-        asset.people = (asset.people ?? []).map((person) => {
-          var _a22;
-          return {
-            ...person,
-            name: ((_a22 = catalog.people.find((option) => option.value === person.id)) == null ? void 0 : _a22.label) ?? person.name
-          };
-        });
-        asset.tags = (asset.tags ?? []).map((tag) => {
-          var _a22;
-          return {
-            ...tag,
-            name: ((_a22 = catalog.tags.find((option) => option.value === tag.id)) == null ? void 0 : _a22.label) ?? tag.name
-          };
-        });
-      }
-      if (!matchesAssetFilters(asset, download, now) || !matchesAssetFilters(asset, display, now)) return [];
-      const years = display.poolMode === "memories" ? memoryYears(asset, now) : 0;
-      return [{
-        ...asset,
-        ...years ? { memoryTitle: `${years} year${years === 1 ? "" : "s"} ago` } : {},
-        retainedVolume: OFFLINE_PHOTOS_VOLUME,
-        retainedKey: mediaKey(this.currentSource, entry.key)
-      }];
-    });
-  }
-  async options(fieldKey) {
-    if (!this.server) return [];
-    return readMirrorOptions(await this.store(), this.server, fieldKey);
-  }
-  async status() {
-    if (!this.server) return { matching: 0, targeted: 0, downloaded: 0, bytes: 0, syncedAt: null };
-    return readMirrorStatus(await this.store(), this.server);
-  }
-  async sync(signal) {
-    signal = signal ? AbortSignal.any([signal, this.cancellation.signal]) : this.cancellation.signal;
-    this.assertCurrent(signal);
-    const config = readMirrorConfig(this.rawConfig);
-    if (!config.enabled || !this.server) return this.readAssets(signal);
-    try {
-      const store = await this.store(signal);
-      return await store.volume.withLock(`sync:${this.server}`, async () => {
-        await this.synchronize(config, store, () => this.assertCurrent(signal));
-        this.assertCurrent(signal);
-        const assets = await this.readAssets(signal);
-        this.assertCurrent(signal);
-        return assets;
-      });
-    } catch (error) {
-      const failure = error instanceof MirrorSyncError ? error : new MirrorSyncError(
-        error instanceof Error && error.name === "StorageCapacityError" ? "capacity" : "storage"
-      );
-      if (failure.kind !== "canceled") this.context.telemetry.failure({ operation: "immich.mirror.sync", publicMessage: failure.message });
-      throw failure;
-    }
-  }
-  async synchronize(config, store, assertCurrent) {
-    const api = new ImmichMirrorService(async (request) => {
-      assertCurrent();
-      const result = await this.context.http(request);
-      assertCurrent();
-      return result;
-    }, `${this.server}/api`, { "x-api-key": config.download.apiKey, accept: "application/json", "content-type": "application/json" }, assertCurrent);
-    const owner = await api.owner();
-    this.currentSource = this.server;
-    const [catalog, entries] = await Promise.all([api.catalog(), store.list(this.currentSource)]);
-    const assets = await api.scanLibrary(catalog, config.download.albums.include);
-    const hydrated = await api.hydrate(assets, entries.map((entry) => entry.key), catalog);
-    const now = /* @__PURE__ */ new Date();
-    const matching = hydrated.map((asset) => assetWithMemberships(asset, catalog)).filter((asset) => matchesAssetFilters(asset, config.download, now));
-    const candidates = limitAssets(matching, config.mode, config.limit);
-    const previousStatus = await store.metadata.get(this.currentSource, "status");
-    const syncedAt = previousStatus && typeof previousStatus === "object" && !Array.isArray(previousStatus) && typeof previousStatus.syncedAt === "number" ? previousStatus.syncedAt : null;
-    const allowed = new Set(candidates.map((asset) => asset.id));
-    const outside = entries.filter((entry) => !allowed.has(entry.key)).map((entry) => entry.key);
-    await store.reconcile(this.currentSource, {
-      status: { matching: matching.length, targeted: candidates.length, syncedAt },
-      catalog: catalogValue(catalog),
-      owner: { id: owner }
-    }, outside);
-    const retained = entries.filter((entry) => allowed.has(entry.key));
-    const target = await this.downloadTargets(api, candidates, catalog, retained, config, store);
-    const obsolete = retained.filter((entry) => !target.has(entry.key)).map((entry) => entry.key);
-    if (obsolete.length) await store.delete(this.currentSource, obsolete);
-    await store.metadata.put(this.currentSource, "status", {
-      matching: matching.length,
-      targeted: target.size,
-      syncedAt: Date.now()
-    });
-  }
-  async readFace(api, id) {
-    try {
-      return await api.face(id);
-    } catch (error) {
-      if (!(error instanceof MirrorSyncError) || error.kind === "canceled") throw error;
-      this.context.telemetry.failure({
-        operation: "immich.mirror.face",
-        cause: error,
-        category: error.kind === "permission" ? "permission_denied" : error.kind === "unreachable" ? "dependency_transport" : "dependency_response"
-      });
-      return null;
-    }
-  }
-  async prepareMedia(api, candidate, catalog, previous, config, remaining) {
-    const revision = assetRevision(candidate, config.quality);
-    let blob = null;
-    if ((previous == null ? void 0 : previous.revision) === revision) {
-      if (previous.bytes > remaining) return null;
-    } else {
-      const before = await api.asset(candidate.id);
-      if (assetRevision(before, config.quality) !== revision) throw new MirrorSyncError("integrity");
-      blob = await api.media(before, config.quality);
-      if (blob.size > remaining) return null;
-    }
-    const face = candidate.type === "IMAGE" ? await this.readFace(api, candidate.id) : null;
-    const after = await api.asset(candidate.id);
-    if (assetRevision(after, config.quality) !== revision) throw new MirrorSyncError("integrity");
-    return {
-      revision,
-      value: mirroredValue(assetWithMemberships(after, catalog), catalog, face),
-      bytes: (blob == null ? void 0 : blob.size) ?? previous.bytes,
-      blob
-    };
-  }
-  async downloadTargets(api, candidates, catalog, entries, config, store) {
-    const existing = new Map(entries.map((entry) => [entry.key, entry]));
-    const target = /* @__PURE__ */ new Set();
-    let bytes = 0;
-    const concurrency = config.mode === "bytes" ? 1 : 4;
-    for (let offset = 0; offset < candidates.length; offset += concurrency) {
-      if (config.mode === "bytes" && bytes === config.limit) break;
-      const batch = candidates.slice(offset, offset + concurrency);
-      const remaining = config.mode === "bytes" ? config.limit - bytes : Infinity;
-      const prepared = await Promise.allSettled(batch.map((candidate) => this.prepareMedia(api, candidate, catalog, existing.get(candidate.id), config, remaining)));
-      for (const [index, result] of prepared.entries()) {
-        if (result.status === "rejected") throw result.reason;
-        const media = result.value;
-        if (!media) continue;
-        const key = batch[index].id;
-        const { revision, value, blob } = media;
-        if (blob) await store.write({ source: this.currentSource, key, revision, value, blob });
-        else if (JSON.stringify(existing.get(key).value) !== JSON.stringify(value)) {
-          await store.update({ source: this.currentSource, key, revision, value });
-        }
-        bytes += media.bytes;
-        target.add(key);
-      }
-    }
-    return target;
-  }
-};
-
-// src/plugins/immich/api/face-cache.ts
-var FACE_STALE_MS = 5 * 60 * 1e3;
-function cachedFaceBox(context, source, asset, fetcher) {
-  const result = Promise.withResolvers();
-  let subscription = void 0;
-  let settled = false;
-  const accept = (snapshot) => {
-    if (settled || snapshot.data === void 0 && snapshot.error === null) return;
-    settled = true;
-    if (snapshot.data !== void 0) result.resolve(snapshot.data);
-    else result.reject(new Error(snapshot.error ?? "Face metadata is unavailable"));
-    subscription == null ? void 0 : subscription.dispose();
-  };
-  subscription = context.useData({
-    key: [
-      "immich-faces",
-      source,
-      asset.imageCacheKey ?? asset.id,
-      JSON.stringify(asset.people ?? []),
-      Math.floor(Date.now() / FACE_STALE_MS)
-    ],
-    fetcher,
-    onUpdate: accept,
-    staleTimeMs: Infinity,
-    gcTimeMs: FACE_STALE_MS,
-    networkMode: "always",
-    persist: false,
-    reportStatus: false
-  });
-  if (settled) subscription.dispose();
-  else accept(subscription.snapshot);
-  return result.promise;
-}
-
-// src/plugins/immich/backend.ts
-var ImmichBackend = class {
-  constructor(context, rawConfig) {
-    this.context = context;
-    const config = readImmichConfig(rawConfig);
-    this.source = mirrorSource(rawConfig);
-    this.configured = this.source !== "" && config.apiKey !== "";
-    const transport = { request: (req) => context.http(req) };
-    this.service = new ImmichService(transport, config);
-    const offline = new ImmichMirror(context, rawConfig);
-    const policy = readMirrorConfig(rawConfig);
-    const { apiKey: _apiKey, ...download } = policy.download;
-    this.mirror = {
-      enabled: policy.enabled,
-      warnOffline: rawConfig.mirrorWarnOffline !== false,
-      policyKey: JSON.stringify({ ...policy, download }),
-      readAssets: () => offline.readAssets(),
-      sync: async (signal) => {
-        try {
-          await offline.sync(signal);
-          return { error: null, unreachable: false };
-        } catch (error) {
-          if (signal == null ? void 0 : signal.aborted) return { error: null, unreachable: false };
-          return {
-            error: error instanceof MirrorSyncError ? error.message : "Offline mirror synchronization failed",
-            unreachable: error instanceof MirrorSyncError && error.kind === "unreachable"
-          };
-        }
-      }
-    };
-  }
+var WebDavBackend = class {
   service;
   configured;
-  mirror;
-  source;
+  constructor(context, rawConfig) {
+    const config = readWebDavConfig(rawConfig);
+    this.configured = config.folderUrl.trim() !== "";
+    const transport = { request: (req) => context.http(req) };
+    this.service = new WebDavService(transport, config);
+  }
   isConfigured() {
     return this.configured;
   }
   poolCacheKey() {
     return this.service.poolCacheKey();
   }
-  isUnreachable(error) {
-    return error instanceof MirrorSyncError && error.kind === "unreachable";
-  }
-  async fetchAssets(count) {
-    const assets = await this.service.fetchAssets(count);
-    return assets.map((asset) => ({
-      ...asset,
-      imageCacheKey: `${this.source}:${asset.id}:${JSON.stringify([
-        asset.checksum,
-        asset.updatedAt,
-        asset.fileModifiedAt,
-        asset.thumbhash,
-        asset.isEdited
-      ])}`,
-      ...asset.type.toUpperCase() === "VIDEO" ? { directUrl: this.service.videoUrl(asset.id) } : {}
-    }));
+  async fetchAssets(_count) {
+    const entries = await this.service.listImages();
+    return entries.map(toPhotoAsset);
   }
   imageRequest(asset, size) {
     return this.service.imageRequest(asset.id, size);
   }
-  fetchFaceBox(asset) {
-    if (asset.retainedVolume !== void 0) return Promise.resolve(asset.face ?? null);
-    return cachedFaceBox(this.context, this.source, asset, () => this.service.fetchFaceBox(asset.id));
-  }
-  async enrichAsset(asset) {
-    if (asset.retainedVolume !== void 0) return;
-    const immichAsset = asset;
-    if (immichAsset.albumName) return;
-    const albums = await this.service.fetchAssetAlbums(asset.id);
-    if (albums.length > 0) immichAsset.albumName = albums.join(", ");
-  }
 };
-async function loadImmichOptions(context, fieldKey, rawConfig) {
-  const config = readImmichConfig(rawConfig);
-  const source = mirrorSource(rawConfig);
-  const store = source ? new MirrorStore(await context.volume.database.retained(OFFLINE_PHOTOS_VOLUME)) : null;
-  if (fieldKey === "mirrorStatus") {
-    const status = store ? await readMirrorStatus(store, source) : { matching: 0, targeted: 0, downloaded: 0, bytes: 0, syncedAt: null };
-    const percent = status.targeted > 0 ? Math.min(100, Math.floor(status.downloaded / status.targeted * 100)) : 0;
-    return [
-      { label: "Matching media", value: String(status.matching) },
-      { label: "Downloaded / targeted", value: `${status.downloaded} / ${status.targeted} (${percent}%)` },
-      { label: "Stored media", value: `${(status.bytes / 1024 ** 2).toFixed(1)} MB` },
-      { label: "Last synchronization", value: status.syncedAt ? new Date(status.syncedAt).toLocaleString() : "Not synchronized" }
-    ];
-  }
-  if (!source || !store) throw new Error("Enter the server URL first.");
-  const catalog = await readMirrorCatalog(store, source);
-  if (catalog) return readMirrorOptions(store, source, fieldKey);
-  if (!config.apiKey) throw new Error("Enter the API key first.");
-  const service = new ImmichService({ request: (req) => context.http(req) }, config);
-  if (fieldKey === "albums" || fieldKey === "mirrorAlbums") return service.listAlbums();
-  if (fieldKey === "people" || fieldKey === "mirrorPeople") return service.listPeople();
-  return service.listTags();
-}
 
-// src/plugins/immich/locales/de.json
-var de_default2 = {
+// src/plugins/webdav-photos/locales/de.json
+var de_default3 = {
   manifest: {
-    "Immich Photo Frame": "Immich-Bilderrahmen",
-    "Immich photo frame with a durable, filtered offline mirror and video playback": "Immich-Bilderrahmen mit dauerhaftem, gefiltertem Offline-Spiegel und Videowiedergabe",
+    "WebDAV Photo Frame": "WebDAV-Bilderrahmen",
+    "Digital photo frame backed by a WebDAV folder (Nextcloud, ownCloud, \u2026), with offline caching": "Digitaler Bilderrahmen f\xFCr einen WebDAV-Ordner (Nextcloud, ownCloud, \u2026) mit Offline-Zwischenspeicher",
     "Photo Frame": "Bilderrahmen",
-    "ImmichFrame-style slideshow: pools, transitions, metadata, controls": "Immich-Diashow mit \xDCberg\xE4ngen, Metadaten und Steuerung",
+    "Slideshow of photos from a WebDAV folder: transitions, metadata, controls": "Diashow aus einem WebDAV-Ordner mit \xDCberg\xE4ngen, Metadaten und Steuerung",
     Connection: "Verbindung",
-    Source: "Quelle",
     Slideshow: "Diashow",
     "Info overlay": "Info-Einblendung",
     Caching: "Zwischenspeicher",
-    "Offline mirror": "Offline-Spiegel",
-    "Enable synchronization": "Synchronisierung aktivieren",
-    "Disabling synchronization keeps downloaded media. Offline view filters apply on top of these download filters.": "Beim Deaktivieren bleiben heruntergeladene Medien erhalten. Offline gelten die Anzeigefilter zus\xE4tzlich zu diesen Downloadfiltern.",
-    "Warn when Immich is unreachable": "Bei nicht erreichbarem Immich warnen",
-    "Turn off for expected disconnects. Missing offline media, permission and storage errors still appear.": "Bei erwarteten Unterbrechungen ausschalten. Fehlende Offline-Medien sowie Berechtigungs- und Speicherfehler werden weiterhin angezeigt.",
-    Synchronization: "Synchronisierung",
-    "Matching media": "Passende Medien",
-    "Downloaded / targeted": "Heruntergeladen / Ziel",
-    "Stored media": "Gespeicherte Medien",
-    "Last synchronization": "Letzte Synchronisierung",
-    "Not synchronized": "Noch nicht synchronisiert",
-    "Status unavailable": "Status nicht verf\xFCgbar",
-    "Download limit": "Downloadlimit",
-    "Limit by": "Begrenzen nach",
-    "Download filters": "Downloadfilter",
-    "All matching media": "Alle passenden Medien",
-    "Media count": "Medienanzahl",
-    "Percentage of matching media": "Anteil der passenden Medien",
-    "Stored media size (MB)": "Mediengr\xF6\xDFe (MB)",
-    "Limit value": "Limitwert",
-    "Count, percent (0\u2013100), or MB according to Download limit. The subset stays stable across synchronizations.": "Anzahl, Prozent (0\u2013100) oder MB je nach Downloadlimit. Die Auswahl bleibt \xFCber Synchronisierungen hinweg stabil.",
-    "Download quality": "Downloadqualit\xE4t",
-    "Reduced resolution": "Reduzierte Aufl\xF6sung",
-    "Full resolution": "Volle Aufl\xF6sung",
-    "Full resolution downloads photos with Immich edits applied. Reduced resolution uses the smaller image from Immich\u2019s photo viewer; its size and quality follow your server settings.": "Bei voller Aufl\xF6sung werden Fotos mit den Bearbeitungen aus Immich heruntergeladen. Bei reduzierter Aufl\xF6sung wird das kleinere Bild aus der Fotoansicht von Immich verwendet. Gr\xF6\xDFe und Qualit\xE4t richten sich nach den Einstellungen deines Servers.",
-    "Immich Server URL": "Immich-Server-URL",
-    "Base URL of your Immich instance (without /api).": "Basis-URL Ihrer Immich-Instanz (ohne /api).",
-    "API Key": "API-Schl\xFCssel",
-    "Immich \u2192 Account Settings \u2192 API Keys.": "Immich \u2192 Kontoeinstellungen \u2192 API-Schl\xFCssel.",
-    "Photo source": "Fotoquelle",
-    "All photos": "Alle Fotos",
-    Favorites: "Favoriten",
-    "Memories (on this day)": "Erinnerungen (an diesem Tag)",
-    Albums: "Alben",
-    People: "Personen",
-    Tags: "Schlagw\xF6rter",
-    "Tap once to include (\u2713), again to exclude (\u2212). Albums, people and tags are combined.": "Einmal tippen zum Einschlie\xDFen (\u2713), erneut tippen zum Ausschlie\xDFen (\u2212). Alben, Personen und Schlagw\xF6rter werden kombiniert.",
-    "Minimum rating (0 = any)": "Mindestbewertung (0 = beliebig)",
-    "Include videos": "Videos einschlie\xDFen",
-    "Only photos with people": "Nur Fotos mit Personen",
-    "Filter out photos where no person or face is detected.": "Fotos ohne erkannte Person oder Gesicht herausfiltern.",
+    "Folder URL": "Ordner-URL",
+    "WebDAV collection (folder) URL. Nextcloud: Files \u2192 \u22EF \u2192 details shows the dav path.": "WebDAV-Ordner-URL. Nextcloud: Dateien \u2192 \u22EF \u2192 Details zeigt den DAV-Pfad.",
+    Username: "Benutzername",
+    "Leave blank for a public (anonymous) share.": "F\xFCr eine \xF6ffentliche (anonyme) Freigabe leer lassen.",
+    Password: "Passwort",
+    "Use an app password where your provider offers one.": "Verwenden Sie nach M\xF6glichkeit ein App-Passwort.",
+    "Include subfolders": "Unterordner einschlie\xDFen",
+    "List photos in nested folders too (the server may decline deep listings).": "Auch Fotos in Unterordnern auflisten (der Server kann tiefe Auflistungen ablehnen).",
     "Seconds per photo": "Sekunden pro Foto",
     "Preload upcoming photos": "Kommende Fotos vorladen",
-    "How many upcoming photos to preload (0\u20135).": "Anzahl der kommenden Fotos, die vorgeladen werden (0\u20135).",
+    "How many upcoming photos to pre-fetch into cache (0\u20135).": "Anzahl der kommenden Fotos, die vorgeladen werden (0\u20135).",
     Layout: "Layout",
     Single: "Einzeln",
     "Split (two photos)": "Geteilt (zwei Fotos)",
@@ -42378,29 +45636,29 @@ var de_default2 = {
     "Offline list validity (minutes)": "Offline-Listen-G\xFCltigkeit (Minuten)"
   },
   runtime: {
-    configure: "\xD6ffnen Sie die Einstellungen, um die URL und den API-Schl\xFCssel Ihres Immich-Servers hinzuzuf\xFCgen.",
+    configure: "\xD6ffnen Sie die Einstellungen, um die WebDAV-Ordner-URL und Zugangsdaten hinzuzuf\xFCgen.",
     loading: "Fotos werden geladen\u2026",
     next: "Weiter",
     pause: "Pause",
     play: "Wiedergabe",
     previous: "Zur\xFCck",
-    title: "Immich-Bilderrahmen"
+    title: "WebDAV-Bilderrahmen"
   }
 };
 
-// src/plugins/immich/sandbox.ts
+// src/plugins/webdav-photos/sandbox.ts
 var EN = {
-  title: "Immich Photo Frame",
-  configure: "Open settings to add your Immich server URL and API key.",
+  title: "WebDAV Photo Frame",
+  configure: "Open settings to add your WebDAV folder URL and credentials.",
   loading: "Loading photos\u2026",
   previous: "Previous",
   next: "Next",
   play: "Play",
   pause: "Pause"
 };
-function strings2(locale) {
+function strings(locale) {
   if (locale.split("-")[0] === "de") {
-    const r = de_default2.runtime;
+    const r = de_default3.runtime;
     return {
       title: r.title,
       configure: r.configure,
@@ -42414,11 +45672,10 @@ function strings2(locale) {
   return EN;
 }
 var sandbox_default = definePhotoFrameWidget({
-  widgetId: "immich.photoframe",
-  styleId: "immich-style",
-  strings: strings2,
-  createBackend: (context, config) => new ImmichBackend(context, config),
-  loadOptions: (context, fieldKey, config) => loadImmichOptions(context, fieldKey, config)
+  widgetId: "webdav-photos.photoframe",
+  styleId: "webdav-photos-style",
+  strings,
+  createBackend: (context, config) => new WebDavBackend(context, config)
 });
 export {
   sandbox_default as default

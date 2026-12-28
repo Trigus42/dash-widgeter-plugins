@@ -93,7 +93,7 @@ export class GooglePhotosService {
   /** Fetch up to `count` media items from the album, or recent library media. */
   async fetchAssets(count: number): Promise<GoogleMediaItem[]> {
     const headers = { ...(await this.authHeaders()), 'content-type': 'application/json' };
-    const body: Record<string, unknown> = { pageSize: Math.min(100, Math.max(1, count)) };
+    const body: { pageSize: number; albumId?: string } = { pageSize: Math.min(100, Math.max(1, count)) };
     if (this.config.albumId) body.albumId = this.config.albumId;
 
     const res = (await this.transport.request({

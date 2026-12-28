@@ -550,7 +550,7 @@
       "manifest": {
         "id": "immich",
         "name": "Immich Photo Frame",
-        "version": "1.12.14",
+        "version": "1.12.17",
         "description": "Immich photo frame with a durable, filtered offline mirror and video playback",
         "translations": {
           "de": {
@@ -569,6 +569,11 @@
             "Warn when Immich is unreachable": "Bei nicht erreichbarem Immich warnen",
             "Turn off for expected disconnects. Missing offline media, permission and storage errors still appear.": "Bei erwarteten Unterbrechungen ausschalten. Fehlende Offline-Medien sowie Berechtigungs- und Speicherfehler werden weiterhin angezeigt.",
             "Synchronization": "Synchronisierung",
+            "Status": "Status",
+            "Scanning media": "Medien werden durchsucht",
+            "Downloading media": "Medien werden heruntergeladen",
+            "Waiting for scan": "Warten auf Suche",
+            "Synchronized": "Synchronisiert",
             "Matching media": "Passende Medien",
             "Downloaded / targeted": "Heruntergeladen / Ziel",
             "Stored media": "Gespeicherte Medien",
@@ -1183,8 +1188,8 @@
           }
         ]
       },
-      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/immich-fd6e4da01a8818a37f22d7bd81b0cb8e29910af7575fe61adac82407bd4fdd5f.js",
-      "sha256": "fd6e4da01a8818a37f22d7bd81b0cb8e29910af7575fe61adac82407bd4fdd5f"
+      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/immich-0c20f56a2b3344902ce900787b1b59f99d119255e3dffec13b57557556c11072.js",
+      "sha256": "0c20f56a2b3344902ce900787b1b59f99d119255e3dffec13b57557556c11072"
     },
     {
       "manifest": {
@@ -1570,14 +1575,14 @@
           }
         ]
       },
-      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/webdav-photos-084ffe6758ec0fe2be04ca6032ff37271433ec0439aa4a473340f6dd3808958f.js",
-      "sha256": "084ffe6758ec0fe2be04ca6032ff37271433ec0439aa4a473340f6dd3808958f"
+      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/webdav-photos-21a5cef3c726d82115dbbc076c9b53440d904e409ad0bc6da293e2522fb29ef5.js",
+      "sha256": "21a5cef3c726d82115dbbc076c9b53440d904e409ad0bc6da293e2522fb29ef5"
     },
     {
       "manifest": {
         "id": "google-photos",
         "name": "Google Photos Frame",
-        "version": "1.1.0",
+        "version": "1.1.1",
         "description": "Digital photo frame backed by Google Photos, with offline caching",
         "translations": {
           "de": {
@@ -1952,14 +1957,14 @@
           }
         ]
       },
-      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/google-photos-87fe9a9d293c08e3086b46cc0d657161e5d9958ffed28e07f24a68841279c1fa.js",
-      "sha256": "87fe9a9d293c08e3086b46cc0d657161e5d9958ffed28e07f24a68841279c1fa"
+      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/google-photos-dc860194cb40e8475947a311f2b0de9c5983a094f0580700f9652fa834833df7.js",
+      "sha256": "dc860194cb40e8475947a311f2b0de9c5983a094f0580700f9652fa834833df7"
     },
     {
       "manifest": {
         "id": "cast-receiver",
         "name": "Cast Receiver",
-        "version": "4.9.0",
+        "version": "4.12.0",
         "description": "Remote receiver for YouTube, screen sharing, websites, and media",
         "translations": {
           "de": {
@@ -2184,8 +2189,8 @@
           }
         ]
       },
-      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/cast-receiver-dd6b247526dc66e4639310ceaa96689e5e22eb24056977d18a11e9d8e3337308.js",
-      "sha256": "dd6b247526dc66e4639310ceaa96689e5e22eb24056977d18a11e9d8e3337308"
+      "bundleUrl": "https://raw.githubusercontent.com/Trigus42/dash-widgeter-plugins/main/dist/cast-receiver-90191c86bf12e26a7933545fe3c8f12849359341b04bcac64350b6d0e1b84d66.js",
+      "sha256": "90191c86bf12e26a7933545fe3c8f12849359341b04bcac64350b6d0e1b84d66"
     }
   ]
 }
